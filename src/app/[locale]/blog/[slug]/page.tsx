@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import { pageTitle } from "@/lib/search-metadata";
+import { buyerGuide } from "@/data/buyer-guides";
+import { GuideProductLinks } from "@/components/GuideProductLinks";
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import { notFound } from "next/navigation";
@@ -74,19 +77,21 @@ export async function generateMetadata({ params }: { params: Promise<RouteParams
   if (!post) return { title: "Article not found" };
 
   const route = `/blog/${post.slug}`;
-  const seoTitle = post.seoTitle ?? post.title;
+  const guide = locale === "en" ? buyerGuide(slug) : undefined;
+  const seoTitle = guide?.title ?? post.seoTitle ?? post.title;
+  const description = guide?.description ?? post.seoDescription;
 
   return {
-    title: { absolute: seoTitle.endsWith("| TPKELE") ? seoTitle : `${seoTitle} | TPKELE` },
-    description: post.seoDescription,
+    title: pageTitle(seoTitle),
+    description,
     alternates: {
       canonical: localizedPath(route, locale),
       languages: alternateLanguages(route),
     },
     openGraph: {
       type: "article",
-      title: post.seoTitle ?? post.title,
-      description: post.seoDescription,
+      title: seoTitle,
+      description,
       url: `${site.url}${localizedPath(route, locale)}`,
       images: [{ url: getAbsoluteUrl(post.image, site.url) }],
       publishedTime: post.date,
@@ -196,6 +201,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<Rout
   }
 
   const internalLinks = resolveBlogLinks(post.internalLinks, post.slug);
+  const guide = buyerGuide(post.slug);
   const related = post.relatedProducts
     .map((productSlug: string) => findProduct(productSlug))
     .filter((product): product is NonNullable<ReturnType<typeof findProduct>> => Boolean(product));
@@ -204,7 +210,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<Rout
     "@context": "https://schema.org",
     "@type": "Article",
     headline: post.title,
-    description: post.seoDescription,
+    description: locale === "en" && guide ? guide.description : post.seoDescription,
     image: getAbsoluteUrl(post.image, site.url),
     datePublished: post.date,
     dateModified: post.date,
@@ -214,7 +220,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<Rout
       name: site.name,
       url: site.url,
     },
-    mainEntityOfPage: { "@type": "WebPage", "@id": `${site.url}/blog/${post.slug}` },
+    mainEntityOfPage: { "@type": "WebPage", "@id": site.url + localizedPath(`/blog/${post.slug}`, locale) },
   };
 
   const breadcrumbSchema = {
@@ -272,9 +278,10 @@ export default async function BlogArticlePage({ params }: { params: Promise<Rout
           </nav>
           <time dateTime={post.date}>{formattedDate}</time>
           <h1>{post.title}</h1>
-          <p className="blog-article-lede">{post.excerpt}</p>
+          <p className="blog-article-lede">{guide?.description ?? post.excerpt}</p>
         </header>
 
+        <GuideProductLinks slug={post.slug} locale={locale} />
         <Image className="blog-article-hero" src={post.image} alt={post.title} width={1200} height={540} priority />
 
         <div className="blog-article-body">
@@ -367,9 +374,9 @@ export default async function BlogArticlePage({ params }: { params: Promise<Rout
         })()}
 
         <div className="blog-article-cta">
-          <p className="eyebrow">Need help on this product family?</p>
-          <h2>Send your project list - we will reply within one business day.</h2>
-          <InquiryModal triggerLabel="Request Quotation" triggerClassName="btn primary" intent={post.intent} />
+          <p className="eyebrow">{guide?.product ?? (locale === "ru" ? "Запрос по проекту" : "Project inquiry")}</p>
+          <h2>{locale === "ru" ? "Укажите модель, количество и страну доставки" : "Tell us the model, quantity and delivery country"}</h2>
+          <InquiryModal triggerLabel={locale === "ru" ? "Запросить цену" : "Request a quote"} triggerClassName="btn primary" product={guide?.product} intent="quote" />
         </div>
       </article>
     </main>

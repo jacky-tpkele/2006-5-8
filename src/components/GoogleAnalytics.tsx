@@ -1,35 +1,64 @@
 "use client";
 
 import Script from "next/script";
-import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
+import { CONSENT_CHANGED, cookieConsent, safePage, trackContactClick } from "@/lib/inquiry-analytics";
+
+const GA_MEASUREMENT_ID = "G-NFNG4GKSE9";
+const DISABLE = `ga-disable-${GA_MEASUREMENT_ID}`;
+type AnalyticsWindow = Window & {
+  [DISABLE]?: boolean;
+  dataLayer?: IArguments[];
+  gtag?: (...args: unknown[]) => void;
+};
 
 export function GoogleAnalytics() {
-  const GA_MEASUREMENT_ID = "G-NFNG4GKSE9";
+  const pathname = usePathname();
   const [hasConsent, setHasConsent] = useState(false);
+  const initialized = useRef(false);
 
   useEffect(() => {
-    // 检查用户是否同意使用 Cookie
-    const consent = localStorage.getItem("cookie-consent");
-    setHasConsent(consent === "accepted");
-  }, []);
+    function syncConsent() {
+      const accepted = cookieConsent() === "accepted";
+      setHasConsent(accepted);
+      try {
+        const analytics = window as AnalyticsWindow;
+        analytics[DISABLE] = !accepted;
+        if (!accepted) return;
+        analytics.dataLayer ??= [];
+        // Queue consented events immediately while the external script loads.
+        analytics.gtag ??= function () { analytics.dataLayer?.push(arguments); };
+        if (!initialized.current) analytics.gtag("js", new Date());
+        // Refresh the safe defaults for client navigation without another config/page_view.
+        analytics.gtag("set", { ...safePage(), link_url: "" });
+        if (initialized.current) return;
+        analytics.gtag("config", GA_MEASUREMENT_ID, {
+          allow_google_signals: false,
+          allow_ad_personalization_signals: false,
+        });
+        initialized.current = true;
+      } catch {
+        // Browsers may block analytics.
+      }
+    }
+    syncConsent();
+    window.addEventListener(CONSENT_CHANGED, syncConsent);
+    window.addEventListener("storage", syncConsent);
+    document.addEventListener("click", trackContactClick, true);
+    return () => {
+      window.removeEventListener(CONSENT_CHANGED, syncConsent);
+      window.removeEventListener("storage", syncConsent);
+      document.removeEventListener("click", trackContactClick, true);
+    };
+  }, [pathname]);
 
-  // 只在用户同意后加载 GA
   if (!hasConsent) return null;
-
   return (
-    <>
-      <Script
-        src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
-        strategy="afterInteractive"
-      />
-      <Script id="google-analytics" strategy="afterInteractive">
-        {`
-          window.dataLayer = window.dataLayer || [];
-          function gtag(){dataLayer.push(arguments);}
-          gtag('js', new Date());
-          gtag('config', '${GA_MEASUREMENT_ID}');
-        `}
-      </Script>
-    </>
+    <Script
+      src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
+      strategy="afterInteractive"
+      referrerPolicy="no-referrer"
+    />
   );
 }

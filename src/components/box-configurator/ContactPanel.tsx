@@ -10,7 +10,8 @@ import s from "./configurator.module.css";
 type Props = { lines: Line[]; help: boolean; t: Copy; source: string; onSent: () => void };
 
 export function ContactPanel({ lines, help, t, source, onSent }: Props) {
-  const { status, reference, send, invalidate, clearStatus } = useLeadSubmission();
+  const intent = help ? "support" : "quote";
+  const { status, reference, send, invalidate, clearStatus } = useLeadSubmission({ surface: "configurator", intent });
   const sending = status === "sending";
   const [chips, setChips] = useState<string[]>([]);
 
@@ -49,7 +50,7 @@ export function ContactPanel({ lines, help, t, source, onSent }: Props) {
   const fallbackMail = `mailto:${site.email}${reference ? "?subject=" + encodeURIComponent("TPKELE ID " + reference) : ""}`;
 
   return (
-    <form className={s.contact} onSubmit={submit} onInput={clearStatus} aria-busy={sending} noValidate>
+    <form className={s.contact} data-configurator="" data-inquiry-intent={intent} onSubmit={submit} onInput={clearStatus} aria-busy={sending} noValidate>
       <h3>{help ? t.helpTitle : t.contactTitle}</h3>
       <p className={s.hint}>{help ? t.helpLead : t.contactLead}</p>
 

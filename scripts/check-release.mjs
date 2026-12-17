@@ -25,11 +25,18 @@ const { routes } = JSON.parse(read("prerender-manifest.json"));
 for (const path of paths) {
   const redirect = redirectFor(path);
   assert(!redirect, path + " is shadowed by " + redirect?.source);
-  if (!/^\/(?:ru\/)?(?:guides|projects|blog)\//.test(path)) continue;
-  const route = path.startsWith("/ru/") ? path : "/en" + path;
+  const route = path === "/" ? "/en" : /^\/ru(?:\/|$)/.test(path) ? path : "/en" + path;
   // Live CMS posts can be generated on demand and have no local HTML at build time.
   if (!routes[route]) continue;
   const html = read("server/app" + route + ".html");
+  const title = html.match(/<title>([^<]+)<\/title>/)?.[1];
+  assert(title && (title.match(/\bTPKELE\b/gi) ?? []).length <= 1, "Missing or duplicated title: " + path);
+  assert.equal((html.match(/<h1\b/g) ?? []).length, 1, "Expected one main heading on " + path);
+  assert(!html.includes("https://www.tpkele.com/logo.png") && !html.includes("https://www.tpkele.com/search?q="),
+    "Invalid organization or search URL: " + path);
+  assert(!html.includes('"@type":"AggregateOffer"') && !html.includes("https://schema.org/InStock"),
+    "Unverified price or availability on quote-only page: " + path);
+  if (!/^\/(?:ru\/)?(?:guides|projects|blog)\//.test(path)) continue;
   for (const [, href] of html.matchAll(/<a\b[^>]*?\bhref="(\/[^"]*)"/g)) {
     const target = href.split(/[?#]/)[0].replace(/^\/(?:ru|en)\//, "/");
     assert(!retiredPaths.has(target) || paths.includes(target), path + " links to " + target);
@@ -47,6 +54,11 @@ for (const family of ["ats", "ac-spd", "dc-spd"]) {
 
 for (const locale of ["en", "ru"]) {
   const prefix = locale === "en" ? "" : "/" + locale;
+  const solar = appPage(locale, "/solar-dc-protection");
+  const dc = appPage(locale, "/products/dc-mcb");
+  for (const slug of ["dc-mcb", "dc-mcb-2p", "dc-spd", "dc-spd-2p", "category/combiner-box"]) {
+    assert(solar.includes('href="' + prefix + '/products/' + slug + '"'), "Missing solar product link: " + slug);
+  }
   for (const slug of liveProducts) {
     const path = "/products/" + slug;
     const html = appPage(locale, path);
@@ -68,6 +80,7 @@ for (const locale of ["en", "ru"]) {
     assert.equal(dest?.replace("/:locale/", "/" + locale + "/"), prefix + guide, "Broken redirect: " + old);
   }
   for (let poles = 1; poles <= 4; poles++) {
+    assert(dc.includes('href="' + prefix + '/products/dc-mcb-' + poles + 'p"'), "Missing DC MCB model: " + poles);
     const html = appPage(locale, "/products/dc-mcb-" + poles + "p");
     assert(!html.includes('"120V / 230V / 400V AC"'), "AC metadata on DC MCB " + poles + "P");
   }

@@ -52,12 +52,10 @@ export default async function RcboAuNzPage({ params }: PageProps) {
 
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "Product",
+    "@type": "CollectionPage",
     name: "RCBO for Australia & New Zealand",
     description: "1P+N 18mm RCBO built to AS/NZS 61009.1 and IEC/EN 61009-1, with CE marking, for Australian and New Zealand switchboards. Exact-model certificates and registration documents available on request.",
-    url: `${site.url}/products/rcbo-australia-new-zealand`,
-    brand: { "@type": "Brand", name: "TPKELE" },
-    category: "Electrical Protection Devices",
+    url: `${site.url}${localizedPath("/products/rcbo-australia-new-zealand", locale)}`,
   };
 
   const companyIntros = [

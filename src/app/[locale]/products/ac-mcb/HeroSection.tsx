@@ -15,7 +15,7 @@ export function HeroSection() {
       />
       <div className="cb-hero-inner">
         <div className="cb-hero-content">
-          <h2>AC Miniature Circuit Breaker Supplier</h2>
+          <h1>AC Miniature Circuit Breaker Supplier</h1>
           <p className="cb-hero-subtitle">
             Reliable DIN rail MCBs for residential, commercial, and industrial power distribution systems.
           </p>

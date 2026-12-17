@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageTitle } from "@/lib/search-metadata";
 import { getTranslations } from "next-intl/server";
 import { alternateLanguages, localizedPath } from "@/lib/locale-path";
 import Image from "next/image";
@@ -13,7 +14,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const t = await getTranslations({ locale, namespace: "about" });
 
   return {
-    title: t("title"),
+    title: pageTitle(t("title")),
     description: t("description"),
     alternates: {
       canonical: localizedPath("/about", locale),

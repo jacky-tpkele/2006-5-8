@@ -130,8 +130,8 @@
   font-size: 12px;
 }
 
-.bts-btn-primary {
-  background: var(--bts-brand);
+.bts-page .bts-btn-primary {
+  background: var(--bts-brand-dark);
   color: #fff;
 }
 
@@ -199,7 +199,7 @@
 }
 
 .bts-main section {
-  scroll-margin-top: 30px;
+  scroll-margin-top: 96px;
   padding: 0 0 56px;
   margin: 0 0 56px;
   border-bottom: 1px solid var(--bts-line);
@@ -689,6 +689,7 @@
 }
 
 .bts-dropzone {
+  position: relative;
   min-height: 170px;
   border: 1.5px dashed #b9cec2;
   border-radius: 13px;
@@ -703,7 +704,22 @@
 }
 
 .bts-dropzone input {
-  display: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.bts-dropzone:focus-within {
+  outline: 3px solid var(--bts-brand-dark);
+  outline-offset: 3px;
+}
+
+.bts-continue {
+  margin-top: 16px;
+  text-align: center;
 }
 
 .bts-upload-icon {
@@ -723,14 +739,14 @@
 }
 
 .bts-dropzone span {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--bts-text);
   margin-top: 3px;
 }
 
 .bts-dropzone small {
-  font-size: 10px;
-  color: #8a969d;
+  font-size: 13px;
+  color: var(--bts-text);
   margin-top: 5px;
 }
 
@@ -751,7 +767,8 @@
 
 .bts-file-row strong {
   display: block;
-  font-size: 11px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
 }
 
 .bts-file-row span {
@@ -764,7 +781,8 @@
   border: 0;
   background: transparent;
   color: #7c4b4b;
-  font-size: 10px;
+  font-size: 13px;
+  min-height: 40px;
   font-weight: 800;
 }
 
@@ -775,13 +793,23 @@
   border: 1px solid #f0cccc;
   padding: 9px 11px;
   border-radius: 8px;
-  font-size: 11px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.bts-file-error button {
+  display: block;
+  padding: 8px 0;
+  text-decoration: underline;
+  background: none;
+  border: none;
+  color: inherit;
 }
 
 /* --- Sticky page navigation -------------------------------------------- */
 .bts-side {
   position: sticky;
-  top: 20px;
+  top: 96px;
 }
 
 .bts-navbox {
@@ -982,9 +1010,12 @@
   margin: 0;
 }
 
-.bts-review-title a {
-  font-size: 11px;
-  color: var(--bts-brand);
+.bts-review-title a,
+.bts-review-item a,
+.bts-submit-note a {
+  display: block;
+  font-size: 13px;
+  color: var(--bts-brand-dark);
   font-weight: 800;
 }
 
@@ -1026,8 +1057,8 @@
 }
 
 .bts-submit-note {
-  font-size: 10px;
-  color: #859198;
+  font-size: 13px;
+  color: var(--bts-text);
   max-width: 580px;
 }
 
@@ -1130,7 +1161,7 @@
 /* --- Responsive -------------------------------------------------------- */
 @media (max-width: 1060px) {
   .bts-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .bts-side {
@@ -1139,9 +1170,6 @@
 
   .bts-mobile-nav {
     display: block;
-    position: sticky;
-    top: 0;
-    z-index: 25;
     background: #fff;
     border-bottom: 1px solid var(--bts-line);
     padding: 9px 0;
@@ -1153,6 +1181,10 @@
     border: 1px solid var(--bts-line);
     border-radius: 8px;
     background: #fff;
+  }
+
+  .bts-main {
+    overflow-wrap: anywhere;
   }
 }
 

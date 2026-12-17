@@ -1,7 +1,8 @@
 import Image from "next/image";
 import { InquiryModal } from "@/components/InquiryModal";
 
-export function HeroSection() {
+export function HeroSection({ locale = "en" }: { locale?: string }) {
+  const ru = locale === "ru";
   return (
     <section className="cb-hero">
       <Image
@@ -15,19 +16,18 @@ export function HeroSection() {
       />
       <div className="cb-hero-inner">
         <div className="cb-hero-content">
-          <h2>DC Miniature Circuit Breaker Supplier</h2>
+          <h1>{ru ? "Автоматы DC MCB для солнечных систем и аккумуляторов" : "DC MCB for solar PV and battery storage"}</h1>
           <p className="cb-hero-subtitle">
-            Purpose-built DIN rail DC MCBs for solar PV strings, battery storage, EV charging, and DC distribution — up to 1500VDC.
+            {ru ? "Сравните исполнения по числу полюсов. Запросите номинальное напряжение и схему подключения для выбранной модели."
+              : "Compare DIN rail DC miniature circuit breakers by pole count. Request the rated DC voltage and wiring diagram for the exact model you need."}
           </p>
           <div className="cb-hero-params">
             <span className="cb-param-tag">1P / 2P / 3P / 4P</span>
-            <span className="cb-param-tag">6A – 125A</span>
-            <span className="cb-param-tag">250V – 1500V DC</span>
-            <span className="cb-param-tag">B / C / D / K Curve</span>
+            <span className="cb-param-tag">{ru ? "Монтаж на DIN-рейку" : "DIN rail mounting"}</span>
           </div>
           <div className="cb-hero-cta">
-            <InquiryModal triggerLabel="Request a Quote" triggerClassName="btn primary" intent="quote" product="DC MCB" />
-            <InquiryModal triggerLabel="Send Your Specifications" triggerClassName="btn ghost dark" intent="specs" product="DC MCB" />
+            <InquiryModal triggerLabel={ru ? "Запросить цену" : "Request a quote"} triggerClassName="btn primary" intent="quote" product="DC MCB" />
+            <a href="#dc-models" className="btn ghost dark">{ru ? "Сравнить модели" : "Compare models"}</a>
           </div>
         </div>
       </div>

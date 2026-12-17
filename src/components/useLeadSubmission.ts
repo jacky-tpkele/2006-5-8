@@ -2,10 +2,11 @@
 
 import { useRef, useState } from "react";
 import { parseLead, type Lead } from "@/lib/lead";
+import { trackInquiry, type InquirySource } from "@/lib/inquiry-analytics";
 
 type Status = "idle" | "sending" | "success" | "error" | "invalid";
 
-export function useLeadSubmission() {
+export function useLeadSubmission(source: InquirySource) {
   const [status, setStatus] = useState<Status>("idle");
   const [reference, setReference] = useState("");
   const pending = useRef(false);
@@ -21,6 +22,8 @@ export function useLeadSubmission() {
     }
     pending.current = true;
     setStatus("sending");
+    const finishTracking = trackInquiry("inquiry_submit", source, lead.product);
+    let confirmed = false;
     const controller = new AbortController();
     const timer = window.setTimeout(() => controller.abort(), 20_000);
     try {
@@ -42,7 +45,7 @@ export function useLeadSubmission() {
         redirect: "error",
       });
       const result = await response.json();
-      const confirmed = response.ok && result?.ok === true;
+      confirmed = response.ok && result?.ok === true;
       if (confirmed) previous.current = null;
       else if (!key && typeof result?.reference === "string") {
         previous.current.key = result.reference;
@@ -56,6 +59,7 @@ export function useLeadSubmission() {
     } finally {
       window.clearTimeout(timer);
       pending.current = false;
+      finishTracking?.(confirmed);
     }
   }
 

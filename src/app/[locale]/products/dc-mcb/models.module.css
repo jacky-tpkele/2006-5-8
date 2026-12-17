@@ -1,0 +1,27 @@
+.models { scroll-margin-top: 72px; }
+.model {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--panel);
+  overflow-wrap: anywhere;
+}
+.model a { flex: 1; }
+.model a:focus-visible { outline-offset: -3px; }
+.model a:hover h3 { color: var(--green-dark); }
+.request {
+  margin: 0 12px 12px;
+  padding: 8px 4px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--green-soft);
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--green-dark);
+  cursor: pointer;
+  min-height: 42px;
+}
+.request:hover { border-color: var(--green); }

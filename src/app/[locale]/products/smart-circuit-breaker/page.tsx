@@ -44,12 +44,11 @@ export default async function SmartMcbPage({ params }: PageProps) {
 
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "Product",
+    "@type": "CollectionPage",
     name: "Smart Wi-Fi Circuit Breaker",
     description: "IoT-enabled circuit breakers with remote control, real-time monitoring, and programmable protection via smartphone app.",
-    url: "https://www.tpkele.com/products/smart-circuit-breaker",
-    brand: { "@type": "Brand", name: "TPKELE" },
-    category: "Smart Electrical Protection Devices",
+    url: `https://www.tpkele.com${localizedPath("/products/smart-circuit-breaker", locale)}`,
+    inLanguage: locale,
   };
 
   const companyIntros = [

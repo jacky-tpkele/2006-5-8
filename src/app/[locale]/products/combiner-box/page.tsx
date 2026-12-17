@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageTitle } from "@/lib/search-metadata";
 import { ConfiguratorCta } from "@/components/box-configurator/ConfiguratorLink";
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
@@ -19,7 +20,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const canonical = localizedPath("/products/combiner-box", locale);
 
   return {
-    title: content.seoTitle,
+    title: pageTitle(content.seoTitle),
     description: content.seoDescription,
     keywords: content.seoKeywords,
     alternates: {

@@ -2,7 +2,11 @@
 
 import { useEffect, useMemo, useState } from "react";
 import type { FormEvent, ReactNode } from "react";
-import Link from "next/link";
+import { useLocale } from "next-intl";
+import { Link } from "@/i18n/navigation";
+import { projectDraft } from "@/components/projects/project-inquiry";
+import { trackInquiry } from "@/lib/inquiry-analytics";
+import { site } from "@/data/site";
 import { emptyRequirements, type RequirementState, selectionCount } from "@/lib/trade-support";
 
 type SingleKey = "tradeTerm" | "paymentPreference" | "shippingMethod";
@@ -97,6 +101,9 @@ function SelectCard({
 }
 
 export default function BuyerTradeSupport() {
+  const locale = useLocale();
+  const ru = locale === "ru";
+  const [draft, setDraft] = useState({ product: "", notes: "" });
   const [requirements, setRequirements] = useState<RequirementState>(emptyRequirements);
   const [active, setActive] = useState("overview");
   const [files, setFiles] = useState<File[]>([]);
@@ -112,6 +119,14 @@ export default function BuyerTradeSupport() {
   const [submitMessage, setSubmitMessage] = useState("");
 
   const count = useMemo(() => selectionCount(requirements), [requirements]);
+
+  useEffect(() => {
+    const preset = projectDraft(window.location.search, locale);
+    if (preset) setDraft((current) => ({
+      product: current.product || preset.product,
+      notes: current.notes || preset.notes,
+    }));
+  }, [locale]);
 
   useEffect(() => {
     const sections = NAV_ITEMS.map(([id]) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
@@ -165,30 +180,39 @@ export default function BuyerTradeSupport() {
   }
 
   function handleFileChange(list: FileList | null) {
-    if (!list) return;
+    if (!list?.length) return;
     const incoming = Array.from(list);
     const allowedExt = /\.(pdf|xlsx|xls|csv|png|jpe?g|webp)$/i;
-    const next = [...files, ...incoming].slice(0, 3);
-    for (const file of next) {
+    const next = [...files, ...incoming];
+    if (next.length > 3) {
+      setFileError(ru ? "Можно прикрепить до 3 файлов. Выберите меньше файлов." : "Choose fewer files. You can attach up to 3 in total.");
+      return;
+    }
+    for (const file of incoming) {
       if (!allowedExt.test(file.name)) {
-        setFileError("Allowed files: PDF, XLSX, XLS, CSV, PNG, JPG/JPEG and WebP.");
+        setFileError(ru ? "Допустимые форматы — PDF, XLSX, XLS, CSV, PNG, JPG/JPEG и WebP." : "Use PDF, XLSX, XLS, CSV, PNG, JPG/JPEG or WebP.");
+        return;
+      }
+      if (!file.size) {
+        setFileError(ru ? `Файл ${file.name} пуст. Выберите другой файл.` : `${file.name} is empty. Choose another file.`);
         return;
       }
       if (file.size > 1024 * 1024) {
-        setFileError(`${file.name} is larger than 1 MB. Please compress it before upload.`);
+        setFileError(ru ? `Размер файла ${file.name} превышает 1 МБ. Сожмите его и повторите попытку.` : `${file.name} is larger than 1 MB. Please compress it before upload.`);
         return;
       }
     }
     if (next.reduce((sum, f) => sum + f.size, 0) > 3 * 1024 * 1024) {
-      setFileError("Total upload size must stay below 3 MB.");
+      setFileError(ru ? "Общий размер файлов не должен превышать 3 МБ." : "The total file size cannot exceed 3 MB.");
       return;
     }
     setFiles(next);
     setFileError("");
   }
 
-  function removeFile(name: string) {
-    setFiles((prev) => prev.filter((f) => f.name !== name));
+  function removeFile(index: number) {
+    setFiles((prev) => prev.filter((_, i) => i !== index));
+    setFileError("");
   }
 
   async function submit(e: FormEvent<HTMLFormElement>) {
@@ -199,15 +223,20 @@ export default function BuyerTradeSupport() {
     form.set("requirements", JSON.stringify(requirements));
     form.set("destination", destination);
     files.forEach((f) => form.append("files", f));
+    const finish = trackInquiry("inquiry_submit", { surface: "trade_support", intent: "quote" });
+    let confirmed = false;
     try {
-      const res = await fetch("/api/trade-support", { method: "POST", body: form });
+      const res = await fetch("/api/trade-support", { method: "POST", body: form, redirect: "error" });
       const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Submission failed.");
+      if (!res.ok || data?.ok !== true) throw new Error(data?.error || (ru ? "Отправка не подтверждена." : "Submission could not be confirmed."));
+      confirmed = true;
       setReference(data.reference || "");
       setSubmitState("success");
     } catch (err) {
       setSubmitState("error");
       setSubmitMessage(err instanceof Error ? err.message : "Submission failed.");
+    } finally {
+      finish?.(confirmed);
     }
   }
 
@@ -229,13 +258,15 @@ export default function BuyerTradeSupport() {
           <div className="bts-eyebrow">Buyer Resource Center</div>
           <h1>Plan Your Order Before You Send the Inquiry</h1>
           <p className="bts-hero-copy">
-            Review the options that matter to international buyers, configure what applies to your order, upload
-            supporting files, and send TPKELE one structured requirement covering packaging, export documents, trade
-            terms, payment, shipping and delivery planning.
+            Choose packaging, export documents and shipping preferences for your order. If you already have a
+            drawing or parts list, you can attach it and go straight to the inquiry form.
           </p>
           <div className="bts-hero-actions">
             <a className="bts-btn bts-btn-primary" href="#customization">
-              Build My Requirement
+              Choose Order Options
+            </a>
+            <a className="bts-btn bts-btn-secondary" href="#upload">
+              {ru ? "Прикрепить схему или список" : "Attach a Diagram or Parts List"}
             </a>
             <a className="bts-btn bts-btn-secondary" href="#request">
               Review My Request
@@ -286,9 +317,8 @@ export default function BuyerTradeSupport() {
             <div className="bts-kicker">01 / Buyer Guide</div>
             <h2>Understand → Configure → Upload → Send</h2>
             <p className="bts-lead">
-              This page is a buyer decision tool rather than a long questionnaire. Secondary details stay collapsed
-              until needed, and the final form only asks for buyer, product and delivery information that has not
-              already been selected.
+              Select the options you know. You can skip the remaining sections and add questions in the notes
+              before sending the request.
             </p>
             <div className="bts-guide-flow">
               <div className="bts-guide-card">
@@ -318,8 +348,7 @@ export default function BuyerTradeSupport() {
             <div className="bts-kicker">02 / OEM &amp; Packaging</div>
             <h2>Customization &amp; Packaging</h2>
             <p className="bts-lead">
-              Select one or several items. Detailed choices appear only after selection, so buyers get specific
-              configuration without seeing every field at once.
+              Choose the packaging and marking you need. You can attach your artwork or a reference photo below.
             </p>
             <div className="bts-grid-2">
               <SelectCard
@@ -959,148 +988,172 @@ export default function BuyerTradeSupport() {
             </div>
           </section>
 
-          <section id="upload">
-            <div className="bts-kicker">08 / Files</div>
-            <h2>Upload Supporting Files</h2>
+          <section id="upload" tabIndex={-1}>
+            <div className="bts-kicker">{ru ? "08 / Файлы" : "08 / Files"}</div>
+            <h2>{ru ? "Прикрепите схему или список оборудования" : "Attach a Drawing or Parts List"}</h2>
             <p className="bts-lead">
-              Optional. Upload a BOM/product list, Excel/PDF requirement, logo or packaging reference so sales can
-              understand the request faster.
+              {ru
+                ? "Выберите однолинейную схему, спецификацию или образец упаковки. Если файла нет, перейдите к форме. Вложения отправятся только вместе с запросом."
+                : "Choose a single-line diagram, bill of materials or packaging reference. Files are optional and will be sent only when you submit the form."}
+            </p>
+            <p>
+              {ru ? "Файл больше 1 МБ? Прикрепите его вручную к письму на " : "File over 1 MB? Attach it manually to an email to "}
+              <a className="text-link" href={`mailto:${site.email}`}>{site.email}</a>
             </p>
             <div className="bts-upload-shell">
               <label className="bts-dropzone">
                 <span className="bts-upload-icon">
                   <Icon name="upload" />
                 </span>
-                <strong>Choose files</strong>
-                <span>PDF, XLSX, XLS, CSV, PNG, JPG/JPEG or WebP</span>
-                <small>Up to 3 files, 1 MB each, 3 MB total.</small>
+                <strong>{ru ? "Выбрать файлы" : "Choose files"}</strong>
+                <span>PDF, XLSX, XLS, CSV, PNG, JPG/JPEG, WebP</span>
+                <small>{ru ? "До 3 файлов, не более 1 МБ каждый и 3 МБ всего." : "Up to 3 files, 1 MB each, 3 MB total."}</small>
                 <input
                   type="file"
                   multiple
+                  aria-invalid={Boolean(fileError)}
+                  aria-describedby={fileError ? "bts-file-error" : undefined}
                   accept=".pdf,.xlsx,.xls,.csv,.png,.jpg,.jpeg,.webp"
-                  onChange={(e) => handleFileChange(e.target.files)}
+                  onChange={(e) => {
+                    handleFileChange(e.currentTarget.files);
+                    e.currentTarget.value = "";
+                  }}
                 />
               </label>
-              {fileError && <div className="bts-file-error">{fileError}</div>}
+              {fileError && (
+                <div className="bts-file-error" id="bts-file-error" role="alert">
+                  {fileError} {ru ? "Новые файлы не добавлены." : "No new files were added."}
+                  <button type="button" onClick={() => setFileError("")}>
+                    {ru ? "Продолжить без этих файлов" : "Continue without these new files"}
+                  </button>
+                </div>
+              )}
               {files.length > 0 && (
                 <div className="bts-file-list">
-                  {files.map((f) => (
-                    <div className="bts-file-row" key={f.name}>
+                  {files.map((f, i) => (
+                    <div className="bts-file-row" key={`${i}-${f.name}`}>
                       <div>
                         <strong>{f.name}</strong>
                         <span>{(f.size / 1024).toFixed(0)} KB</span>
                       </div>
-                      <button type="button" onClick={() => removeFile(f.name)}>
-                        Remove
+                      <button type="button" onClick={() => removeFile(i)} aria-label={`${ru ? "Удалить" : "Remove"} ${f.name}`}>
+                        {ru ? "Удалить" : "Remove"}
                       </button>
                     </div>
                   ))}
                 </div>
               )}
+              <a className="bts-btn bts-btn-primary bts-continue" href="#request">
+                {ru ? "Перейти к форме" : "Continue to the Inquiry Form"} ↓
+              </a>
             </div>
           </section>
 
-          <section id="request">
-            <div className="bts-kicker">09 / Inquiry</div>
-            <h2>Review &amp; Send Your Buyer Requirement Brief</h2>
+          <section id="request" tabIndex={-1}>
+            <div className="bts-kicker">{ru ? "09 / Запрос" : "09 / Inquiry"}</div>
+            <h2>{ru ? "Проверьте и отправьте запрос" : "Review and Send Your Inquiry"}</h2>
             <p className="bts-lead">
-              Your selections and uploaded files are already attached to the request. Complete only the basic buyer and
-              product information below.
+              {ru ? "Укажите контактные данные и примерное количество. Перед отправкой можно изменить название изделия и комментарий."
+                : "Enter your contact details and estimated quantity. Edit the product or notes to match your project before sending."}
             </p>
             <form className="bts-form-shell" onSubmit={submit}>
               <div className="bts-form-top">
-                <strong>Buyer &amp; Product Information</strong>
-                <span>* Required fields</span>
+                <strong>{ru ? "Контакты и продукция" : "Buyer & Product Information"}</strong>
+                <span>{ru ? "* Обязательные поля" : "* Required fields"}</span>
               </div>
               <div className="bts-form-body">
                 <input className="bts-hp-field" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
                 <div className="bts-form-grid">
                   <div className="bts-field">
-                    <label htmlFor="bts-company">Company Name *</label>
-                    <input id="bts-company" name="company" required placeholder="Your company name" />
+                    <label htmlFor="bts-company">{ru ? "Компания" : "Company Name"} *</label>
+                    <input id="bts-company" name="company" required autoComplete="organization" />
                   </div>
                   <div className="bts-field">
-                    <label htmlFor="bts-country">Country / Market *</label>
-                    <input id="bts-country" name="country" required placeholder="Example: Saudi Arabia" />
+                    <label htmlFor="bts-country">{ru ? "Страна поставки" : "Country / Market"} *</label>
+                    <input id="bts-country" name="country" required autoComplete="country-name" />
                   </div>
                   <div className="bts-field">
-                    <label htmlFor="bts-contact-name">Contact Name *</label>
-                    <input id="bts-contact-name" name="contactName" required placeholder="Your name" />
+                    <label htmlFor="bts-contact-name">{ru ? "Контактное лицо" : "Contact Name"} *</label>
+                    <input id="bts-contact-name" name="contactName" required autoComplete="name" />
                   </div>
                   <div className="bts-field">
-                    <label htmlFor="bts-contact">Email / WhatsApp *</label>
-                    <input id="bts-contact" name="contact" required placeholder="Email or WhatsApp" />
+                    <label htmlFor="bts-contact">{ru ? "Эл. почта или WhatsApp" : "Email / WhatsApp"} *</label>
+                    <input id="bts-contact" name="contact" required />
                   </div>
                   <div className="bts-field">
-                    <label htmlFor="bts-product">Product / Model *</label>
-                    <input id="bts-product" name="product" required placeholder="Example: DC MCB / SPD / ATS" />
+                    <label htmlFor="bts-product">{ru ? "Изделие или модель" : "Product / Model"} *</label>
+                    <input id="bts-product" name="product" required placeholder="DC MCB / SPD / ATS"
+                      value={draft.product} onChange={(e) => setDraft({ ...draft, product: e.target.value })} />
                   </div>
                   <div className="bts-field">
-                    <label htmlFor="bts-qty">Estimated Quantity *</label>
-                    <input id="bts-qty" name="qty" required placeholder="Example: 500 pcs / 1×20GP" />
+                    <label htmlFor="bts-qty">{ru ? "Примерное количество" : "Estimated Quantity"} *</label>
+                    <input id="bts-qty" name="qty" required placeholder={ru ? "Например, 2 щита" : "e.g. 2 boxes or 500 pcs"} />
                   </div>
                   <div className="bts-field">
-                    <label htmlFor="bts-destination">Destination Port / City</label>
+                    <label htmlFor="bts-destination">{ru ? "Порт или город назначения" : "Destination Port / City"}</label>
                     <input
                       id="bts-destination"
                       name="destinationVisible"
                       value={destination}
                       onChange={(e) => setDestination(e.target.value)}
-                      placeholder="Example: Jebel Ali / Riyadh"
                     />
                   </div>
                   <div className="bts-field">
-                    <label htmlFor="bts-target-date">Target Delivery Date</label>
-                    <input id="bts-target-date" name="targetDate" placeholder="If you have a required deadline" />
+                    <label htmlFor="bts-target-date">{ru ? "Желаемая дата поставки" : "Target Delivery Date"}</label>
+                    <input id="bts-target-date" name="targetDate" />
                   </div>
                   <div className="bts-field full">
-                    <label htmlFor="bts-notes">Additional Notes</label>
+                    <label htmlFor="bts-notes">{ru ? "Комментарий к запросу" : "Additional Notes"}</label>
                     <textarea
                       id="bts-notes"
                       name="notes"
-                      placeholder="Artwork status, certification needs, local labeling, carton marks or other buyer requirements."
+                      maxLength={5000}
+                      value={draft.notes}
+                      onChange={(e) => setDraft({ ...draft, notes: e.target.value })}
+                      placeholder={ru ? "Требования к проекту, документам и упаковке" : "Project requirements, documents or packaging details"}
                     />
                   </div>
                 </div>
 
                 <div className="bts-review">
                   <div className="bts-review-title">
-                    <h3>Your Selected Trade Requirements</h3>
-                    <a href="#customization">Edit selections ↑</a>
+                    <h3>{ru ? "Условия и вложения" : "Order Options and Attachments"}</h3>
+                    <a href="#customization">{ru ? "Изменить условия" : "Edit options"} ↑</a>
                   </div>
                   <div className="bts-review-grid">
                     <div className="bts-review-item">
-                      <b>Customization &amp; Packaging</b>
+                      <b>{ru ? "Оформление и упаковка" : "Customization & Packaging"}</b>
                       <span>
-                        {requirements.customization.length ? requirements.customization.join(", ") : "None selected"}
+                        {requirements.customization.length ? requirements.customization.join(", ") : "—"}
                       </span>
                     </div>
                     <div className="bts-review-item">
-                      <b>Documents</b>
-                      <span>{requirements.documents.length ? requirements.documents.join(", ") : "None selected"}</span>
+                      <b>{ru ? "Документы" : "Documents"}</b>
+                      <span>{requirements.documents.length ? requirements.documents.join(", ") : "—"}</span>
                     </div>
                     <div className="bts-review-item">
-                      <b>Trade Term</b>
-                      <span>{requirements.tradeTerm || "Not selected"}</span>
+                      <b>{ru ? "Условия поставки" : "Trade Term"}</b>
+                      <span>{requirements.tradeTerm || "—"}</span>
                     </div>
                     <div className="bts-review-item">
-                      <b>Payment</b>
-                      <span>{requirements.paymentPreference || "Not selected"}</span>
+                      <b>{ru ? "Оплата" : "Payment"}</b>
+                      <span>{requirements.paymentPreference || "—"}</span>
                     </div>
                     <div className="bts-review-item">
-                      <b>Shipping</b>
-                      <span>{requirements.shippingMethod || "Not selected"}</span>
+                      <b>{ru ? "Доставка" : "Shipping"}</b>
+                      <span>{requirements.shippingMethod || "—"}</span>
                     </div>
                     <div className="bts-review-item">
-                      <b>Destination</b>
-                      <span>{destination || "Not entered"}</span>
+                      <b>{ru ? "Пункт назначения" : "Destination"}</b>
+                      <span>{destination || "—"}</span>
                     </div>
                     <div className="bts-review-item">
-                      <b>Uploaded Files</b>
-                      <span>{files.length ? files.map((f) => f.name).join(", ") : "No files"}</span>
+                      <b>{ru ? "Вложения" : "Attachments"}</b>
+                      <span>{files.length ? files.map((f) => f.name).join(", ") : (ru ? "Нет файлов" : "No files")}</span>
+                      <a href="#upload">{ru ? "Изменить файлы" : "Edit files"} ↑</a>
                     </div>
                     <div className="bts-review-item">
-                      <b>Selected Items</b>
+                      <b>{ru ? "Выбрано опций" : "Selected Items"}</b>
                       <span>{count}</span>
                     </div>
                   </div>
@@ -1108,11 +1161,14 @@ export default function BuyerTradeSupport() {
 
                 <div className="bts-submit-row">
                   <div className="bts-submit-note">
-                    This request is sent securely to TPKELE sales. The same structured fields can also be forwarded to
-                    your CRM when a webhook is configured.
+                    {fileError ? (
+                      <a href="#upload">{ru ? "Проверьте отклонённые файлы перед отправкой." : "Review the rejected files before sending."} ↑</a>
+                    ) : (ru
+                      ? "Проверьте контактные данные и вложения. Ответ поступит на указанный адрес или в WhatsApp."
+                      : "Check the attachments and your email or WhatsApp number so our sales team can reply.")}
                   </div>
-                  <button className="bts-btn bts-btn-primary" type="submit" disabled={submitState === "sending"}>
-                    {submitState === "sending" ? "Sending..." : "Send Requirement to TPKELE"}
+                  <button className="bts-btn bts-btn-primary" type="submit" disabled={submitState === "sending" || !!fileError}>
+                    {submitState === "sending" ? (ru ? "Отправка…" : "Sending…") : (ru ? "Отправить запрос в TPKELE" : "Send Inquiry to TPKELE")}
                   </button>
                 </div>
 
@@ -1120,12 +1176,9 @@ export default function BuyerTradeSupport() {
                   <div className="bts-success" role="status">
                     <div className="bts-success-mark">✓</div>
                     <div>
-                      <strong>Request received</strong>
-                      <p>Reference: {reference || "Generated successfully"}</p>
-                      <span>
-                        Next: product review → customization check → quotation / PI basis → lead-time &amp; shipping
-                        confirmation.
-                      </span>
+                      <strong>{ru ? "Запрос получен" : "Request received"}</strong>
+                      {reference && <p>{ru ? "Номер запроса" : "Reference"} {reference}</p>}
+                      <span>{ru ? "Сохраните номер для дальнейшей переписки." : "Keep this reference for follow-up questions."}</span>
                     </div>
                   </div>
                 )}
@@ -1160,7 +1213,7 @@ export default function BuyerTradeSupport() {
             <div className="bts-kicker">10 / FAQ</div>
             <h2>Buyer FAQ</h2>
             <p className="bts-lead">
-              Common order-planning questions stay collapsed by default to keep the page comfortable to scan.
+              Find answers about packaging, shipping terms, export documents and file attachments.
             </p>
             <details>
               <summary>Can I request custom packaging before I have final artwork?</summary>
@@ -1193,8 +1246,8 @@ export default function BuyerTradeSupport() {
             <details>
               <summary>What files can I upload?</summary>
               <p>
-                PDF, XLSX, XLS, CSV, PNG, JPG/JPEG and WebP are accepted. It is intended for BOMs, product lists, logos
-                and packaging references.
+                Attach up to 3 files of 1 MB each, 3 MB total. Use PDF, XLSX, XLS, CSV, PNG, JPG/JPEG or WebP.
+                For a CAD drawing, export a PDF or image first.
               </p>
             </details>
           </section>

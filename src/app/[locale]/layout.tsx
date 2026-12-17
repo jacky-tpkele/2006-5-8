@@ -9,6 +9,7 @@ import { GoogleAnalytics } from "@/components/GoogleAnalytics";
 import { WebVitals } from "@/components/WebVitals";
 import { CookieConsent } from "@/components/CookieConsent";
 import { site } from "@/data/site";
+import { organizationSchema, websiteSchema } from "@/lib/search-metadata";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -93,47 +94,13 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
         {/* JSON-LD Structured Data - Organization */}
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "Organization",
-              "name": "TPKELE",
-              "url": "https://www.tpkele.com",
-              "logo": "https://www.tpkele.com/logo.png",
-              "description": site.description,
-              "address": {
-                "@type": "PostalAddress",
-                "addressCountry": "CN"
-              },
-              "sameAs": [
-                "https://www.linkedin.com/company/tpkele",
-                "https://twitter.com/tpkele"
-              ],
-              "contactPoint": {
-                "@type": "ContactPoint",
-                "contactType": "Sales",
-                "email": "info@tpkele.com"
-              }
-            })
-          }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
         />
 
         {/* JSON-LD Structured Data - Website */}
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "WebSite",
-              "name": "TPKELE",
-              "url": "https://www.tpkele.com",
-              "potentialAction": {
-                "@type": "SearchAction",
-                "target": "https://www.tpkele.com/search?q={search_term_string}",
-                "query-input": "required name=search_term_string"
-              }
-            })
-          }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
         />
       </head>
       <body>

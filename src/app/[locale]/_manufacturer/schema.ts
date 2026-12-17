@@ -22,6 +22,7 @@ export function buildManufacturerJsonLd(data: ManufacturerData) {
         name: data.seoTitle,
         description: data.seoDescription,
         about: data.category,
+        publisher: { "@id": `${site.url}/#organization` },
         isPartOf: { "@type": "WebSite", name: site.name, url: site.url },
         breadcrumb: {
           "@type": "BreadcrumbList",
@@ -46,26 +47,6 @@ export function buildManufacturerJsonLd(data: ManufacturerData) {
               },
             }
           : {}),
-      },
-      {
-        "@type": "Organization",
-        "@id": `${site.url}/#organization`,
-        name: site.name,
-        alternateName: "Wenzhou TPKELE Electric Co., Ltd",
-        url: site.url,
-        logo: `${site.url}/logo.png`,
-        description: data.seoDescription,
-        email: site.email,
-        telephone: site.phone,
-        address: {
-          "@type": "PostalAddress",
-          addressLocality: "Wenzhou",
-          addressRegion: "Zhejiang",
-          addressCountry: "CN",
-          streetAddress: site.address,
-        },
-        areaServed: "Worldwide",
-        sameAs: [site.social.linkedin, site.social.youtube, site.social.facebook],
       },
       {
         "@type": "FAQPage",

@@ -3,7 +3,8 @@ import type { RichBlogArticle } from "@/data/blog/rcbo-au-nz-guide";
 import { getRichBlogArticles } from "@/data/blog/rcbo-au-nz-guide";
 import { getRichBlogArticles as getStudioRichArticles } from "@/data/blog/rich";
 
-export const BLOG_REVALIDATE_SECONDS = 3600;
+// Match the sitemap route so it does not reuse an hour-old list of published posts.
+export const BLOG_REVALIDATE_SECONDS = 300;
 export const DEFAULT_BLOG_IMAGE = "/assets/blog/default.webp";
 
 // 新的 slug 到标签的映射（英文回退，UI 请用 getBlogCategoryLabels）

@@ -1,0 +1,22 @@
+.next {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 28px;
+  margin: 24px auto;
+  max-width: 1120px;
+  padding: clamp(16px, 2.5vw, 26px);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--green);
+  border-radius: 8px;
+  background: var(--green-soft);
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.next > div:first-child { flex: 1 1 320px; }
+.next strong { color: var(--ink); font-size: 18px; }
+.next p { margin: 4px 0 0; color: var(--muted); font-size: 14px; line-height: 1.55; }
+.links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; min-width: 0; }
+.links a { color: var(--green-dark); font-size: 14px; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+.links button { white-space: normal; }

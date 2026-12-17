@@ -7,6 +7,7 @@ import {
   type Material,
 } from "@/data/box-configurator";
 import type { BoxLocale } from "@/data/distribution-boxes";
+import { trackConfigurator } from "@/lib/inquiry-analytics";
 
 export type Item = { uid: string; id: string; specs: Record<string, string>; qty: number };
 
@@ -155,8 +156,7 @@ export function lineToText(line: Line, index: number) {
 }
 
 export function track(event: string, params: Record<string, unknown> = {}) {
-  const w = window as unknown as { gtag?: (...a: unknown[]) => void };
-  w.gtag?.("event", event, params);
+  trackConfigurator(event, params);
 }
 
 /** Smart sorting: SPD → Main MCB (large poles/amps) → Branch MCBs → Meters → Others */

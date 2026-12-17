@@ -5,6 +5,7 @@ import { createPortal } from "react-dom";
 import { useLocale, useTranslations } from "next-intl";
 import { LeadForm } from "@/components/LeadForm";
 import { ConfiguratorNudge } from "@/components/box-configurator/ConfiguratorNudge";
+import { trackInquiry } from "@/lib/inquiry-analytics";
 
 type InquiryModalProps = {
   triggerLabel: string;
@@ -14,6 +15,8 @@ type InquiryModalProps = {
   product?: string;
   intent?: string;
   title?: string;
+  initialSubject?: string;
+  initialMessage?: string;
 };
 
 export function InquiryModal({
@@ -24,6 +27,8 @@ export function InquiryModal({
   product,
   intent,
   title,
+  initialSubject,
+  initialMessage,
 }: InquiryModalProps) {
   const t = useTranslations("form");
   const locale = useLocale();
@@ -54,7 +59,10 @@ export function InquiryModal({
         type="button"
         className={triggerClassName}
         aria-label={triggerAriaLabel ?? triggerLabel}
-        onClick={() => setOpen(true)}
+        onClick={() => {
+          setOpen(true);
+          if (!open) trackInquiry("inquiry_open", { surface: "modal", intent }, product);
+        }}
       >
         {triggerContent ?? triggerLabel}
       </button>
@@ -78,7 +86,13 @@ export function InquiryModal({
                   </button>
                 </div>
                 <div className="inquiry-modal-body">
-                  <LeadForm initialProduct={product} initialIntent={intent} />
+                  <LeadForm
+                    initialProduct={product}
+                    initialIntent={intent}
+                    initialSubject={initialSubject}
+                    initialMessage={initialMessage}
+                    surface="modal"
+                  />
                   <ConfiguratorNudge locale={locale} onNavigate={() => setOpen(false)} className="configurator-nudge configurator-nudge--modal" />
                 </div>
               </div>

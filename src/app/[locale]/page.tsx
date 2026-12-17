@@ -11,7 +11,6 @@ import {
   exportMarkets,
   oemCapabilities,
   products,
-  site,
 } from "@/data/site";
 import { localizedPath, alternateLanguages } from "@/lib/locale-path";
 
@@ -34,61 +33,6 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 export default async function HomePage({ params }: PageProps) {
   const { locale } = await params;
   const t = await getTranslations("home");
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    name: site.name,
-    alternateName: "Wenzhou TPKELE Electric Co., Ltd",
-    url: site.url,
-    logo: `${site.url}/logo.png`,
-    description: site.description,
-    foundingDate: "2013",
-    email: site.email,
-    telephone: site.phone,
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: "Wenzhou",
-      addressRegion: "Zhejiang",
-      addressCountry: "CN",
-      streetAddress: site.address,
-    },
-    contactPoint: [
-      {
-        "@type": "ContactPoint",
-        telephone: site.phone,
-        contactType: "sales",
-        email: site.email,
-        availableLanguage: ["en", "zh"],
-      },
-      {
-        "@type": "ContactPoint",
-        telephone: site.whatsapp,
-        contactType: "customer support",
-        contactOption: "TollFree",
-        availableLanguage: ["en", "zh"],
-      },
-    ],
-    areaServed: "Worldwide",
-    numberOfEmployees: {
-      "@type": "QuantitativeValue",
-      minValue: 50,
-      maxValue: 200,
-    },
-    knowsAbout: [
-      "DC Circuit Breaker",
-      "Solar Protection Devices",
-      "Surge Protective Device",
-      "PV Combiner Box",
-      "Automatic Transfer Switch",
-      "Energy Meter",
-    ],
-    sameAs: [
-      site.social.linkedin,
-      site.social.youtube,
-      site.social.facebook,
-    ],
-  };
-
   const countByParent = (cat: string) => products.filter((p) => p.parentCategory === cat).length;
   const countBySub = (slug: string) => products.filter((p) => p.subCategorySlug === slug).length;
 
@@ -98,7 +42,7 @@ export default async function HomePage({ params }: PageProps) {
       name: t("products.dcMcbName"),
       image: "/assets/home-products-normalized/mcb.webp",
       description: t("products.dcMcbDesc"),
-      href: "/products/category/mcb/dc-mcb",
+      href: "/products/dc-mcb",
       count: countBySub("dc-mcb"),
     },
     {
@@ -106,7 +50,7 @@ export default async function HomePage({ params }: PageProps) {
       name: t("products.dcSpdName"),
       image: "/assets/home-products-normalized/spd.webp",
       description: t("products.dcSpdDesc"),
-      href: "/products/category/spd/dc-spd",
+      href: "/products/dc-spd",
       count: countBySub("dc-spd"),
     },
     {
@@ -125,7 +69,7 @@ export default async function HomePage({ params }: PageProps) {
       name: t("products.acMcbName"),
       image: "/assets/home-products-normalized/mcb.webp",
       description: t("products.acMcbDesc"),
-      href: "/products/category/mcb/ac-mcb",
+      href: "/products/ac-mcb",
       count: countBySub("ac-mcb"),
     },
     {
@@ -133,7 +77,7 @@ export default async function HomePage({ params }: PageProps) {
       name: t("products.acSpdName"),
       image: "/assets/home-products-normalized/spd.webp",
       description: t("products.acSpdDesc"),
-      href: "/products/category/spd/ac-spd",
+      href: "/products/ac-spd",
       count: countBySub("ac-spd"),
     },
     {
@@ -164,7 +108,6 @@ export default async function HomePage({ params }: PageProps) {
 
   return (
     <main>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       <section className="hero-banner" aria-label="TPKELE Solar DC and Low Voltage Protection Solutions">
         <Image

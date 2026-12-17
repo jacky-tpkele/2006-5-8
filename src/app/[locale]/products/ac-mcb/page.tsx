@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { InquiryModal } from "@/components/InquiryModal";
+import { site } from "@/data/site";
 import { alternateLanguages, localizedPath } from "@/lib/locale-path";
 import { HeroSection } from "./HeroSection";
 import { OptionsGrid } from "./OptionsGrid";
@@ -52,12 +53,10 @@ export default async function CircuitBreakersPage({ params }: PageProps) {
 
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "Product",
+    "@type": "CollectionPage",
     name: "AC Miniature Circuit Breaker",
     description: t("acMcb.seoDescription"),
-    url: "https://www.tpkele.com/products/ac-mcb",
-    brand: { "@type": "Brand", name: "TPKELE" },
-    category: "Electrical Protection Devices",
+    url: `${site.url}${localizedPath("/products/ac-mcb", locale)}`,
   };
 
   return (

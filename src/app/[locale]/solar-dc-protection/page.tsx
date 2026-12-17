@@ -2,10 +2,9 @@ import type { Metadata } from "next";
 import { alternateLanguages, localizedPath } from "@/lib/locale-path";
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
-import { CertIcon } from "@/components/CertIcon";
 import { InquiryModal } from "@/components/InquiryModal";
 import { PageTitle } from "@/components/PageTitle";
-import { certifications, products } from "@/data/site";
+import { site } from "@/data/site";
 import { getTranslations } from "next-intl/server";
 
 type PageProps = { params: Promise<{ locale: string }> };
@@ -15,8 +14,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const t = await getTranslations({ locale, namespace: "solarDc" });
 
   return {
-    title: t("seoTitle"),
-    description: t("seoDescription"),
+    title: t("heading"),
+    description: t("intro"),
     keywords: t("seoKeywords").split(", "),
     alternates: {
       canonical: localizedPath("/solar-dc-protection", locale),
@@ -25,27 +24,30 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   };
 }
 
-export default async function SolarDcProtectionPage() {
-  const t = await getTranslations("solarDc");
-
-  const countBySub = (slug: string) => products.filter((p) => p.subCategorySlug === slug).length;
-  const countByParent = (cat: string) => products.filter((p) => p.parentCategory === cat).length;
+export default async function SolarDcProtectionPage({ params }: PageProps) {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "solarDc" });
+  const ru = locale === "ru";
+  const inquiry = (
+    <InquiryModal triggerLabel={t("ctaButton")} title={t("ctaButton")} triggerClassName="btn primary"
+      product="Solar DC Protection" intent="quote" initialMessage={t("quoteTemplate")} />
+  );
 
   const coreProducts = [
     {
       name: t("dcMcbName"),
       image: "/assets/home-products-normalized/mcb.webp",
       description: t("dcMcbDesc"),
-      href: "/products/category/mcb/dc-mcb",
-      count: countBySub("dc-mcb"),
+      href: "/products/dc-mcb",
+      model: { href: "/products/dc-mcb-2p", name: "DC MCB 2P" },
       bullets: [t("dcMcbB1"), t("dcMcbB2"), t("dcMcbB3"), t("dcMcbB4")],
     },
     {
       name: t("dcSpdName"),
       image: "/assets/home-products-normalized/spd.webp",
       description: t("dcSpdDesc"),
-      href: "/products/category/spd/dc-spd",
-      count: countBySub("dc-spd"),
+      href: "/products/dc-spd",
+      model: { href: "/products/dc-spd-2p", name: "DC SPD 2P" },
       bullets: [t("dcSpdB1"), t("dcSpdB2"), t("dcSpdB3"), t("dcSpdB4")],
     },
     {
@@ -53,7 +55,7 @@ export default async function SolarDcProtectionPage() {
       image: "/assets/home-products-normalized/combiner-box.webp",
       description: t("combinerDesc"),
       href: "/products/category/combiner-box",
-      count: countByParent("Combiner Box"),
+      model: { href: "/guides/pv-combiner-box-guide", name: ru ? "Руководство по подбору" : "Selection guide" },
       bullets: [t("combinerB1"), t("combinerB2"), t("combinerB3"), t("combinerB4")],
     },
   ];
@@ -82,16 +84,16 @@ export default async function SolarDcProtectionPage() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    name: t("seoTitle"),
-    description: t("seoDescription"),
-    url: "https://www.tpkele.com/solar-dc-protection",
+    name: t("pageTitle"),
+    description: t("intro"),
+    url: site.url + localizedPath("/solar-dc-protection", locale),
+    inLanguage: locale,
     hasPart: coreProducts.map((p) => ({
-      "@type": "Product",
-      name: `TPKELE ${p.name}`,
+      "@type": "CollectionPage",
+      name: p.name,
       description: p.description,
       image: `https://www.tpkele.com${p.image}`,
-      url: `https://www.tpkele.com${p.href}`,
-      brand: { "@type": "Brand", name: "TPKELE" },
+      url: site.url + localizedPath(p.href, locale),
     })),
   };
 
@@ -117,7 +119,7 @@ export default async function SolarDcProtectionPage() {
           <span className="track-tag">{t("trackTag")}</span>
           <h2 className="logo-color-title">{t("heading")}</h2>
           <p>{t("intro")}</p>
-          <p className="hero-slogan" style={{ marginTop: 12 }}>{t("slogan")}</p>
+          <div style={{ marginTop: 18 }}>{inquiry}</div>
         </div>
 
         <div className="family-grid family-grid-3">
@@ -135,9 +137,8 @@ export default async function SolarDcProtectionPage() {
                     <li key={b}>{b}</li>
                   ))}
                 </ul>
-                <Link className="text-link" href={p.href}>
-                  {p.count === 1 ? t("viewSingular", { count: p.count }) : t("viewPlural", { count: p.count })}
-                </Link>
+                <Link className="text-link" href={p.href}>{ru ? "Все модели" : "View range"} →</Link>
+                <Link className="text-link" href={p.model.href}>{p.model.name} →</Link>
               </div>
             </article>
           ))}
@@ -174,25 +175,6 @@ export default async function SolarDcProtectionPage() {
         </div>
       </section>
 
-      <section className="trust-band" aria-label="Certifications and standards">
-        <div className="trust-band-head">
-          <div>
-            <p className="eyebrow" style={{ marginBottom: 6 }}>{t("certsEyebrow")}</p>
-            <h2>{t("certsHeading")}</h2>
-          </div>
-          <Link className="text-link" href="/about">{t("certsLink")}</Link>
-        </div>
-        <div className="cert-row">
-          {certifications.map((cert) => (
-            <div className="cert-chip" key={cert.code}>
-              <CertIcon code={cert.code} className="cert-chip-icon" />
-              <strong>{cert.label}</strong>
-              <span>{cert.description}</span>
-            </div>
-          ))}
-        </div>
-      </section>
-
       <section className="section">
         <div className="section-heading centered">
           <p className="eyebrow">{t("faqEyebrow")}</p>
@@ -213,7 +195,7 @@ export default async function SolarDcProtectionPage() {
           <p className="eyebrow">{t("ctaEyebrow")}</p>
           <h2>{t("ctaHeading")}</h2>
         </div>
-        <InquiryModal triggerLabel={t("ctaButton")} triggerClassName="btn primary" intent="quote" />
+        {inquiry}
       </section>
     </main>
   );

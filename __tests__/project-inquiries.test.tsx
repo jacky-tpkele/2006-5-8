@@ -1,0 +1,145 @@
+/** @jest-environment jsdom */
+
+import React, { act } from "react";
+import { createRoot, type Root } from "react-dom/client";
+import { afterEach, beforeEach, expect, it, jest } from "@jest/globals";
+import MongoliaProjectCase from "@/components/projects/MongoliaProjectCase";
+import ProjectsLanding from "@/components/projects/ProjectsLanding";
+import BuyerTradeSupport from "@/app/[locale]/resources/buyer-support/components/BuyerTradeSupport";
+
+let mockLocale = "en";
+jest.mock("next-intl", () => ({ useLocale: () => mockLocale }));
+jest.mock("@/i18n/navigation", () => ({ Link: "a" }));
+jest.mock("next/image", () => () => null);
+jest.mock("../src/components/projects/projects.module.css", () => ({}));
+
+const request = jest.fn<typeof fetch>();
+let node: HTMLDivElement;
+let root: Root;
+
+beforeEach(() => {
+  mockLocale = "en";
+  request.mockReset().mockRejectedValue(new Error("Offline test"));
+  Object.assign(globalThis, {
+    React,
+    IS_REACT_ACT_ENVIRONMENT: true,
+    fetch: request,
+    IntersectionObserver: class { observe() {} disconnect() {} },
+  });
+  node = document.createElement("div");
+  document.body.appendChild(node);
+  root = createRoot(node);
+});
+
+afterEach(() => {
+  act(() => root.unmount());
+  node.remove();
+  localStorage.clear();
+  Reflect.deleteProperty(window, "gtag");
+});
+
+function openForm(path: string) {
+  window.history.replaceState(null, "", path);
+  act(() => root.render(<BuyerTradeSupport />));
+  return node.querySelector("form")!;
+}
+
+function choose(...files: File[]) {
+  const picker = node.querySelector<HTMLInputElement>('#upload input[type="file"]')!;
+  Object.defineProperty(picker, "files", { value: files, configurable: true });
+  act(() => { picker.dispatchEvent(new Event("change", { bubbles: true })); });
+}
+
+it.each(["en", "ru"])("takes %s project visitors to a real upload control and editable inquiry", async (locale) => {
+  mockLocale = locale;
+  act(() => root.render(<MongoliaProjectCase locale={locale} />));
+  const link = node.querySelector<HTMLAnchorElement>('#inquiry a[href*="buyer-support"]')!;
+  expect(link.hash).toBe("#upload");
+  expect(link.pathname).toBe("/resources/buyer-support");
+  expect(node.querySelector('#inquiry a[href*="/distribution-boxes/configurator"]')).not.toBeNull();
+  const form = openForm(link.href);
+  expect(node.querySelector(location.hash)?.querySelector("input[type=file]")).not.toBeNull();
+  expect(new FormData(form).get("product")).toMatch(locale === "en" ? /distribution box/i : /щит/);
+  expect(new FormData(form).get("notes")).toMatch(locale === "en" ? /Mongolia/ : /Монголии/);
+  expect(node.textContent).not.toMatch(/CRM|webhook/i);
+  const product = form.querySelector<HTMLInputElement>('[name="product"]')!;
+  act(() => {
+    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")!.set!.call(product, "2 DC boxes");
+    product.dispatchEvent(new Event("input", { bubbles: true }));
+  });
+  for (const name of ["company", "contactName", "country", "contact", "qty"]) {
+    form.querySelector<HTMLInputElement>(`[name="${name}"]`)!.value = "Example";
+  }
+  choose(new File(["diagram"], "diagram.pdf"), new File(["parts"], "parts.xlsx"));
+  expect(request).not.toHaveBeenCalled();
+  await act(async () => { form.requestSubmit(); });
+  expect(request).toHaveBeenCalledTimes(1);
+  expect(request.mock.calls[0][0]).toBe("/api/trade-support");
+  const body = request.mock.calls[0][1]!.body as FormData;
+  expect(body.getAll("files").map((f) => (f as File).name)).toEqual(["diagram.pdf", "parts.xlsx"]);
+  expect(body.get("product")).toBe("2 DC boxes");
+  expect(body.get("notes")).toMatch(locale === "en" ? /Mongolia/ : /Монголии/);
+  expect(node.querySelectorAll(".bts-file-row")).toHaveLength(2);
+  expect(form.querySelector("[role=alert]")).not.toBeNull();
+});
+
+it.each([true, false])("counts an upload inquiry only after an explicit confirmation (%s)", async (ok) => {
+  const gtag = jest.fn();
+  Object.assign(window, { gtag });
+  localStorage.setItem("cookie-consent", "accepted");
+  const form = openForm("/resources/buyer-support?from=mongolia-ulaanbaatar-battery-storage#upload");
+  expect(node.querySelector('#upload a[href="mailto:jacky@tpkele.com"]')).not.toBeNull();
+  choose(new File(["test only"], "private-example.pdf"));
+  for (const name of ["company", "contactName", "country", "contact", "qty"]) {
+    form.querySelector<HTMLInputElement>(`[name="${name}"]`)!.value = "Example";
+  }
+  expect(form.checkValidity()).toBe(true);
+  request.mockResolvedValueOnce({ ok: true, json: async () => ({ ok }) } as Response);
+  await act(async () => { form.requestSubmit(); });
+  expect(gtag.mock.calls.map((args) => args[1])).toEqual(["inquiry_submit", ok ? "generate_lead" : "inquiry_error"]);
+  expect(JSON.stringify(gtag.mock.calls)).not.toMatch(/private-example|Example/);
+  expect(!!form.querySelector(".bts-success")).toBe(ok);
+});
+
+it("keeps procurement separate from the Mongolia case and sets a general topic from the project list", () => {
+  act(() => root.render(<ProjectsLanding locale="en" />));
+  expect(node.textContent).toContain("Procurement Brief");
+  expect(node.textContent).not.toMatch(/route structure|WHAT A PROJECT PAGE SHOULD SHOW/);
+  const link = node.querySelector<HTMLAnchorElement>('#inquiry a[href*="buyer-support"]')!;
+  const form = openForm(link.href);
+  expect(new FormData(form).get("product")).toBe("");
+  expect(new FormData(form).get("notes")).toContain("project references");
+});
+
+it.each(["", "?from=other&notes=foo&product=bar", "?from=projects&from=another", "?from=__proto__"])(
+  "does not copy arbitrary query parameters into buyer fields (%s)", (search) => {
+    const values = new FormData(openForm("/resources/buyer-support" + search));
+    expect(values.get("notes")).toBe("");
+    expect(values.get("product")).toBe("");
+  },
+);
+
+it("keeps accepted files, rejects empty, unsupported and excess files, and allows same-name files to be removed separately", () => {
+  const form = openForm("/resources/buyer-support#upload");
+  const file = (name: string, size = 1) => new File([new Uint8Array(size)], name);
+  const submit = form.querySelector<HTMLButtonElement>("button[type=submit]")!;
+  const mb = 1024 * 1024;
+  choose(file("drawing.PDF", mb));
+  for (const invalid of [file("empty.jpg", 0), file("part.dwg"), file("big.pdf", mb + 1)]) {
+    choose(invalid);
+    expect(node.querySelector("#upload [role=alert]")).not.toBeNull();
+    expect(submit.disabled).toBe(true);
+    expect(node.querySelectorAll(".bts-file-row")).toHaveLength(1);
+  }
+  choose(file("drawing.PDF", mb), file("logo.webp", mb));
+  expect(submit.disabled).toBe(false);
+  expect(node.querySelectorAll(".bts-file-row")).toHaveLength(3);
+  choose(file("fourth.png"));
+  expect(node.querySelector("#upload [role=alert]")?.textContent).toContain("up to 3");
+  expect(submit.disabled).toBe(true);
+  act(() => node.querySelector<HTMLButtonElement>(".bts-file-row button")!.click());
+  expect(node.querySelectorAll(".bts-file-row")).toHaveLength(2);
+  expect(node.querySelector(".bts-file-row strong")?.textContent).toBe("drawing.PDF");
+  expect(submit.disabled).toBe(false);
+  expect(request).not.toHaveBeenCalled();
+});

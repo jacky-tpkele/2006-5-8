@@ -52,14 +52,14 @@ export default async function ContactPage({ params, searchParams }: ContactPageP
               <span className="line-icon">☎</span>
               <p>
                 <strong>{t("phone")}</strong>
-                {site.phone}
+                <a href={`tel:${site.phone.replace(/\s+/g, "")}`}>{site.phone}</a>
               </p>
             </div>
             <div>
               <span className="line-icon">@</span>
               <p>
                 <strong>{t("email")}</strong>
-                {site.email}
+                <a href={`mailto:${site.email}`}>{site.email}</a>
               </p>
             </div>
             <div>

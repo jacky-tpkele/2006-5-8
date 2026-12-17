@@ -28,7 +28,7 @@ export type MongoliaCopy = {
   };
   technical: { eyebrow: string; title: string; items: Pair[] };
   solutions: { eyebrow: string; title: string; more: string; items: Array<[string, string, string]> };
-  inquiry: { eyebrow: string; title: string; text: string; primary: string; secondary: string };
+  inquiry: { eyebrow: string; title: string; text: string; shortcut: string };
 };
 
 const sharedLinks = {
@@ -143,9 +143,8 @@ const en: MongoliaCopy = {
   inquiry: {
     eyebrow: "REQUEST A QUOTE",
     title: "Building a Similar Solar + Battery Storage System?",
-    text: "Send your single-line diagram, inverter model and quantity, battery voltage and the number of outgoing circuits. TPKELE will propose a box layout and bill of materials for your review.",
-    primary: "Send Your Single-Line Diagram",
-    secondary: "View Custom Distribution Boxes",
+    text: "For a distribution box quote, include the inverter model and quantity, battery voltage and number of outgoing circuits. Tell us which details are still open.",
+    shortcut: "Request a Box Quote",
   },
 };
 
@@ -256,9 +255,8 @@ const ru: MongoliaCopy = {
   inquiry: {
     eyebrow: "ЗАПРОС РАСЧЁТА",
     title: "Строите похожую солнечную систему с накопителем?",
-    text: "Пришлите однолинейную схему, модель и количество инверторов, напряжение батарей и количество отходящих линий. TPKELE предложит компоновку щитов и спецификацию на согласование.",
-    primary: "Отправить однолинейную схему",
-    secondary: "Распределительные щиты на заказ",
+    text: "Для расчёта стоимости щита укажите модель и количество инверторов, напряжение батарей и число отходящих линий. Отметьте, какие параметры ещё предстоит уточнить.",
+    shortcut: "Запросить расчёт щита",
   },
 };
 

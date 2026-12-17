@@ -63,6 +63,14 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
 
   const categorySlug = categorySlugMap[product.parentCategory];
   const subCat = product.subCategorySlug ? getSubCategory(product.subCategorySlug, locale) : undefined;
+  const categoryPath = `/products/category/${categorySlug}`;
+  const collectionPath = !subCat
+    ? categoryPath
+    : subCat.slug === "ac-mcb" || subCat.slug === "dc-mcb"
+      ? `/products/${subCat.slug}`
+      : `${categoryPath}/${subCat.slug}`;
+  const productPath = `/products/${product.slug}`;
+  const pageUrl = (path: string) => `${site.url}${localizedPath(path, locale)}`;
 
   const gallery = getProductGallery(product);
   const keyFeatures = getProductKeyFeatures(product, 5);
@@ -71,66 +79,32 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
   const relatedScopeLabel = subCat ? subCat.label : product.parentCategory;
   const catContent = getCategoryContent(product.parentCategory, locale);
 
+  // This is a quote-only specification page. There is no published price or stock feed.
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "Product",
+    "@type": "ItemPage",
+    url: pageUrl(productPath),
     name: product.name,
-    sku: product.slug,
-    mpn: product.slug,
-    image: gallery.map((src) => `${site.url}${src}`),
+    image: gallery.map((src) => new URL(src, site.url).href),
     description: product.description,
-    brand: { "@type": "Brand", name: site.name },
-    manufacturer: { "@type": "Organization", name: site.name, url: site.url },
-    category: subCat ? `${product.parentCategory} / ${subCat.label}` : product.parentCategory,
-    offers: {
-      "@type": "AggregateOffer",
-      priceCurrency: "USD",
-      availability: "https://schema.org/InStock",
-      businessFunction: "http://purl.org/goodrelations/v1#Sell",
-      eligibleCustomerType: "http://purl.org/goodrelations/v1#Business",
-      seller: { "@type": "Organization", name: site.name, url: site.url },
-      url: `${site.url}/products/${product.slug}`,
-    },
-    ...(technicalSpecs.length > 0
-      ? {
-          additionalProperty: technicalSpecs.map((row) => ({
-            "@type": "PropertyValue",
-            name: row.label,
-            value: row.value,
-          })),
-        }
-      : {}),
   };
 
+  const breadcrumbs = [
+    { name: t("home"), path: "/" },
+    { name: t("products"), path: "/products" },
+    { name: product.parentCategory, path: categoryPath },
+    ...(subCat ? [{ name: subCat.label, path: collectionPath }] : []),
+    { name: product.name, path: productPath },
+  ];
   const breadcrumbJsonLd = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: site.url },
-      { "@type": "ListItem", position: 2, name: "Products", item: `${site.url}/products` },
-      {
-        "@type": "ListItem",
-        position: 3,
-        name: product.parentCategory,
-        item: `${site.url}/products/category/${categorySlug}`,
-      },
-      ...(subCat
-        ? [
-            {
-              "@type": "ListItem" as const,
-              position: 4,
-              name: subCat.label,
-              item: `${site.url}/products/category/${categorySlug}/${subCat.slug}`,
-            },
-          ]
-        : []),
-      {
-        "@type": "ListItem",
-        position: subCat ? 5 : 4,
-        name: product.name,
-        item: `${site.url}/products/${product.slug}`,
-      },
-    ],
+    itemListElement: breadcrumbs.map(({ name, path }, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name,
+      item: pageUrl(path),
+    })),
   };
 
   const faqJsonLd = catContent?.faq?.length
@@ -157,11 +131,11 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
         <span aria-hidden="true">/</span>
         <Link href="/products">{t('products')}</Link>
         <span aria-hidden="true">/</span>
-        <Link href={`/products/category/${categorySlug}`}>{product.parentCategory}</Link>
+        <Link href={categoryPath}>{product.parentCategory}</Link>
         {subCat && (
           <>
             <span aria-hidden="true">/</span>
-            <Link href={`/products/category/${categorySlug}/${subCat.slug}`}>{subCat.label}</Link>
+            <Link href={collectionPath}>{subCat.label}</Link>
           </>
         )}
         <span aria-hidden="true">/</span>
@@ -462,11 +436,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
             <h2 className="product-related-title">More in {relatedScopeLabel}</h2>
             <Link
               className="text-link"
-              href={
-                subCat
-                  ? `/products/category/${categorySlug}/${subCat.slug}`
-                  : `/products/category/${categorySlug}`
-              }
+              href={collectionPath}
             >
               View all
             </Link>

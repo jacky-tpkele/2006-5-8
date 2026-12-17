@@ -5,11 +5,13 @@ import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, expect, it, jest } from "@jest/globals";
 import { randomUUID } from "node:crypto";
 import { LeadForm } from "@/components/LeadForm";
+import { InquiryModal } from "@/components/InquiryModal";
 import { ContactPanel } from "@/components/box-configurator/ContactPanel";
 import { copy } from "@/components/box-configurator/copy";
 import { newLine } from "@/components/box-configurator/model";
 
 jest.mock("../src/components/box-configurator/configurator.module.css", () => ({}));
+jest.mock("@/i18n/navigation", () => ({ Link: "a" }));
 let mockLocale = "en";
 jest.mock("next-intl", () => ({
   useLocale: () => mockLocale,
@@ -28,6 +30,7 @@ let root: Root;
 let node: HTMLDivElement;
 
 beforeEach(() => {
+  localStorage.clear();
   mockLocale = "en";
   submitRequest.mockReset().mockRejectedValue(new Error("offline"));
   track.mockReset();
@@ -41,6 +44,7 @@ beforeEach(() => {
 
 afterEach(() => {
   act(() => root.unmount());
+  localStorage.clear();
   node.remove();
 });
 
@@ -79,7 +83,21 @@ it.each([
   expect(new FormData(form).get("subject")).toBe(title + " — AC MCB");
 });
 
+it("keeps the document reference in WhatsApp without copying the buyer's message", () => {
+  const request = "Document request for IEC 60947-2";
+  act(() => root.render(
+    <InquiryModal triggerLabel="Documents" intent="technical" initialSubject={request} initialMessage="Private project notes" />
+  ));
+  act(() => node.querySelector("button")!.click());
+  const form = document.querySelector<HTMLFormElement>('[role="dialog"] form')!;
+  expect(new FormData(form).get("subject")).toBe(request);
+  const whatsapp = new URL(form.querySelector<HTMLAnchorElement>('a[href^="https://wa.me/"]')!.href);
+  expect(whatsapp.searchParams.get("text")).toContain(request);
+  expect(whatsapp.searchParams.get("text")).not.toContain("Private project notes");
+});
+
 it("blocks double submission, preserves a failed draft, and reuses the ID only for identical retries", async () => {
+  localStorage.setItem("cookie-consent", "accepted");
   const form = renderForm(<LeadForm initialProduct="AC MCB" />);
   const message = form.querySelector("textarea")!;
   const button = form.querySelector<HTMLButtonElement>("button[type=submit]")!;
@@ -105,6 +123,11 @@ it("blocks double submission, preserves a failed draft, and reuses the ID only f
   expect(key(2)).not.toBe(key(1));
   expect(new FormData(form).get("name")).toBe("");
   expect(form.querySelector("[role=status]")?.textContent).toContain("received");
+  expect(track.mock.calls.map((call) => call[1])).toEqual([
+    "inquiry_submit", "inquiry_error", "inquiry_submit", "inquiry_error", "inquiry_submit", "generate_lead",
+  ]);
+  expect(JSON.stringify(track.mock.calls)).not.toMatch(/Example|buyer@|Please quote|800 pieces|900 pieces/);
+  expect(JSON.stringify(track.mock.calls)).not.toContain(key(0));
 });
 
 it("returns control to the buyer after a browser timeout and retains the draft", async () => {
@@ -125,6 +148,7 @@ it("returns control to the buyer after a browser timeout and retains the draft",
 });
 
 it("keeps the configured list and avoids a conversion until the API confirms delivery", async () => {
+  localStorage.setItem("cookie-consent", "accepted");
   const onSent = jest.fn();
   const form = renderForm(<ContactPanel lines={[newLine("empty")]} help={false} t={copy.en} source="test" onSent={onSent} />);
   submitRequest.mockResolvedValueOnce(receipt(false, { ok: true }))
@@ -133,11 +157,51 @@ it("keeps the configured list and avoids a conversion until the API confirms del
   await act(async () => { submit(form); });
   await act(async () => { submit(form); });
   expect(onSent).not.toHaveBeenCalled();
-  expect(track).not.toHaveBeenCalled();
+  expect(track.mock.calls.map((call) => call[1])).toEqual(["inquiry_submit", "inquiry_error", "inquiry_submit", "inquiry_error"]);
   expect(new FormData(form).get("name")).toBe("Example");
   expect(form.querySelector("[role=alert]")).not.toBeNull();
   await act(async () => { submit(form); });
   expect(onSent).toHaveBeenCalledTimes(1);
-  expect(track).toHaveBeenCalledTimes(1);
+  expect(track.mock.calls.slice(4).map((call) => call[1])).toEqual(["inquiry_submit", "generate_lead", "configurator_submit"]);
   expect(track).toHaveBeenCalledWith("event", "configurator_submit", expect.objectContaining({ items: 1 }));
+});
+
+it("records one modal open, no invalid submit and a confirmed lead with the original product", async () => {
+  localStorage.setItem("cookie-consent", "accepted");
+  act(() => root.render(<InquiryModal triggerLabel="Open" intent="datasheet" product="AC MCB" />));
+  act(() => { node.querySelector("button")!.click(); });
+  const form = document.querySelector<HTMLFormElement>(".inquiry-modal form")!;
+  await act(async () => { submit(form); });
+  expect(submitRequest).not.toHaveBeenCalled();
+  expect(track).toHaveBeenCalledTimes(1);
+  form.querySelector<HTMLInputElement>("[name=name]")!.value = "Test";
+  form.querySelector<HTMLInputElement>("[name=email]")!.value = "test@example.invalid";
+  submitRequest.mockResolvedValueOnce(receipt(true, { ok: true }));
+  await act(async () => { submit(form); });
+  expect(track.mock.calls.map((call) => call[1])).toEqual(["inquiry_open", "inquiry_submit", "generate_lead"]);
+  for (const call of track.mock.calls) {
+    expect(call[2]).toMatchObject({ inquiry_surface: "modal", inquiry_intent: "datasheet", product_code: "ac-mcb" });
+  }
+});
+
+it.each([null, "rejected"])("leaves the submission unchanged without consent (%s)", async (choice) => {
+  if (choice) localStorage.setItem("cookie-consent", choice);
+  const form = renderForm(<LeadForm initialProduct="AC MCB" />);
+  submitRequest.mockResolvedValueOnce(receipt(true, { ok: true }));
+  await act(async () => { submit(form); });
+  expect(track).not.toHaveBeenCalled();
+  expect(form.querySelector("[role=status]")).not.toBeNull();
+  expect(Object.keys(JSON.parse(String(submitRequest.mock.calls[0][1]?.body))).sort()).toEqual([
+    "email", "message", "name", "product", "subject",
+  ]);
+});
+
+it("does not turn a confirmed inquiry into a failure when the analytics library throws", async () => {
+  localStorage.setItem("cookie-consent", "accepted");
+  track.mockImplementation(() => { throw new Error("blocked"); });
+  const form = renderForm(<LeadForm />);
+  submitRequest.mockResolvedValueOnce(receipt(true, { ok: true }));
+  await act(async () => { submit(form); });
+  expect(submitRequest).toHaveBeenCalledTimes(1);
+  expect(form.querySelector("[role=status]")).not.toBeNull();
 });

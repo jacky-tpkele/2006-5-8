@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { standards } from "@/data/standards";
+import { standardProductPages } from "@/data/buyer-guides";
+import { InquiryModal } from "@/components/InquiryModal";
+import { Link as ProductLink } from "@/i18n/navigation";
 import { getRelatedStandards, getStandardBySlug } from "@/lib/standards";
 
 export function generateStaticParams() {
@@ -20,10 +23,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   };
 }
 
-export default async function Detail({ params }: { params: Promise<{ slug: string }> }) {
-  const { slug } = await params;
+export default async function Detail({ params }: { params: Promise<{ slug: string; locale: string }> }) {
+  const { slug, locale } = await params;
+  const ru = locale === "ru";
   const s = getStandardBySlug(slug);
   if (!s) notFound();
+  const documentRequest = ru ? `Запрос документов по ${s.code}` : `Document request for ${s.code}`;
   const rel = getRelatedStandards(slug);
 
   const bc = {
@@ -98,14 +103,26 @@ export default async function Detail({ params }: { params: Promise<{ slug: strin
                 </ul>
               </Block>
 
-              <Block title="Relevant TPKELE Products">
+              <Block title={ru ? "Подходящая продукция TPKELE" : "Relevant TPKELE Products"}>
                 <div className="tagWrap">
-                  {s.products.map((p) => (
-                    <span className="productTag" key={p}>
-                      {p}
-                    </span>
-                  ))}
+                  {s.products.map((p) => standardProductPages[p] ? (
+                    <ProductLink className="productTag" key={p} href={standardProductPages[p]}>
+                      {p} →
+                    </ProductLink>
+                  ) : <span className="productTag" key={p}>{p}</span>)}
                 </div>
+                <p>{ru ? "Наличие документов зависит от модели и страны поставки." : "Document availability depends on the model and destination market."}</p>
+                <InquiryModal
+                  triggerClassName="btn ghost dark"
+                  triggerLabel={ru ? `Запросить документы по ${s.code}` : `Ask about ${s.code} documents`}
+                  title={documentRequest}
+                  initialSubject={documentRequest}
+                  intent="technical"
+                  product={s.products.length === 1 ? s.products[0] : undefined}
+                  initialMessage={ru
+                    ? `Какие документы доступны по ${s.code}?\nМодель или область применения: \nСтрана поставки: `
+                    : `Please confirm which documents are available for ${s.code}.\nModel or application: \nDestination country: `}
+                />
               </Block>
 
               <Block title="Typical Applications">

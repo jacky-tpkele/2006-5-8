@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageTitle } from "@/lib/search-metadata";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
@@ -26,7 +27,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const canonical = localizedPath("/products/dc-spd", locale);
 
   return {
-    title: subCat.seoTitle,
+    title: pageTitle(subCat.seoTitle),
     description: subCat.seoDescription,
     keywords: subCat.seoKeywords,
     alternates: {

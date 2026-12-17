@@ -2,6 +2,7 @@ import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import { InquiryModal } from "@/components/InquiryModal";
 import { site } from "@/data/site";
+import { localizedPath } from "@/lib/locale-path";
 import { boxLocale } from "@/data/distribution-boxes";
 import { enclosureHub, enclosureSeries, type EnclosureSeries } from "@/data/enclosures";
 import { ui } from "./BoxTypePage";
@@ -127,12 +128,11 @@ export function EnclosureSeriesPage({ series, locale }: { series: EnclosureSerie
   const name = series.name[lang];
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "Product",
+    "@type": "CollectionPage",
     name,
     description: series.seoDescription[lang],
-    brand: { "@type": "Brand", name: site.name },
-    category: h.label,
-    additionalProperty: series.specs.map((s) => ({ "@type": "PropertyValue", name: s.label.en, value: s.value.en })),
+    url: `${site.url}${localizedPath(`/products/${series.slug}`, locale)}`,
+    image: series.image.includes("placeholder") ? undefined : new URL(series.image, site.url).href,
   };
 
   return (

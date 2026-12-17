@@ -16,13 +16,21 @@ import { RelatedArticles } from "./RelatedArticles";
 
 type PageProps = { params: Promise<{ locale: string }> };
 
+function dcCopy(locale: string) {
+  return locale === "ru" ? {
+    title: "Автоматические выключатели DC MCB 1P–4P для солнечных систем",
+    description: "Сравните модели DC MCB для солнечных систем и накопителей. Запросите паспорт, схему подключения или цену для нужного количества.",
+  } : {
+    title: "DC MCB for Solar PV and Batteries | 1P to 4P Breakers",
+    description: "Compare 1P to 4P DC miniature circuit breakers for solar PV and battery storage. Check model details, request a wiring diagram or get a bulk quote.",
+  };
+}
+
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "categoryPage" });
 
   return {
-    title: { absolute: t("dcMcb.seoTitle") },
-    description: t("dcMcb.seoDescription"),
+    ...dcCopy(locale),
     alternates: {
       canonical: `https://www.tpkele.com${localizedPath("/products/dc-mcb", locale)}`,
       languages: Object.fromEntries(
@@ -37,13 +45,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       "DC circuit breaker",
       "DC miniature circuit breaker supplier",
       "DC MCB manufacturer",
-      "1500VDC MCB",
       "PV DC breaker",
       "battery storage DC breaker",
       "EV charging DC breaker",
       "IEC 60947-2 DC MCB",
       "dc mcb for solar",
-      "spd dc 1000v",
     ],
   };
 }
@@ -54,12 +60,11 @@ export default async function DcCircuitBreakersPage({ params }: PageProps) {
 
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "Product",
-    name: "DC Miniature Circuit Breaker",
-    description: t("dcMcb.seoDescription"),
-    url: "https://www.tpkele.com/products/dc-mcb",
-    brand: { "@type": "Brand", name: "TPKELE" },
-    category: "Electrical Protection Devices",
+    "@type": "CollectionPage",
+    name: dcCopy(locale).title,
+    description: dcCopy(locale).description,
+    url: "https://www.tpkele.com" + localizedPath("/products/dc-mcb", locale),
+    inLanguage: locale,
   };
 
   const companyIntros = [
@@ -77,8 +82,8 @@ export default async function DcCircuitBreakersPage({ params }: PageProps) {
   return (
     <main>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <HeroSection />
-      <OptionsGrid />
+      <HeroSection locale={locale} />
+      <OptionsGrid locale={locale} />
       <FeaturesGrid />
       <SpecsSection />
       <TripCurves />

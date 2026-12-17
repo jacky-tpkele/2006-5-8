@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageTitle } from "@/lib/search-metadata";
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import { notFound } from "next/navigation";
@@ -30,18 +31,23 @@ export async function generateMetadata({ params }: CategoryPageProps): Promise<M
   if (!category) return {};
   const content = getCategoryContent(category, locale);
   const canonical = localizedPath(`/products/category/${slug}`, locale);
+  const voltage = slug === "voltage-protector" && locale === "en";
+  const title = voltage ? "Voltage Protectors | DIN Rail and Plug-in Models" : content.seoTitle;
+  const description = voltage
+    ? "Compare DIN rail and plug-in voltage protectors for overvoltage and undervoltage. View PN2 and CZVA models, request datasheets or get a bulk quote."
+    : content.seoDescription;
 
   return {
-    title: content.seoTitle,
-    description: content.seoDescription,
+    title: pageTitle(title),
+    description,
     keywords: content.seoKeywords,
     alternates: {
       canonical,
       languages: alternateLanguages(`/products/category/${slug}`),
     },
     openGraph: {
-      title: content.seoTitle,
-      description: content.seoDescription,
+      title,
+      description,
       url: canonical,
       type: "website",
     },
@@ -61,19 +67,29 @@ export default async function CategoryPage({ params, searchParams }: CategoryPag
   const subs = getSubCategories(locale).filter((s) => s.parent === category);
   const hasSubs = subs.length > 0;
   const heroImage = items[0]?.image;
+  const voltage = slug === "voltage-protector";
+  const ru = locale === "ru";
+  const categoryUrl = site.url + localizedPath(`/products/category/${slug}`, locale);
+  const heroTitle = voltage
+    ? (ru ? "Реле напряжения на DIN-рейку и в розетку" : "DIN rail and plug-in voltage protectors")
+    : content.hero;
+  const intro = voltage
+    ? (ru ? "Сравните модели для электрощита и отдельного прибора. Укажите напряжение сети, ток нагрузки и количество при запросе цены."
+      : "Compare overvoltage and undervoltage protection for a distribution panel or a single appliance. For a quote, send the supply voltage, load current and quantity.")
+    : content.intro;
 
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    name: content.seoTitle,
-    description: content.seoDescription,
-    url: `${site.url}/products/category/${slug}`,
+    name: heroTitle,
+    description: intro,
+    url: categoryUrl,
     breadcrumb: {
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: site.url },
-        { "@type": "ListItem", position: 2, name: "Products", item: `${site.url}/products` },
-        { "@type": "ListItem", position: 3, name: category, item: `${site.url}/products/category/${slug}` },
+        { "@type": "ListItem", position: 1, name: "Home", item: site.url + localizedPath("/", locale) },
+        { "@type": "ListItem", position: 2, name: "Products", item: site.url + localizedPath("/products", locale) },
+        { "@type": "ListItem", position: 3, name: category, item: categoryUrl },
       ],
     },
     mainEntity: {
@@ -82,7 +98,7 @@ export default async function CategoryPage({ params, searchParams }: CategoryPag
       itemListElement: items.slice(0, 20).map((p, index) => ({
         "@type": "ListItem",
         position: index + 1,
-        url: `${site.url}/products/${p.slug}`,
+        url: site.url + localizedPath(`/products/${p.slug}`, locale),
         name: p.name,
       })),
     },
@@ -103,22 +119,31 @@ export default async function CategoryPage({ params, searchParams }: CategoryPag
       <section className="section category-hero">
         <div>
           <p className="eyebrow">{category}</p>
-          <h1>{content.hero}</h1>
-          <p className="detail-copy">{content.intro}</p>
-          <ul className="spec-list">
-            {content.bullets.slice(0, 3).map((b) => (
-              <li key={b}>{b}</li>
-            ))}
-          </ul>
-          {content.applications && content.applications.length > 0 && (
-            <div className="app-pill-row" aria-label="Typical applications">
-              {content.applications.slice(0, 5).map((a) => (
-                <span className="app-pill" key={a}>{a}</span>
-              ))}
+          <h1>{heroTitle}</h1>
+          <p className="detail-copy">{intro}</p>
+          {voltage ? (
+            <div className="button-row">
+              <Link className="text-link" href="/products/pn2-va2">{ru ? "На DIN-рейку" : "DIN rail"} · PN2-VA2 →</Link>
+              <Link className="text-link" href="/products/czva1">{ru ? "В розетку" : "Plug-in"} · CZVA1 →</Link>
             </div>
-          )}
-          {content.buyerPersona && (
-            <div className="persona-note">{content.buyerPersona}</div>
+          ) : (
+            <>
+              <ul className="spec-list">
+                {content.bullets.slice(0, 3).map((b) => (
+                  <li key={b}>{b}</li>
+                ))}
+              </ul>
+              {content.applications && content.applications.length > 0 && (
+                <div className="app-pill-row" aria-label="Typical applications">
+                  {content.applications.slice(0, 5).map((a) => (
+                    <span className="app-pill" key={a}>{a}</span>
+                  ))}
+                </div>
+              )}
+              {content.buyerPersona && (
+                <div className="persona-note">{content.buyerPersona}</div>
+              )}
+            </>
           )}
           <div className="button-row" style={{ marginTop: 22 }}>
             <InquiryModal
@@ -143,7 +168,7 @@ export default async function CategoryPage({ params, searchParams }: CategoryPag
         )}
       </section>
 
-      <CategorySeoContent slug={slug} />
+      {!voltage && <CategorySeoContent slug={slug} />}
 
       <CategoryProductGrid
         category={category}
@@ -159,6 +184,8 @@ export default async function CategoryPage({ params, searchParams }: CategoryPag
         }))}
         categorySlug={slug}
       />
+
+      {voltage && <CategorySeoContent slug={slug} />}
 
       {content.faq.length > 0 && (
         <section className="section category-faq">

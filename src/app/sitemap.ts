@@ -1,19 +1,14 @@
 import type { MetadataRoute } from "next";
 import { categorySlugMap, products, site, subCategories } from "@/data/site";
 import { getRichBlogArticlesForSitemap } from "@/data/blog/rcbo-au-nz-guide";
-import { getPublishedBlogPostsWithFallback } from "@/lib/blog";
+import { BLOG_CATEGORY_ORDER, countBlogPostsByCategory, getPublishedBlogPostsWithFallback } from "@/lib/blog";
 import { getAllGuideSlugs } from "@/data/guides";
 import { standards } from "@/data/standards";
 import { routing } from "@/i18n/routing";
 import { alternateLanguages, localizedPath } from "@/lib/locale-path";
 
-/**
- * 重新生成周期（秒）。
- *
- * sitemap 默认只在构建时生成一次，因此 Supabase 里新发布的文章要等到
- * 下一次部署才会出现——这正是此前 6 篇新文章长期不在 sitemap 的原因。
- * 加上 revalidate 后，新文章发布 5 分钟内自动进入 sitemap。
- */
+// Next needs a literal route setting. Keep this aligned with BLOG_REVALIDATE_SECONDS.
+// Revalidation runs on demand, so this interval is not a publication deadline.
 export const revalidate = 300;
 
 /** 采购导航式文章的 slug，仅用于沿用其较高的 priority。 */
@@ -66,9 +61,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // 三者在 lib/blog.ts 中合并去重。构建期或运行期读不到 Supabase 时，
   // 该函数内部会降级为「采购导航 + 静态」，不会抛错导致 sitemap 整体失败。
   let blogEntries: RouteSpec[] = [];
+  let blogCategoryPaths: string[] = [];
   try {
     const posts = await getPublishedBlogPostsWithFallback();
-    blogEntries = posts.filter((post) => !REDIRECTED_BLOG_SLUGS.has(post.slug)).map((post) => ({
+    const articles = posts.filter((post) => !REDIRECTED_BLOG_SLUGS.has(post.slug));
+    const counts = countBlogPostsByCategory(articles);
+    blogCategoryPaths = BLOG_CATEGORY_ORDER.filter((slug) => counts[slug] > 0).map((slug) => `/blog/${slug}`);
+    blogEntries = articles.map((post) => ({
       path: `/blog/${post.slug}`,
       changeFrequency: "monthly" as const,
       priority: RICH_BLOG_SLUGS.has(post.slug) ? 0.7 : 0.6,
@@ -86,6 +85,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/projects/mongolia-ulaanbaatar-battery-storage",
     "/solar-dc-protection",
     "/blog",
+    ...blogCategoryPaths,
     "/contact",
 
     // Resources paths (updated URLs)

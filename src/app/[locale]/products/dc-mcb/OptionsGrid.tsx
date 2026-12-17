@@ -1,34 +1,35 @@
 import Image from "next/image";
 import { InquiryModal } from "@/components/InquiryModal";
 import { options } from "./data";
+import { Link } from "@/i18n/navigation";
+import { findProduct } from "@/data/site";
+import styles from "./models.module.css";
 
-export function OptionsGrid() {
+export function OptionsGrid({ locale = "en" }: { locale?: string }) {
+  const ru = locale === "ru";
   return (
-    <section className="section">
+    <section className={`section ${styles.models}`} id="dc-models">
       <div className="section-heading centered">
-        <p className="eyebrow">Available Options</p>
-        <h2>DC MCB Pole Configurations</h2>
+        <p className="eyebrow">{ru ? "Исполнения" : "Available models"}</p>
+        <h2>{ru ? "Сравнение DC MCB по числу полюсов" : "DC MCB pole configurations"}</h2>
       </div>
       <div className="cb-options-grid">
         {options.map((o) => (
-          <InquiryModal
-            key={o.name}
-            triggerLabel={o.name}
-            triggerClassName="cb-option-card"
-            triggerContent={
-              <>
-                <div className="cb-option-media">
-                  <Image src={o.image} alt={`TPKELE ${o.name}`} fill sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 280px" style={{ objectFit: "contain" }} />
-                </div>
-                <div className="cb-option-body">
-                  <h3>{o.name}</h3>
-                  <p>{o.description}</p>
-                </div>
-              </>
-            }
-            product={o.name}
-            intent="quote"
-          />
+          <article key={o.slug} className={styles.model}>
+            <Link href={`/products/${o.slug}`}>
+              <div className="cb-option-media">
+                <Image src={o.image} alt="" fill sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 280px" style={{ objectFit: "contain" }} />
+              </div>
+              <div className="cb-option-body">
+                <h3>{o.name} →</h3>
+                <p>{ru ? o.ru : o.description}</p>
+              </div>
+            </Link>
+            <InquiryModal triggerLabel={ru ? "Техпаспорт" : "Datasheet"}
+              triggerAriaLabel={`${ru ? "Техпаспорт" : "Datasheet"} · ${o.name}`}
+              triggerClassName={styles.request} product={findProduct(o.slug)?.name ?? o.name}
+              title={`${o.name} · ${ru ? "Техпаспорт" : "Datasheet"}`} intent="datasheet" />
+          </article>
         ))}
       </div>
     </section>

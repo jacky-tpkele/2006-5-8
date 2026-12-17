@@ -9,14 +9,29 @@ jest.mock('next-intl/routing', () => ({
 }));
 
 jest.mock('@/lib/blog', () => ({
+  ...jest.requireActual<typeof import('../src/lib/blog')>('../src/lib/blog'),
   getPublishedBlogPostsWithFallback: async () => [
-    { slug: 'current-article', date: '2026-09-07' },
-    { slug: 'mcb-selection-guide', date: '2026-09-07' },
+    { slug: 'current-article', articleType: 'product-knowledge', date: '2026-09-07' },
+    { slug: 'mcb-selection-guide', articleType: 'selection-guides', date: '2026-09-07' },
     { slug: 'pv-combiner-box-guide', date: '2026-09-07' },
   ],
 }));
 
 describe('Sitemap Tests', () => {
+  it('only lists blog categories with current articles, aligned with the blog refresh interval', async () => {
+    const { default: sitemap, revalidate } = await import('../src/app/sitemap');
+    const { BLOG_REVALIDATE_SECONDS } = await import('../src/lib/blog');
+    expect(BLOG_REVALIDATE_SECONDS).toBe(revalidate);
+    const urls = (await sitemap()).map((entry) => entry.url);
+    for (const prefix of ['', '/ru']) {
+      const origin = `https://www.tpkele.com${prefix}`;
+      expect(urls).toContain(`${origin}/blog/product-knowledge`);
+      expect(urls).not.toContain(`${origin}/blog/selection-guides`);
+      expect(urls).not.toContain(`${origin}/blog/faqs`);
+    }
+    expect(urls).not.toContain('https://www.tpkele.com/ru/products/ats');
+  });
+
   it('should export sitemap function', async () => {
     const sitemapModule = await import('../src/app/sitemap');
     expect(sitemapModule.default).toBeDefined();

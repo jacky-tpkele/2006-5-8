@@ -6,6 +6,8 @@ import { ConfiguratorCta, anyCtaItemForProduct } from "@/components/box-configur
 import OnThisPage from "@/components/technical-guide/OnThisPage";
 import { findProduct } from "@/data/site";
 import { blogInquiryProduct, resolveBlogJourney } from "@/lib/blog-links";
+import { GuideProductLinks } from "@/components/GuideProductLinks";
+import { buyerGuide } from "@/data/buyer-guides";
 import {
   type RichBlock,
   type RichBlogArticle,
@@ -256,7 +258,7 @@ export default function RichBlogArticle({
   const related = article.relatedProducts
     .map((slug) => findProduct(slug))
     .filter((product): product is NonNullable<ReturnType<typeof findProduct>> => Boolean(product));
-  const inquiryProduct = blogInquiryProduct(related);
+  const inquiryProduct = buyerGuide(article.slug)?.product ?? blogInquiryProduct(related);
 
   const formattedDate = new Intl.DateTimeFormat(locale, {
     month: "long",
@@ -297,6 +299,7 @@ export default function RichBlogArticle({
         ) : null}
       </header>
 
+      <GuideProductLinks slug={article.slug} locale={locale} />
       {journey.length > 0 && <BlogJourneyNav steps={journey} ariaLabel={labels.onThisPage} />}
 
       {quickLinks.length > 0 && (
@@ -429,17 +432,17 @@ export default function RichBlogArticle({
         <h2>{labels.ctaTitle}</h2>
         <div className="button-row" style={{ justifyContent: "center" }}>
           <InquiryModal
-            triggerLabel="Request Quotation"
+            triggerLabel={locale === "ru" ? "Запросить цену" : "Request Quotation"}
             triggerClassName="btn primary"
             product={inquiryProduct}
             intent="quote"
           />
           <InquiryModal
-            triggerLabel="Ask Technical Question"
+            triggerLabel={locale === "ru" ? "Задать технический вопрос" : "Ask Technical Question"}
             triggerClassName="btn ghost dark"
             product={inquiryProduct}
             intent="technical"
-            title="Ask Technical Question"
+            title={locale === "ru" ? "Задать технический вопрос" : "Ask Technical Question"}
           />
         </div>
       </div>

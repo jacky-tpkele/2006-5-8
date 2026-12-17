@@ -22,21 +22,29 @@ export const specs = [
 export const options = [
   {
     name: "1P DC MCB",
+    slug: "dc-mcb-1p",
+    ru: "Запросите номинальное напряжение и схему подключения однополюсной модели.",
     description: "Single-pole DC breaker for PV strings. Request the exact model’s DC voltage rating and wiring diagram.",
     image: "/assets/products/gallery/dc-mcb-1p-1.webp",
   },
   {
     name: "2P DC MCB",
+    slug: "dc-mcb-2p",
+    ru: "Двухполюсное исполнение для щитов постоянного тока и солнечных систем.",
     description: "Two-pole DC breaker for PV distribution and combiner boxes. Confirm the rated voltage for the selected model.",
     image: "/assets/products/gallery/dc-mcb-2p-1.webp",
   },
   {
     name: "3P DC MCB",
+    slug: "dc-mcb-3p",
+    ru: "Трёхполюсное исполнение для систем накопления энергии и сетей постоянного тока.",
     description: "Three-pole DC distribution protection for battery storage cabinets and DC microgrids.",
     image: "/assets/products/gallery/dc-mcb-3p-1.webp",
   },
   {
     name: "4P DC MCB",
+    slug: "dc-mcb-4p",
+    ru: "Запросите схему подключения и характеристики четырёхполюсной модели.",
     description: "Four-pole DC isolation for redundant bipolar systems and high-voltage DC feeders.",
     image: "/assets/products/gallery/dc-mcb-4p-1.webp",
   },

@@ -4,17 +4,21 @@ import { FormEvent, useMemo, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { products, site } from "@/data/site";
 import { useLeadSubmission } from "./useLeadSubmission";
+import { inquiryIntent } from "@/lib/inquiry-analytics";
 
 type LeadFormProps = {
   initialProduct?: string;
   initialIntent?: string;
+  initialSubject?: string;
+  initialMessage?: string;
+  surface?: "modal" | "contact";
 };
 
-export function LeadForm({ initialProduct, initialIntent }: LeadFormProps) {
+export function LeadForm({ initialProduct, initialIntent, initialSubject, initialMessage, surface = "contact" }: LeadFormProps) {
   const t = useTranslations("form");
   const labels = useTranslations();
   const ru = useLocale() === "ru";
-  const { status, reference, send, invalidate, clearStatus } = useLeadSubmission();
+  const { status, reference, send, invalidate, clearStatus } = useLeadSubmission({ surface, intent: initialIntent });
   const sending = status === "sending";
   const preset = typeof initialProduct === "string" ? initialProduct.trim() : "";
   const [product, setProduct] = useState(preset);
@@ -32,11 +36,12 @@ export function LeadForm({ initialProduct, initialIntent }: LeadFormProps) {
       default: return "";
     }
   })();
-  const defaultSubject = intentLabel
-    ? [intentLabel, product].filter(Boolean).join(" — ")
+  const subjectLabel = initialSubject ?? intentLabel;
+  const defaultSubject = subjectLabel
+    ? [subjectLabel, product].filter(Boolean).join(" — ")
     : product ? t("quotationFor", { product }) : t("productInquiry");
   const subject = customSubject ?? defaultSubject;
-  const defaultMessage = (() => {
+  const defaultMessage = initialMessage ?? (() => {
     if (intent === "factory") return t("messageFactory");
     if (intent === "catalog") return t("messageCatalog");
     if (intent === "datasheet") return ru ? "Пришлите, пожалуйста, техническую документацию на изделие." : "Please send the product datasheet.";
@@ -49,10 +54,12 @@ export function LeadForm({ initialProduct, initialIntent }: LeadFormProps) {
     : (ru ? "Напишите свой технический вопрос." : "Enter your technical question.");
 
   const whatsappLink = useMemo(() => {
-    const text = `Hello TPKELE, I am interested in ${product || "your products"}. Subject: ${subject || "Product inquiry"}`;
+    const text = ru
+      ? `Здравствуйте, TPKELE! Меня интересует ${product || "ваша продукция"}. Тема: ${subject || t("productInquiry")}`
+      : `Hello TPKELE, I am interested in ${product || "your products"}. Subject: ${subject || "Product inquiry"}`;
     const message = reference ? `${text} (ID ${reference})` : text;
     return `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(message)}`;
-  }, [product, subject, reference]);
+  }, [product, subject, reference, ru, t]);
   const fallbackMail = `mailto:${site.email}${reference ? "?subject=" + encodeURIComponent("TPKELE ID " + reference) : ""}`;
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -79,7 +86,7 @@ export function LeadForm({ initialProduct, initialIntent }: LeadFormProps) {
   }
 
   return (
-    <form className="lead-form" onSubmit={handleSubmit} onInput={clearStatus} aria-busy={sending} noValidate>
+    <form className="lead-form" data-inquiry-intent={inquiryIntent(intent)} onSubmit={handleSubmit} onInput={clearStatus} aria-busy={sending} noValidate>
       <div className="form-grid">
         <label>
           <span className="label-text">{t("name")} <span className="required">*</span></span>
@@ -119,7 +126,14 @@ export function LeadForm({ initialProduct, initialIntent }: LeadFormProps) {
       </label>
       <label>
         <span className="label-text">{t("message")} <span className="required">*</span></span>
-        <textarea name="message" rows={2} defaultValue={defaultMessage} placeholder={defaultMessage ? undefined : messageHint} readOnly={sending} required />
+        <textarea
+          name="message"
+          rows={initialMessage ? Math.min(8, initialMessage.split("\n").length + 2) : 2}
+          defaultValue={defaultMessage}
+          placeholder={defaultMessage ? undefined : messageHint}
+          readOnly={sending}
+          required
+        />
       </label>
       <div className="form-actions">
         <button className="btn primary" type="submit" disabled={sending}>

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageTitle } from "@/lib/search-metadata";
 import { alternateLanguages, localizedPath } from "@/lib/locale-path";
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
@@ -14,8 +15,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const t = await getTranslations({ locale, namespace: "productsPage" });
 
   return {
-    title: t("seoTitle"),
-    description: t("seoDescription"),
+    title: pageTitle(t("seoTitle")),
+    description: t("description"),
     alternates: {
       canonical: localizedPath("/products", locale),
       languages: alternateLanguages("/products"),
@@ -34,7 +35,7 @@ export default async function ProductsPage({ params }: PageProps) {
       <section className="section category-index">
         <div className="section-heading centered">
           <p className="eyebrow">{t("eyebrow")}</p>
-          <h2>{t("heading")}</h2>
+          <h2>{t("heading", { count: productMenu.length })}</h2>
           <p style={{ color: "var(--muted)", marginTop: 12, maxWidth: 720, marginInline: "auto" }}>
             {t("description")}
           </p>

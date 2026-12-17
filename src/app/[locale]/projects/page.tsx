@@ -20,5 +20,5 @@ export const metadata: Metadata = {
 export default async function ProjectsPage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
-  return <ProjectsLanding />;
+  return <ProjectsLanding locale={locale} />;
 }

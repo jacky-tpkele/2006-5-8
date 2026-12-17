@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageTitle } from "@/lib/search-metadata";
 import { alternateLanguages, localizedPath } from "@/lib/locale-path";
 import { ManufacturerPage } from "../_manufacturer/ManufacturerPage";
 import { spdManufacturer as data } from "../_manufacturer/data-spd";
@@ -11,7 +12,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const route = `/${data.slug}`;
 
   return {
-    title: data.seoTitle,
+    title: pageTitle(data.seoTitle),
     description: data.seoDescription,
     keywords: data.seoKeywords,
     alternates: {

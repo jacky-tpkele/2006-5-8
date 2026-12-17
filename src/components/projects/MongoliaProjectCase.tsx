@@ -3,6 +3,8 @@ import { Link } from '@/i18n/navigation';
 import { getMongoliaCopy } from '@/data/mongolia-project';
 import { mongoliaProject } from '@/lib/projects';
 import ExistingProductImage from './ExistingProductImage';
+import { ProjectInquiryActions } from './ProjectInquiryActions';
+import { projectSources } from './project-inquiry';
 import styles from './projects.module.css';
 
 const layouts = [
@@ -27,6 +29,9 @@ export default function MongoliaProjectCase({ locale }: { locale: string }) {
           <p className={styles.projectLead}>{c.lead}</p>
           <div className={styles.heroFacts}>
             {c.facts.map(([label, value]) => <div key={label}><span>{label}</span><strong>{value}</strong></div>)}
+          </div>
+          <div className={styles.heroActions}>
+            <a href="#inquiry" className={styles.primaryButton}>{c.inquiry.shortcut}</a>
           </div>
         </div>
       </section>
@@ -145,11 +150,7 @@ export default function MongoliaProjectCase({ locale }: { locale: string }) {
               <span className={styles.eyebrow}>{c.inquiry.eyebrow}</span>
               <h2>{c.inquiry.title}</h2>
               <p>{c.inquiry.text}</p>
-              <div className={styles.supportActions}>
-                <Link className={styles.primaryButton} href="/contact">{c.inquiry.primary}</Link>
-                <Link className={styles.outlineButton} href="/products/distribution-boxes">{c.inquiry.secondary}</Link>
-                <Link className={styles.outlineButton} href="/products/distribution-boxes/configurator?type=ac&item=ac-spd">{locale === 'ru' ? 'Собрать щит онлайн →' : 'Configure a Similar Box →'}</Link>
-              </div>
+              <ProjectInquiryActions source={projectSources.mongolia} locale={locale} />
             </section>
           </article>
         </div>

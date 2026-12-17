@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { Link } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
+import { chooseConsent, cookieConsent, CONSENT_CHANGED } from "@/lib/inquiry-analytics";
 import styles from "./CookieConsent.module.css";
 
 export function CookieConsent() {
@@ -10,22 +11,23 @@ export function CookieConsent() {
   const [showBanner, setShowBanner] = useState(false);
 
   useEffect(() => {
-    // 检查用户是否已经做出选择
-    const consent = localStorage.getItem("cookie-consent");
-    if (!consent) {
-      setShowBanner(true);
-    }
+    const sync = () => setShowBanner(!cookieConsent());
+    sync();
+    window.addEventListener("storage", sync);
+    window.addEventListener(CONSENT_CHANGED, sync);
+    return () => {
+      window.removeEventListener("storage", sync);
+      window.removeEventListener(CONSENT_CHANGED, sync);
+    };
   }, []);
 
   const handleAccept = () => {
-    localStorage.setItem("cookie-consent", "accepted");
+    chooseConsent("accepted");
     setShowBanner(false);
-    // 重新加载以启用 GA
-    window.location.reload();
   };
 
   const handleReject = () => {
-    localStorage.setItem("cookie-consent", "rejected");
+    chooseConsent("rejected");
     setShowBanner(false);
   };
 
