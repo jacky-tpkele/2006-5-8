@@ -1,5 +1,5 @@
 // Keep editorial links separate from technical ratings and the CMS article body.
-// The three entries are existing, published URLs from the search performance report.
+// Existing published articles connect to a matching model list and quote checklist.
 export const buyerGuides = {
   "complete-guide-to-dc-circuit-breaker-how-it-works-and-selection-tips": {
     product: "DC MCB",
@@ -16,6 +16,29 @@ export const buyerGuides = {
     title: "AC MCB Ratings and Trip Curves | Selection Guide",
     description: "Understand AC miniature circuit breaker ratings and trip curves. Compare AC MCB options and request the datasheet for a specific model.",
   },
+  "smart-circuit-breaker-vs-traditional-breaker": {
+    product: "Smart Wi-Fi MCB",
+    title: "Smart Circuit Breaker vs Traditional Breaker",
+    description: "Compare remote switching, energy monitoring and protective functions. See what to verify on a Wi-Fi breaker sample before replacing a conventional MCB.",
+  },
+  "ats-selection-guide-for-reliable-power-transfer": {
+    product: "ATS",
+    title: "Automatic Transfer Switch Selection for Backup Power",
+    description: "Explore how an automatic transfer switch works and which project details help you compare mains and backup power options.",
+  },
+  "overload-voltage-protector-how-it-works-how-to-choose": {
+    product: "Voltage Protector",
+    title: "Overload and Voltage Protectors | Operation and Selection",
+    description: "Review what an overload and voltage protector monitors. Compare overvoltage, undervoltage and current functions before requesting a model.",
+  },
+} as const;
+
+export const inquiryGuides = {
+  "AC MCB": ["/guides/ac-mcb-selection-guide#c-curve-quote", "C-curve price checklist", "Запрос цены для кривой C"],
+  "DC MCB": ["/guides/dc-mcb-selection-guide#battery-breaker-rfq", "Battery breaker checklist", "Запрос для АКБ"],
+  "Smart Wi-Fi MCB": ["/guides/wifi-circuit-breaker-buying-guide#sample-request", "Sample and kWh checklist", "Образцы и учёт энергии"],
+  ATS: ["/guides/ats-selection-guide#ats-source-check", "Check ATS sources", "Уточнить источники АВР"],
+  "Voltage Protector": ["/guides/voltage-protector-selection-guide#voltage-protector-rfq", "Voltage protector checklist", "Подбор реле напряжения"],
 } as const;
 
 export function buyerGuide(slug: string) {
@@ -27,6 +50,7 @@ export function buyerGuide(slug: string) {
 export const standardProductPages: Readonly<Record<string, string>> = {
   "AC MCB": "/products/ac-mcb",
   "DC MCB": "/products/dc-mcb",
+  "Smart Wi-Fi MCB": "/products/category/mcb/smart-circuit-breaker",
   "AC SPD": "/products/ac-spd",
   "DC SPD": "/products/dc-spd",
   "PV Combiner Box": "/products/category/combiner-box",

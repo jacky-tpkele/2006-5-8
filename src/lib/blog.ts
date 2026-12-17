@@ -258,9 +258,16 @@ export function normalizeBlogPost(row: Record<string, unknown>): BlogPost {
   const seoTitle = getString(row.meta_title, title);
   const seoDescription = getString(row.meta_description, createExcerpt(content, title, 160));
   const image = getString(row.cover_image_url, getString(row.image_url, DEFAULT_BLOG_IMAGE));
+  const slug = getString(row.slug, getString(row.slug_url, getString(row.id, title.toLowerCase().replace(/\s+/g, "-"))));
+  const related = getArray<string>(row.related_products);
+  // The legacy CMS record names a whole series. Model cards require individual slugs.
+  const relatedProducts = slug === "smart-circuit-breaker-vs-traditional-breaker" && related.includes("smart-circuit-breaker")
+    ? Array.from(new Set([...siteProducts.filter((p) => p.subCategorySlug === "smart-circuit-breaker").map((p) => p.slug),
+        ...related.filter((id) => siteProducts.some((p) => p.slug === id))]))
+    : related;
 
   return {
-    slug: getString(row.slug, getString(row.slug_url, getString(row.id, title.toLowerCase().replace(/\s+/g, "-")))),
+    slug,
     title,
     seoTitle,
     seoDescription,
@@ -275,7 +282,7 @@ export function normalizeBlogPost(row: Record<string, unknown>): BlogPost {
     readingTime: getNumber(row.reading_time),
     intent: getString(row.intent, "General information"),
     body: parseMarkdownToSections(content),
-    relatedProducts: getArray<string>(row.related_products),
+    relatedProducts,
     faq: normalizeFaq(row.faq),
     internalLinks: normalizeLinks(row.internal_links),
     externalLinks: normalizeLinks(row.external_links),

@@ -27,6 +27,8 @@ export function selectionReading(product: Product, locale: string): Reading[] {
       );
       break;
     case "smart-circuit-breaker":
+      readings.push(entry("/guides/wifi-circuit-breaker-buying-guide", "Wi-Fi breakers with kWh metering", "Compare relay versions, panel space and sample documentation for export.",
+        "Автоматы Wi-Fi с учётом энергии", "Сравните варианты реле, габариты и документы для заказа образца."));
       readings.push(entry(smartComparison, "Wi-Fi vs traditional circuit breakers", "Compare remote control, monitoring and local operation before requesting a sample.",
         "Умные и обычные автоматы", "Сравните дистанционное управление, мониторинг и работу на месте."));
       break;
@@ -64,6 +66,9 @@ export function selectionReading(product: Product, locale: string): Reading[] {
 }
 
 export function modelSearchCopy(product: Product, locale: string) {
+  if (product.subCategorySlug === "smart-circuit-breaker" && locale === "en") {
+    return { title: product.name + " | kWh Monitoring", description: product.summary };
+  }
   if (product.slug === "1pn-rcbo") {
     return locale === "ru" ? {
       title: "Дифавтомат 1P+N типа A или AC | 18 мм, 6 кА",

@@ -94,7 +94,8 @@ export default async function GuidePage({ params }: PageProps) {
         url: "https://www.tpkele.com/icon-512.png",
       },
     },
-    datePublished: "2026-09-07",
+    datePublished: guide.published ?? "2026-09-07",
+    dateModified: guide.updated ?? guide.published,
     mainEntityOfPage: {
       "@type": "WebPage",
       "@id": `https://www.tpkele.com/guides/${slug}`,

@@ -15,14 +15,14 @@ export function ProductsGrid() {
       name: "2P Wi-Fi Smart Circuit Breaker",
       image: "/assets/products/smart-mcb-2p.webp",
       summary: "Dual-pole smart MCB with single/dual relay options for commercial applications.",
-      features: ["36×84×68mm", "2P poles", "Single/Dual relay", "220V/400V systems"],
+      features: ["36×84×68mm", "2P", "Single/Dual relay", "kWh monitoring"],
     },
     {
       slug: "wifi-earthleakage-mcb",
       name: "Wi-Fi Smart Earth Leakage Circuit Breaker",
       image: "/assets/products/smart-mcb-leakage.webp",
-      summary: "Smart ELCB with real-time leakage current monitoring and temperature protection.",
-      features: ["36×85×65mm", "2P poles", "Leakage 10-99mA", "Temperature protection"],
+      summary: "Review leakage current and energy readings in the app. Request test documents for the intended application.",
+      features: ["36×85×65mm", "2P", "Leakage display", "Temperature monitoring"],
     },
   ];
 
@@ -34,9 +34,14 @@ export function ProductsGrid() {
         <p style={{ color: "var(--muted)", marginTop: 12, maxWidth: 720, marginInline: "auto" }}>
           Compare the space available on your DIN rail, the required number of poles and the monitoring functions for each model.
         </p>
-        <Link className="text-link" href="/products/category/mcb/smart-circuit-breaker#manufacturer-questions">
-          What to ask a Wi-Fi circuit breaker manufacturer →
-        </Link>
+        <div className="button-row" style={{ justifyContent: "center" }}>
+          <Link className="text-link" href="/guides/wifi-circuit-breaker-buying-guide">
+            Compare models with kWh metering →
+          </Link>
+          <Link className="text-link" href="/products/category/mcb/smart-circuit-breaker#manufacturer-questions">
+            Request a sample feature list →
+          </Link>
+        </div>
       </div>
       <div className="products-grid">
         {products.map((product) => (

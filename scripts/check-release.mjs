@@ -74,6 +74,12 @@ for (const locale of ["en", "ru"]) {
     assert(html.includes('href="' + prefix + '/products/' + model + '"'), "Missing product link: " + model);
   }
   const guide = "/guides/pv-combiner-box-guide";
+  // Category pages use the request's series filter. Check them via HTTP after startup.
+  for (const slug of ["wifi-smart-mcb-1p", "wifi-smart-mcb-2p", "wifi-earthleakage-mcb"]) {
+    const model = appPage(locale, "/products/" + slug);
+    assert(model.includes("/guides/wifi-circuit-breaker-buying-guide") && model.includes("0–9999 kWh"),
+      "Missing model-specific metering data or guide " + slug);
+  }
   assert(paths.includes(guide), "Missing canonical combiner box guide");
   // The /ru navigation shell and legacy redirects still work while the
   // article itself is in English. Only the canonical article is advertised.
@@ -82,6 +88,10 @@ for (const locale of ["en", "ru"]) {
     assert(article.includes('rel="canonical" href="https://www.tpkele.com' + path + '"'), "Guide canonical: " + prefix + path);
     assert.equal((article.match(/<h1\b/g) ?? []).length, 1, "Missing guide title: " + prefix + path);
     assert(!paths.includes("/ru" + path), "Duplicate English guide: " + path);
+    if (/\/(wifi-circuit-breaker-buying|ac-mcb-selection|dc-mcb-selection|ats-selection|voltage-protector-selection)-guide$/.test(path)) {
+      assert.equal((article.match(/<fieldset\b/g) ?? []).length, 1, "Missing or duplicate buyer checklist: " + path);
+      assert(article.includes("Review quote request"), "Missing review action: " + path);
+    }
   }
   for (const family of ["dc-spd", "ac-spd", "smart-circuit-breaker"]) {
     const parent = family === "smart-circuit-breaker" ? "mcb" : "spd";

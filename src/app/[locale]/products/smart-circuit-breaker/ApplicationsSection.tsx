@@ -12,13 +12,13 @@ export function ApplicationsSection() {
     },
     {
       title: "Distribution Monitoring",
-      description: "Real-time monitoring of low-voltage distribution circuits with remote trip capability. Ideal for unmanned sites and remote facilities.",
-      useCases: ["Remote site monitoring", "Substation circuit control", "Electrical parameter logging", "Fault notification alerts"],
+      description: "Review energy use in the app. If you need logged readings or alerts, request a demonstration of the quoted version.",
+      useCases: ["Circuit energy use", "Power readings", "Voltage and current display"],
     },
     {
-      title: "Wet Locations (Leakage Model)",
-      description: "Bathrooms, kitchens, and outdoor covered areas requiring leakage monitoring. Real-time leakage current display with instant alerts.",
-      useCases: ["Residential bathroom circuits", "Commercial kitchen equipment", "Wet area protection", "Pool equipment monitoring"],
+      title: "Leakage Current Monitoring",
+      description: "For a project that requires residual-current protection, ask for the device classification and trip test records. A displayed reading alone cannot verify that function.",
+      useCases: ["Leakage current display", "Temperature monitoring", "Panel specification review"],
     },
   ];
 

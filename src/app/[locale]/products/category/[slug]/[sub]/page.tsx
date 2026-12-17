@@ -138,7 +138,7 @@ export default async function SubCategoryPage({ params }: SubPageProps) {
         <div className="category-grid-head">
           <div>
             <span className="section-mark" aria-hidden="true" />
-            <h2 className="category-grid-title">{subCat.label} Products</h2>
+            <h2 className="category-grid-title">{sub === "smart-circuit-breaker" && locale === "ru" ? "Модели автоматов Wi-Fi" : `${subCat.label} Products`}</h2>
           </div>
           <p className="muted">
             {items.length === 1 ? t("productAvailable", { count: items.length }) : t("productsAvailable", { count: items.length })}
@@ -178,6 +178,11 @@ export default async function SubCategoryPage({ params }: SubPageProps) {
             <InquiryModal triggerClassName="btn primary" triggerLabel={catalog.request}
               title={catalog.subject} initialSubject={catalog.subject} initialMessage={catalog.template}
               product={catalog.product} intent="technical" />
+            {sub === "smart-circuit-breaker" && (
+              <Link href="/guides/wifi-circuit-breaker-buying-guide#sample-request" className="text-link">
+                {locale === "ru" ? "Что запросить для образца (на английском)" : "Wi-Fi sample and export checklist"} →
+              </Link>
+            )}
             {catalog.template && (
               <Link href="/resources/buyer-support#upload" className="text-link">
                 {locale === "ru" ? "Приложить фото или паспорт" : "Attach a label photo or datasheet"} →

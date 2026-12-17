@@ -2676,20 +2676,18 @@ export const products: Product[] = [
     series: "Smart Wi-Fi Series",
     application: "Residential smart homes, compact lighting control, remote switching",
     image: "/assets/products/smart-mcb-18mm.webp",
-    summary: "Ultra-compact 18mm smart MCB with WiFi remote control, real-time monitoring, and programmable protection.",
-    description: "The most compact smart circuit breaker in TPKELE's IoT lineup. At just 18mm wide, it fits standard DIN rails while delivering full remote control, real-time voltage/current/power monitoring, and programmable protection settings via the Tuya Smart app. Ideal for residential smart home retrofits where space is limited.",
+    summary: "Compact 18 mm model with Wi-Fi switching, energy monitoring and scheduled operation.",
+    description: "The 18 mm Wi-Fi model uses a single relay. Check its depth against the panel drawing and request an example of the Tuya Smart energy display for your sample.",
     specs: [
-      "Dimensions: 18×84×68mm",
-      "Rated Voltage: AC 220V / 110V, 50/60Hz",
-      "Current Setting: 1–63A (app configurable)",
-      "WiFi Control: Tuya Smart ecosystem",
-      "Real-time Monitoring: Voltage, Current, Power, Energy (kWh)",
-      "Protection: Overvoltage (130-300V), Undervoltage (75-210V), Overcurrent, Overload",
-      "Timer Functions: 15 programmable groups",
-      "Energy Metering: 0–9999 kWh display",
-      "IP Rating: IP30",
-      "Relay Type: Single relay",
-      "Electrical Life: 10,000 cycles"
+      "Dimensions (W × H × D): 18 × 84 × 68 mm",
+      "Rated voltage: AC 220 V / 110 V, 50/60 Hz (confirm version)",
+      "Energy display: 0–9999 kWh",
+      "Relay type: Single relay",
+      "App: Tuya Smart",
+      "Monitoring: Voltage, current, power and energy",
+      "Scheduling: 15 timer groups",
+      "Current setting range: 1–63 A",
+      "Enclosure rating: IP30",
     ],
     seoKeywords: [
       "18mm smart circuit breaker",
@@ -2719,28 +2717,25 @@ export const products: Product[] = [
     series: "Smart Wi-Fi Series",
     application: "Commercial buildings, office lighting control, distribution monitoring",
     image: "/assets/products/smart-mcb-2p.webp",
-    summary: "Dual-pole smart MCB with single/dual relay options, WiFi control, and real-time electrical parameter monitoring.",
-    description: "TPKELE 2P Smart Wi-Fi MCB combines dual-pole switching with IoT connectivity. Available in single-relay or dual-relay configurations, it supports 220V/400V systems and delivers the same remote control, monitoring, and protection features in a 36mm form factor. Perfect for commercial distribution panels and office building automation.",
+    summary: "Compare single and dual relay options in a 36 mm housing with Wi-Fi control and kWh monitoring.",
+    description: "The 2P Wi-Fi model comes in single and dual relay versions. Request the terminal diagram and rated supply voltage for the version on your quote.",
     specs: [
-      "Dimensions: 36×84×68mm",
-      "Rated Voltage: AC 220V / 110V, 50/60Hz",
-      "Poles: 2P (Single relay / Dual relay options)",
-      "Current Setting: 1–63A (app configurable)",
-      "WiFi Control: Tuya Smart ecosystem",
-      "Real-time Monitoring: Voltage, Current, Power, Energy (kWh)",
-      "Protection: Overvoltage (130-300V), Undervoltage (75-210V), Overcurrent, Overload, Delay",
-      "Timer Functions: 15 programmable groups",
-      "Energy Metering: 0–9999 kWh display",
-      "IP Rating: IP30",
-      "Relay Type: Single or Dual relay",
-      "Electrical Life: 10,000 cycles"
+      "Dimensions (W × H × D): 36 × 84 × 68 mm",
+      "Rated voltage: AC 220 V / 110 V, 50/60 Hz (confirm version)",
+      "Energy display: 0–9999 kWh",
+      "Relay type: Single or dual relay, confirm the version",
+      "App: Tuya Smart",
+      "Monitoring: Voltage, current, power and energy",
+      "Scheduling: 15 timer groups",
+      "Current setting range: 1–63 A",
+      "Enclosure rating: IP30",
     ],
     seoKeywords: [
       "2P smart circuit breaker",
       "dual pole WiFi MCB",
       "2P IoT circuit breaker",
       "smart MCB 2 pole",
-      "WiFi MCB 400V",
+      "2P WiFi kWh monitoring",
       "commercial smart circuit breaker",
       "2P remote control MCB",
       "Tuya 2P breaker"
@@ -2762,33 +2757,29 @@ export const products: Product[] = [
     parentCategory: "MCB",
     subCategorySlug: "smart-circuit-breaker",
     series: "Smart Wi-Fi Series",
-    application: "Residential bathrooms, commercial kitchens, wet location monitoring",
+    application: "Panel monitoring, leakage current display and energy tracking",
     image: "/assets/products/smart-mcb-leakage.webp",
-    summary: "Smart earth leakage circuit breaker with real-time leakage current monitoring, temperature protection, and remote control.",
-    description: "TPKELE's first smart earth leakage circuit breaker integrates residual current detection with IoT control. Monitor leakage current in real time via app, receive instant alerts, and remotely trip or reset the device. Temperature protection adds an extra layer of safety. Ideal for wet locations, residential bathrooms, and commercial kitchens requiring both leakage monitoring and remote management.",
+    summary: "A 36 mm Wi-Fi model with energy and leakage current monitoring.",
+    description: "Review leakage current and energy readings in the app. Ask for the model-specific datasheet and test documentation for any required protective function.",
     specs: [
-      "Dimensions: 36×85×65mm",
-      "Rated Voltage: AC 220V / 110V, 50/60Hz",
-      "Poles: 2P (WiFi 2P Smart Earth Leakage Circuit Breaker)",
-      "Current Setting: 1–63A (app configurable)",
-      "Leakage Monitoring: 10–99mA range (display in app)",
-      "WiFi Control: Tuya Smart ecosystem",
-      "Real-time Monitoring: Voltage, Current, Power, Energy, Leakage Current",
-      "Protection: Overvoltage (130-300V), Undervoltage (75-210V), Overcurrent, Overload, Earth Leakage, Temperature",
-      "Timer Functions: 15 programmable groups",
-      "Energy Metering: 0–9999 kWh display",
-      "IP Rating: IP30",
-      "Electrical Life: 10,000 cycles",
-      "Special Features: Leakage current display, Temperature monitoring"
+      "Dimensions (W × H × D): 36 × 85 × 65 mm",
+      "Rated voltage: AC 220 V / 110 V, 50/60 Hz (confirm version)",
+      "Energy display: 0–9999 kWh",
+      "Additional functions: Leakage current and temperature monitoring",
+      "App: Tuya Smart",
+      "Monitoring: Voltage, current, power and energy",
+      "Scheduling: 15 timer groups",
+      "Current setting range: 1–63 A",
+      "Enclosure rating: IP30",
     ],
     seoKeywords: [
       "smart earth leakage circuit breaker",
       "WiFi ELCB",
-      "IoT RCCB",
+      "Wi-Fi leakage monitoring",
       "smart leakage protection",
       "WiFi residual current breaker",
       "remote control ELCB",
-      "smart RCD manufacturer",
+      "Wi-Fi energy display",
       "leakage monitoring breaker",
       "Tuya ELCB"
     ],
@@ -3446,7 +3437,7 @@ export const blogPosts: BlogPost[] = [
           "Not without verifying the required accuracy, calibration, applicable metering requirements and local billing rules. For sub-metering or billing applications, compare the specifications of a dedicated energy meter.",
       },
     ],
-    relatedProducts: ["smart-circuit-breaker", "ac-mcb", "din-rail-energy-meter"],
+    relatedProducts: ["wifi-smart-mcb-1p", "wifi-smart-mcb-2p", "wifi-earthleakage-mcb", "din-rail-energy-meter"],
   },
   {
     slug: "choose-right-mcb",
@@ -3898,6 +3889,14 @@ const defaultTechnicalSpecsByCategory: Record<ProductCategory, Array<{ label: st
 
 export function getProductTechnicalSpecs(product: Product) {
   if (product.technicalSpecs && product.technicalSpecs.length > 0) return product.technicalSpecs;
+  // The three Wi-Fi models use the model-specific entries from SMART.pdf.
+  // Never substitute the conventional MCB family's fault ratings or trip curves.
+  if (product.subCategorySlug === "smart-circuit-breaker") {
+    return (product.specs ?? []).flatMap((line) => {
+      const split = line.indexOf(": ");
+      return split > 0 ? [{ label: line.slice(0, split), value: line.slice(split + 2) }] : [];
+    });
+  }
   // The generic MCB template contains AC ratings. Keep the DC family table on
   // the page, but omit model-level metadata until verified values are supplied.
   if (product.subCategorySlug === "dc-mcb") return [];

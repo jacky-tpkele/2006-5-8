@@ -27,6 +27,62 @@ type ProductPageProps = {
   params: Promise<{ slug: string; locale: string }>;
 };
 
+function smartBreakerDetails(slug: string, ru: boolean) {
+  switch (slug) {
+    case "wifi-smart-mcb-1p":
+      return {
+        applications: ru
+          ? ["Управление освещением", "Включение по расписанию", "Учёт расхода энергии"]
+          : ["Lighting control", "Scheduled switching", "Circuit energy tracking"],
+        variant: ru ? "Укажите исполнение 1P шириной 18 мм с одним реле." : "Specify the 18 mm 1P model with a single relay.",
+        datasheetRequest: ru
+          ? "Пришлите паспорт, габаритный чертёж и схему подключения модели 1P шириной 18 мм."
+          : "Please send the datasheet, dimensions and wiring diagram for the 18 mm 1P model.",
+        faq: ru ? [
+          { q: "Сколько места занимает модель 1P?", a: "Ширина корпуса составляет 18 мм. Для проверки размещения в щите запросите габаритный чертёж и схему клемм." },
+          { q: "Можно ли задать расписание освещения?", a: "Модель поддерживает 15 групп настроек таймера. Запросите пример расписания в приложении Tuya Smart для нужного режима работы." },
+        ] : [
+          { q: "How much panel space does the 1P model need?", a: "The housing is 18 mm wide. Request the dimensioned drawing and terminal layout to check the fit in your panel." },
+          { q: "Can I schedule lighting with this Wi-Fi breaker?", a: "The model supports 15 timer groups. Ask for a sample schedule in the Tuya Smart app to check your switching pattern." },
+        ],
+      };
+    case "wifi-smart-mcb-2p":
+      return {
+        applications: ru
+          ? ["Управление освещением офиса", "Контроль потребления по линиям", "Дистанционное управление"]
+          : ["Office lighting control", "Branch energy tracking", "Remote switching"],
+        variant: ru ? "Для модели 2P шириной 36 мм укажите, сколько нужно реле — одно или два." : "Specify one or two relays for the 36 mm 2P model.",
+        datasheetRequest: ru
+          ? "Пришлите паспорта и схемы подключения модели 2P с одним и двумя реле."
+          : "Please send the datasheets and wiring diagrams for the single-relay and dual-relay 2P versions.",
+        faq: ru ? [
+          { q: "У всех моделей 2P два реле?", a: "Есть исполнения с одним и двумя реле. Запросите схему контактов конкретной версии и уточните, какие проводники коммутируются." },
+          { q: "Какое номинальное напряжение указано для модели 2P?", a: "В паспорте указано 110/220 В переменного тока, 50/60 Гц. Укажите напряжение и частоту вашей сети для подтверждения исполнения." },
+        ] : [
+          { q: "Does every 2P model have two relays?", a: "Both single-relay and dual-relay versions are listed. Request the contact diagram for the quoted version and confirm which conductors it switches." },
+          { q: "What is the rated voltage of the 2P Wi-Fi breaker?", a: "The datasheet lists 110/220 V AC at 50/60 Hz. Include your circuit voltage and frequency so the supplier can confirm the version." },
+        ],
+      };
+    case "wifi-earthleakage-mcb":
+      return {
+        applications: ru
+          ? ["Контроль тока утечки", "Контроль температуры", "Учёт расхода энергии"]
+          : ["Leakage current monitoring", "Temperature monitoring", "Energy tracking"],
+        variant: ru ? "Укажите модель шириной 36 мм с контролем тока утечки и требования проекта к срабатыванию." : "Specify the 36 mm earth leakage model and the response required by your project.",
+        datasheetRequest: ru
+          ? "Пришлите паспорт, схему подключения и доступные протоколы испытаний функции обнаружения тока утечки."
+          : "Please send the datasheet, wiring diagram and available test reports for the earth leakage function.",
+        faq: ru ? [
+          { q: "Чем эта модель отличается от обычной Wi-Fi 2P?", a: "Оба корпуса имеют ширину 36 мм. Для этой версии дополнительно указаны обнаружение тока утечки и температурная защита. При заказе укажите полное название модели." },
+          { q: "Какие данные запросить по току утечки?", a: "Запросите условия и время срабатывания, порядок возврата в рабочее состояние и доступные протоколы испытаний именно этой модели. Передайте документы проектировщику." },
+        ] : [
+          { q: "How does this model differ from the standard Wi-Fi 2P?", a: "Both housings are 36 mm wide. This version also lists earth leakage detection and temperature protection. Specify the full model name when ordering." },
+          { q: "What should I request for the earth leakage function?", a: "Ask for the trip conditions, response time, reset procedure and available test reports for the exact model. Have the project engineer review these documents." },
+        ],
+      };
+  }
+}
+
 export function generateStaticParams() {
   return products.map((product) => ({ slug: product.slug }));
 }
@@ -80,7 +136,10 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
   const related = getRelatedProducts(product, 8, getProducts(locale));
   const reading = selectionReading(product, locale);
   const relatedScopeLabel = subCat ? subCat.label : product.parentCategory;
-  const catContent = getCategoryContent(product.parentCategory, locale);
+  const ru = locale === "ru";
+  const smart = product.subCategorySlug === "smart-circuit-breaker" ? smartBreakerDetails(slug, ru) : undefined;
+  const catContent = smart ?? getCategoryContent(product.parentCategory, locale);
+  const inquiryTarget = smart ? { tabIndex: -1, style: { scrollMarginTop: 110 } } : {};
 
   // This is a quote-only specification page. There is no published price or stock feed.
   const jsonLd = {
@@ -164,7 +223,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
               ))}
             </ul>
           </div>
-          <div className="button-row">
+          <div className="button-row" id={smart ? "model-inquiry" : undefined} {...inquiryTarget}>
             <InquiryModal
               triggerLabel={t('requestQuotation')}
               triggerClassName="btn primary"
@@ -179,13 +238,14 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
               title={t('askTechnical')}
             />
           </div>
-          <div className="inline-cta-card">
+          <div className="inline-cta-card" id={smart ? "model-datasheet" : undefined} {...inquiryTarget}>
             <p>{t('needDatasheet')}</p>
             <InquiryModal
               triggerLabel={t('getDatasheet')}
               triggerClassName="btn primary"
               product={product.name}
               intent="datasheet"
+              initialMessage={smart?.datasheetRequest}
               title={t('getDatasheet')}
             />
           </div>
@@ -348,27 +408,29 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
         </section>
       )}
 
-      <section className="section">
-        <div className="trust-band-head">
-          <div>
-            <p className="eyebrow" style={{ marginBottom: 6 }}>Certifications & Standards</p>
-            <h2 className="sub-section-title">Verified to international standards for global tenders</h2>
-          </div>
-        </div>
-        <div className="cert-row">
-          {certifications.map((cert) => (
-            <div className="cert-chip" key={cert.code}>
-              <CertIcon code={cert.code} className="cert-chip-icon" />
-              <strong>{cert.label}</strong>
-              <span>
-                {cert.code === "IEC" && product.certIecDescription
-                  ? product.certIecDescription
-                  : cert.description}
-              </span>
+      {!smart && (
+        <section className="section">
+          <div className="trust-band-head">
+            <div>
+              <p className="eyebrow" style={{ marginBottom: 6 }}>Certifications & Standards</p>
+              <h2 className="sub-section-title">Verified to international standards for global tenders</h2>
             </div>
-          ))}
-        </div>
-      </section>
+          </div>
+          <div className="cert-row">
+            {certifications.map((cert) => (
+              <div className="cert-chip" key={cert.code}>
+                <CertIcon code={cert.code} className="cert-chip-icon" />
+                <strong>{cert.label}</strong>
+                <span>
+                  {cert.code === "IEC" && product.certIecDescription
+                    ? product.certIecDescription
+                    : cert.description}
+                </span>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
 
       {reading.length > 0 && (
         <section className="section product-related-reading">
@@ -389,32 +451,46 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
       <section className="section muted">
         <div className="oem-band">
           <div>
-            <p className="eyebrow">OEM / ODM Available</p>
-            <h2 className="sub-section-title">Private label this {product.parentCategory} for your brand</h2>
+            <p className="eyebrow">{smart ? (ru ? "Образцы и OEM" : "Samples and OEM") : "OEM / ODM Available"}</p>
+            <h2 className="sub-section-title">{smart
+              ? (ru ? "Что указать при заказе" : "What to include in your order")
+              : `Private label this ${product.parentCategory} for your brand`}</h2>
             <p style={{ color: "var(--muted)", marginTop: 10 }}>
-              Logo, color housing, packaging and certificate documentation tailored to distributor and brand-owner programs.
+              {smart
+                ? smart.variant + (ru ? " Добавьте напряжение сети, количество и страну поставки." : " Include the supply voltage, quantity and destination.")
+                : "Logo, color housing, packaging and certificate documentation tailored to distributor and brand-owner programs."}
             </p>
             <div className="button-row" style={{ marginTop: 16 }}>
               <InquiryModal
-                triggerLabel="Get OEM Proposal"
+                triggerLabel={smart && ru ? "Запросить условия OEM" : "Get OEM Proposal"}
                 triggerClassName="btn primary"
                 product={product.name}
                 intent="factory"
               />
             </div>
           </div>
-          <ul>
-            {oemCapabilities.map((cap) => (
-              <li key={cap}>{cap}</li>
-            ))}
-          </ul>
+          {smart ? (
+            <ul>
+              <li><a className="text-link" href="#model-inquiry">{ru ? "Цена и сроки поставки" : "Pricing and lead time"}</a></li>
+              <li><a className="text-link" href="#model-datasheet">{ru ? "Паспорт и схема подключения" : "Datasheet and wiring diagram"}</a></li>
+              <li><a className="text-link" href="/guides/wifi-circuit-breaker-buying-guide#metering-checks" hrefLang="en">
+                {ru ? "Как проверить учёт энергии в кВт·ч (на английском)" : "What to check for kWh metering"}
+              </a></li>
+            </ul>
+          ) : (
+            <ul>
+              {oemCapabilities.map((cap) => (
+                <li key={cap}>{cap}</li>
+              ))}
+            </ul>
+          )}
         </div>
       </section>
 
       {catContent?.faq?.length > 0 && (
         <section className="section product-faq-section">
           <span className="section-mark" aria-hidden="true" />
-          <h2 className="sub-section-title">Frequently Asked Questions</h2>
+          <h2 className="sub-section-title">{smart && ru ? "Частые вопросы" : "Frequently Asked Questions"}</h2>
           <div className="faq-list">
             {catContent.faq.map((item) => (
               <details key={item.q} className="faq-item">

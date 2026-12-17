@@ -15,6 +15,8 @@ import {
 } from "@/data/site";
 import { getCategoryContent, getProducts, getSubCategories } from "@/lib/i18n";
 import { alternateLanguages, localizedPath } from "@/lib/locale-path";
+import { VoltageProtectorComparison, voltageOverview, voltageQuestions } from "./VoltageProtectorComparison";
+import styles from "./VoltageProtectorComparison.module.css";
 
 type CategoryPageProps = {
   params: Promise<{ slug: string; locale: string }>;
@@ -31,11 +33,9 @@ export async function generateMetadata({ params }: CategoryPageProps): Promise<M
   if (!category) return {};
   const content = getCategoryContent(category, locale);
   const canonical = localizedPath(`/products/category/${slug}`, locale);
-  const voltage = slug === "voltage-protector" && locale === "en";
-  const title = voltage ? "Voltage Protectors | DIN Rail and Plug-in Models" : content.seoTitle;
-  const description = voltage
-    ? "Compare DIN rail and plug-in voltage protectors for overvoltage and undervoltage. View PN2 and CZVA models, request datasheets or get a bulk quote."
-    : content.seoDescription;
+  const overview = slug === "voltage-protector" ? voltageOverview[locale === "ru" ? "ru" : "en"] : null;
+  const title = overview?.title ?? content.seoTitle;
+  const description = overview?.description ?? content.seoDescription;
 
   return {
     title: pageTitle(title),
@@ -70,13 +70,13 @@ export default async function CategoryPage({ params, searchParams }: CategoryPag
   const voltage = slug === "voltage-protector";
   const ru = locale === "ru";
   const categoryUrl = site.url + localizedPath(`/products/category/${slug}`, locale);
-  const heroTitle = voltage
-    ? (ru ? "Реле напряжения на DIN-рейку и в розетку" : "DIN rail and plug-in voltage protectors")
-    : content.hero;
-  const intro = voltage
-    ? (ru ? "Сравните модели для электрощита и отдельного прибора. Укажите напряжение сети, ток нагрузки и количество при запросе цены."
-      : "Compare overvoltage and undervoltage protection for a distribution panel or a single appliance. For a quote, send the supply voltage, load current and quantity.")
-    : content.intro;
+  const overview = voltage ? voltageOverview[ru ? "ru" : "en"] : null;
+  const heroTitle = overview?.hero ?? content.hero;
+  const intro = overview?.intro ?? content.intro;
+  const faq = voltage ? voltageQuestions(ru) : content.faq;
+  const categoryLabel = voltage && ru ? "Реле напряжения" : category;
+  const homeLabel = voltage && ru ? "Главная" : "Home";
+  const productsLabel = voltage && ru ? "Продукция" : "Products";
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -87,9 +87,9 @@ export default async function CategoryPage({ params, searchParams }: CategoryPag
     breadcrumb: {
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: site.url + localizedPath("/", locale) },
-        { "@type": "ListItem", position: 2, name: "Products", item: site.url + localizedPath("/products", locale) },
-        { "@type": "ListItem", position: 3, name: category, item: categoryUrl },
+        { "@type": "ListItem", position: 1, name: homeLabel, item: site.url + localizedPath("/", locale) },
+        { "@type": "ListItem", position: 2, name: productsLabel, item: site.url + localizedPath("/products", locale) },
+        { "@type": "ListItem", position: 3, name: categoryLabel, item: categoryUrl },
       ],
     },
     mainEntity: {
@@ -104,27 +104,45 @@ export default async function CategoryPage({ params, searchParams }: CategoryPag
     },
   };
 
+  const productGrid = (
+    <CategoryProductGrid
+      category={category}
+      productHeading={voltage && ru ? "Все модели реле напряжения" : undefined}
+      products={items}
+      seriesOptions={hasSubs ? [] : (menuGroup?.children ?? [])}
+      initialSeries={series ?? ""}
+      hasSubs={hasSubs}
+      subs={subs.map((s) => ({
+        slug: s.slug,
+        label: s.label,
+        count: items.filter((p) => p.subCategorySlug === s.slug).length,
+        image: items.find((p) => p.subCategorySlug === s.slug)?.image ?? heroImage ?? "",
+      }))}
+      categorySlug={slug}
+    />
+  );
+
   return (
     <main>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      <nav className="slim-breadcrumb" aria-label="Breadcrumb">
-        <Link href="/">Home</Link>
+      <nav className="slim-breadcrumb" aria-label={voltage && ru ? "Навигационная цепочка" : "Breadcrumb"}>
+        <Link href="/">{homeLabel}</Link>
         <span aria-hidden="true">/</span>
-        <Link href="/products">Products</Link>
+        <Link href="/products">{productsLabel}</Link>
         <span aria-hidden="true">/</span>
-        <span className="current">{category}</span>
+        <span className="current">{categoryLabel}</span>
       </nav>
 
       <section className="section category-hero">
         <div>
-          <p className="eyebrow">{category}</p>
+          <p className="eyebrow">{categoryLabel}</p>
           <h1>{heroTitle}</h1>
           <p className="detail-copy">{intro}</p>
           {voltage ? (
             <div className="button-row">
-              <Link className="text-link" href="/products/pn2-va2">{ru ? "На DIN-рейку" : "DIN rail"} · PN2-VA2 →</Link>
-              <Link className="text-link" href="/products/czva1">{ru ? "В розетку" : "Plug-in"} · CZVA1 →</Link>
+              <a className={styles.link} href="#compare-models">{ru ? "Сравнить модели" : "Compare models"} ↓</a>
+              <a className={styles.link} href="#all-models">{ru ? "Все модели" : "All models"} ({items.length}) ↓</a>
             </div>
           ) : (
             <>
@@ -151,9 +169,10 @@ export default async function CategoryPage({ params, searchParams }: CategoryPag
               triggerClassName="btn primary"
               product={category}
               intent="quote"
+              initialMessage={overview?.quote}
             />
             <InquiryModal
-              triggerLabel={t("downloadCatalog")}
+              triggerLabel={t(voltage ? "requestCatalog" : "downloadCatalog")}
               triggerClassName="btn ghost dark"
               product={category}
               intent="catalog"
@@ -163,36 +182,29 @@ export default async function CategoryPage({ params, searchParams }: CategoryPag
         </div>
         {heroImage && (
           <div className="detail-visual">
-            <Image src={heroImage} alt={`${category} product family`} width={360} height={390} priority />
+            <Image src={heroImage} alt={voltage ? items[0].name : `${category} product family`} width={360} height={390} priority />
           </div>
         )}
       </section>
 
-      {!voltage && <CategorySeoContent slug={slug} />}
+      {voltage ? (
+        <>
+          <VoltageProtectorComparison items={items} ru={ru} />
+          <div id="all-models" className={styles.catalog}>{productGrid}</div>
+        </>
+      ) : (
+        <>
+          <CategorySeoContent slug={slug} />
+          {productGrid}
+        </>
+      )}
 
-      <CategoryProductGrid
-        category={category}
-        products={items}
-        seriesOptions={hasSubs ? [] : (menuGroup?.children ?? [])}
-        initialSeries={series ?? ""}
-        hasSubs={hasSubs}
-        subs={subs.map((s) => ({
-          slug: s.slug,
-          label: s.label,
-          count: items.filter((p) => p.subCategorySlug === s.slug).length,
-          image: items.find((p) => p.subCategorySlug === s.slug)?.image ?? heroImage ?? "",
-        }))}
-        categorySlug={slug}
-      />
-
-      {voltage && <CategorySeoContent slug={slug} />}
-
-      {content.faq.length > 0 && (
-        <section className="section category-faq">
+      {faq.length > 0 && (
+        <section className={voltage ? `section category-faq ${styles.faq}` : "section category-faq"}>
           <span className="section-mark" aria-hidden="true" />
-          <h2 className="category-faq-title">Frequently Asked Questions</h2>
+          <h2 className="category-faq-title">{voltage && ru ? "Частые вопросы" : "Frequently Asked Questions"}</h2>
           <div className="faq-list">
-            {content.faq.map((item) => (
+            {faq.map((item) => (
               <details key={item.q} className="faq-item">
                 <summary>{item.q}</summary>
                 <p>{item.a}</p>
@@ -204,7 +216,7 @@ export default async function CategoryPage({ params, searchParams }: CategoryPag
 
       <section className="section related-categories">
         <span className="section-mark" aria-hidden="true" />
-        <h2 className="related-title">Other Categories</h2>
+        <h2 className="related-title">{voltage && ru ? "Другие категории" : "Other Categories"}</h2>
         <div className="related-grid">
           {productMenu
             .filter((g) => g.label !== category)

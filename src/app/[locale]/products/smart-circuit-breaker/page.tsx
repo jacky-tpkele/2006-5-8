@@ -57,10 +57,10 @@ export default async function SmartMcbPage({ params }: PageProps) {
   ];
 
   const companyHighlights = [
-    "Tuya Smart certified IoT platform integration",
+    "Tuya Smart app control and kWh monitoring",
     "Real-time electrical parameter monitoring via app",
     "Programmable protection settings and timer functions",
-    "CE & RoHS compliant smart protection devices",
+    "Ask for documentation for your model and destination",
   ];
 
   return (

@@ -6,6 +6,7 @@ import type { Guide } from "@/data/guides";
 import { guideImage } from "@/data/guides/images";
 import OnThisPage from "@/components/technical-guide/OnThisPage";
 import QuickSupportCard from "@/components/technical-guide/QuickSupportCard";
+import GuideInquiry from "@/components/technical-guide/GuideInquiry";
 import RelatedSidebar from "@/components/technical-guide/RelatedSidebar";
 import ResourceList from "@/components/technical-guide/ResourceList";
 import { NextStep } from "@/components/resources/NextStep";
@@ -39,6 +40,11 @@ export default function GuideTemplate({ guide }: GuideTemplateProps) {
 
   // Related products based on guide context — each guide shows its own relevant products
   const relatedProductsMap: Record<string, { name: string; href: string; desc: string; image: string }[]> = {
+    "wifi-circuit-breaker-buying-guide": [
+      { name: "18 mm Wi-Fi 1P", href: "/products/wifi-smart-mcb-1p", desc: "Compact single-relay model", image: "/assets/products/smart-mcb-18mm.webp" },
+      { name: "2P Wi-Fi", href: "/products/wifi-smart-mcb-2p", desc: "Single or dual relay options", image: "/assets/products/smart-mcb-2p.webp" },
+      { name: "Wi-Fi earth leakage model", href: "/products/wifi-earthleakage-mcb", desc: "Leakage current and temperature monitoring", image: "/assets/products/smart-mcb-leakage.webp" },
+    ],
     "dc-mcb-selection-guide": [
       { name: "DC MCB", href: "/products/dc-mcb", desc: "PV string and combiner box overcurrent protection", image: "/assets/products/gallery/dc-mcb-1p-1.webp" },
       { name: "DC SPD", href: "/products/dc-spd", desc: "Surge protection for PV DC circuits", image: "/assets/home-products-normalized/spd.webp" },
@@ -158,6 +164,7 @@ export default function GuideTemplate({ guide }: GuideTemplateProps) {
             <section id={section.id} key={section.id} className="tpk-guide__section">
               <h2>{index + 1}. {section.title}</h2>
               <div dangerouslySetInnerHTML={{ __html: section.content }} />
+              <GuideInquiry section={section.id} product={guide.product} />
             </section>
           ))}
 
@@ -233,11 +240,9 @@ export default function GuideTemplate({ guide }: GuideTemplateProps) {
           <div className="tpk-guide__sidebarCard">
             <h3>Export Requirements?</h3>
             <p>Check standards, certification and required documents for your target market.</p>
-            {marketAccessUrl && (
-              <Link href={marketAccessUrl} className="tpk-guide__button tpk-guide__button--full">
-                Open Market Access Advisor
-              </Link>
-            )}
+            <Link href={marketAccessUrl || "/resources/market-access-advisor"} className="tpk-guide__button tpk-guide__button--full">
+              Open Market Access Advisor
+            </Link>
           </div>
           {configuratorUrl && (
             <div className="tpk-guide__sidebarCard">
@@ -252,7 +257,7 @@ export default function GuideTemplate({ guide }: GuideTemplateProps) {
           <div className="tpk-guide__sidebarCard">
             <Image
               src={quickFlowImage}
-              alt="Quick selection flow"
+              alt={guide.slug === "wifi-circuit-breaker-buying-guide" ? "2P Wi-Fi model dimensions" : "Quick selection flow"}
               width={400}
               height={500}
               className="tpk-guide__sidebarImage"

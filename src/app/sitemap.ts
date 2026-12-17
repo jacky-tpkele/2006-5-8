@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { categorySlugMap, products, site, subCategories } from "@/data/site";
 import { getRichBlogArticlesForSitemap } from "@/data/blog/rcbo-au-nz-guide";
 import { BLOG_CATEGORY_ORDER, countBlogPostsByCategory, getPublishedBlogPostsWithFallback } from "@/lib/blog";
-import { getAllGuideSlugs } from "@/data/guides";
+import { getAllGuides } from "@/data/guides";
 import { standards } from "@/data/standards";
 import { routing } from "@/i18n/routing";
 import { alternateLanguages, localizedPath } from "@/lib/locale-path";
@@ -146,8 +146,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
 
     // Technical Guides dynamic routes (NEW)
-    ...getAllGuideSlugs().map((slug) => ({
+    ...getAllGuides().map(({ slug, updated, published }) => ({
       path: `/guides/${slug}`,
+      lastModified: updated ? new Date(updated) : published ? new Date(published) : undefined,
       // Keep the /ru shell reachable, but list only the English original until translated.
       locales: [routing.defaultLocale],
       changeFrequency: "monthly" as const,

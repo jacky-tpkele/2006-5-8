@@ -1,0 +1,159 @@
+.comparison,
+.catalog {
+  scroll-margin-top: 110px;
+}
+
+.comparison {
+  border-top: 1px solid var(--line);
+}
+
+.heading,
+.resources {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 24px;
+}
+
+.heading h2 {
+  margin: 0;
+  line-height: 1.25;
+}
+
+.link,
+.model {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 42px;
+  font-weight: 700;
+  color: var(--green-dark);
+}
+
+.link {
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.rows {
+  margin: 14px 0 0;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px 8px 0 0;
+  list-style: none;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 186px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px 24px;
+  padding: 16px 22px;
+  line-height: 1.45;
+}
+
+.row + .row {
+  border-top: 1px solid var(--line);
+}
+
+.row h3 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.row p {
+  margin: 3px 0 0;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.model img {
+  object-fit: contain;
+}
+
+.quote {
+  border: 1px solid #b3d3bf;
+  background: var(--panel);
+  color: var(--green-dark);
+  border-radius: 5px;
+  font-size: 14px;
+  font-weight: 700;
+  min-height: 42px;
+  padding: 8px 16px;
+  cursor: pointer;
+}
+
+.quote:hover {
+  background: var(--green-soft);
+  border-color: var(--green-dark);
+}
+
+.resources {
+  background: var(--wash);
+  border: 1px solid var(--line);
+  border-top: 0;
+  border-radius: 0 0 8px 8px;
+  padding: 8px 22px;
+}
+
+.faq a {
+  color: var(--green-dark);
+  text-decoration: underline;
+}
+
+.faq summary {
+  padding-inline-end: 44px;
+}
+
+.link:hover,
+.model:hover {
+  text-decoration: underline;
+}
+
+.comparison :focus-visible,
+.faq :focus-visible {
+  outline: 2px solid var(--green-dark);
+  outline-offset: 2px;
+}
+
+@media (max-width: 760px) {
+  .row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px 12px;
+    padding: 16px;
+  }
+
+  .row div {
+    grid-column: 1 / -1;
+  }
+
+  .quote {
+    grid-area: 1 / 2;
+    padding-inline: 10px;
+  }
+
+  .model {
+    gap: 8px;
+    font-size: 15px;
+  }
+
+  .model img {
+    width: 44px;
+    height: 44px;
+  }
+
+  .resources {
+    padding: 10px 16px;
+  }
+}
+
+@media (max-width: 380px) {
+  .row {
+    grid-template-columns: 1fr;
+  }
+
+  .quote {
+    grid-area: auto;
+  }
+}

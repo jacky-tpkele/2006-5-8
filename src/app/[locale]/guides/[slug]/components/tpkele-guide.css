@@ -57,7 +57,7 @@
 .tpk-guide__section .guide-table { overflow-wrap: normal; }
 @media (max-width: 640px) {
   .tpk-guide__container { grid-template-columns: minmax(0,1fr); padding: 16px 12px 40px; gap: 16px; }
-  .tpk-guide__right { grid-template-columns: minmax(0,1fr); }
+  .tpk-guide__right, .tpk-guide__relatedReading { grid-template-columns: minmax(0,1fr); }
   .tpk-guide__section, .tpk-guide__hero { padding: 18px 16px; }
   .tpk-guide__hero h1 { font-size: clamp(24px, 7.5vw, 32px); overflow-wrap: anywhere; }
   .tpk-guide__section h2 { font-size: 22px; overflow-wrap: anywhere; }

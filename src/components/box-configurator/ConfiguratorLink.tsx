@@ -83,6 +83,7 @@ export const guideCtaItem: Record<string, CtaItem> = {
   "rccb-rcbo-selection-guide": "rcbo",
   "solar-pv-protection-system-guide": "combiner",
   "voltage-protector-selection-guide": "vp",
+  "wifi-circuit-breaker-buying-guide": "smart-mcb",
   "ats-selection-guide": "ats",
 };
 

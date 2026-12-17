@@ -19,6 +19,7 @@ type SubItem = {
 
 type Props = {
   category: ProductCategory;
+  productHeading?: string;
   products: Product[];
   seriesOptions: SeriesOption[];
   initialSeries?: string;
@@ -37,6 +38,7 @@ export function CategoryProductGrid(props: Props) {
 
 function CategoryProductGridInner({
   category,
+  productHeading,
   products,
   seriesOptions,
   initialSeries = "",
@@ -135,7 +137,7 @@ function CategoryProductGridInner({
       <div className="category-grid-head">
         <div>
           <span className="section-mark" aria-hidden="true" />
-          <h2 className="category-grid-title">{category} Products</h2>
+          <h2 className="category-grid-title">{productHeading ?? t("productsHeading", { category })}</h2>
         </div>
         <p className="muted">
           {t("productsAvailable", { count: products.length })}

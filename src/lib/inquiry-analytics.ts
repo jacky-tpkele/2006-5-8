@@ -45,6 +45,7 @@ const knownPaths = new Set([
   "/resources/standards-database/iec-61643-12", "/resources/standards-database/iec-62053-21",
   "/blog/application-scenarios", "/blog/comparisons", "/blog/faqs", "/blog/product-knowledge", "/blog/selection-guides",
   "/products/distribution-boxes/configurator", "/products/enclosures", "/products/category/spd/ac-spd",
+  "/products/category/mcb/smart-circuit-breaker",
   "/products/category/spd/dc-spd", "/resources", "/resources/application-solutions", "/resources/buyer-support",
   "/resources/faq", "/resources/technical-guides", "/resources/market-access-advisor", "/resources/standards-database",
   ...Array.from(productCodes.values(), (slug) => "/products/" + slug),

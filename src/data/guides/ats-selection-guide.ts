@@ -2,8 +2,9 @@ import { Guide } from "./index";
 
 const atsSelectionGuide: Guide = {
   slug: "ats-selection-guide",
+  updated: "2026-12-17",
   title: "How to Choose an ATS for Mains and Generator Backup",
-  description: "Use this automatic transfer switch selection guide to compare source arrangements, pole counts, transfer requirements and complete ATS panels.",
+  description: "Clarify single and dual inputs, compare mains and generator controls, and tell an industrial ATS supplier whether you need a switch or a complete panel.",
   product: "ATS",
   application: "Commercial",
   sections: [
@@ -11,7 +12,7 @@ const atsSelectionGuide: Guide = {
       id: "selection-overview",
       title: "What information does an ATS supplier need?",
       content: `
-        <p>Start with the source arrangement on the single-line diagram. A building with a utility feed and a standby generator has different control requirements from a site with two utility feeds. The supplier needs to know which source is preferred and how the load should return to it.</p>
+        <p>Start with the single-line diagram. Mark the preferred source, the backup source and the loads they serve. A utility and a standby generator need different controls from two utility feeds.</p>
         <ul>
           <li><strong>Power sources.</strong> Give the voltage, frequency and phase arrangement for each source. For a generator, include its start and ready signal requirements.</li>
           <li><strong>Load and interruption.</strong> List the loads being transferred, the design current and the interruption the equipment can tolerate. Ask the project engineer to specify the transition type, pole count, neutral arrangement and fault requirements.</li>
@@ -21,11 +22,23 @@ const atsSelectionGuide: Guide = {
       `,
     },
     {
+      id: "ats-source-check",
+      title: "Single input or dual input? Check the diagram",
+      content: `
+        <p>Count the power sources connected to the transfer switch. Record the number of phases and the controller inputs separately.</p>
+        <ul>
+          <li><strong>“Single input ATS” on a parts list.</strong> Ask the designer whether this describes one incoming supply, a single-phase circuit or one control signal. If only one supply is shown, identify the alternate source before requesting a transfer switch.</li>
+          <li><strong>Two power inputs.</strong> Tell the ATS manufacturer what feeds each side and whether the load should return automatically. A single-phase system can still have two sources. The <a class="text-link" href="/products/ats-st-2p">ATS-ST-2P</a> is one example of a single-phase, dual-power switch.</li>
+        </ul>
+        <div class="callout"><strong>Example request for a dual-input ATS</strong><p>Our diagram shows one utility supply and one standby generator feeding a common load. Please identify the controller, show which device sends the start signal and explain how the controller confirms generator readiness. Quote the transfer switch and complete panel as separate options.</p></div>
+      `,
+    },
+    {
       id: "what-is-it",
       title: "What is an ATS?",
       content: `
         <p>An automatic transfer switch (ATS) moves a load between power sources. A controller monitors the supply and initiates a transfer when the specified conditions are met. The interruption depends on the availability of the alternative source, configured delays and the transfer equipment.</p>
-        <p>In commercial and industrial applications, ATS devices ensure continuous power to critical loads such as emergency lighting, fire safety systems, data centers, hospitals and telecommunications equipment. The switching logic can be either open transition (brief power interruption) or closed transition (momentary parallel operation), depending on the load requirements and system design.</p>
+        <p>In an open transition, the switch disconnects one source before connecting the other. A closed transition briefly connects both sources and requires suitable equipment and synchronised supplies. If the utility has already failed, the load may lose power while the generator starts.</p>
         <figure class="guide-figure">
           <img src="/images/guides/ats-selection-guide/figure.png" alt="Functional selection view for ATS" />
           <figcaption>Figure 1. Functional selection view for ATS</figcaption>
@@ -34,68 +47,37 @@ const atsSelectionGuide: Guide = {
     },
     {
       id: "key-selection-parameters",
-      title: "Key Selection Parameters",
+      title: "What to put on the ATS specification",
       content: `
-        <p>Before comparing suppliers, buyers should list the parameters that truly determine whether the ATS fits the project. Good product selection normally combines electrical ratings, application logic, physical arrangement and commercial documentation needs. That approach is more reliable than selecting by a model number alone.</p>
-        <p>The most efficient workflow for distributors, EPC engineers and procurement managers is to confirm the project conditions first, then compare a short list of technically suitable products, and finally review destination-market and quotation details.</p>
         <table class="guide-table">
-          <thead>
-            <tr>
-              <th>Parameter</th>
-              <th>Meaning</th>
-              <th>Typical Options</th>
-              <th>Why It Matters</th>
-            </tr>
-          </thead>
+          <thead><tr><th>Item</th><th>Supply with the enquiry</th><th>Ask the supplier to confirm</th></tr></thead>
           <tbody>
-            <tr>
-              <td>Rated Current</td>
-              <td>Continuous load current</td>
-              <td>32A / 63A / 125A / 250A+</td>
-              <td>Must support the operating load</td>
-            </tr>
-            <tr>
-              <td>Rated Voltage</td>
-              <td>Operating system voltage</td>
-              <td>230V / 400V AC or application-specific DC</td>
-              <td>Must match the electrical system</td>
-            </tr>
-            <tr>
-              <td>Transition / Duty</td>
-              <td>Switching behavior or utilization category</td>
-              <td>Open / Delayed / Load-break duty</td>
-              <td>Defines suitability for the service</td>
-            </tr>
-            <tr>
-              <td>Poles</td>
-              <td>Number of switched conductors</td>
-              <td>2P / 3P / 4P</td>
-              <td>Depends on system design and isolation strategy</td>
-            </tr>
-            <tr>
-              <td>Control Logic</td>
-              <td>Automatic or manual logic</td>
-              <td>Motorized / controller-based</td>
-              <td>Affects application fit and wiring</td>
-            </tr>
+            <tr><td>Power sources</td><td>Type, voltage, frequency and phases of each feed</td><td>Permitted input ranges and source monitoring</td></tr>
+            <tr><td>Load</td><td>Design current, motor starts and load type</td><td>Rated current and utilisation category for this duty</td></tr>
+            <tr><td>Poles</td><td>Approved neutral and earthing arrangement</td><td>Which conductors switch on the proposed model</td></tr>
+            <tr><td>Fault protection</td><td>Available fault current and upstream device details</td><td>Short-circuit ratings and any required protective device</td></tr>
+            <tr><td>Transfer</td><td>Permitted interruption and return sequence</td><td>Transition type, delays and manual controls</td></tr>
           </tbody>
         </table>
       `,
     },
     {
       id: "application-match",
-      title: "Application Matching",
+      title: "How to brief an ATS supplier for industrial use",
       content: `
-        <p>The same ATS family can be used in different projects, but the best specification often changes with the application. Residential backup systems typically require 2-pole switches with ratings up to 63A, focusing on simplicity and cost-effectiveness. Commercial buildings may need 3-pole or 4-pole units rated 125A to 400A, with more sophisticated control logic and monitoring capabilities.</p>
-        <p>Industrial facilities often require ATS devices with higher breaking capacity, motorized operation, and integration with building management systems (BMS) or SCADA networks. Understanding these application-specific requirements helps buyers choose products that match both the electrical specifications and the operational environment.</p>
+        <p>Separate loads that can restart after an interruption from equipment that must stay powered. For a production line, list large motors, drives and controls. Ask the electrical designer to specify restart sequencing and any separate backup needed for sensitive controls.</p>
+        <p>For remote supervision, send a list of the signals your monitoring system needs, such as source available, switch position and transfer failure. Ask the supplier to identify the contacts, communications options and any extra modules in the quote.</p>
       `,
     },
     {
       id: "selection-workflow",
-      title: "Recommended Selection Workflow",
+      title: "Compare the controller sequences",
       content: `
-        <p>A practical selection workflow for ATS starts with the electrical system and not the catalogue. Confirm the system voltage, current or load duty, application type, pole or functional arrangement, installation conditions and coordination requirements. Only after that should model comparison begin.</p>
-        <p>Next, shortlist products that fit the technical envelope, check supporting documents such as datasheets or test reports, and then align the final choice with the buyer type. For example, a distributor may care more about standardized models and market breadth, while a project buyer may prioritize exact ratings, lead time and documentation completeness.</p>
+        <ol>
+          <li>Mark each source and the common load on the approved diagram. Identify the device that detects an unacceptable supply.</li>
+          <li>Ask for a timing diagram from utility failure through generator start, source acceptance and load transfer.</li>
+          <li>Check how long the controller waits after utility recovery, how it transfers back and what happens if the generator fails to start.</li>
+        </ol>
         <figure class="guide-figure">
           <img src="/images/guides/ats-selection-guide/quick-flow.png" alt="Quick selection workflow for ATS" />
           <figcaption>Figure 2. Quick selection workflow for ATS</figcaption>
@@ -104,50 +86,44 @@ const atsSelectionGuide: Guide = {
     },
     {
       id: "standards-and-compliance",
-      title: "Standards and Compliance Perspective",
+      title: "Which standard does the project specify?",
       content: `
-        <p>ATS devices are typically designed to meet IEC 60947-6-1 (Automatic Transfer Switching Equipment) or equivalent national standards such as UL 1008 (North America). These standards define performance requirements for voltage detection, transfer time, endurance testing and environmental conditions.</p>
-        <p>For international projects, buyers should verify which certifications are mandatory in the destination market. European markets often require CE marking, while Middle Eastern and African markets may accept IEC test reports with additional third-party verification. Understanding these requirements early helps avoid delays during customs clearance and project commissioning.</p>
+        <p><a class="text-link" href="https://webstore.iec.ch/en/publication/90494">IEC 60947-6-1</a> covers transfer switching equipment. If the project specifies this standard or UL 1008, ask for evidence under the named standard and edition. Check the exact model, controller and ratings covered. For a complete panel, request the assembly documents separately.</p>
       `,
     },
     {
       id: "common-mistakes",
-      title: "Common Mistakes to Avoid",
+      title: "Two common quotation mistakes",
       content: `
-        <p>The most frequent mistake is selecting an ATS by habit rather than by project conditions. Buyers may copy an old specification without checking if the new system voltage, environment, current level or use case has changed. Another mistake is assuming that all visually similar products from the market have the same internal performance or supporting evidence.</p>
-        <p>Commercially, another error is waiting too long to review certification documents and market-specific requirements. When this review happens late, quotation and shipment timelines become harder to control. A stronger process combines technical selection and document preparation from the beginning.</p>
+        <p><strong>Comparing switch speed with total outage time.</strong> A changeover time may cover only the switch operation. Ask when timing starts and ends, and whether the alternate source was already available during the test.</p>
+        <p><strong>Comparing a bare switch with an assembled panel.</strong> Check whether each price includes the controller, enclosure, protection, internal wiring, testing and drawings. Identify who supplies any excluded items.</p>
       `,
     },
     {
       id: "faq",
-      title: "FAQ",
+      title: "Questions for the ATS manufacturer",
       content: `
         <div class="faq-section">
           <div class="faq-item">
-            <h4>What is the most important first step?</h4>
-            <p>Define the actual switching duty, source arrangement or isolation requirement before comparing product sizes.</p>
+            <h3>Does 2P mean two power inputs?</h3>
+            <p>2P describes the number of switched poles. Trace the incoming supplies separately on the diagram. Ask the project engineer to confirm the pole count and neutral arrangement.</p>
           </div>
           <div class="faq-item">
-            <h4>Should I only compare current rating?</h4>
-            <p>No. Transfer mode, utilization category, voltage and system logic can all change the correct choice.</p>
+            <h3>Can I use the same controller for two utility feeds and for generator backup?</h3>
+            <p>Check the exact controller variant. A generator installation may need start contacts, readiness checks and a cooldown sequence. Ask which functions the generator controller handles.</p>
           </div>
           <div class="faq-item">
-            <h4>Why are application details important?</h4>
-            <p>Because the same nominal rating may behave differently in generator, inverter or PV service.</p>
-          </div>
-          <div class="faq-item">
-            <h4>How do I connect this to market requirements?</h4>
-            <p>Use the Market Access Advisor after the technical shortlist is ready.</p>
+            <h3>What should a factory test demonstrate?</h3>
+            <p>Agree on the test conditions and acceptance criteria before ordering. Request a record of source failure, transfer, return and alarms, identifying which signals were simulated.</p>
           </div>
         </div>
       `,
     },
     {
       id: "related-products",
-      title: "Related Products and Next Steps",
+      title: "Compare switch models and panel scope",
       content: `
-        <p>A complete backup power system typically includes more than just an ATS. Projects often combine automatic transfer switches with circuit breakers (for overcurrent protection), surge protective devices (for lightning and transient protection), and energy meters (for load monitoring and power quality analysis).</p>
-        <p>For comprehensive project planning, consider these related product lines: AC MCBs for circuit protection, voltage protectors for under/over voltage conditions, and DIN rail energy meters for consumption monitoring. These components work together to create a reliable and maintainable power distribution system.</p>
+        <p>Request drawings for the <a class="text-link" href="/products/ats-w2r-3p">ATS-W2R-3P</a> and <a class="text-link" href="/products/ats-w2r-4p">ATS-W2R-4P</a> to check the approved neutral arrangement. For an assembled panel, mark any required circuit protection, surge protection and metering on the diagram.</p>
         <figure class="guide-figure">
           <img src="/images/guides/ats-selection-guide/related-grid.png" alt="Related TPKELE product paths for ATS" />
           <figcaption>Figure 3. Related TPKELE product paths for ATS</figcaption>
@@ -156,10 +132,9 @@ const atsSelectionGuide: Guide = {
     },
     {
       id: "conclusion",
-      title: "Conclusion",
+      title: "Before approving the order",
       content: `
-        <p>A reliable ATS decision combines product knowledge, application matching and documentation readiness. If you define the use case clearly and review the key parameters in a structured order, selection becomes faster and more accurate.</p>
-        <p>After completing the technical review, open the TPKELE Market Access Advisor to continue with the next step: checking likely market requirements, evidence expectations and buyer-facing compliance context for the target product and application.</p>
+        <p>Review <a class="text-link" href="/ats-manufacturer">TPKELE’s ATS manufacturing options</a> and the <a class="text-link" href="/resources/market-access-advisor">destination-market requirements</a>. Have the project engineer sign off the drawing revision, controller settings and test plan referenced in the quote.</p>
       `,
     },
   ],

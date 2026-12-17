@@ -3,8 +3,9 @@ import { acRatingArticle } from "../product-discovery";
 
 const acMcbGuide: Guide = {
   slug: "ac-mcb-selection-guide",
+  updated: "2026-12-17",
   title: "AC MCB Selection Guide | How to Read a Breaker Rating",
-  description: "Decode a C16 marking, distinguish amperes from breaking capacity in kA and prepare a model-specific AC miniature circuit breaker enquiry.",
+  description: "Read a C16 breaker rating, check breaking capacity in kA and use a sample C-curve MCB enquiry to compare factory prices from AC MCB suppliers.",
   product: "AC MCB",
   application: "Commercial",
   sections: [
@@ -14,8 +15,19 @@ const acMcbGuide: Guide = {
       content: `
         <p>On a miniature circuit breaker marked <strong>C16</strong>, C identifies the trip curve and 16 is the rated current in amperes. A B16 and a C16 have the same current rating but different tripping characteristics. The marking alone does not establish whether they are interchangeable.</p>
         <p>Look for a separate short-circuit breaking capacity in the datasheet. A value quoted in kA describes a fault-current rating under specified conditions. Record the voltage and standard beside that value when comparing supplier offers.</p>
-        <div class="callout"><strong>Example enquiry</strong><p>Our panel schedule specifies C16. Please confirm the number of poles, rated voltage, breaking capacity at that voltage and applicable standard for the quoted part number. Include the dimensional drawing and trip curve.</p></div>
         <p>Ask the project engineer to verify the circuit requirements. <a class="text-link" href="/products/ac-mcb">View AC MCB models</a> or <a class="text-link" href="/resources/buyer-support#upload">attach an existing label photo or panel schedule</a>.</p>
+      `,
+    },
+    {
+      id: "c-curve-quote",
+      title: "How to request a factory price for a C-curve MCB",
+      content: `
+        <p>Give each AC MCB supplier the same specification and quantities. This example uses the <a class="text-link" href="/products/ac-mcb-1p">TPKELE AC MCB 1P</a> as a starting point. Replace the values with those on your approved schedule.</p>
+        <div class="callout"><strong>Example enquiry for a C16 breaker</strong>
+          <p>Please confirm whether you can supply a 1P, C-curve, 16 A MCB for 230 V AC, 50 Hz, with a rated short-circuit capacity (Icn) of 6 kA at 230 V under IEC 60898-1. Send the exact part number, trip curve and dimensional drawing.</p>
+          <p>Quote 100 and 500 units separately in the same currency. Show the minimum order, packing, lead time and factory collection point. List freight to [city, country] and any private-label charges separately.</p>
+        </div>
+        <p>These are sample requirements. Ask the factory to confirm the combination and flag any substitutions before you compare unit prices.</p>
       `,
     },
     {
@@ -32,66 +44,26 @@ const acMcbGuide: Guide = {
     },
     {
       id: "key-selection-parameters",
-      title: "Key Selection Parameters",
+      title: "Which ratings should match the panel schedule?",
       content: `
-        <p>Before comparing suppliers, buyers should list the parameters that truly determine whether the AC MCB fits the project. Good product selection normally combines electrical ratings, application logic, physical arrangement and commercial documentation needs. That approach is more reliable than selecting by a model number alone.</p>
-        <p>The most efficient workflow for distributors, EPC engineers and procurement managers is to confirm the project conditions first, then compare a short list of technically suitable products, and finally review destination-market and quotation details.</p>
         <table class="guide-table">
-          <thead>
-            <tr>
-              <th>Parameter</th>
-              <th>Meaning</th>
-              <th>Typical Options</th>
-              <th>Why It Matters</th>
-            </tr>
-          </thead>
+          <thead><tr><th>Check</th><th>Example</th><th>What to verify</th></tr></thead>
           <tbody>
-            <tr>
-              <td>Rated Voltage</td>
-              <td>Operating voltage specified by the manufacturer</td>
-              <td>Application-specific</td>
-              <td>Confirm the rating for the supply system and pole arrangement</td>
-            </tr>
-            <tr>
-              <td>Rated Current</td>
-              <td>Continuous operating current</td>
-              <td>Standard current steps</td>
-              <td>Check the approved circuit schedule and applicable derating</td>
-            </tr>
-            <tr>
-              <td>Breaking capacity</td>
-              <td>Short-circuit interruption rating</td>
-              <td>kA at the stated voltage and standard</td>
-              <td>Compare with the project fault study</td>
-            </tr>
-            <tr>
-              <td>Trip curve</td>
-              <td>Time-current characteristic</td>
-              <td>B, C or D where offered</td>
-              <td>Confirm the curve specified for the load</td>
-            </tr>
-            <tr>
-              <td>Poles / Configuration</td>
-              <td>Mechanical and electrical arrangement</td>
-              <td>1P / 2P / 3P / 4P</td>
-              <td>Depends on system wiring</td>
-            </tr>
-            <tr>
-              <td>Standards Basis</td>
-              <td>Technical evaluation foundation</td>
-              <td>IEC / project-specific</td>
-              <td>Supports engineering review</td>
-            </tr>
+            <tr><td>Supply</td><td>230 V AC, 50 Hz</td><td>Voltage and frequency for this pole arrangement</td></tr>
+            <tr><td>Rated current</td><td>16 A</td><td>Approved current and any derating for the enclosure</td></tr>
+            <tr><td>Trip curve</td><td>C</td><td>Time-current curve for the specified load</td></tr>
+            <tr><td>Poles</td><td>1P</td><td>Which conductors the device switches and protects</td></tr>
+            <tr><td>Breaking capacity</td><td>6 kA Icn</td><td>Fault level at the installation point, voltage and test standard</td></tr>
           </tbody>
         </table>
       `,
     },
     {
       id: "application-match",
-      title: "Application Matching",
+      title: "Replacement orders and new panels",
       content: `
-        <p>The same AC MCB family can be used in different projects, but the best specification often changes with the application. Residential systems usually focus on compactness, ease of installation and stable everyday use. Commercial and industrial projects may require higher ratings, more coordination and deeper documentation for internal review or export submission.</p>
-        <p>Next, shortlist products that fit the technical envelope, check supporting documents such as datasheets or test reports, and then align the final choice with the buyer type. For example, a distributor may care more about standardized models and market breadth, while a project buyer may prioritize exact ratings, lead time and documentation completeness.</p>
+        <p><strong>Replacement order.</strong> Send the original part number, label photo and panel dimensions. Ask for a drawing showing module width, terminals and busbar connections so the panel builder can check fit.</p>
+        <p><strong>New panel or distributor order.</strong> List each pole count, current and trip curve on its own line with a quantity. Keep the <a class="text-link" href="/products/ac-mcb-2p">2P</a>, <a class="text-link" href="/products/ac-mcb-3p">3P</a> and <a class="text-link" href="/products/ac-mcb-4p">4P</a> options separate when requesting samples.</p>
         <figure class="guide-figure">
           <img src="/images/guides/ac-mcb-selection-guide/quick-flow.png" alt="Quick selection workflow for AC MCB" />
           <figcaption>Figure 2. Quick selection workflow for AC MCB</figcaption>
@@ -100,42 +72,36 @@ const acMcbGuide: Guide = {
     },
     {
       id: "standards-and-compliance",
-      title: "Standards and Compliance Perspective",
+      title: "Which documents should accompany the quote?",
       content: `
-        <p>Technical standards and market-access expectations should be understood as related but separate topics. A technical standard helps define how a product is evaluated, tested or described. However, mentioning a standard does not automatically mean that every destination market imposes the same mandatory certification route for every product scope.</p>
-        <p>Commercially, another error is waiting too long to review certification documents and market-specific requirements. When this review happens late, quotation and shipment timelines become harder to control. A stronger process combines technical selection and document preparation from the beginning.</p>
+        <p><a class="text-link" href="https://webstore.iec.ch/en/publication/66269">IEC 60898-1</a> covers AC circuit breakers for household and similar installations. If the project specifies it, ask for the applicable edition and evidence covering the quoted model, pole count and rating. Check destination-market requirements before approving the order.</p>
       `,
     },
     {
       id: "faq",
-      title: "FAQ",
+      title: "Questions about breaker ratings and price",
       content: `
         <div class="faq-section">
           <div class="faq-item">
-            <h3>What is the first parameter to confirm?</h3>
-            <p>Start from the maximum system voltage and the actual circuit architecture before checking current and accessory details.</p>
+            <h3>Can a supplier replace a C16 with a B16?</h3>
+            <p>Both are rated 16 A. Ask for both trip curves and have the project engineer review load starting current and fault protection before accepting a change.</p>
           </div>
           <div class="faq-item">
-            <h3>Can I select only by current rating?</h3>
-            <p>No. Current alone is not enough. Voltage, fault level, poles and application environment also matter.</p>
+            <h3>Why does the same breaker have two kA values?</h3>
+            <p>A datasheet may list Icn under IEC 60898-1 and Icu under IEC 60947-2. Compare the value specified by the project at the same voltage and under the same standard. Ask the engineer to check it against the fault study.</p>
           </div>
           <div class="faq-item">
-            <h3>Why does breaking capacity matter?</h3>
-            <p>Because the device must safely interrupt the fault level that can appear at the installation point.</p>
-          </div>
-          <div class="faq-item">
-            <h3>How does the guide connect to export work?</h3>
-            <p>After product selection, use the Market Access Advisor to review likely standards, document expectations and market-specific questions.</p>
+            <h3>Does a bulk price apply to a mixed order?</h3>
+            <p>Ask whether the quantity threshold applies to each part number or the whole order. Request separate costs for samples, branded cartons and label setup.</p>
           </div>
         </div>
       `,
     },
     {
       id: "related-products",
-      title: "Related Products and Next Steps",
+      title: "Before placing a factory order",
       content: `
-        <p>A complete electrical protection system typically includes more than a single AC MCB. Projects often combine these devices with related products such as circuit breakers, surge protection devices, and monitoring equipment to create a coordinated protection system.</p>
-        <p>After completing the technical review, open the TPKELE Market Access Advisor to continue with the next step: checking likely market requirements, evidence expectations and buyer-facing compliance context for the target product and application.</p>
+        <p>Review <a class="text-link" href="/mcb-manufacturer">TPKELE’s MCB manufacturing options</a> and check the destination in the <a class="text-link" href="/resources/market-access-advisor">Market Access Advisor</a>. Record the approved sample number, label artwork and document list on the purchase order.</p>
       `,
     },
   ],

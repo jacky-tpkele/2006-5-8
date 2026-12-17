@@ -17,6 +17,8 @@ export type GuideRelatedReading = {
 
 export type Guide = {
   slug: string;
+  published?: string;
+  updated?: string;
   title: string;
   description?: string;
   product: string;
@@ -44,6 +46,7 @@ import pvCombinerBoxGuide from "./pv-combiner-box-guide";
 import dcIsolatorGuide from "./dc-isolator-selection-guide";
 import rccbRcboGuide from "./rccb-rcbo-selection-guide";
 import solarPvProtectionSystemGuide from "./solar-pv-protection-system-guide";
+import wifiGuide from "./wifi-circuit-breaker-buying-guide";
 
 const guides: Guide[] = [
   dcMcbGuide,
@@ -51,6 +54,7 @@ const guides: Guide[] = [
   atsGuide,
   acMcbGuide,
   voltageProtectorGuide,
+  wifiGuide,
   dinRailEnergyMeterGuide,
   pvCombinerBoxGuide,
   dcIsolatorGuide,

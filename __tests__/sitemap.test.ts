@@ -109,16 +109,21 @@ describe('Sitemap Tests', () => {
 
   it('uses guide data, omits unverified revision dates and has unique URLs', async () => {
     const { default: sitemap } = await import('../src/app/sitemap');
-    const { getAllGuideSlugs } = await import('../src/data/guides');
+    const { getAllGuides } = await import('../src/data/guides');
     const entries = await sitemap();
     const urls = entries.map(entry => entry.url);
     expect(new Set(urls).size).toBe(urls.length);
-    expect(entries.every(entry => entry.lastModified === undefined)).toBe(true);
+    const verified = getAllGuides().filter(guide => guide.updated || guide.published);
+    expect(entries.filter(entry => entry.lastModified)).toHaveLength(verified.length);
+    for (const guide of verified) {
+      const entry = entries.find(item => item.url === 'https://www.tpkele.com/guides/' + guide.slug);
+      expect(entry?.lastModified).toEqual(new Date((guide.updated ?? guide.published)!));
+    }
     expect(urls).toContain('https://www.tpkele.com/ru/projects');
     expect(urls).toContain('https://www.tpkele.com/ru/products/category/rcbo');
     expect(urls).not.toContain('https://www.tpkele.com/ru/projects/zimbabwe-sirdc-solar-project');
     expect(urls.some(url => url.startsWith('https://www.tpkele.com/ru/resources'))).toBe(false);
-    for (const slug of getAllGuideSlugs()) {
+    for (const { slug } of getAllGuides()) {
       expect(urls).toContain(`https://www.tpkele.com/guides/${slug}`);
       expect(urls).not.toContain(`https://www.tpkele.com/ru/guides/${slug}`);
     }

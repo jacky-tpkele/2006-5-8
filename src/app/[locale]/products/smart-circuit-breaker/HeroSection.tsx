@@ -17,7 +17,7 @@ export function HeroSection() {
         <div className="cb-hero-content">
           <h1>Smart Wi-Fi Circuit Breaker Manufacturer</h1>
           <p className="cb-hero-subtitle">
-            IoT-enabled DIN rail circuit breakers with remote control, real-time monitoring, and programmable protection via smartphone app.
+            Compare 18 mm and 2P DIN rail models with Tuya Smart control and kWh monitoring. Request an OEM sample, terminal drawing and app screens for your market.
           </p>
           <div className="cb-hero-params">
             <span className="cb-param-tag">WiFi Remote Control</span>
