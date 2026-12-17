@@ -1,11 +1,14 @@
 {
   "ci": {
     "collect": {
-      "startServerCommand": "npm run start",
-      "startServerReadyPattern": "ready on",
+      "startServerCommand": "npm run start -- --hostname localhost",
+      "startServerReadyPattern": "Ready in|ready on",
       "url": [
         "http://localhost:3000",
         "http://localhost:3000/products/dc-mcb",
+        "http://localhost:3000/products/ac-mcb",
+        "http://localhost:3000/products/dc-spd-2p",
+        "http://localhost:3000/contact",
         "http://localhost:3000/blog"
       ],
       "numberOfRuns": 1
@@ -20,7 +23,8 @@
       }
     },
     "upload": {
-      "target": "temporary-public-storage"
+      "target": "filesystem",
+      "outputDir": ".lighthouseci/report"
     }
   }
 }

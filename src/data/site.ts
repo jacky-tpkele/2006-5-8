@@ -3693,7 +3693,7 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "Plastic vs Metal Enclosures",
         paragraphs: [
-          "[Plastic (ABS) combiner boxes](/products/plastic-box-series) are corrosion-immune, light, easy to drill in the field, and the right choice for coastal and humid sites. [Metal enclosures](/products/products/metal-box-series) provide better mechanical protection on industrial sites and on poles where impact and vandalism are concerns.",
+          "[Plastic (ABS) combiner boxes](/products/plastic-box-series) are corrosion-immune, light, easy to drill in the field, and the right choice for coastal and humid sites. [Metal enclosures](/products/metal-box-series) provide better mechanical protection on industrial sites and on poles where impact and vandalism are concerns.",
         ],
       },
       {
@@ -3898,6 +3898,9 @@ const defaultTechnicalSpecsByCategory: Record<ProductCategory, Array<{ label: st
 
 export function getProductTechnicalSpecs(product: Product) {
   if (product.technicalSpecs && product.technicalSpecs.length > 0) return product.technicalSpecs;
+  // The generic MCB template contains AC ratings. Keep the DC family table on
+  // the page, but omit model-level metadata until verified values are supplied.
+  if (product.subCategorySlug === "dc-mcb") return [];
   return defaultTechnicalSpecsByCategory[product.parentCategory] ?? [];
 }
 

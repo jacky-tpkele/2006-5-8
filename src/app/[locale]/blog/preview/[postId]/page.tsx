@@ -7,6 +7,7 @@ import { Fragment } from "react";
 import { InquiryModal } from "@/components/InquiryModal";
 import { findProduct } from "@/data/site";
 import { parseMarkdownToSections } from "@/lib/blog";
+import { resolveBlogLinks } from "@/lib/blog-links";
 import { renderMarkdownBlockHtml } from "@/lib/markdown";
 
 type RouteParams = { postId: string };
@@ -99,7 +100,10 @@ export default async function BlogPreviewPage({
     (post.created_at as string)?.split("T")[0] ||
     new Date().toISOString().split("T")[0];
   const faq = (post.faq as Array<{ question: string; answer: string }>) || [];
-  const internalLinks = (post.internal_links as Array<{ title: string; url: string; reason?: string }>) || [];
+  const internalLinks = resolveBlogLinks(
+    (post.internal_links as Array<{ title: string; url: string; reason?: string }>) || [],
+    String(post.slug || post.slug_url || postId),
+  );
   const externalLinks = (post.external_links as Array<{ title: string; url: string; reason?: string }>) || [];
   const relatedSlugs = (post.related_products as string[]) || [];
   const intent = (post.intent as string) || "General information";
@@ -198,7 +202,7 @@ export default async function BlogPreviewPage({
 
           {internalLinks.length > 0 ? (
             <section>
-              <h2>Related Articles</h2>
+              <h2>Related Resources</h2>
               <ul className="blog-article-links">
                 {internalLinks.map((link, index) => (
                   <li key={index}>

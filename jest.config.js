@@ -1,5 +1,8 @@
+// Hosted builds can start with NODE_ENV=production. Use React's testing
+// build only in this Jest process, leaving the Next.js build unchanged.
+process.env.NODE_ENV = 'test';
+
 module.exports = {
-  preset: 'ts-jest',
   testEnvironment: 'node',
   roots: ['<rootDir>'],
   testMatch: ['**/__tests__/**/*.test.ts', '**/__tests__/**/*.test.tsx'],
@@ -13,11 +16,7 @@ module.exports = {
   ],
   testPathIgnorePatterns: ['/node_modules/', '/.next/'],
   transformIgnorePatterns: ['node_modules/(?!(next-intl)/)'],
-  globals: {
-    'ts-jest': {
-      tsconfig: {
-        jsx: 'react',
-      },
-    },
+  transform: {
+    '^.+\\.tsx?$': ['ts-jest', { tsconfig: { jsx: 'react' } }],
   },
 };

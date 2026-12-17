@@ -1,0 +1,75 @@
+// Inspect Next's built output, not the source routes. A rendered product can
+// still be unreachable if a legacy redirect takes precedence over the page.
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+
+const read = (file) => readFileSync(".next/" + file, "utf8");
+const { redirects } = JSON.parse(read("routes-manifest.json"));
+const redirectFor = (path) => redirects.find((rule) => new RegExp(rule.regex, "i").test(path));
+const appPage = (locale, path) => read("server/app/" + locale + path + ".html");
+const liveProducts = [
+  "ac-spd-4p", "dc-spd-2p", "ats-panel", "ats-st-2p", "ats-st-4p",
+  "ats-w2r-2p", "ats-w2r-3p", "ats-w2r-4p",
+];
+
+const sitemap = read("server/app/sitemap.xml.body");
+const paths = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname);
+assert(paths.length > 0, "Empty sitemap");
+const retiredPaths = new Set([
+  "/products/dc-isolator", "/products/rccb-rcbo", "/products/dc-mcb-1p-2p-3p-4p",
+  "/products/products/metal-box-series", "/solutions", "/blog/pv-combiner-box-components",
+  "/blog/pv-combiner-box-selection", "/blog/dc-spd-installation",
+  "/blog/surge-protection-basics", "/blog/solar-pv-protection-guide",
+]);
+const { routes } = JSON.parse(read("prerender-manifest.json"));
+for (const path of paths) {
+  const redirect = redirectFor(path);
+  assert(!redirect, path + " is shadowed by " + redirect?.source);
+  if (!/^\/(?:ru\/)?(?:guides|projects|blog)\//.test(path)) continue;
+  const route = path.startsWith("/ru/") ? path : "/en" + path;
+  // Live CMS posts can be generated on demand and have no local HTML at build time.
+  if (!routes[route]) continue;
+  const html = read("server/app" + route + ".html");
+  for (const [, href] of html.matchAll(/<a\b[^>]*?\bhref="(\/[^"]*)"/g)) {
+    const target = href.split(/[?#]/)[0].replace(/^\/(?:ru|en)\//, "/");
+    assert(!retiredPaths.has(target) || paths.includes(target), path + " links to " + target);
+  }
+  const journey = html.match(/<nav\b[^>]*class="blog-rich__journey"[^>]*>([\s\S]*?)<\/nav>/)?.[1] ?? "";
+  for (const [tag] of journey.matchAll(/<a\b[^>]*>/g)) {
+    const id = tag.match(/href="#([^"]+)"/)?.[1];
+    assert(id && html.includes('id="' + id + '"'), path + " has a broken step: " + tag);
+  }
+}
+for (const family of ["ats", "ac-spd", "dc-spd"]) {
+  const path = "/products/" + family;
+  assert.equal(redirectFor(path + "-123")?.destination, path, "Lost legacy redirect for " + path);
+}
+
+for (const locale of ["en", "ru"]) {
+  const prefix = locale === "en" ? "" : "/" + locale;
+  for (const slug of liveProducts) {
+    const path = "/products/" + slug;
+    const html = appPage(locale, path);
+    assert(paths.includes(prefix + path), "Missing product in sitemap: " + prefix + path);
+    assert.match(html, /<h1\b[^>]*>[^<]+/, "Missing product title: " + slug);
+    assert(html.includes('rel="canonical" href="https://www.tpkele.com' + prefix + path + '"'),
+      "Unexpected product canonical: " + prefix + path);
+  }
+  for (const [family, model] of [["ac-spd", "ac-spd-4p"], ["dc-spd", "dc-spd-2p"]]) {
+    const html = appPage(locale, "/products/" + family);
+    assert(html.includes('href="#selection-guide"') && html.includes('id="selection-guide"'),
+      "Broken series guide: " + family);
+    assert(html.includes('href="' + prefix + '/products/' + model + '"'), "Missing product link: " + model);
+  }
+  const guide = "/guides/pv-combiner-box-guide";
+  assert(paths.includes(prefix + guide), "Missing combiner box guide: " + locale);
+  for (const old of ["/blog/pv-combiner-box-guide", "/guides/pv-combiner-box-selection-guide"]) {
+    const dest = redirectFor(prefix + old)?.destination;
+    assert.equal(dest?.replace("/:locale/", "/" + locale + "/"), prefix + guide, "Broken redirect: " + old);
+  }
+  for (let poles = 1; poles <= 4; poles++) {
+    const html = appPage(locale, "/products/dc-mcb-" + poles + "p");
+    assert(!html.includes('"120V / 230V / 400V AC"'), "AC metadata on DC MCB " + poles + "P");
+  }
+}
+console.log("Checked " + paths.length + " sitemap routes, product pages, guides and legacy redirects.");

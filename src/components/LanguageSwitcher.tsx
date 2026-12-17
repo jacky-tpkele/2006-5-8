@@ -1,6 +1,6 @@
 "use client";
 
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 
@@ -18,10 +18,11 @@ const LOCALE_LABELS: Record<string, string> = {
  */
 export function LanguageSwitcher() {
   const locale = useLocale();
+  const t = useTranslations("common");
   const pathname = usePathname();
 
   return (
-    <div className="lang-switcher" role="group" aria-label="Language">
+    <div className="lang-switcher" role="group" aria-label={t("languageAria")}>
       {routing.locales.map((loc) => (
         <Link
           key={loc}
@@ -29,6 +30,8 @@ export function LanguageSwitcher() {
           locale={loc}
           className={loc === locale ? "lang-option active" : "lang-option"}
           hrefLang={loc}
+          lang={loc}
+          aria-label={loc === "ru" ? "Русский" : "English"}
           aria-current={loc === locale ? "true" : undefined}
         >
           {LOCALE_LABELS[loc] ?? loc.toUpperCase()}

@@ -16,6 +16,7 @@ import {
   getPublishedBlogPostWithFallback,
 } from "@/lib/blog";
 import { renderMarkdownBlockHtml } from "@/lib/markdown";
+import { resolveBlogLinks } from "@/lib/blog-links";
 import RichBlogArticle from "../components/RichBlogArticle";
 import {
   getRichBlogArticle as getBuiltinRichArticle,
@@ -179,21 +180,22 @@ export default async function BlogArticlePage({ params }: { params: Promise<Rout
       <RichBlogArticle
         article={post.richContent}
         labels={{
-          home: t("home"),
-          blog: t("blog"),
+          home: t("breadcrumbHome"),
+          blog: t("breadcrumbBlog"),
           onThisPage: t("onThisPage"),
           nextBuyerStep: t("nextBuyerStep"),
           faqHeading: t("faqHeading"),
           relatedHeading: t("relatedHeading"),
           ctaEyebrow: t("ctaEyebrow"),
           ctaTitle: t("ctaTitle"),
-          readMore: t("readMore"),
+          readMore: t("readArticle"),
         }}
         locale={locale}
       />
     );
   }
 
+  const internalLinks = resolveBlogLinks(post.internalLinks, post.slug);
   const related = post.relatedProducts
     .map((productSlug: string) => findProduct(productSlug))
     .filter((product): product is NonNullable<ReturnType<typeof findProduct>> => Boolean(product));
@@ -309,12 +311,12 @@ export default async function BlogArticlePage({ params }: { params: Promise<Rout
             </section>
           ) : null}
 
-          {post.internalLinks.length > 0 ? (
+          {internalLinks.length > 0 ? (
             <section>
-              <h2>Related Articles</h2>
+              <h2>Related Resources</h2>
               <ul className="blog-article-links">
-                {post.internalLinks.map((link, index) => (
-                  <li key={index}>
+                {internalLinks.map((link) => (
+                  <li key={link.url}>
                     <Link href={link.url} className="text-link">
                       {link.title}
                     </Link>

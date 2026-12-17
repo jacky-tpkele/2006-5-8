@@ -128,11 +128,17 @@ export default async function DcSpdPage({ params }: PageProps) {
               <div className="product-card-body">
                 <h3>{product.name}</h3>
                 <div className="product-card-actions">
-                  <Link className="small-btn outline" href={`/products/${product.slug}`}>
-                    View Details
-                  </Link>
+                  {product.slug === subCat.slug ? (
+                    <a className="small-btn outline" href="#selection-guide">
+                      {locale === "ru" ? "Как выбрать" : "Selection Guide"}
+                    </a>
+                  ) : (
+                    <Link className="small-btn outline" href={`/products/${product.slug}`}>
+                      {t("viewDetails")}
+                    </Link>
+                  )}
                   <InquiryModal
-                    triggerLabel="Inquire Now"
+                    triggerLabel={t("inquireNow")}
                     triggerClassName="small-btn primary"
                     product={product.name}
                     intent="quote"

@@ -16,6 +16,13 @@ type GuideTemplateProps = {
   guide: Guide;
 };
 
+const rcboProduct = {
+  name: "1P+N RCBO",
+  href: "/products/1pn-rcbo",
+  desc: "Residual current and overcurrent protection in an 18 mm module",
+  image: "/assets/products/rcbo-1pn-18mm/rcbo-1pn-18mm-front.webp",
+};
+
 export default function GuideTemplate({ guide }: GuideTemplateProps) {
   const marketAccessUrl = guide.marketAccessAdvisor?.enabled
     ? `/resources/market-access-advisor?product=${guide.marketAccessAdvisor.product}&application=${guide.marketAccessAdvisor.application}${
@@ -36,7 +43,6 @@ export default function GuideTemplate({ guide }: GuideTemplateProps) {
       { name: "DC MCB", href: "/products/dc-mcb", desc: "PV string and combiner box overcurrent protection", image: "/assets/products/gallery/dc-mcb-1p-1.webp" },
       { name: "DC SPD", href: "/products/dc-spd", desc: "Surge protection for PV DC circuits", image: "/assets/home-products-normalized/spd.webp" },
       { name: "Combiner Box", href: "/products/combiner-box", desc: "PV string aggregation and protection enclosure", image: "/assets/home-products-normalized/combiner-box.webp" },
-      { name: "DC Isolator", href: "/products/dc-isolator", desc: "PV DC disconnect switch for maintenance safety", image: "/assets/products/gallery/dc-mcb-2p-1.webp" },
     ],
     "dc-spd-selection-guide": [
       { name: "DC SPD", href: "/products/dc-spd", desc: "Surge protection for PV DC circuits", image: "/assets/home-products-normalized/spd.webp" },
@@ -46,7 +52,7 @@ export default function GuideTemplate({ guide }: GuideTemplateProps) {
     ],
     "ac-mcb-selection-guide": [
       { name: "AC MCB", href: "/products/ac-mcb", desc: "Building and industrial circuit protection", image: "/assets/products/gallery/ac-mcb-1p-1.webp" },
-      { name: "RCCB / RCBO", href: "/products/rccb-rcbo", desc: "Residual current protection for personal safety", image: "/assets/products/gallery/ac-mcb-2p-1.webp" },
+      rcboProduct,
       { name: "AC SPD", href: "/products/ac-spd", desc: "Surge protection for AC distribution systems", image: "/assets/home-products-normalized/spd.webp" },
       { name: "Energy Meter", href: "/products/energy-meter", desc: "DIN rail energy metering and monitoring", image: "/assets/home-products-normalized/din-rail-energy-meter.webp" },
     ],
@@ -72,16 +78,14 @@ export default function GuideTemplate({ guide }: GuideTemplateProps) {
       { name: "Combiner Box", href: "/products/combiner-box", desc: "PV string aggregation and protection enclosure", image: "/assets/home-products-normalized/combiner-box.webp" },
       { name: "DC MCB", href: "/products/dc-mcb", desc: "PV string and combiner box overcurrent protection", image: "/assets/products/gallery/dc-mcb-1p-1.webp" },
       { name: "DC SPD", href: "/products/dc-spd", desc: "Surge protection for PV DC circuits", image: "/assets/home-products-normalized/spd.webp" },
-      { name: "DC Isolator", href: "/products/dc-isolator", desc: "PV DC disconnect switch for maintenance safety", image: "/assets/products/gallery/dc-mcb-2p-1.webp" },
     ],
     "dc-isolator-selection-guide": [
-      { name: "DC Isolator", href: "/products/dc-isolator", desc: "PV DC disconnect switch for maintenance safety", image: "/assets/products/gallery/dc-mcb-2p-1.webp" },
       { name: "DC MCB", href: "/products/dc-mcb", desc: "PV string and combiner box overcurrent protection", image: "/assets/products/gallery/dc-mcb-1p-1.webp" },
       { name: "DC SPD", href: "/products/dc-spd", desc: "Surge protection for PV DC circuits", image: "/assets/home-products-normalized/spd.webp" },
       { name: "Combiner Box", href: "/products/combiner-box", desc: "PV string aggregation and protection enclosure", image: "/assets/home-products-normalized/combiner-box.webp" },
     ],
     "rccb-rcbo-selection-guide": [
-      { name: "RCCB / RCBO", href: "/products/rccb-rcbo", desc: "Residual current protection for personal safety", image: "/assets/products/gallery/ac-mcb-2p-1.webp" },
+      rcboProduct,
       { name: "AC MCB", href: "/products/ac-mcb", desc: "Building and industrial circuit protection", image: "/assets/products/gallery/ac-mcb-1p-1.webp" },
       { name: "Voltage Protector", href: "/products/voltage-protector", desc: "Over/under voltage protection for sensitive loads", image: "/assets/products/gallery/pn2-va2-1.webp" },
       { name: "AC SPD", href: "/products/ac-spd", desc: "Surge protection for AC distribution systems", image: "/assets/home-products-normalized/spd.webp" },

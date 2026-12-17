@@ -111,6 +111,7 @@ export function Header() {
   const locale = useLocale();
   const t = useTranslations("nav");
   const tHeader = useTranslations("header");
+  const tFooter = useTranslations("footer");
   const tProductNav = useTranslations("productNav");
   const tResources = useTranslations("resourcesMenu");
   const tMfr = useTranslations("manufacturerMenu");
@@ -170,19 +171,22 @@ export function Header() {
   return (
     <>
       <header className="site-header">
-        <Link className="brand" href="/" aria-label="TPKELE home">
+        <Link className="brand" href="/" aria-label={`TPKELE · ${t("home")}`} onClick={() => setMenuOpen(false)}>
           {site.name}
         </Link>
         <button
           className="nav-toggle"
           type="button"
-          aria-label="Open menu"
+          aria-label={menuOpen ? tHeader("close") : tHeader("menu")}
+          aria-controls="primary-navigation"
           aria-expanded={menuOpen}
           onClick={() => setMenuOpen((open) => !open)}
         >
-          ☰
+          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+            <path d={menuOpen ? "M5 5l14 14M19 5 5 19" : "M3 5h18M3 12h18M3 19h18"} />
+          </svg>
         </button>
-        <nav className={`site-nav ${menuOpen ? "open" : ""}`} aria-label="Primary navigation">
+        <nav id="primary-navigation" className={`site-nav ${menuOpen ? "open" : ""}`} aria-label={tHeader("menu")}>
           {navItems.map((item) => {
             const active =
               item.href === "/"
@@ -325,7 +329,7 @@ export function Header() {
 
             if (item.href === "/resources") {
               return (
-                <div className="nav-dropdown" key={item.href}>
+                <div className="nav-dropdown resources-dropdown" key={item.href}>
                   <Link className={active ? "active" : undefined} href={item.href} onClick={() => setMenuOpen(false)}>
                     {navLabel(item.href, item.label)}
                   </Link>
@@ -369,11 +373,18 @@ export function Header() {
         </nav>
         <div className="header-actions">
           <LanguageSwitcher />
-          <button className="icon-button" type="button" aria-label="Search products" onClick={() => setSearchOpen(true)}>
-            <span aria-hidden="true">⌕</span>
+          <button className="icon-button" type="button" aria-label={`${tHeader("search")} · ${t("products")}`} onClick={() => { setMenuOpen(false); setSearchOpen(true); }}>
+            <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+              <circle cx="10.5" cy="10.5" r="7" />
+              <path d="m16 16 5 5" />
+            </svg>
           </button>
-          <a className="whatsapp-btn" href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noreferrer">
-            WhatsApp
+          <a className="whatsapp-btn" href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noreferrer" aria-label={tFooter("chatWhatsapp")} title={tFooter("chatWhatsapp")}>
+            <svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round">
+              <path d="M3.7 17.1a9.8 9.8 0 1 1 3.4 3.3L2.3 22z" />
+              <path fill="currentColor" stroke="none" d="M8.8 6.7c.4 0 .6.1.8.6l1 2.3c.1.3.1.5-.1.8l-.8 1c-.2.2-.1.4 0 .6a9.1 9.1 0 0 0 3.9 3c.3.1.5.1.6-.1l1.1-1.4c.2-.2.4-.2.7-.1l2.4 1.2c.3.1.4.3.4.6 0 1.5-1.4 2.6-3 2.6-3 0-9.2-4.6-9.2-8.4 0-1.5 1.1-2.7 1.8-2.7z" />
+            </svg>
+            <span>WhatsApp</span>
           </a>
         </div>
       </header>
@@ -411,22 +422,22 @@ export function Header() {
       ) : null}
 
       {/* Mobile Bottom Navigation */}
-      <nav className="mobile-bottom-nav" aria-label="Mobile quick navigation">
+      <nav className="mobile-bottom-nav" aria-label={locale === "ru" ? "Быстрые ссылки" : "Quick links"}>
         <Link href="/" className={pathname === "/" ? "active" : ""} onClick={() => setMenuOpen(false)}>
-          <span className="nav-icon">🏠</span>
-          <span>Home</span>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m3 10 9-8 9 8v11h-6v-7H9v7H3z" /></svg>
+          <span>{t("home")}</span>
         </Link>
         <Link href="/products" className={pathname.startsWith("/products") ? "active" : ""} onClick={() => setMenuOpen(false)}>
-          <span className="nav-icon">📦</span>
-          <span>Products</span>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m3 7 9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5" /></svg>
+          <span>{t("products")}</span>
         </Link>
         <Link href="/resources" className={pathname.startsWith("/resources") ? "active" : ""} onClick={() => setMenuOpen(false)}>
-          <span className="nav-icon">📘</span>
-          <span>Resources</span>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6C9 4 6 4 2 4v14c4 0 7 0 10 2 3-2 6-2 10-2V4c-4 0-7 0-10 2Zm0 0v14" /></svg>
+          <span>{t("resources")}</span>
         </Link>
         <Link href="/contact" className={pathname === "/contact" ? "active" : ""} onClick={() => setMenuOpen(false)}>
-          <span className="nav-icon">💬</span>
-          <span>Chat Us</span>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2" /><path d="m3 6 9 7 9-7" /></svg>
+          <span>{t("contact")}</span>
         </Link>
       </nav>
     </>

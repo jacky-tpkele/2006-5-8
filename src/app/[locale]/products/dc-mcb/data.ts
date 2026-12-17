@@ -1,6 +1,6 @@
 export const features = [
   { title: "DC Arc Extinction", text: "Magnetic blowout chamber safely interrupts sustained DC arcs that conventional AC breakers cannot quench", image: "/assets/landing/circuit-breakers/feat-protection.png" },
-  { title: "Polarity-Independent", text: "Bidirectional protection for PV strings and battery banks where current can flow either direction", image: "/assets/landing/circuit-breakers/feat-options.png" },
+  { title: "Polarity by Model", text: "Request the wiring diagram for your exact model to confirm polarity and terminal markings.", image: "/assets/landing/circuit-breakers/feat-options.png" },
   { title: "DIN Rail Installation", text: "35mm DIN rail mounting, tool-free snap-on design — identical footprint to AC MCBs", image: "/assets/landing/circuit-breakers/feat-installation.png" },
   { title: "Solar / Storage / EV", text: "Engineered for PV strings, battery storage cabinets, EV charging stations, and DC traction systems", image: "/assets/landing/circuit-breakers/feat-applications.png" },
 ];
@@ -12,7 +12,7 @@ export const specs = [
   { label: "Rated Voltage", value: "DC 250V / 500V / 750V / 1000V / 1500V" },
   { label: "Trip Curve", value: "B Curve, C Curve, D Curve, K Curve" },
   { label: "Breaking Capacity", value: "6kA / 10kA DC (model dependent)" },
-  { label: "Arc Interruption", value: "Magnetic blowout, polarity-independent" },
+  { label: "Polarity", value: "Model dependent. Refer to the model-specific wiring diagram." },
   { label: "Mounting", value: "35mm DIN Rail" },
   { label: "Application", value: "Solar PV, battery storage, EV charging, DC power systems" },
   { label: "Standards", value: "IEC 60947-2 / EN 60947-2" },
@@ -22,12 +22,12 @@ export const specs = [
 export const options = [
   {
     name: "1P DC MCB",
-    description: "Single-pole DC protection for PV string positive or negative line, up to 1000VDC per pole.",
+    description: "Single-pole DC breaker for PV strings. Request the exact model’s DC voltage rating and wiring diagram.",
     image: "/assets/products/gallery/dc-mcb-1p-1.webp",
   },
   {
     name: "2P DC MCB",
-    description: "Two-pole series-connected protection for higher DC voltages — typical for 1500VDC PV strings.",
+    description: "Two-pole DC breaker for PV distribution and combiner boxes. Confirm the rated voltage for the selected model.",
     image: "/assets/products/gallery/dc-mcb-2p-1.webp",
   },
   {

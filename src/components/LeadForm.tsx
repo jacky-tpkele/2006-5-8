@@ -1,8 +1,9 @@
 "use client";
 
 import { FormEvent, useMemo, useState } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { products, site } from "@/data/site";
+import { useLeadSubmission } from "./useLeadSubmission";
 
 type LeadFormProps = {
   initialProduct?: string;
@@ -11,70 +12,91 @@ type LeadFormProps = {
 
 export function LeadForm({ initialProduct, initialIntent }: LeadFormProps) {
   const t = useTranslations("form");
-  const initialSubject = initialProduct
-    ? t("quotationFor", { product: initialProduct })
-    : t("productInquiry");
-  const [status, setStatus] = useState("");
-  const [product, setProduct] = useState(initialProduct ?? "");
-  const [subject, setSubject] = useState(initialSubject);
+  const labels = useTranslations();
+  const ru = useLocale() === "ru";
+  const { status, reference, send, invalidate, clearStatus } = useLeadSubmission();
+  const sending = status === "sending";
+  const preset = typeof initialProduct === "string" ? initialProduct.trim() : "";
+  const [product, setProduct] = useState(preset);
+  const [customSubject, setCustomSubject] = useState<string | null>(null);
+  const intent = typeof initialIntent === "string" ? initialIntent : "";
+  const intentLabel = (() => {
+    switch (intent) {
+      case "factory": return labels("about.requestFactoryProfile");
+      case "catalog": return labels("common.requestCatalog");
+      case "datasheet": return labels("common.getDatasheet");
+      case "specs": return labels("manufacturerPage.sendSpecs");
+      case "technical":
+      case "technical-support":
+      case "support": return labels("common.askTechnical");
+      default: return "";
+    }
+  })();
+  const defaultSubject = intentLabel
+    ? [intentLabel, product].filter(Boolean).join(" — ")
+    : product ? t("quotationFor", { product }) : t("productInquiry");
+  const subject = customSubject ?? defaultSubject;
+  const defaultMessage = (() => {
+    if (intent === "factory") return t("messageFactory");
+    if (intent === "catalog") return t("messageCatalog");
+    if (intent === "datasheet") return ru ? "Пришлите, пожалуйста, техническую документацию на изделие." : "Please send the product datasheet.";
+    if (intentLabel) return "";
+    if (intent && intent !== "quote") return t("messageGeneric", { intent });
+    return t("messageQuote");
+  })();
+  const messageHint = intent === "specs"
+    ? (ru ? "Опишите требования к проекту." : "Describe your project requirements.")
+    : (ru ? "Напишите свой технический вопрос." : "Enter your technical question.");
 
   const whatsappLink = useMemo(() => {
     const text = `Hello TPKELE, I am interested in ${product || "your products"}. Subject: ${subject || "Product inquiry"}`;
-    return `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`;
-  }, [product, subject]);
+    const message = reference ? `${text} (ID ${reference})` : text;
+    return `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(message)}`;
+  }, [product, subject, reference]);
+  const fallbackMail = `mailto:${site.email}${reference ? "?subject=" + encodeURIComponent("TPKELE ID " + reference) : ""}`;
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
     if (!form.checkValidity()) {
-      setStatus(t("validationError"));
+      invalidate();
       form.reportValidity();
       return;
     }
 
-    const formData = new FormData(form);
-    const response = await fetch("/api/leads", {
-      method: "POST",
-      body: JSON.stringify(Object.fromEntries(formData.entries())),
-      headers: { "Content-Type": "application/json" },
+    const data = new FormData(form);
+    const confirmed = await send({
+      name: String(data.get("name") ?? ""),
+      email: String(data.get("email") ?? ""),
+      message: String(data.get("message") ?? ""),
+      product,
+      subject,
     });
-
-    if (!response.ok) {
-      setStatus(t("error"));
-      return;
-    }
-
-    setStatus(t("success"));
+    if (!confirmed) return;
     form.reset();
-    setProduct("");
-    setSubject("");
+    setProduct(preset);
+    setCustomSubject(null);
   }
 
-  const defaultSubject = initialProduct ? t("quotationFor", { product: initialProduct }) : t("productInquiry");
-  const defaultMessage = (() => {
-    if (initialIntent === "factory") return t("messageFactory");
-    if (initialIntent === "catalog") return t("messageCatalog");
-    if (initialIntent === "quote") return t("messageQuote");
-    if (initialIntent) return t("messageGeneric", { intent: initialIntent });
-    return t("messageQuote");
-  })();
-
   return (
-    <form className="lead-form" onSubmit={handleSubmit} noValidate>
+    <form className="lead-form" onSubmit={handleSubmit} onInput={clearStatus} aria-busy={sending} noValidate>
       <div className="form-grid">
         <label>
           <span className="label-text">{t("name")} <span className="required">*</span></span>
-          <input name="name" type="text" autoComplete="name" placeholder={t("namePlaceholder")} required />
+          <input name="name" type="text" autoComplete="name" placeholder={t("namePlaceholder")} readOnly={sending} required />
         </label>
         <label>
           <span className="label-text">{t("email")} <span className="required">*</span></span>
-          <input name="email" type="email" autoComplete="email" placeholder={t("emailPlaceholder")} required />
+          <input name="email" type="email" autoComplete="email" placeholder={t("emailPlaceholder")} readOnly={sending} required />
         </label>
       </div>
       <label>
         <span className="label-text">{t("product")}</span>
-        <select name="product" value={product} onChange={(event) => setProduct(event.target.value)}>
+        <select name="product" value={product} disabled={sending} onChange={(event) => setProduct(event.target.value)}>
           <option value="">{t("productPlaceholder")}</option>
+          {preset && preset !== t("oemOption") && !products.some((item) => item.name === preset) && (
+            <option value={preset}>{preset}</option>
+          )}
           {products.map((item) => (
             <option value={item.name} key={item.slug}>
               {item.name}
@@ -89,28 +111,35 @@ export function LeadForm({ initialProduct, initialIntent }: LeadFormProps) {
           name="subject"
           type="text"
           value={subject}
-          onChange={(event) => setSubject(event.target.value)}
+          onChange={(event) => setCustomSubject(event.target.value)}
           placeholder={defaultSubject}
+          readOnly={sending}
           required
         />
       </label>
       <label>
         <span className="label-text">{t("message")} <span className="required">*</span></span>
-        <textarea name="message" rows={2} defaultValue={defaultMessage} required />
+        <textarea name="message" rows={2} defaultValue={defaultMessage} placeholder={defaultMessage ? undefined : messageHint} readOnly={sending} required />
       </label>
       <div className="form-actions">
-        <button className="btn primary" type="submit">
-          {t("submit")}
+        <button className="btn primary" type="submit" disabled={sending}>
+          {sending ? t("sending") : t("submit")}
         </button>
         <a className="btn ghost dark" href={whatsappLink} target="_blank" rel="noreferrer">
           WhatsApp
         </a>
       </div>
-      {status ? (
-        <p className="form-status" role="status" aria-live="polite">
-          {status}
+      {status === "success" && <p className="form-status" role="status">{t("success")}</p>}
+      {(status === "invalid" || status === "error") && (
+        <p className="form-status" role="alert" style={{ color: "#a11b1b" }}>
+          {status === "invalid" ? t("validationError") : (
+            <>
+              {t("error")} <a href={fallbackMail}>{site.email}</a>
+              {reference && <small style={{ overflowWrap: "anywhere" }}> ID {reference}</small>}
+            </>
+          )}
         </p>
-      ) : null}
+      )}
     </form>
   );
 }

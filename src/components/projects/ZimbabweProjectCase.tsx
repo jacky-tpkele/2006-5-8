@@ -15,8 +15,8 @@ const engineeringChecks = [
 ];
 
 const relatedGuides = [
-  ['/downloads', 'Technical Resources', 'Product catalogs and technical documentation'],
-  ['/solutions', 'Application Solutions', 'Solar PV and power distribution solutions'],
+  ['/resources', 'Technical Resources', 'Technical guides and standards'],
+  ['/resources/application-solutions', 'Application Solutions', 'Solar PV and power distribution solutions'],
   ['/products/dc-mcb', 'DC MCB Products', 'DC circuit breaker selection'],
   ['/products/ats', 'Automatic Transfer Switch', 'ATS product families'],
 ];

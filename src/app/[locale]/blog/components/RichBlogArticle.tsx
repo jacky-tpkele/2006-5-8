@@ -5,6 +5,7 @@ import { InquiryModal } from "@/components/InquiryModal";
 import { ConfiguratorCta, anyCtaItemForProduct } from "@/components/box-configurator/ConfiguratorLink";
 import OnThisPage from "@/components/technical-guide/OnThisPage";
 import { findProduct } from "@/data/site";
+import { blogInquiryProduct, resolveBlogJourney } from "@/lib/blog-links";
 import {
   type RichBlock,
   type RichBlogArticle,
@@ -249,10 +250,13 @@ export default function RichBlogArticle({
   locale,
 }: RichBlogArticleProps) {
   const toc = getRichArticleToc(article);
+  const journey = resolveBlogJourney(article.journey, article.sections);
+  const quickLinks = article.quickNavigator?.cards?.filter((card) => card.href) ?? [];
 
   const related = article.relatedProducts
     .map((slug) => findProduct(slug))
     .filter((product): product is NonNullable<ReturnType<typeof findProduct>> => Boolean(product));
+  const inquiryProduct = blogInquiryProduct(related);
 
   const formattedDate = new Intl.DateTimeFormat(locale, {
     month: "long",
@@ -293,18 +297,17 @@ export default function RichBlogArticle({
         ) : null}
       </header>
 
-      <BlogJourneyNav steps={article.journey} ariaLabel="RCBO buyer journey" />
+      {journey.length > 0 && <BlogJourneyNav steps={journey} ariaLabel={labels.onThisPage} />}
 
-      <section className="blog-rich__quick" aria-labelledby="quick-path-title">
-        <div>
-          <p className="blog-rich__eyebrow">{article.quickNavigator.eyebrow}</p>
-          <h2 id="quick-path-title">{article.quickNavigator.title}</h2>
-          <p>{article.quickNavigator.text}</p>
-        </div>
-        <div className="blog-rich__quickGrid">
-          {article.quickNavigator.cards
-            .filter((card) => card.href)
-            .map((card) => (
+      {quickLinks.length > 0 && (
+        <section className="blog-rich__quick" aria-labelledby="quick-path-title">
+          <div>
+            <p className="blog-rich__eyebrow">{article.quickNavigator.eyebrow}</p>
+            <h2 id="quick-path-title">{article.quickNavigator.title}</h2>
+            <p>{article.quickNavigator.text}</p>
+          </div>
+          <div className="blog-rich__quickGrid">
+            {quickLinks.map((card) => (
               <Link
                 key={card.href}
                 href={card.href}
@@ -319,8 +322,9 @@ export default function RichBlogArticle({
                 <span>{card.cta}</span>
               </Link>
             ))}
-        </div>
-      </section>
+          </div>
+        </section>
+      )}
 
       <div className="blog-rich__layout">
         <article className="blog-rich__content">
@@ -383,7 +387,11 @@ export default function RichBlogArticle({
       <aside className="blog-rich__cta-sidebar">
         <p className="blog-rich__actionTitle">{labels.nextBuyerStep}</p>
         <div className="blog-rich__actionLinks">
-          <Link href="/products/1pn-rcbo">View 1P+N RCBO</Link>
+          {related.length === 1 ? (
+            <Link href={`/products/${related[0].slug}`}>View {related[0].shortName}</Link>
+          ) : (
+            <Link href="/products">Browse Products</Link>
+          )}
           <Link href="/resources/market-access-advisor">Check Market Access</Link>
           <Link href="/resources/buyer-support">Prepare Documents</Link>
           <Link href="/contact">Ask TPKELE</Link>
@@ -423,13 +431,13 @@ export default function RichBlogArticle({
           <InquiryModal
             triggerLabel="Request Quotation"
             triggerClassName="btn primary"
-            product="RCBO Australia NZ"
+            product={inquiryProduct}
             intent="quote"
           />
           <InquiryModal
             triggerLabel="Ask Technical Question"
             triggerClassName="btn ghost dark"
-            product="RCBO Australia NZ"
+            product={inquiryProduct}
             intent="technical"
             title="Ask Technical Question"
           />

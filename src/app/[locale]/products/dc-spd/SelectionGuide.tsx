@@ -2,7 +2,7 @@ import { selectionGuide } from "./data";
 
 export function SelectionGuide() {
   return (
-    <section className="section muted">
+    <section id="selection-guide" className="section muted" style={{ scrollMarginTop: "6rem" }}>
       <div className="section-heading centered">
         <p className="eyebrow">Selection Guide</p>
         <h2>Which DC SPD Do I Need?</h2>

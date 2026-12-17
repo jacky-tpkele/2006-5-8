@@ -180,10 +180,16 @@ export function ChatWidget() {
           type="button"
           className="chat-fab"
           aria-label={t("openAria")}
+          aria-haspopup="dialog"
+          title={t("openAria")}
           onClick={() => setOpen(true)}
         >
-          <span aria-hidden="true">💬</span>
+          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M7 18H5a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h14a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-6l-6 4z" />
+            <path d="M7 10.5h.1m4.9 0h.1m4.9 0h.1" strokeWidth="2.5" />
+          </svg>
           <span className="chat-fab-label">{t("fabLabel")}</span>
+          <span className="chat-dock-label">{t("dialogAria")}</span>
         </button>
       )}
 

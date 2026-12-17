@@ -83,7 +83,7 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
   const messages = await getMessages();
 
   return (
-    <html lang={locale}>
+    <html lang={locale} data-scroll-behavior="smooth">
       <head>
         {/* Preconnect to external domains */}
         <link rel="preconnect" href="https://res.cloudinary.com" />

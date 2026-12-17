@@ -151,12 +151,23 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/blog/pv-combiner-box-guide",
-        destination: "/guides/pv-combiner-box-selection-guide",
+        destination: "/guides/pv-combiner-box-guide",
         permanent: true,
       },
       {
         source: "/:locale/blog/pv-combiner-box-guide",
-        destination: "/:locale/guides/pv-combiner-box-selection-guide",
+        destination: "/:locale/guides/pv-combiner-box-guide",
+        permanent: true,
+      },
+      // Also recover bookmarks and cached redirects to the old, missing target.
+      {
+        source: "/guides/pv-combiner-box-selection-guide",
+        destination: "/guides/pv-combiner-box-guide",
+        permanent: true,
+      },
+      {
+        source: "/:locale/guides/pv-combiner-box-selection-guide",
+        destination: "/:locale/guides/pv-combiner-box-guide",
         permanent: true,
       },
 
@@ -211,12 +222,12 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
-        source: "/products/ac-spd-:num",
+        source: "/products/ac-spd-:num(\\d+)",
         destination: "/products/ac-spd",
         permanent: true,
       },
       {
-        source: "/products/dc-spd-:num",
+        source: "/products/dc-spd-:num(\\d+)",
         destination: "/products/dc-spd",
         permanent: true,
       },
@@ -241,7 +252,7 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
-        source: "/products/ats-:num",
+        source: "/products/ats-:num(\\d+)",
         destination: "/products/ats",
         permanent: true,
       },
