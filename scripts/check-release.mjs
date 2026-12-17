@@ -74,7 +74,25 @@ for (const locale of ["en", "ru"]) {
     assert(html.includes('href="' + prefix + '/products/' + model + '"'), "Missing product link: " + model);
   }
   const guide = "/guides/pv-combiner-box-guide";
-  assert(paths.includes(prefix + guide), "Missing combiner box guide: " + locale);
+  assert(paths.includes(guide), "Missing canonical combiner box guide");
+  // The /ru navigation shell and legacy redirects still work while the
+  // article itself is in English. Only the canonical article is advertised.
+  for (const path of paths.filter((path) => path.startsWith("/guides/"))) {
+    const article = appPage(locale, path);
+    assert(article.includes('rel="canonical" href="https://www.tpkele.com' + path + '"'), "Guide canonical: " + prefix + path);
+    assert.equal((article.match(/<h1\b/g) ?? []).length, 1, "Missing guide title: " + prefix + path);
+    assert(!paths.includes("/ru" + path), "Duplicate English guide: " + path);
+  }
+  for (const family of ["dc-spd", "ac-spd", "smart-circuit-breaker"]) {
+    const parent = family === "smart-circuit-breaker" ? "mcb" : "spd";
+    const catalog = appPage(locale, "/products/category/" + parent + "/" + family);
+    const series = appPage(locale, "/products/" + family);
+    const title = (markup) => markup.match(/<title>([^<]+)<\/title>/)?.[1];
+    assert.notEqual(title(catalog), title(series), "Repeated catalog title: " + family);
+    const id = parent === "mcb" ? "manufacturer-questions" : "replacement";
+    assert(series.includes('href="' + prefix + '/products/category/' + parent + '/' + family + '#' + id + '"')
+      && catalog.includes('id="' + id + '"'), "Broken catalog link: " + prefix + "/" + family);
+  }
   for (const old of ["/blog/pv-combiner-box-guide", "/guides/pv-combiner-box-selection-guide"]) {
     const dest = redirectFor(prefix + old)?.destination;
     assert.equal(dest?.replace("/:locale/", "/" + locale + "/"), prefix + guide, "Broken redirect: " + old);

@@ -25,3 +25,9 @@
   min-height: 42px;
 }
 .request:hover { border-color: var(--green); }
+.specs table th { white-space: normal; }
+.specs table, .specs span { overflow-wrap: anywhere; }
+@media (max-width: 800px) {
+  .specs table th, .specs table td { padding: 10px; }
+  .specs table th { width: 42%; }
+}

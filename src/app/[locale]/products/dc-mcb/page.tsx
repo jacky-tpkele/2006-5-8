@@ -67,16 +67,23 @@ export default async function DcCircuitBreakersPage({ params }: PageProps) {
     inLanguage: locale,
   };
 
+  const ru = locale === "ru";
   const companyIntros = [
-    "Based in Wenzhou — China's electrical manufacturing capital — TPKELE specializes in low-voltage DC and AC circuit protection components for solar, storage, and industrial projects worldwide.",
-    "Our facility covers the full production cycle from mold tooling and injection to assembly, testing, and packaging. Every DC MCB batch undergoes 100% high-voltage DC verification before shipment.",
+    ru
+      ? "Для проверки поставщика сообщите TPKELE страну назначения, модель и объём заказа. Уточните, какие документы доступны для выбранного исполнения."
+      : "For a supplier review, tell TPKELE your destination market, model and order quantity. Ask which documents are available for that specific variant.",
   ];
 
-  const companyHighlights = [
-    "In-house production with full QC traceability",
-    "OEM/ODM capability — custom logo, label, and packaging",
-    "IEC 60947-2 and CE certified DC product lines",
-    "Export experience to 50+ countries — strong solar EPC client base",
+  const companyHighlights = ru ? [
+    "Паспорт изделия и схема подключения",
+    "Протоколы испытаний с обозначением модели",
+    "Образец маркировки и варианты упаковки",
+    "Сроки изготовления образца и партии",
+  ] : [
+    "Product datasheet and wiring diagram",
+    "Test reports identifying the model covered",
+    "Sample label and packaging options",
+    "Sample and batch production times",
   ];
 
   return (
@@ -84,14 +91,16 @@ export default async function DcCircuitBreakersPage({ params }: PageProps) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <HeroSection locale={locale} />
       <OptionsGrid locale={locale} />
-      <FeaturesGrid />
-      <SpecsSection />
-      <TripCurves />
-      <ApplicationsSection />
-      <FAQSection />
-      <RelatedArticles />
+      <FeaturesGrid ru={ru} />
+      <SpecsSection ru={ru} />
+      <TripCurves ru={ru} />
+      <ApplicationsSection ru={ru} />
+      <FAQSection ru={ru} />
+      <RelatedArticles ru={ru} />
       <CompanySection
-        title="Your Dedicated DC MCB Supply Partner"
+        eyebrow={ru ? "О компании TPKELE" : "About TPKELE"}
+        title={ru ? "Вопросы производителю DC MCB" : "What to ask the DC MCB manufacturer"}
+        ctaLabel={ru ? "Спросить о производстве" : "Ask about production"}
         intros={companyIntros}
         highlights={companyHighlights}
         ctaProduct="DC MCB"
@@ -99,8 +108,8 @@ export default async function DcCircuitBreakersPage({ params }: PageProps) {
       <BeyondSection locale={locale} />
       <section className="section cta-section">
         <div>
-          <p className="eyebrow">{t("dcMcb.ctaEyebrow")}</p>
-          <h2>{t("dcMcb.ctaTitle")}</h2>
+          <p className="eyebrow">{ru ? "Запрос цены на DC MCB" : "DC MCB quotation"}</p>
+          <h2>{ru ? "Укажите модель, количество и страну назначения" : "Send your model, quantity and destination for pricing"}</h2>
         </div>
         <InquiryModal triggerLabel={t("dcMcb.requestQuote")} triggerClassName="btn primary" intent="quote" product="DC MCB" />
       </section>

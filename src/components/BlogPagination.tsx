@@ -1,29 +1,19 @@
-"use client";
-
 import { Link } from "@/i18n/navigation";
-import { useSearchParams } from "next/navigation";
+import { blogListPath } from "@/lib/blog-listing";
 
 type BlogPaginationProps = {
   currentPage: number;
   totalPages: number;
   basePath: string;
+  line?: string;
+  locale: string;
 };
 
-export function BlogPagination({ currentPage, totalPages, basePath }: BlogPaginationProps) {
-  const searchParams = useSearchParams();
-
+export function BlogPagination({ currentPage, totalPages, basePath, line, locale }: BlogPaginationProps) {
   if (totalPages <= 1) return null;
 
-  const getPageUrl = (page: number) => {
-    const params = new URLSearchParams(searchParams.toString());
-    if (page === 1) {
-      params.delete("page");
-    } else {
-      params.set("page", String(page));
-    }
-    const query = params.toString();
-    return query ? `${basePath}?${query}` : basePath;
-  };
+  const getPageUrl = (page: number) => blogListPath(basePath, page, line);
+  const ru = locale === "ru";
 
   const pages: (number | string)[] = [];
 
@@ -53,14 +43,14 @@ export function BlogPagination({ currentPage, totalPages, basePath }: BlogPagina
   }
 
   return (
-    <nav aria-label="Blog pagination" style={{ marginTop: 48, display: "flex", justifyContent: "center", gap: 8 }}>
+    <nav aria-label={ru ? "Страницы блога" : "Blog pagination"} style={{ marginTop: 48, display: "flex", justifyContent: "center", gap: 8 }}>
       {currentPage > 1 && (
         <Link
           href={getPageUrl(currentPage - 1)}
           className="pagination-btn"
-          aria-label="Previous page"
+          aria-label={ru ? "Предыдущая страница" : "Previous page"}
         >
-          ← Previous
+          ← {ru ? "Назад" : "Previous"}
         </Link>
       )}
 
@@ -81,7 +71,7 @@ export function BlogPagination({ currentPage, totalPages, basePath }: BlogPagina
             key={pageNum}
             href={getPageUrl(pageNum)}
             className={`pagination-number ${isActive ? "active" : ""}`}
-            aria-label={`Page ${pageNum}`}
+            aria-label={`${ru ? "Страница" : "Page"} ${pageNum}`}
             aria-current={isActive ? "page" : undefined}
           >
             {pageNum}
@@ -93,9 +83,9 @@ export function BlogPagination({ currentPage, totalPages, basePath }: BlogPagina
         <Link
           href={getPageUrl(currentPage + 1)}
           className="pagination-btn"
-          aria-label="Next page"
+          aria-label={ru ? "Следующая страница" : "Next page"}
         >
-          Next →
+          {ru ? "Далее" : "Next"} →
         </Link>
       )}
     </nav>

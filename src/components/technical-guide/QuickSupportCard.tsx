@@ -1,6 +1,6 @@
 import { InquiryModal } from "@/components/InquiryModal";
 
-export default function QuickSupportCard() {
+export default function QuickSupportCard({ product }: { product?: string }) {
   return (
     <div className="tpk-guide__supportCard">
       <h3>Need Help?</h3>
@@ -8,6 +8,7 @@ export default function QuickSupportCard() {
         triggerLabel="Contact Technical Support"
         triggerClassName="tpk-guide__button tpk-guide__button--full"
         intent="technical-support"
+        product={product}
       />
       <p>Our engineers are ready to support your project with product selection, application matching and export preparation.</p>
       <ul>

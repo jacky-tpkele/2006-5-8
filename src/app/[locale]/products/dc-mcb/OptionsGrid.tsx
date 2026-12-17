@@ -12,6 +12,15 @@ export function OptionsGrid({ locale = "en" }: { locale?: string }) {
       <div className="section-heading centered">
         <p className="eyebrow">{ru ? "Исполнения" : "Available models"}</p>
         <h2>{ru ? "Сравнение DC MCB по числу полюсов" : "DC MCB pole configurations"}</h2>
+        <p>
+          <Link className="text-link" href="/guides/dc-mcb-selection-guide#dc-mcb-vs-mccb">
+            {ru ? "Сравнить DC MCB и DC MCCB (EN)" : "DC MCB vs MCCB"}
+          </Link>
+          {" · "}
+          <Link className="text-link" href="/guides/dc-mcb-selection-guide#battery-breaker-rfq">
+            {ru ? "Данные для запроса по аккумуляторам (EN)" : "Battery breaker RFQ checklist"}
+          </Link>
+        </p>
       </div>
       <div className="cb-options-grid">
         {options.map((o) => (

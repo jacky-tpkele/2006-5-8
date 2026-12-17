@@ -13,13 +13,25 @@ import { site } from "@/data/site";
 
 type PageProps = { params: Promise<{ locale: string }> };
 
+function productOverview(locale: string) {
+  return locale === "ru"
+    ? {
+        title: "Дифавтомат типа A 1P+N для Австралии и Новой Зеландии",
+        description: "Сравните дифавтоматы типов A и AC. Уточните характеристики модели 1P+N шириной 18 мм и узнайте, какие документы можно получить для вашего рынка.",
+      }
+    : {
+        title: "1P+N Type A RCBO for Australia & New Zealand | 18mm",
+        description: "Compare Type A and Type AC RCBOs, review 1P+N 18mm specifications and ask which datasheets and test reports cover your model for Australia or New Zealand.",
+      };
+}
+
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { locale } = await params;
+  const { title, description } = productOverview(locale);
 
   return {
-    title: "RCBO Australia & New Zealand | AS/NZS 61009.1 Type A 1P+N 18mm",
-    description:
-      "TPKELE RCBO for Australia and New Zealand: 1P+N 18mm single-module RCBO, 1-40A, 6kA, Type A & AC, 10/30mA. Built to AS/NZS 61009.1 & IEC/EN 61009-1 with CE marking. Request exact-model certificates and registration documents. OEM ready for switchboard builders and distributors.",
+    title,
+    description,
     keywords: [
       "RCBO Australia",
       "RCBO New Zealand",
@@ -39,9 +51,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       languages: alternateLanguages("/products/rcbo-australia-new-zealand"),
     },
     openGraph: {
-      title: "RCBO for Australia & New Zealand | AS/NZS 61009.1 Type A",
-      description: "1P+N 18mm RCBO, 6kA, Type A & AC, 10/30mA. Built to AS/NZS 61009.1 & IEC/EN 61009-1 with CE marking for AU/NZ switchboards.",
-      url: `${site.url}/products/rcbo-australia-new-zealand`,
+      title,
+      description,
+      url: `${site.url}${localizedPath("/products/rcbo-australia-new-zealand", locale)}`,
       type: "website",
     },
   };
@@ -49,12 +61,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function RcboAuNzPage({ params }: PageProps) {
   const { locale } = await params;
+  const { title, description } = productOverview(locale);
 
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    name: "RCBO for Australia & New Zealand",
-    description: "1P+N 18mm RCBO built to AS/NZS 61009.1 and IEC/EN 61009-1, with CE marking, for Australian and New Zealand switchboards. Exact-model certificates and registration documents available on request.",
+    name: title,
+    description,
     url: `${site.url}${localizedPath("/products/rcbo-australia-new-zealand", locale)}`,
   };
 
@@ -75,7 +88,7 @@ export default async function RcboAuNzPage({ params }: PageProps) {
     <main>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <HeroSection />
-      <OptionsGrid />
+      <OptionsGrid locale={locale} />
       <FeaturesGrid />
       <SpecsSection />
       <SensitivitySection />

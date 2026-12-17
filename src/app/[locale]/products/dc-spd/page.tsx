@@ -167,6 +167,11 @@ export default async function DcSpdPage({ params }: PageProps) {
       )}
       <ApplicationLinks context="dc" locale={locale} item="dc-spd" />
       <ApplicationsSection />
+      <section className="section">
+        <Link className="text-link" href="/products/category/spd/dc-spd#replacement">
+          {locale === "ru" ? "Как запросить сменный модуль УЗИП DC" : "Check a DC SPD replacement cartridge"} →
+        </Link>
+      </section>
       <SelectionGuide />
       <FAQSection />
       <RelatedArticles />

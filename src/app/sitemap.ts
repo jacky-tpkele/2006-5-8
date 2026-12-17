@@ -133,6 +133,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const specs: RouteSpec[] = [
     ...staticPaths.map((path) => ({
       path,
+      // The translated navigation on these pages still wraps an English original.
+      locales: path === "/resources" || path.startsWith("/resources/") || path === "/projects/zimbabwe-sirdc-solar-project"
+        ? [routing.defaultLocale] : undefined,
       changeFrequency: "weekly" as const,
       priority:
         path === "/" ? 1 :
@@ -145,6 +148,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // Technical Guides dynamic routes (NEW)
     ...getAllGuideSlugs().map((slug) => ({
       path: `/guides/${slug}`,
+      // Keep the /ru shell reachable, but list only the English original until translated.
+      locales: [routing.defaultLocale],
       changeFrequency: "monthly" as const,
       priority: 0.9, // High priority - core SEO content
     })),

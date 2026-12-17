@@ -1,4 +1,5 @@
 import { Link } from "@/i18n/navigation";
+import { acRatingArticle } from "@/data/product-discovery";
 
 const articles = [
   {
@@ -14,10 +15,10 @@ const articles = [
       "Compare smart Wi-Fi switches and traditional AC MCBs on protection, remote control, energy monitoring, and safety standards.",
   },
   {
-    href: "/blog/understanding-spd-surge",
-    title: "Understanding SPD: Protection Against Surge",
+    href: acRatingArticle,
+    title: "MCB Ratings and B, C, D Trip Curves",
     description:
-      "How surge protective devices work alongside AC MCBs to give complete overcurrent and overvoltage protection in distribution boards.",
+      "Learn what the letters and numbers on an AC breaker label mean before requesting a datasheet.",
   },
 ];
 

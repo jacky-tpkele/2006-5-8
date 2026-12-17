@@ -41,6 +41,7 @@ export type ManufacturerData = {
   slug: string;
   category: string;
   productLabel: string;
+  quoteTemplate?: { en: string; ru: string };
   heroTitle: string;
   heroSubtitle: string;
   heroTags: string[];

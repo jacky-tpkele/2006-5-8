@@ -14,7 +14,7 @@ type PageProps = { params: Promise<{ locale: string }> };
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { locale } = await params;
   const content = getCategoryContent("RCBO", locale);
-  const canonical = `${site.url}/products/category/rcbo`;
+  const canonical = localizedPath("/products/category/rcbo", locale);
 
   return {
     title: pageTitle(content.seoTitle),
@@ -35,24 +35,26 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function RcboCategoryPage({ params }: PageProps) {
   const { locale } = await params;
+  const ru = locale === "ru";
   const t = await getTranslations("common");
   const category = "RCBO";
   const content = getCategoryContent(category, locale);
   const items = getProducts(locale).filter((p) => p.parentCategory === category);
   const heroImage = items[0]?.image;
+  const pageUrl = (path: string) => site.url + localizedPath(path, locale);
 
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
     name: content.seoTitle,
     description: content.seoDescription,
-    url: `${site.url}/products/category/rcbo`,
+    url: pageUrl("/products/category/rcbo"),
     breadcrumb: {
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: site.url },
-        { "@type": "ListItem", position: 2, name: "Products", item: `${site.url}/products` },
-        { "@type": "ListItem", position: 3, name: category, item: `${site.url}/products/category/rcbo` },
+        { "@type": "ListItem", position: 1, name: t("home"), item: pageUrl("/") },
+        { "@type": "ListItem", position: 2, name: t("products"), item: pageUrl("/products") },
+        { "@type": "ListItem", position: 3, name: category, item: pageUrl("/products/category/rcbo") },
       ],
     },
   };
@@ -62,9 +64,9 @@ export default async function RcboCategoryPage({ params }: PageProps) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       <nav className="slim-breadcrumb" aria-label="Breadcrumb">
-        <Link href="/">Home</Link>
+        <Link href="/">{t("home")}</Link>
         <span aria-hidden="true">/</span>
-        <Link href="/products">Products</Link>
+        <Link href="/products">{t("products")}</Link>
         <span aria-hidden="true">/</span>
         <span className="current">{category}</span>
       </nav>
@@ -101,17 +103,23 @@ export default async function RcboCategoryPage({ params }: PageProps) {
       <CategoryProductGrid
         category={category}
         products={items}
-        seriesOptions={[
-          { label: "TPL6-40 Series", href: "/products/category/rcbo?series=TPL6-40" },
-        ]}
+        seriesOptions={[]}
         categorySlug="rcbo"
       />
 
       {content.faq && content.faq.length > 0 && (
         <section className="section product-faq-section">
           <span className="section-mark" aria-hidden="true" />
-          <h2 className="sub-section-title">Frequently Asked Questions</h2>
+          <h2 className="sub-section-title">{ru ? "Частые вопросы" : "Frequently Asked Questions"}</h2>
           <div className="faq-list">
+            <div className="button-row">
+              <Link className="text-link" href="/blog/rcbo-australia-new-zealand-selection-guide#type-a">
+                {ru ? "Сравнение дифавтоматов типов A и AC (англ.) →" : "Type A vs Type AC RCBO comparison →"}
+              </Link>
+              <Link className="text-link" href="/products/1pn-rcbo">
+                {ru ? "Характеристики дифавтомата 1P+N, 18 мм →" : "1P+N 18mm RCBO specifications →"}
+              </Link>
+            </div>
             {content.faq.map((item) => (
               <details key={item.q} className="faq-item">
                 <summary>{item.q}</summary>

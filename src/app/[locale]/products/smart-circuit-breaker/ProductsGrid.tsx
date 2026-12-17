@@ -32,8 +32,11 @@ export function ProductsGrid() {
         <p className="eyebrow">Product Range</p>
         <h2>Smart Wi-Fi Circuit Breaker Series</h2>
         <p style={{ color: "var(--muted)", marginTop: 12, maxWidth: 720, marginInline: "auto" }}>
-          Three configurations to meet different smart control and protection requirements — from compact residential to commercial earth leakage monitoring.
+          Compare the space available on your DIN rail, the required number of poles and the monitoring functions for each model.
         </p>
+        <Link className="text-link" href="/products/category/mcb/smart-circuit-breaker#manufacturer-questions">
+          What to ask a Wi-Fi circuit breaker manufacturer →
+        </Link>
       </div>
       <div className="products-grid">
         {products.map((product) => (

@@ -103,8 +103,8 @@ const RESOURCES_MENU_KEYS: Record<string, string> = {
   "/resources/faq": "faq",
 };
 
-// 与 lib/blog 的 BLOG_CATEGORY_ORDER 保持一致；这里不直接引入，避免把文章数据打进客户端包
-const BLOG_NAV_CATEGORIES = ["product-knowledge", "selection-guides", "comparisons", "application-scenarios", "faqs"];
+// Only link to topics with built-in articles here. The blog lists all currently populated topics.
+const BLOG_NAV_CATEGORIES = ["product-knowledge", "selection-guides", "comparisons", "application-scenarios"];
 
 export function Header() {
   const pathname = usePathname();

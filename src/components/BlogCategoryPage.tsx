@@ -1,40 +1,35 @@
+import type { Metadata } from "next";
 import { Link } from "@/i18n/navigation";
 import { PageTitle } from "@/components/PageTitle";
 import { BlogPagination } from "@/components/BlogPagination";
 import { BlogCard, BlogFeatured } from "@/components/BlogCard";
 import { getTranslations } from "next-intl/server";
 import {
-  BLOG_CATEGORY_ORDER,
-  countBlogPostsByCategory,
-  filterBlogPostsByCategory,
-  getPublishedBlogPostsWithFallback,
   getBlogCategoryLabel,
   getBlogCategoryDescription,
-  paginatePosts,
   type BlogCategorySlug,
   type BlogPost,
 } from "@/lib/blog";
+import { blogListing, type BlogListingProps } from "@/lib/blog-listing";
 
-type BlogCategoryPageProps = {
-  category: BlogCategorySlug;
-  crumb: string;
-  title: string;
-  locale: string;
-  currentPage: number;
-};
+export async function blogCategoryMetadata(props: BlogListingProps, category: BlogCategorySlug): Promise<Metadata> {
+  const { locale, alternates, pageSuffix, matchCount } = await blogListing(props, category);
+  const t = await getTranslations({ locale, namespace: "blog" });
+  const label = getBlogCategoryLabel(category, (key) => t(key));
+  return {
+    title: { absolute: `${label}${pageSuffix} - TPKELE Blog` },
+    description: getBlogCategoryDescription(category, (key) => t(key)),
+    alternates,
+    ...(matchCount === 0 ? { robots: { index: false, follow: true } } : {}),
+  };
+}
 
-export async function BlogCategoryPage({ category, crumb, title, locale, currentPage }: BlogCategoryPageProps) {
-  const allPosts = await getPublishedBlogPostsWithFallback();
-  const filtered = filterBlogPostsByCategory(allPosts, category);
-  const counts = countBlogPostsByCategory(allPosts);
+export async function BlogCategoryPage(props: BlogListingProps & { category: BlogCategorySlug }) {
+  const { category } = props;
+  const { locale, categories, counts, featured, listPosts, matchCount, currentPage, totalPages, basePath } = await blogListing(props, category);
   const t = await getTranslations({ locale, namespace: "blog" });
   const tr = (key: string) => t(key);
-
-  // 第 1 页：前 3 篇做精选，其余分页；后续页只显示分页列表
-  const showFeatured = currentPage === 1 && filtered.length > 3;
-  const featured = showFeatured ? filtered.slice(0, 3) : [];
-  const rest = showFeatured ? filtered.slice(3) : filtered;
-  const { posts: paginatedPosts, totalPages } = paginatePosts(rest, currentPage);
+  const title = getBlogCategoryLabel(category, tr);
 
   return (
     <main>
@@ -49,7 +44,7 @@ export async function BlogCategoryPage({ category, crumb, title, locale, current
           <Link href="/blog" className="category-chip">
             {t("allFilter")} <span style={{ opacity: 0.6, marginLeft: 4 }}>({counts.all || 0})</span>
           </Link>
-          {BLOG_CATEGORY_ORDER.map((slug) => (
+          {categories.map((slug) => (
             <Link
               key={slug}
               href={`/blog/${slug}`}
@@ -67,12 +62,12 @@ export async function BlogCategoryPage({ category, crumb, title, locale, current
             <p>{getBlogCategoryDescription(category, tr)}</p>
           </div>
           <div className="bh-intro-count">
-            {filtered.length}
-            <small>{t("articlesCount", { count: filtered.length })}</small>
+            {matchCount}
+            <small>{t("articlesCount", { count: matchCount })}</small>
           </div>
         </div>
 
-        {filtered.length === 0 ? (
+        {matchCount === 0 ? (
           <div className="bh-empty">
             <p style={{ fontSize: 16, marginBottom: 8 }}>{t("emptyCategory")}</p>
             <p style={{ fontSize: 13 }}>
@@ -83,7 +78,7 @@ export async function BlogCategoryPage({ category, crumb, title, locale, current
           </div>
         ) : (
           <>
-            {showFeatured ? (
+            {featured.length > 0 ? (
               <>
                 <BlogFeatured posts={featured} locale={locale} t={tr} />
                 <div className="bh-section-head">
@@ -92,7 +87,7 @@ export async function BlogCategoryPage({ category, crumb, title, locale, current
               </>
             ) : null}
             <div className="blog-grid">
-              {paginatedPosts.map((post: BlogPost) => (
+              {listPosts.map((post: BlogPost) => (
                 <BlogCard key={post.slug} post={post} locale={locale} t={tr} />
               ))}
             </div>
@@ -100,8 +95,8 @@ export async function BlogCategoryPage({ category, crumb, title, locale, current
         )}
       </section>
 
-      {filtered.length > 0 && (
-        <BlogPagination currentPage={currentPage} totalPages={totalPages} basePath={`/blog/${category}`} />
+      {matchCount > 0 && (
+        <BlogPagination currentPage={currentPage} totalPages={totalPages} basePath={basePath} locale={locale} />
       )}
     </main>
   );

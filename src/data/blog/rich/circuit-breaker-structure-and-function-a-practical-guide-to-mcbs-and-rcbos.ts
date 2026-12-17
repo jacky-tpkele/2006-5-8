@@ -304,7 +304,7 @@ export const article: RichBlogArticle = {
       "blocks": [
         {
           "kind": "p",
-          "html": "Review TPKELE product information for <a href=\"/products/ac-mcb\">AC MCBs</a>, <a href=\"/products/dc-mcb\">DC MCBs</a>, and <a href=\"https://www.tpkele.com/products/ac-mcb-2p\">RCBOs</a> when matching a device to a circuit or panel design. Compare the published ratings and application details with the supply system, installation conditions, and applicable requirements in your target market. Product configuration and available specifications vary by model."
+          "html": "Review TPKELE product information for <a href=\"/products/ac-mcb\">AC MCBs</a>, <a href=\"/products/dc-mcb\">DC MCBs</a>, and <a href=\"/products/1pn-rcbo\">1P+N RCBOs</a> when matching a device to a circuit or panel design. Compare the published ratings and application details with the supply system, installation conditions, and applicable requirements in your target market. Product configuration and available specifications vary by model."
         },
         {
           "kind": "productAction",

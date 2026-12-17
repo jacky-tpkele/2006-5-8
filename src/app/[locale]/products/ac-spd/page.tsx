@@ -175,6 +175,11 @@ export default async function AcSpdPage({ params }: PageProps) {
       )}
       <ApplicationLinks context="ac" locale={locale} item="ac-spd" />
       <ApplicationsSection />
+      <section className="section">
+        <Link className="text-link" href="/products/category/spd/ac-spd#replacement">
+          {locale === "ru" ? "Как запросить сменный модуль УЗИП AC" : "Identify an AC SPD replacement module"} →
+        </Link>
+      </section>
       <SelectionGuide />
       <FAQSection />
       <RelatedArticles />

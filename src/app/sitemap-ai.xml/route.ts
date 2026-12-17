@@ -1,6 +1,9 @@
 import { site } from "@/data/site";
+import { BLOG_REVALIDATE_SECONDS } from "@/lib/blog";
+import { publishedBlogIndex } from "@/lib/blog-listing";
 
 export async function GET() {
+  const { categories } = await publishedBlogIndex();
   // AI 爬虫专用的精简 sitemap — 只列核心页面，节省抓取配额
   const entries = [
     // Manufacturer 着陆页（priority 1.0 — 最核心的流量入口）
@@ -12,11 +15,11 @@ export async function GET() {
     { loc: `${site.url}/energy-meter-manufacturer`, priority: 0.95, changefreq: "weekly" },
 
     // 产品分类页（priority 0.9）
-    { loc: `${site.url}/products/category/mcb/dc-mcb`, priority: 0.9, changefreq: "weekly" },
-    { loc: `${site.url}/products/category/mcb/ac-mcb`, priority: 0.9, changefreq: "weekly" },
-    { loc: `${site.url}/products/category/spd/dc-spd`, priority: 0.9, changefreq: "weekly" },
-    { loc: `${site.url}/products/category/spd/ac-spd`, priority: 0.9, changefreq: "weekly" },
-    { loc: `${site.url}/products/combiner-box`, priority: 0.9, changefreq: "weekly" },
+    { loc: `${site.url}/products/dc-mcb`, priority: 0.9, changefreq: "weekly" },
+    { loc: `${site.url}/products/ac-mcb`, priority: 0.9, changefreq: "weekly" },
+    { loc: `${site.url}/products/dc-spd`, priority: 0.9, changefreq: "weekly" },
+    { loc: `${site.url}/products/ac-spd`, priority: 0.9, changefreq: "weekly" },
+    { loc: `${site.url}/products/category/combiner-box`, priority: 0.9, changefreq: "weekly" },
     { loc: `${site.url}/products/ats`, priority: 0.85, changefreq: "weekly" },
     { loc: `${site.url}/products/voltage-protector`, priority: 0.85, changefreq: "weekly" },
     { loc: `${site.url}/products/energy-meter`, priority: 0.85, changefreq: "weekly" },
@@ -27,12 +30,8 @@ export async function GET() {
     { loc: `${site.url}/solar-dc-protection`, priority: 0.85, changefreq: "monthly" },
     { loc: `${site.url}/contact`, priority: 0.7, changefreq: "monthly" },
 
-    // 博客分类（AI 搜索常用）
-    { loc: `${site.url}/blog/selection-guides`, priority: 0.8, changefreq: "weekly" },
-    { loc: `${site.url}/blog/product-knowledge`, priority: 0.8, changefreq: "weekly" },
-    { loc: `${site.url}/blog/application-scenarios`, priority: 0.75, changefreq: "weekly" },
-    { loc: `${site.url}/blog/comparisons`, priority: 0.75, changefreq: "weekly" },
-    { loc: `${site.url}/blog/faqs`, priority: 0.7, changefreq: "weekly" },
+    { loc: `${site.url}/blog`, priority: 0.8, changefreq: "weekly" },
+    ...categories.map((slug) => ({ loc: `${site.url}/blog/${slug}`, priority: 0.8, changefreq: "weekly" })),
 
     // 区域市场采购指南（AU/NZ RCBO）
     {
@@ -59,7 +58,7 @@ ${entries
     status: 200,
     headers: {
       "Content-Type": "application/xml",
-      "Cache-Control": "public, max-age=3600, s-maxage=86400, stale-while-revalidate",
+      "Cache-Control": `public, max-age=0, s-maxage=${BLOG_REVALIDATE_SECONDS}, stale-while-revalidate=60`,
     },
   });
 }

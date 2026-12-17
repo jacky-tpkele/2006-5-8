@@ -3027,7 +3027,7 @@ export const categoryContent: Record<ProductCategory, CategoryContent> = {
   RCBO: {
     hero: "RCBO Manufacturer — 1P+N 18mm Residual Current Breakers with Overcurrent Protection",
     intro:
-      "TPKELE RCBOs combine earth leakage protection and MCB overload / short-circuit protection in a single 18mm DIN-rail module. The TPL6-40 series is a 1P+N double-break RCBO rated 1A–40A at 230V AC with 6kA breaking capacity, B / C trip curves and 10 / 30 / 50 / 100 mA residual sensitivity in Type A or Type AC. Built to IEC 61009-1 for one-RCBO-per-circuit switchboards — the layout now standard in Australia and New Zealand — and supplied to distributors, switchboard builders and private-label brands.",
+      "Compare 1P+N RCBOs in an 18 mm DIN rail module for switchboards and distribution boards. Specify the rated current, trip curve, residual current type and sensitivity separately when requesting a quote. Ask for the datasheet and documentation for the exact variant and destination country.",
     bullets: [
       "RCD + MCB in one 18mm module — 1P+N double break",
       "1A–40A rated current, B / C trip curves, 230V AC",
@@ -3039,10 +3039,10 @@ export const categoryContent: Record<ProductCategory, CategoryContent> = {
     applications: ["Residential switchboards (one RCBO per circuit)", "Commercial & retail sub-boards", "Solar & battery storage AC circuits", "Wet areas, kitchens & outdoor circuits", "Switchboard builder & wholesaler stock programs"],
     buyerPersona: "Specified by electrical wholesalers, switchboard builders and private-label brand owners who need compact 1P+N RCBOs with consistent quality, full documentation and container-load supply.",
     faq: [
-      { q: "What is the difference between an RCBO and an RCCB?", a: "An RCCB (RCD) only detects earth leakage and has no overcurrent protection, so it must be paired with MCBs. An RCBO combines residual current protection with thermal-magnetic overload and short-circuit protection in one device, so each circuit gets its own leakage protection and a fault on one circuit does not trip the others." },
-      { q: "Type A or Type AC — which should I choose?", a: "Type AC detects sinusoidal AC residual current only. Type A also detects pulsating DC residual current produced by inverters, induction cooktops, LED drivers, variable-speed appliances and EV chargers. Type A is the safer default for modern installations and is increasingly specified in Australia, New Zealand and Europe." },
-      { q: "Which residual current rating do I need?", a: "30 mA is the standard for personal protection on final circuits. 10 mA is used for special locations such as medical areas and some wet locations. 50 mA and 100 mA are used for equipment or fire protection where personal protection is provided elsewhere." },
-      { q: "Can the RCBO be used on EV charger circuits?", a: "Yes — a Type A RCBO can protect an EV charger circuit when the charger has built-in 6 mA DC residual current detection (RDC-DD). Where the charger has no DC detection, a Type B device or a Type A RCBO plus a separate RDC-DD is required." },
+      { q: "What is the difference between an RCBO and an RCCB?", a: "An RCBO combines residual current detection and overcurrent protection. An RCCB provides residual current protection without integrated overcurrent protection. Check which functions the panel specification calls for." },
+      { q: "What is the difference between Type A and Type AC RCBOs?", a: "Type AC covers sinusoidal alternating residual currents. Type A also covers pulsating direct residual currents. Ask the project designer to confirm the required type for the connected equipment and destination market." },
+      { q: "Which residual current rating should I request?", a: "Use the residual operating current stated in the approved circuit schedule, in mA. List it separately from the rated load current in A and the trip curve. If it is missing, ask the designer to confirm it before ordering." },
+      { q: "Can I specify this RCBO for an EV charger?", a: "The RCBO type alone cannot establish suitability. Supply the charger specifications, its built-in protection details and the installation country. A qualified designer should verify the required protective devices against the charger instructions and local rules." },
       { q: "Do you support OEM branding for RCBOs?", a: "Yes — logo printing, housing print, rating labels and packaging can be customised for distributor and brand-owner programs. Samples are available within 5–10 working days." },
     ],
     seoTitle: "RCBO Manufacturer | 1P+N 18mm RCBO Type A 6kA",
@@ -3984,12 +3984,12 @@ export function getProductGallery(product: Product): string[] {
   return list.slice(0, 8);
 }
 
-export function getRelatedProducts(product: Product, limit = 8): Product[] {
-  const sameSub = product.subCategorySlug
-    ? products.filter((p) => p.subCategorySlug === product.subCategorySlug)
-    : [];
-  const sameCategory = products.filter(
-    (p) => p.parentCategory === product.parentCategory && p.slug !== product.slug && !sameSub.includes(p),
-  );
-  return [...sameSub, ...sameCategory].slice(0, limit);
+export function getRelatedProducts(product: Product, limit = 8, catalog: Product[] = products): Product[] {
+  // A model's closest alternatives are its series siblings, including models
+  // below the first eight entries in larger ATS and voltage protector catalogs.
+  return catalog
+    .filter((p) => p.slug !== product.slug && p.parentCategory === product.parentCategory
+      && (!product.subCategorySlug || p.subCategorySlug === product.subCategorySlug))
+    .sort((a, b) => Number(b.series === product.series) - Number(a.series === product.series))
+    .slice(0, limit);
 }

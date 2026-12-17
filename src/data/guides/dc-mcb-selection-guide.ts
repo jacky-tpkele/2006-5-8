@@ -1,194 +1,150 @@
-import { Guide } from "./index";
+import type { Guide } from "./index";
 
 const dcMcbGuide: Guide = {
   slug: "dc-mcb-selection-guide",
-  title: "DC MCB Selection Guide for Solar PV Systems",
-  description: "Complete technical guide for selecting DC miniature circuit breakers in solar photovoltaic applications.",
+  title: "DC MCB Selection Guide for Solar PV and Battery Storage",
+  description: "Compare a DC MCB vs MCCB for solar and battery circuits. Check voltage, poles and breaking capacity, then prepare a drawing and parts list for a quote.",
   product: "DC MCB",
   application: "Solar PV",
   sections: [
     {
       id: "selection-overview",
-      title: "Selection Overview",
+      title: "Where will the DC breaker go?",
       content: `
-        <p>DC miniature circuit breakers (MCBs) are essential protection devices in solar PV systems. Unlike AC applications, DC circuits present unique challenges including arc suppression difficulties and the need for specialized breaking mechanisms.</p>
-        <p>This guide provides a systematic approach to selecting the correct DC MCB for your solar PV installation, covering voltage ratings, current capacity, breaking capacity, and compliance requirements.</p>
+        <p>Mark the breaker on the single-line diagram. A PV string input, a combiner output and a battery feeder can appear on the same drawing. Give each position its own line in the request for quotation (RFQ) so the supplier can match a model and its supporting documents to that circuit.</p>
+        <p><a class="text-link" href="#dc-mcb-vs-mccb">Compare DC MCB and MCCB options</a> or jump to the <a class="text-link" href="#battery-breaker-rfq">battery breaker RFQ checklist</a>.</p>
+      `,
+    },
+    {
+      id: "dc-mcb-vs-mccb",
+      title: "DC MCB vs MCCB for solar and battery circuits",
+      content: `
+        <p>A DC MCB is a miniature circuit breaker. A DC MCCB is a molded case circuit breaker. In the TPKELE catalog, the two ranges overlap at 125 A. That current alone cannot identify the right device. Check the drawing, enclosure space and DC ratings for the exact model.</p>
+        <div class="tpk-guide__tableWrap">
+          <table class="tpk-guide__table">
+            <thead><tr><th scope="col">Device on the drawing</th><th scope="col">What to check in the offer</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><a class="text-link" href="/products/dc-mcb">DC MCB</a></th><td>For a DIN rail branch in a PV combiner, compare the 1P to 4P options. Request module width, terminal markings, the wiring diagram and the DC rating for that pole arrangement.</td></tr>
+              <tr><th scope="row"><a class="text-link" href="/products/dc-mccb">DC MCCB</a></th><td>For a molded case device on a feeder, compare the frame size, rated current, mounting dimensions and terminal layout. The PVM3 selection table lists frame current (Inm) and rated current (In) separately.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>For example, the PVM3-250H frame has several rated current options. A quote that only lists the frame leaves the actual current rating open. Ask the supplier to identify the precise variant and its DC breaking capacity.</p>
+      `,
+    },
+    {
+      id: "battery-breaker-rfq",
+      title: "Battery DC breaker RFQ and document checklist",
+      content: `
+        <p>For a battery energy storage system (BESS), identify the connection between the battery, DC bus and inverter. In the <a class="text-link" href="/projects/mongolia-ulaanbaatar-battery-storage">Mongolia storage project</a>, the drawings specified a DC MCCB inside each battery-side distribution box. The customer supplied the batteries and inverters separately.</p>
+        <h3>What to send</h3>
+        <ul>
+          <li><strong>Diagram or sketch.</strong> Mark the breaker position, number of parallel battery cabinets, cable connections and earthing arrangement.</li>
+          <li><strong>Equipment data.</strong> Include battery, battery management system (BMS) and inverter model numbers, nominal and maximum DC voltage, and charge and discharge currents. Flag any current flow in both directions.</li>
+          <li><strong>Design inputs.</strong> Ask the project engineer for the prospective short-circuit current at this position and any protection coordination requirements. Mark missing data as pending.</li>
+          <li><strong>Order scope.</strong> Specify a loose breaker or an assembled <a class="text-link" href="/products/dc-distribution-box">DC distribution box</a>, quantity, destination and required delivery date.</li>
+        </ul>
+        <h3>What to request with the quote</h3>
+        <p>Ask for the exact part number, DC ratings, terminal and polarity diagram, supported current directions, dimensions and trip curve. List any test reports or declarations the buyer needs for that model.</p>
+        <div class="callout">
+          <p><a class="text-link" href="/resources/buyer-support#upload">Attach a drawing or parts list</a> in PDF, spreadsheet or image format. You can select up to three files of 1 MB each. The files are sent when you submit the request.</p>
+          <p>Still preparing the drawing? <a class="text-link" href="/resources/buyer-support#request">Send the available project details</a> and identify the items that still need confirmation.</p>
+        </div>
       `,
     },
     {
       id: "required-technical-inputs",
-      title: "Required Technical Inputs",
+      title: "Technical inputs for a solar PV string",
       content: `
-        <p>Before selecting a DC MCB, gather the following system parameters:</p>
+        <p>Send the PV module datasheet and inverter model along with the string layout. Include the following details for each type of string.</p>
         <ul>
-          <li><strong>System voltage (Voc):</strong> Open-circuit voltage of the PV array</li>
-          <li><strong>Maximum current (Isc):</strong> Short-circuit current of the string</li>
-          <li><strong>Operating current:</strong> Maximum power point current (Imp)</li>
-          <li><strong>Environmental conditions:</strong> Temperature range and altitude</li>
-          <li><strong>Installation location:</strong> Indoor/outdoor and accessibility</li>
+          <li>Module open-circuit voltage (Voc), short-circuit current (Isc) and current at maximum power (Imp).</li>
+          <li>Modules in series, strings in parallel and the input connected to each string.</li>
+          <li>Maximum string voltage from the design, site temperature range and installation altitude.</li>
+          <li>Enclosure location, available rail space and the protective devices already on the drawing.</li>
         </ul>
       `,
     },
     {
       id: "key-selection-parameters",
-      title: "Key Selection Parameters",
+      title: "How to compare two DC breaker quotes",
       content: `
-        <h3>1. Rated Voltage (Un)</h3>
-        <p>The DC MCB rated voltage must exceed the maximum open-circuit voltage (Voc) of the PV string under all conditions, including cold weather when Voc increases.</p>
-
-        <h3>2. Rated Current (In)</h3>
-        <p>Select a rating between 1.25× and 1.56× the maximum operating current to prevent nuisance tripping while providing adequate protection.</p>
-
-        <h3>3. Breaking Capacity (Icu/Icn)</h3>
-        <p>Must exceed the maximum fault current available at the installation point, typically 1.25× Isc for solar applications.</p>
+        <p>Make a row for each circuit reference. Put the project requirement, the proposed part number and the supporting datasheet page side by side. If a supplier lists only a series maximum, request the value for the quoted model and pole arrangement.</p>
       `,
     },
     {
       id: "voltage-selection",
-      title: "Voltage Selection",
+      title: "DC voltage and pole configuration",
       content: `
-        <p><strong>Standard DC voltage ratings:</strong></p>
-        <table>
-          <thead>
-            <tr>
-              <th>Rating</th>
-              <th>Typical Application</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>DC 500V</td>
-              <td>Residential PV systems (&lt;15 modules/string)</td>
-            </tr>
-            <tr>
-              <td>DC 1000V</td>
-              <td>Commercial PV systems (standard)</td>
-            </tr>
-            <tr>
-              <td>DC 1500V</td>
-              <td>Utility-scale PV installations</td>
-            </tr>
-          </tbody>
-        </table>
-        <p><strong>Important:</strong> Always verify Voc at minimum operating temperature. For example, a 450W module rated at 49V Voc can reach 58V at -25°C.</p>
+        <p>Compare the maximum circuit voltage supplied by the designer with the rated operational voltage (Ue) on the model datasheet. Check the corresponding pole arrangement, earthing system and polarity markings on the manufacturer's drawing. Record the drawing reference alongside the quoted model.</p>
       `,
     },
     {
       id: "current-rating-selection",
-      title: "Current Rating Selection",
+      title: "Rated current and trip curve",
       content: `
-        <p><strong>Calculation method:</strong></p>
-        <ol>
-          <li>Determine string Imp (maximum power current)</li>
-          <li>Apply safety factor: In ≥ 1.25 × Imp</li>
-          <li>Select next standard rating up</li>
-        </ol>
-
-        <p><strong>Example:</strong></p>
-        <ul>
-          <li>Module Imp: 11.5A</li>
-          <li>Minimum rating: 1.25 × 11.5A = 14.4A</li>
-          <li>Selected rating: 16A or 20A (standard)</li>
-        </ul>
-
-        <p><strong>Standard DC MCB current ratings:</strong> 6A, 10A, 16A, 20A, 25A, 32A, 40A, 50A, 63A</p>
+        <p>Keep PV module Imp, string Isc and the proposed breaker's rated current (In) in separate fields. Ask for the time-current curve and any temperature correction data for the proposed model. Have the designer check these against the cable, enclosure conditions and other protective devices.</p>
       `,
     },
     {
       id: "breaking-capacity",
-      title: "Breaking Capacity",
+      title: "DC breaking capacity",
       content: `
-        <p>Breaking capacity (Icu or Icn) is the maximum fault current the MCB can safely interrupt.</p>
-
-        <h3>Solar PV Fault Current Calculation</h3>
-        <p>Maximum fault current ≈ 1.25 × Isc × number of parallel strings</p>
-
-        <h3>Standard Breaking Capacities</h3>
-        <ul>
-          <li><strong>3kA:</strong> Single-string residential systems</li>
-          <li><strong>6kA:</strong> Multi-string residential (2-4 strings)</li>
-          <li><strong>10kA:</strong> Commercial installations (5-10 strings)</li>
-          <li><strong>15kA+:</strong> Large commercial/utility systems</li>
-        </ul>
+        <p>Ask the design engineer for the maximum prospective short-circuit current at the marked breaker position. Request the manufacturer's breaking capacity at the quoted DC voltage, together with its designation, test standard and connection conditions. A string count or battery capacity in kWh alone cannot establish the fault current at that point.</p>
       `,
     },
     {
       id: "solar-pv-application-example",
-      title: "Solar PV Application Example",
+      title: "Example RFQ for a solar combiner box",
       content: `
-        <h3>Scenario: 10kW Residential Rooftop System</h3>
-
-        <p><strong>System specifications:</strong></p>
-        <ul>
-          <li>Module: 450W, Voc 49V, Isc 11.8A, Imp 11.5A</li>
-          <li>Configuration: 2 strings, 11 modules per string</li>
-          <li>System Voc: 11 × 49V = 539V</li>
-          <li>String Isc: 11.8A</li>
-        </ul>
-
-        <p><strong>Selection process:</strong></p>
-        <ol>
-          <li><strong>Voltage:</strong> Voc = 539V → Select DC 1000V rated MCB</li>
-          <li><strong>Current:</strong> 1.25 × 11.5A = 14.4A → Select 16A rating</li>
-          <li><strong>Breaking capacity:</strong> 1.25 × 11.8A × 2 strings = 29.5A → 6kA is sufficient</li>
-        </ol>
-
-        <p><strong>Result:</strong> DC MCB 2P, 16A, 1000V, 6kA, curve C</p>
+        <p>Suppose the drawing shows two PV strings of eleven modules each. The buyer needs a quote for the devices at the string inputs and a separate price for the complete enclosure.</p>
+        <div class="callout">
+          <p>“Please quote the DC breakers marked on the attached string diagram. The module and inverter datasheets are enclosed. Show the part number, quantity, DC ratings and wiring drawing for each position. Please price the assembled combiner box separately and identify any missing design data.”</p>
+        </div>
+        <p>Use the <a class="text-link" href="/guides/pv-combiner-box-guide">PV combiner box guide</a> to prepare the enclosure details for the second price.</p>
       `,
     },
     {
       id: "standards-reference",
-      title: "Standards Reference",
+      title: "Which IEC reference covers what?",
       content: `
-        <h3>International Standards</h3>
         <ul>
-          <li><strong>IEC 60947-2:</strong> Low-voltage switchgear and controlgear - Circuit breakers</li>
-          <li><strong>IEC 60364-7-712:</strong> Electrical installations of buildings - Solar photovoltaic systems</li>
+          <li><a class="text-link" href="https://webstore.iec.ch/en/publication/66277">IEC 60947-2:2024</a> covers circuit breakers within its product scope. Ask which standard and edition appear in the report for the offered model.</li>
+          <li><a class="text-link" href="https://webstore.iec.ch/en/publication/64171">IEC 62548-1:2023</a> addresses PV array design. It includes protection provisions for arrays directly connected to batteries and excludes the storage devices themselves.</li>
+          <li><a class="text-link" href="https://webstore.iec.ch/en/publication/65748">IEC 60364-7-712:2025</a> addresses PV electrical installations, including provisions for installations with energy storage.</li>
         </ul>
-
-        <h3>Compliance Documentation</h3>
-        <p>DC MCBs for international projects require conformity documentation appropriate to the destination market. Requirements vary by product scope, voltage class, application and country-specific regulations.</p>
-        <p>→ For verified market-specific requirements, use the <strong>Market Access Advisor</strong></p>
       `,
     },
     {
       id: "export-requirements",
-      title: "Market Access Requirements",
+      title: "Documents for the destination market",
       content: `
-        <p>Compliance requirements for DC MCBs vary significantly by product scope, voltage rating, breaking capacity, intended use and destination country. Specific certification needs depend on whether the product is classified as industrial switchgear, household protection or PV-specific equipment.</p>
-
-        <h3>Common Regulatory Frameworks</h3>
-        <ul>
-          <li>IEC-based approval systems (Europe, Middle East, Asia-Pacific)</li>
-          <li>UL/CSA listing requirements (North America)</li>
-          <li>National certification schemes (CCC, SASO, ESMA, etc.)</li>
-        </ul>
-
-        <div class="callout">
-          <p><strong>Important:</strong> Do not assume certification requirements based on product category alone. Market access rules are product-scope-dependent and change frequently.</p>
-          <p>→ Check verified, current requirements in the <strong>Market Access Advisor</strong></p>
-        </div>
+        <p>Confirm the applicable standards and editions with the project engineer and importer. If a tender requires a certificate, declaration or test report, match its model codes and ratings to the offer. Clarify whether the buyer also needs documents for the complete assembly.</p>
       `,
     },
     {
       id: "faq",
-      title: "Frequently Asked Questions",
+      title: "Frequently asked questions",
       content: `
-        <h3>Can I use an AC MCB for DC applications?</h3>
-        <p><strong>No.</strong> AC MCBs are not designed for DC arc interruption. DC arcs do not have zero-crossing points, making them significantly harder to extinguish. Always use DC-rated circuit breakers.</p>
-
-        <h3>What is the difference between 1-pole and 2-pole DC MCBs?</h3>
-        <p>For grounded PV systems, 2-pole MCBs provide positive and negative pole protection. For floating/ungrounded systems, both poles must be switched. Check local codes - most require 2-pole protection.</p>
-
-        <h3>Do I need an MCB on both string inputs to the combiner box?</h3>
-        <p>Yes, each string should have individual overcurrent protection. This allows isolation of individual strings for maintenance and provides string-level fault protection.</p>
-
-        <h3>What is the correct trip curve for solar applications?</h3>
-        <p>Curve C is standard for most PV applications. It provides appropriate inrush tolerance while responding quickly to short circuits.</p>
-
-        <h3>How does temperature affect DC MCB performance?</h3>
-        <p>Ambient temperature affects the thermal trip point. MCBs are typically rated at 30°C. In hot climates (40°C+), consider derating or selecting the next size up to prevent nuisance tripping.</p>
+        <h3>Can I use an AC MCB on a DC circuit?</h3>
+        <p>An AC rating alone gives no DC rating. Ask for explicit DC ratings and wiring instructions for the exact device and have the project engineer confirm suitability.</p>
+        <h3>Can I choose between 1P and 2P using only the PV system power?</h3>
+        <p>No. Supply the DC system diagram, earthing arrangement and maximum voltage. Ask for a pole diagram that the designer can check against the circuit.</p>
+        <h3>Does every solar string need its own DC MCB?</h3>
+        <p>Ask the designer to mark the protection required at each input and at the combined output. Include those positions separately in the parts list.</p>
       `,
+    },
+  ],
+  relatedReading: [
+    {
+      title: "How a DC circuit breaker works",
+      href: "/blog/complete-guide-to-dc-circuit-breaker-how-it-works-and-selection-tips",
+      description: "Review how a DC breaker interrupts current and what the ratings on a datasheet mean.",
+    },
+    {
+      title: "Choosing a DC breaker for solar PV and battery storage",
+      href: "/blog/how-to-choose-a-dc-circuit-breaker-for-solar-pv-and-battery-storage-systems",
+      description: "Review the questions to ask about PV strings and battery circuits before requesting a model.",
     },
   ],
   marketAccessAdvisor: {

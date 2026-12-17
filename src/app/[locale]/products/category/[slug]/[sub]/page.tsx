@@ -12,6 +12,7 @@ import {
   subCategories,
 } from "@/data/site";
 import { getProducts, getSubCategory } from "@/lib/i18n";
+import { modelCatalog } from "@/data/model-catalogs";
 import { alternateLanguages, localizedPath } from "@/lib/locale-path";
 
 type SubPageProps = {
@@ -32,18 +33,21 @@ export async function generateMetadata({ params }: SubPageProps): Promise<Metada
   if (!subCat || !category || subCat.parent !== category) return {};
 
   const canonical = localizedPath(`/products/category/${slug}/${sub}`, locale);
+  const catalog = modelCatalog(sub, locale);
+  const title = catalog?.title ?? subCat.seoTitle;
+  const description = catalog?.description ?? subCat.seoDescription;
 
   return {
-    title: pageTitle(subCat.seoTitle),
-    description: subCat.seoDescription,
+    title: pageTitle(title),
+    description,
     keywords: subCat.seoKeywords,
     alternates: {
       canonical,
       languages: alternateLanguages(`/products/category/${slug}/${sub}`),
     },
     openGraph: {
-      title: subCat.seoTitle,
-      description: subCat.seoDescription,
+      title,
+      description,
       url: canonical,
       type: "website",
     },
@@ -59,20 +63,23 @@ export default async function SubCategoryPage({ params }: SubPageProps) {
 
   const items = getProducts(locale).filter((p) => p.subCategorySlug === sub);
   const cover = items[0]?.image;
+  const catalog = modelCatalog(sub, locale);
+  const pageUrl = (path: string) => site.url + localizedPath(path, locale);
+  const url = pageUrl(`/products/category/${slug}/${sub}`);
 
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    name: subCat.seoTitle,
-    description: subCat.seoDescription,
-    url: `${site.url}/products/category/${slug}/${sub}`,
+    name: catalog?.title ?? subCat.seoTitle,
+    description: catalog?.description ?? subCat.seoDescription,
+    url,
     breadcrumb: {
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: site.url },
-        { "@type": "ListItem", position: 2, name: "Products", item: `${site.url}/products` },
-        { "@type": "ListItem", position: 3, name: category, item: `${site.url}/products/category/${slug}` },
-        { "@type": "ListItem", position: 4, name: subCat.label, item: `${site.url}/products/category/${slug}/${sub}` },
+        { "@type": "ListItem", position: 1, name: "Home", item: pageUrl("/") },
+        { "@type": "ListItem", position: 2, name: "Products", item: pageUrl("/products") },
+        { "@type": "ListItem", position: 3, name: category, item: pageUrl(`/products/category/${slug}`) },
+        { "@type": "ListItem", position: 4, name: subCat.label, item: url },
       ],
     },
     mainEntity: {
@@ -81,7 +88,7 @@ export default async function SubCategoryPage({ params }: SubPageProps) {
       itemListElement: items.slice(0, 20).map((p, index) => ({
         "@type": "ListItem",
         position: index + 1,
-        url: `${site.url}/products/${p.slug}`,
+        url: pageUrl(`/products/${p.slug}`),
         name: p.name,
       })),
     },
@@ -106,8 +113,8 @@ export default async function SubCategoryPage({ params }: SubPageProps) {
       <section className="section category-hero">
         <div>
           <p className="eyebrow">{category} / {subCat.label}</p>
-          <h1>{subCat.hero}</h1>
-          <p className="detail-copy">{subCat.intro}</p>
+          <h1>{catalog?.heading ?? subCat.hero}</h1>
+          <p className="detail-copy">{catalog?.description ?? subCat.intro}</p>
           <div className="button-row">
             <InquiryModal
               triggerLabel={t("requestQuote")}
@@ -115,8 +122,8 @@ export default async function SubCategoryPage({ params }: SubPageProps) {
               product={subCat.label}
               intent="quote"
             />
-            <Link className="btn ghost dark" href={`/products/category/${slug}`}>
-              ← {category}
+            <Link className="btn ghost dark" href={catalog ? `/products/${sub}` : `/products/category/${slug}`}>
+              {catalog?.link ?? `← ${category}`}
             </Link>
           </div>
         </div>
@@ -147,7 +154,7 @@ export default async function SubCategoryPage({ params }: SubPageProps) {
               <div className="product-card-body">
                 <h3>{product.name}</h3>
                 <div className="product-card-actions">
-                  <Link className="small-btn outline" href={`/products/${product.slug}`}>
+                  <Link className="small-btn outline" href={`/products/${product.slug}`} aria-label={`${t("viewDetails")} · ${product.name}`}>
                     {t("viewDetails")}
                   </Link>
                   <InquiryModal
@@ -162,6 +169,23 @@ export default async function SubCategoryPage({ params }: SubPageProps) {
           ))}
         </div>
       </section>
+
+      {catalog && (
+        <section className="section muted" id={catalog.template ? "replacement" : "manufacturer-questions"}>
+          <h2 className="sub-section-title">{catalog.question}</h2>
+          <p className="detail-copy">{catalog.answer}</p>
+          <div className="button-row">
+            <InquiryModal triggerClassName="btn primary" triggerLabel={catalog.request}
+              title={catalog.subject} initialSubject={catalog.subject} initialMessage={catalog.template}
+              product={catalog.product} intent="technical" />
+            {catalog.template && (
+              <Link href="/resources/buyer-support#upload" className="text-link">
+                {locale === "ru" ? "Приложить фото или паспорт" : "Attach a label photo or datasheet"} →
+              </Link>
+            )}
+          </div>
+        </section>
+      )}
 
       {subCat.specTable && (
         <section className="section product-spec-section">

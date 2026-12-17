@@ -114,8 +114,13 @@ describe('Sitemap Tests', () => {
     const urls = entries.map(entry => entry.url);
     expect(new Set(urls).size).toBe(urls.length);
     expect(entries.every(entry => entry.lastModified === undefined)).toBe(true);
+    expect(urls).toContain('https://www.tpkele.com/ru/projects');
+    expect(urls).toContain('https://www.tpkele.com/ru/products/category/rcbo');
+    expect(urls).not.toContain('https://www.tpkele.com/ru/projects/zimbabwe-sirdc-solar-project');
+    expect(urls.some(url => url.startsWith('https://www.tpkele.com/ru/resources'))).toBe(false);
     for (const slug of getAllGuideSlugs()) {
       expect(urls).toContain(`https://www.tpkele.com/guides/${slug}`);
+      expect(urls).not.toContain(`https://www.tpkele.com/ru/guides/${slug}`);
     }
     expect(urls).toContain('https://www.tpkele.com/products/ats');
     expect(urls).not.toContain('https://www.tpkele.com/rcbo-manufacturer');

@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Guide } from "@/data/guides";
+import { guideImage } from "@/data/guides/images";
 import OnThisPage from "@/components/technical-guide/OnThisPage";
 import QuickSupportCard from "@/components/technical-guide/QuickSupportCard";
 import RelatedSidebar from "@/components/technical-guide/RelatedSidebar";
@@ -33,9 +34,8 @@ export default function GuideTemplate({ guide }: GuideTemplateProps) {
   const configItem = guideCtaItem[guide.slug];
   const configuratorUrl = configItem ? ctaHref(configItem) : null;
 
-  const imageFormat = guide.slug === "dc-mcb-selection-guide" ? "webp" : "png";
-  const heroImage = `/images/guides/${guide.slug}/hero.${imageFormat}`;
-  const quickFlowImage = `/images/guides/${guide.slug}/quick-flow.${imageFormat}`;
+  const heroImage = guideImage(guide.slug, "hero");
+  const quickFlowImage = guideImage(guide.slug, "quick-flow");
 
   // Related products based on guide context — each guide shows its own relevant products
   const relatedProductsMap: Record<string, { name: string; href: string; desc: string; image: string }[]> = {
@@ -115,7 +115,7 @@ export default function GuideTemplate({ guide }: GuideTemplateProps) {
       <div className="tpk-guide__container">
         <aside className="tpk-guide__left">
           <OnThisPage items={guide.sections.map((s) => ({ id: s.id, title: s.title }))} />
-          <QuickSupportCard />
+          <QuickSupportCard product={guide.product} />
         </aside>
 
         <article className="tpk-guide__article">
@@ -137,8 +137,8 @@ export default function GuideTemplate({ guide }: GuideTemplateProps) {
               <div className="tpk-guide__meta">
                 <div className="tpk-guide__avatar" />
                 <div>
-                  <strong>Reviewed by TPKELE Technical Team</strong>
-                  <div>Updated: 2026-09-07 | 12 min read</div>
+                  <strong>TPKELE Technical Guides</strong>
+                  <div>Selection and quotation checklist</div>
                 </div>
               </div>
             </div>

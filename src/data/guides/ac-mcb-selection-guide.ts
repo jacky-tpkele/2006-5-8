@@ -1,29 +1,29 @@
 import { Guide } from "./index";
+import { acRatingArticle } from "../product-discovery";
 
 const acMcbGuide: Guide = {
   slug: "ac-mcb-selection-guide",
-  title: "AC MCB Selection Guide for Building and Industrial Circuits",
-  description: "Review current rating, breaking capacity and trip curves when selecting an AC miniature circuit breaker.",
+  title: "AC MCB Selection Guide | How to Read a Breaker Rating",
+  description: "Decode a C16 marking, distinguish amperes from breaking capacity in kA and prepare a model-specific AC miniature circuit breaker enquiry.",
   product: "AC MCB",
   application: "Commercial",
   sections: [
     {
       id: "selection-overview",
-      title: "Selection Overview",
+      title: "How to read an MCB rating on a breaker label",
       content: `
-        <p>Selecting the right AC MCB is critical for safety, reliability and commercial success. In real projects, a product decision should reflect the electrical system, the installation conditions and the buyer's documentation expectations, not just a basic catalogue line. This guide helps procurement teams, engineers and distributors move from a general product name to a usable specification path.</p>
-        <p>The correct AC MCB selection process starts by understanding the actual application context. For TPKELE customers, this usually means matching product performance to solar PV, building electrical distribution or power-switching conditions, and then connecting the technical decision to quotation, export and project-delivery needs.</p>
-        <div class="callout">
-          <strong>Key Takeaway:</strong> Do not select a AC MCB only by one headline parameter. Review system voltage, current, switching duty, coordination and application context together.
-        </div>
+        <p>On a miniature circuit breaker marked <strong>C16</strong>, C identifies the trip curve and 16 is the rated current in amperes. A B16 and a C16 have the same current rating but different tripping characteristics. The marking alone does not establish whether they are interchangeable.</p>
+        <p>Look for a separate short-circuit breaking capacity in the datasheet. A value quoted in kA describes a fault-current rating under specified conditions. Record the voltage and standard beside that value when comparing supplier offers.</p>
+        <div class="callout"><strong>Example enquiry</strong><p>Our panel schedule specifies C16. Please confirm the number of poles, rated voltage, breaking capacity at that voltage and applicable standard for the quoted part number. Include the dimensional drawing and trip curve.</p></div>
+        <p>Ask the project engineer to verify the circuit requirements. <a class="text-link" href="/products/ac-mcb">View AC MCB models</a> or <a class="text-link" href="/resources/buyer-support#upload">attach an existing label photo or panel schedule</a>.</p>
       `,
     },
     {
       id: "what-is-it",
-      title: "What is a AC MCB?",
+      title: "What is an AC MCB?",
       content: `
-        <p>A AC MCB is a low-voltage electrical product used to perform a defined protective, switching, control or monitoring function inside the system. Its real value is not the device alone, but how accurately it matches the circuit, the environment and the maintenance expectations of the user.</p>
-        <p>When evaluating products, understanding the operating duty, key ratings and failure modes is more important than comparing visual similarities across brands. That makes quotation more accurate and reduces risk during installation and commissioning.</p>
+        <p>An AC miniature circuit breaker (MCB) provides overload and short-circuit protection for an alternating-current circuit. If the panel schedule also calls for residual current protection, look for the separate requirement in the design. A standard MCB does not provide that function.</p>
+        <p>Compare the protection functions in the <a class="text-link" href="/guides/rccb-rcbo-selection-guide">RCCB and RCBO guide</a> before requesting a combined device.</p>
         <figure class="guide-figure">
           <img src="/images/guides/ac-mcb-selection-guide/figure.png" alt="Functional selection view for AC MCB" />
           <figcaption>Figure 1. Functional selection view for AC MCB</figcaption>
@@ -48,21 +48,27 @@ const acMcbGuide: Guide = {
           <tbody>
             <tr>
               <td>Rated Voltage</td>
-              <td>Maximum operating voltage</td>
+              <td>Operating voltage specified by the manufacturer</td>
               <td>Application-specific</td>
-              <td>Must exceed the real system voltage</td>
+              <td>Confirm the rating for the supply system and pole arrangement</td>
             </tr>
             <tr>
               <td>Rated Current</td>
               <td>Continuous operating current</td>
               <td>Standard current steps</td>
-              <td>Must match the circuit load</td>
+              <td>Check the approved circuit schedule and applicable derating</td>
             </tr>
             <tr>
-              <td>Breaking / Withstand Duty</td>
-              <td>Fault or switching performance</td>
-              <td>Model-specific</td>
-              <td>Ensures safe operation</td>
+              <td>Breaking capacity</td>
+              <td>Short-circuit interruption rating</td>
+              <td>kA at the stated voltage and standard</td>
+              <td>Compare with the project fault study</td>
+            </tr>
+            <tr>
+              <td>Trip curve</td>
+              <td>Time-current characteristic</td>
+              <td>B, C or D where offered</td>
+              <td>Confirm the curve specified for the load</td>
             </tr>
             <tr>
               <td>Poles / Configuration</td>
@@ -133,6 +139,11 @@ const acMcbGuide: Guide = {
       `,
     },
   ],
+  relatedReading: [{
+    title: "AC MCB ratings and trip curves",
+    href: acRatingArticle,
+    description: "Review device markings, coordination and derating in the detailed technical article.",
+  }],
   marketAccessAdvisor: {
     enabled: true,
     product: "ac-mcb",

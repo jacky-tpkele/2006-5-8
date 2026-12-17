@@ -95,15 +95,15 @@ export const rcboAuNzGuide: RichBlogArticle = {
   slug: "rcbo-australia-new-zealand-selection-guide",
   title:
     "RCBO Selection Guide for Australia & New Zealand: 30mA, 6kA, Type A and AS/NZS 61009.1",
-  seoTitle: "RCBO Australia & New Zealand: 30mA, 6kA & Type A Guide | TPKELE",
+  seoTitle: "Type A vs Type AC RCBO Guide for Australia & New Zealand | TPKELE",
   seoDescription:
-    "Learn how to select an RCBO for Australian and New Zealand electrical installations, including 30mA sensitivity, Type A considerations, 6kA breaking capacity, 1P+N design and AS/NZS 61009.1 compliance checks.",
+    "Compare Type A and Type AC RCBOs, read 30mA and 6kA markings and check which documents to request for a 1P+N model in Australia or New Zealand.",
   canonical:
     "https://www.tpkele.com/blog/rcbo-australia-new-zealand-selection-guide",
   date: "2026-10-01",
   readingTime: 11,
   eyebrow: "AUSTRALIA & NEW ZEALAND · RCBO PROCUREMENT GUIDE",
-  lead: "Selecting an RCBO for Australian and New Zealand installations involves more than choosing an ampere rating. This guide is organized as a buyer journey: understand the device, shortlist the specification, review the destination-market compliance path, prepare documents and then move to quotation or sample evaluation.",
+  lead: "A quote for a 1P+N 30mA RCBO can leave an important question unanswered. Is it a Type A RCBO or a Type AC RCBO? Compare the two types, read the markings and check which documents cover the exact model for Australia or New Zealand.",
   complianceNote:
     "Standard markings and technical test data do not by themselves prove that a specific model is legally approved for sale in every Australian or New Zealand jurisdiction. Verify the exact model, certificate scope, registration and RCM requirements before placing product on the market.",
   heroImage: `${IMG}/tpkele-rcbo-front-30ma-6ka.webp`,
@@ -112,8 +112,9 @@ export const rcboAuNzGuide: RichBlogArticle = {
 
   journey: [
     { label: "Understand", anchor: "#understand" },
-    { label: "Select", anchor: "#select" },
     { label: "Compliance", anchor: "#compliance" },
+    { label: "Type A vs AC", anchor: "#type-a" },
+    { label: "Select", anchor: "#select" },
     { label: "Documents", anchor: "#documents" },
     { label: "Product / Quote", anchor: "#buy" },
   ],
@@ -288,28 +289,26 @@ export const rcboAuNzGuide: RichBlogArticle = {
       blocks: [
         {
           kind: "p",
-          html: "RCD type matters because modern loads often contain power electronics. Type AC devices are intended for sinusoidal alternating residual currents, while Type A devices additionally detect pulsating DC residual currents within the scope of the applicable standard.",
+          html: "A Type A RCBO responds to both sinusoidal AC and pulsating DC residual currents. A Type AC RCBO covers sinusoidal AC residual current only. The type describes the residual current waveform. A marking such as 30mA gives the sensitivity, and a letter such as C in C20 identifies the overcurrent trip curve.",
         },
         {
           kind: "table",
-          head: ["Selection point", "Type AC", "Type A"],
+          head: ["Residual current waveform", "Type AC RCBO", "Type A RCBO"],
           rows: [
-            ["Sinusoidal AC residual current", "Yes", "Yes"],
-            [
-              "Pulsating DC residual current",
-              "Not its primary detection scope",
-              "Yes, within standard scope",
-            ],
-            [
-              "Modern electronic loads",
-              "Check suitability carefully",
-              "Often the more relevant option",
-            ],
+            ["Sinusoidal AC", "Yes", "Yes"],
+            ["Pulsating DC", "No", "Yes"],
           ],
         },
         {
           kind: "p",
-          html: "Confirm the exact RCD type on the datasheet, test report and product documentation for the model being supplied.",
+          html: 'This table compares detection types only. Australia and New Zealand have separate installation requirements. For the Australian restrictions on Type AC devices, see <a href="https://www.worksafe.qld.gov.au/news-and-events/newsletters/esafe-newsletters/esafe-editions/esafe-electrical/2023-newsletters/april-2023/type-ac-rcd-installation-prohibition" target="_blank" rel="noopener noreferrer">WorkSafe Queensland’s Type AC notice</a>.',
+        },
+        {
+          kind: "contextAction",
+          title: "Need documents for a 1P+N Type A RCBO?",
+          text: "Tell us the destination country, current rating and sensitivity. Ask which datasheet and test reports cover the exact model in your quote.",
+          href: "/products/rcbo-australia-new-zealand#type-a-documents",
+          label: "Check Type A documents →",
         },
       ],
     },
@@ -561,9 +560,9 @@ export const rcboAuNzGuide: RichBlogArticle = {
         "No. The 6kA marking relates to specified short-circuit breaking capability under defined conditions, not normal load current.",
     },
     {
-      question: "Should Australian buyers choose Type A instead of Type AC?",
+      question: "Does C20 30mA identify a Type A RCBO?",
       answer:
-        "Type A is relevant for many modern installations because of the residual-current waveforms it can detect. Confirm the exact requirement against the installation rules, connected equipment and local guidance.",
+        "No. Two RCBOs can share those markings and have different residual current types. Ask the supplier to show the type on the datasheet for the quoted model.",
     },
     {
       question:
@@ -579,6 +578,10 @@ export const rcboAuNzGuide: RichBlogArticle = {
   ],
 
   references: [
+    {
+      title: "Institution of Engineering and Technology — Which RCD Type?",
+      url: "https://electrical.theiet.org/wiring-matters/years/2019/77-september-2019/which-rcd-type/",
+    },
     {
       title: "EESS — Manufacturers and Importers / Responsible Suppliers",
       url: "https://www.eess.gov.au/responsible-supplier/manufacturers-and-importers-responsible-suppliers/",

@@ -1,37 +1,12 @@
-import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
-import { alternateLanguages, localizedPath } from "@/lib/locale-path";
-import { BlogCategoryPage } from "@/components/BlogCategoryPage";
-import { getBlogCategoryLabel, getBlogCategoryDescription } from "@/lib/blog";
+import { BlogCategoryPage, blogCategoryMetadata } from "@/components/BlogCategoryPage";
+import type { BlogListingProps } from "@/lib/blog-listing";
 
-type PageProps = {
-  params: Promise<{ locale: string }>;
-  searchParams: Promise<{ page?: string }>;
-};
+const category = "product-knowledge";
 
-export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
-  const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "blog" });
-  const label = getBlogCategoryLabel("product-knowledge", (k) => t(k));
-  const description = getBlogCategoryDescription("product-knowledge", (k) => t(k));
-
-  return {
-    title: { absolute: `${label} - TPKELE Blog` },
-    description,
-    alternates: {
-      canonical: localizedPath("/blog/product-knowledge", locale),
-      languages: alternateLanguages("/blog/product-knowledge"),
-    },
-  };
+export function generateMetadata(props: BlogListingProps) {
+  return blogCategoryMetadata(props, category);
 }
 
-export default async function ProductKnowledgePage({ params, searchParams }: PageProps) {
-  const { locale } = await params;
-  const { page: pageParam } = await searchParams;
-  const currentPage = Math.max(1, parseInt(pageParam || "1", 10));
-
-  const t = await getTranslations({ locale, namespace: "blog" });
-  const label = getBlogCategoryLabel("product-knowledge", (k) => t(k));
-
-  return <BlogCategoryPage category="product-knowledge" title={label} crumb={`Blog · ${label}`} locale={locale} currentPage={currentPage} />;
+export default function ProductKnowledgePage(props: BlogListingProps) {
+  return <BlogCategoryPage {...props} category={category} />;
 }

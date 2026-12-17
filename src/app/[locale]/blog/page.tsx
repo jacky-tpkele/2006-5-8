@@ -1,62 +1,38 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
-import { alternateLanguages, localizedPath } from "@/lib/locale-path";
+import { blogListing, type BlogListingProps } from "@/lib/blog-listing";
+import { pageTitle } from "@/lib/search-metadata";
 import { Link } from "@/i18n/navigation";
 import { PageTitle } from "@/components/PageTitle";
 import { BlogPagination } from "@/components/BlogPagination";
 import { BlogCard, BlogFeatured } from "@/components/BlogCard";
 import {
-  BLOG_CATEGORY_ORDER,
   BLOG_PRODUCT_LINES,
-  countBlogPostsByCategory,
   countBlogPostsByProductLine,
-  filterBlogPostsByProductLine,
   getBlogCategoryDescription,
   getBlogCategoryLabel,
-  getPublishedBlogPostsWithFallback,
-  paginatePosts,
   type BlogPost,
 } from "@/lib/blog";
 
-type PageProps = {
-  params: Promise<{ locale: string }>;
-  searchParams: Promise<{ page?: string; line?: string }>;
-};
-
-const FEATURED_COUNT = 3;
-
-export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
-  const { locale } = await params;
+export async function generateMetadata(props: BlogListingProps): Promise<Metadata> {
+  const { locale, activeLine, alternates, pageSuffix, matchCount } = await blogListing(props);
   const t = await getTranslations({ locale, namespace: "blog" });
 
   return {
-    title: t("seoTitle"),
+    title: pageTitle((activeLine ? t("filteredBy", { line: activeLine.label }) : t("seoTitle")) + pageSuffix),
     description: t("seoDescription"),
-    alternates: {
-      canonical: localizedPath("/blog", locale),
-      languages: alternateLanguages("/blog"),
-    },
+    alternates,
+    ...(matchCount === 0 ? { robots: { index: false, follow: true } } : {}),
   };
 }
 
-export default async function BlogPage({ params, searchParams }: PageProps) {
-  const { locale } = await params;
-  const { page: pageParam, line: lineParam } = await searchParams;
-  const currentPage = Math.max(1, parseInt(pageParam || "1", 10) || 1);
+export default async function BlogPage(props: BlogListingProps) {
+  const { locale, posts, counts, categories, activeLine, featured, listPosts, currentPage, totalPages } = await blogListing(props);
 
   const t = await getTranslations({ locale, namespace: "blog" });
   const tr = (key: string) => t(key);
-  const allPosts = await getPublishedBlogPostsWithFallback();
-  const counts = countBlogPostsByCategory(allPosts);
-  const lineCounts = countBlogPostsByProductLine(allPosts);
-
-  const activeLine = BLOG_PRODUCT_LINES.find((l) => l.key === lineParam);
+  const lineCounts = countBlogPostsByProductLine(posts);
   const isFiltered = Boolean(activeLine);
-
-  // 无筛选时：前 3 篇做主推，其余进入「最新文章」分页列表
-  const featured = isFiltered ? [] : allPosts.slice(0, FEATURED_COUNT);
-  const listSource = isFiltered ? filterBlogPostsByProductLine(allPosts, activeLine!.key) : allPosts.slice(FEATURED_COUNT);
-  const { posts: listPosts, totalPages } = paginatePosts(listSource, currentPage);
 
   return (
     <main>
@@ -64,18 +40,22 @@ export default async function BlogPage({ params, searchParams }: PageProps) {
       <section className="section">
         {!isFiltered && currentPage === 1 ? (
           <>
-            <div className="bh-section-head">
-              <h2>{t("featuredHeading")}</h2>
-              <p>{t("featuredSub")}</p>
-            </div>
-            <BlogFeatured posts={featured} locale={locale} t={tr} />
+            {featured.length > 0 && (
+              <>
+                <div className="bh-section-head">
+                  <h2>{t("featuredHeading")}</h2>
+                  <p>{t("featuredSub")}</p>
+                </div>
+                <BlogFeatured posts={featured} locale={locale} t={tr} />
+              </>
+            )}
 
             <div className="bh-section-head">
               <h2>{t("topicsHeading")}</h2>
               <p>{t("topicsSub")}</p>
             </div>
             <div className="bh-cats">
-              {BLOG_CATEGORY_ORDER.map((slug, index) => (
+              {categories.map((slug, index) => (
                 <Link key={slug} href={`/blog/${slug}`} className="bh-cat">
                   <span className="bh-cat-index">{String(index + 1).padStart(2, "0")}</span>
                   <h3>{getBlogCategoryLabel(slug, tr)}</h3>
@@ -129,7 +109,7 @@ export default async function BlogPage({ params, searchParams }: PageProps) {
         )}
       </section>
 
-      <BlogPagination currentPage={currentPage} totalPages={totalPages} basePath="/blog" />
+      <BlogPagination currentPage={currentPage} totalPages={totalPages} basePath="/blog" line={activeLine?.key} locale={locale} />
     </main>
   );
 }

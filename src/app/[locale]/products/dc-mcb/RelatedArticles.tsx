@@ -1,39 +1,42 @@
 import { Link } from "@/i18n/navigation";
 
-const articles = [
-  {
-    href: "/guides/dc-mcb-selection-guide",
-    title: "DC MCB Selection Guide for Solar PV Systems",
-    description:
-      "Step-by-step guide covering rated current, breaking capacity, trip curve, and pole configuration for solar and battery applications.",
-  },
-  {
-    href: "/guides/solar-pv-protection-system-guide",
-    title: "Solar PV Protection System Guide",
-    description:
-      "How DC MCBs, SPDs, fuses, isolators, and combiner boxes work together to protect a complete PV installation.",
-  },
-  {
-    href: "/blog/understanding-spd-surge",
-    title: "Understanding SPD: Protection Against Surge",
-    description:
-      "Type 1 vs Type 2 SPD explained — and how DC SPDs coordinate with DC MCBs in solar combiner boxes.",
-  },
-];
+export function RelatedArticles({ ru }: { ru: boolean }) {
+  const articles = [
+    {
+      href: "/guides/dc-mcb-selection-guide",
+      title: ru ? "Выбор DC MCB для солнечных систем и накопителей" : "DC MCB selection guide for solar and storage",
+      description: ru
+        ? "Сравните DC MCB и DC MCCB и подготовьте технические данные для запроса цены."
+        : "Compare miniature and molded case breakers and prepare a parts list for a quotation.",
+    },
+    {
+      href: "/blog/complete-guide-to-dc-circuit-breaker-how-it-works-and-selection-tips",
+      title: ru ? "Как работает автомат постоянного тока" : "How a DC circuit breaker works",
+      description: ru
+        ? "Принцип отключения постоянного тока и основные параметры автомата."
+        : "Learn how a breaker interrupts a DC circuit and which ratings to look for on the datasheet.",
+    },
+    {
+      href: "/blog/how-to-choose-a-dc-circuit-breaker-for-solar-pv-and-battery-storage-systems",
+      title: ru ? "Автоматы для солнечных панелей и аккумуляторов" : "Choosing a DC breaker for solar PV and batteries",
+      description: ru
+        ? "Какие данные о напряжении, токе и полюсах нужны для разных участков цепи."
+        : "Review voltage, current and pole arrangements for PV strings and battery circuits.",
+    },
+  ];
 
-export function RelatedArticles() {
   return (
     <section className="section muted">
       <div className="section-heading centered">
-        <p className="eyebrow">Related Reading</p>
-        <h2>DC MCB Guides & Articles</h2>
+        <p className="eyebrow">{ru ? "Материалы на английском языке" : "Related reading"}</p>
+        <h2>{ru ? "Руководства и статьи о DC MCB" : "DC MCB guides and articles"}</h2>
       </div>
       <div className="features-grid">
         {articles.map((a) => (
           <Link href={a.href} className="feature-card" key={a.href} style={{ textDecoration: "none" }}>
             <h3>{a.title}</h3>
             <p>{a.description}</p>
-            <span className="text-link">Read article →</span>
+            <span className="text-link">{ru ? "Читать" : "Read more"} →</span>
           </Link>
         ))}
       </div>

@@ -4,13 +4,17 @@ export const voltageProtectorManufacturer: ManufacturerData = {
   slug: "voltage-protector-manufacturer",
   category: "Voltage Protector",
   productLabel: "Voltage Protector",
-  heroTitle: "Voltage Protector Manufacturer in China for OEM Over / Under Voltage Protection",
+  quoteTemplate: {
+    en: "Model or application: \nSupply, phases and voltage: \nRequired functions or settings: \nQuantity and destination: \nLabel or packaging needs: ",
+    ru: "Модель или применение: \nПитание, фазы и напряжение: \nФункции и настройки: \nКоличество и страна: \nМаркировка и упаковка: ",
+  },
+  heroTitle: "Voltage Protector Manufacturer for OEM and Wholesale Orders",
   heroSubtitle:
-    "TPKELE produces voltage protection relays for distributors and panel builders supplying markets with unstable grid conditions, where over-voltage and under-voltage events damage downstream equipment on a regular basis.",
-  heroTags: ["1P / 2P / 3P / 4P", "Adjustable thresholds", "Auto-recovery delay", "IEC 60947-related"],
+    "Compare adjustable overvoltage and undervoltage protectors for DIN rail panels, three-phase monitoring and plug-in use. Request samples, model data and OEM pricing.",
+  heroTags: ["DIN rail", "Plug-in models", "Voltage monitoring", "Private label"],
   heroImage: "/assets/landing/circuit-breakers/factory-1.webp",
 
-  checklistTitle: "What serious buyers usually check first",
+  checklistTitle: "What to specify for an adjustable voltage protection relay",
   checklist: [
     { title: "Whether the trip thresholds are actually adjustable", text: "Fixed-threshold devices are cheaper but unusable in markets where grid voltage varies widely. Confirm the adjustment range, not just that adjustment exists." },
     { title: "Whether the recovery delay prevents rapid cycling", text: "Without a reconnection delay, the device will chatter during marginal grid conditions and damage the load it is meant to protect." },
@@ -41,17 +45,17 @@ export const voltageProtectorManufacturer: ManufacturerData = {
     ],
   },
 
-  scopeTitle: "Voltage protector scope buyers should confirm by pole count and range",
+  scopeTitle: "Which voltage protector should I request a quote for?",
   scopeIntro:
-    "TPKELE PN2 and VA2 series voltage protectors monitor incoming mains and disconnect downstream loads when the line moves outside the configured window. Confirm the pole count, voltage range and whether internal contacts or an external contactor will carry the load.",
+    "Choose the format first. For a panel, compare the display and monitoring details below. For a plug-in unit, specify the destination socket pattern. Each model page includes the matching enquiry form.",
   series: [
-    { label: "PN2 Series 1P", meta: "Single phase · adjustable window", href: "/products/pn2-va2" },
-    { label: "PN2 Series 2P", meta: "Line + neutral protection", href: "/products/pn2-va2" },
-    { label: "PN2 Series 3P", meta: "Three phase monitoring", href: "/products/pn2-va2" },
-    { label: "VA2 Series", meta: "Digital display · voltage + current", href: "/products/voltage-protector" },
+    { label: "PN2-VA2", meta: "DIN rail · voltage and current display", href: "/products/pn2-va2" },
+    { label: "PN2-VAK", meta: "Voltage protection with kWh metering", href: "/products/pn2-vak" },
+    { label: "STATS-06", meta: "Three-phase voltage and current monitoring", href: "/products/stats-06" },
+    { label: "CZVA1", meta: "Plug-in digital voltage protector socket", href: "/products/czva1" },
   ],
   scopeNote:
-    "Note: for loads above the internal contact rating, the voltage protector must drive an external contactor rather than switch the load directly. Confirm the load current at the quotation stage so the correct arrangement is specified.",
+    "Send the approved supply and load details, adjustment range and reconnection delay. Ask the supplier to confirm the exact model, switching arrangement and dimension drawing in the quotation.",
 
   buyerTitle: "What export buyers usually need from a voltage protector factory",
   buyerIntro:
@@ -147,15 +151,17 @@ export const voltageProtectorManufacturer: ManufacturerData = {
 
   faqTitle: "Voltage protector manufacturing questions buyers ask most",
   faq: [
+    { q: "Can I order a smart voltage protection relay with metering?", a: "Specify whether you need a local kWh display, additional measurements or remote communication. PN2-VAK includes an energy display. If you need an app or a particular protocol, list it separately so we can confirm availability for the exact model." },
+    { q: "Is a voltage protector the same as an MCB?", a: "A voltage protector responds to voltage conditions. A miniature circuit breaker is specified for overcurrent protection. Send the protection functions shown on the panel schedule and ask for each one to be identified in the quoted model documentation." },
     { q: "How wide is the adjustable trip range?", a: "The PN2 and VA2 series allow the over-voltage and under-voltage thresholds to be set within a defined window, which is stated in the product datasheet. The range is chosen so that it covers the grid conditions typical of the destination market. Confirm the exact range for your model at quotation." },
     { q: "Can the voltage protector switch the load directly?", a: "Up to the internal contact rating, yes. Above that, the device should drive an external contactor rather than carry the load through its own contacts. Confirm the load current at the quotation stage so the correct arrangement is specified." },
     { q: "Why does the recovery delay matter?", a: "Without a reconnection delay the device reconnects as soon as voltage returns to the acceptable window, which in marginal grid conditions causes rapid cycling. That cycling stresses motors and compressors more than the original voltage excursion would have. The recovery delay is adjustable and documented." },
     { q: "Is the display language configurable?", a: "Yes. Display markings, units and the instruction leaflet language are set per destination market as part of normal OEM work. Artwork is proofed before the production run starts." },
-    { q: "What documentation comes with the shipment?", a: "CE declaration for the shipped voltage range and pole count, test report covering threshold accuracy and contact rating, RoHS compliance, and the approved sample record with measured trip points." },
+    { q: "Which documents can I request before ordering?", a: "List the model, destination country and required reports. Ask for a sample datasheet, marking artwork and written confirmation of which documents cover the variant being quoted." },
     { q: "What is the typical lead time?", a: "Sample and mass production are quoted separately. Repeat orders are faster because the calibration specification, default settings and artwork revision are already on file." },
   ],
 
   seoTitle: "Voltage Protector Manufacturer China — OEM Over/Under Relay",
-  seoDescription: "TPKELE supplies over/under voltage protection relays for OEM buyers. 1P–4P, adjustable thresholds, auto-recovery delay. CE certified.",
+  seoDescription: "Compare DIN rail, three-phase and plug-in voltage protectors. Ask about adjustable overvoltage and undervoltage thresholds, samples and private label pricing.",
   seoKeywords: ["voltage protector manufacturer", "over voltage protector manufacturer", "under voltage relay supplier", "OEM voltage protection device", "voltage protector factory China", "adjustable voltage relay"],
 };

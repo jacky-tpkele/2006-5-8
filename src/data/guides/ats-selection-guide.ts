@@ -2,25 +2,29 @@ import { Guide } from "./index";
 
 const atsSelectionGuide: Guide = {
   slug: "ats-selection-guide",
-  title: "ATS Selection Guide for Backup Power and Critical Loads",
-  description: "Choose an automatic transfer switch with the right current, transfer type and application logic for reliable power switching.",
+  title: "How to Choose an ATS for Mains and Generator Backup",
+  description: "Use this automatic transfer switch selection guide to compare source arrangements, pole counts, transfer requirements and complete ATS panels.",
   product: "ATS",
   application: "Commercial",
   sections: [
     {
       id: "selection-overview",
-      title: "Selection Overview",
+      title: "What information does an ATS supplier need?",
       content: `
-        <p>Selecting the right ATS is critical for safety, reliability and commercial success. In real projects, a product decision should reflect the electrical system, the installation conditions and the buyer's documentation expectations, not just a basic catalogue line. This guide helps procurement teams, engineers and distributors move from a general product name to a usable specification path.</p>
-        <p>The correct ATS selection process starts by understanding the actual application context. For TPKELE customers, this usually means matching product performance to solar PV, building electrical distribution or power-switching conditions, and then connecting the technical decision to quotation, export and project-delivery needs.</p>
-        <div class="callout">Do not select an ATS only by one headline parameter. Review system voltage, current, switching duty, coordination and application context together.</div>
+        <p>Start with the source arrangement on the single-line diagram. A building with a utility feed and a standby generator has different control requirements from a site with two utility feeds. The supplier needs to know which source is preferred and how the load should return to it.</p>
+        <ul>
+          <li><strong>Power sources.</strong> Give the voltage, frequency and phase arrangement for each source. For a generator, include its start and ready signal requirements.</li>
+          <li><strong>Load and interruption.</strong> List the loads being transferred, the design current and the interruption the equipment can tolerate. Ask the project engineer to specify the transition type, pole count, neutral arrangement and fault requirements.</li>
+          <li><strong>Order scope.</strong> A panel builder may need a <a class="text-link" href="/products/category/ats">transfer switch and its dimensions</a>. For a complete <a class="text-link" href="/products/ats-panel">ATS panel</a>, include enclosure dimensions, cable entry, alarms and the required drawings.</li>
+        </ul>
+        <div class="callout">For comparable quotes, send the same approved diagram, equipment list and destination country to each supplier. Ask which controller, accessories and drawings are included. <a class="text-link" href="/resources/buyer-support#upload">Attach a diagram for review</a>.</div>
       `,
     },
     {
       id: "what-is-it",
       title: "What is an ATS?",
       content: `
-        <p>An Automatic Transfer Switch (ATS) is a low-voltage switching device that automatically transfers electrical load between two power sources — typically between mains utility and backup generator, or between two independent utility feeds. When the primary source fails or its voltage drops below acceptable limits, the ATS detects the fault and switches the load to the secondary source within seconds.</p>
+        <p>An automatic transfer switch (ATS) moves a load between power sources. A controller monitors the supply and initiates a transfer when the specified conditions are met. The interruption depends on the availability of the alternative source, configured delays and the transfer equipment.</p>
         <p>In commercial and industrial applications, ATS devices ensure continuous power to critical loads such as emergency lighting, fire safety systems, data centers, hospitals and telecommunications equipment. The switching logic can be either open transition (brief power interruption) or closed transition (momentary parallel operation), depending on the load requirements and system design.</p>
         <figure class="guide-figure">
           <img src="/images/guides/ats-selection-guide/figure.png" alt="Functional selection view for ATS" />

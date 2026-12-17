@@ -17,7 +17,8 @@ import {
   products,
   site,
 } from "@/data/site";
-import { getCategoryContent, getProduct, getSubCategory } from "@/lib/i18n";
+import { getCategoryContent, getProduct, getProducts, getSubCategory } from "@/lib/i18n";
+import { modelSearchCopy, selectionReading } from "@/data/product-discovery";
 import { alternateLanguages, localizedPath } from "@/lib/locale-path";
 import { ApplicationLinks, appContextForProduct } from "@/components/distribution-boxes/ApplicationLinks";
 import { ConfiguratorCta, ctaItemForProduct } from "@/components/box-configurator/ConfiguratorLink";
@@ -36,18 +37,19 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
   if (!product) return {};
 
   const canonical = localizedPath(`/products/${product.slug}`, locale);
+  const { title, description } = modelSearchCopy(product, locale);
 
   return {
-    title: `${product.name} Manufacturer`,
-    description: product.description,
+    title,
+    description,
     keywords: product.seoKeywords,
     alternates: {
       canonical,
       languages: alternateLanguages(`/products/${product.slug}`),
     },
     openGraph: {
-      title: `${product.name} Manufacturer | TPKELE`,
-      description: product.description,
+      title: `${title} | TPKELE`,
+      description,
       url: canonical,
       images: [{ url: product.image, width: 600, height: 600, alt: product.name }],
     },
@@ -75,7 +77,8 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
   const gallery = getProductGallery(product);
   const keyFeatures = getProductKeyFeatures(product, 5);
   const technicalSpecs = getProductTechnicalSpecs(product);
-  const related = getRelatedProducts(product, 8);
+  const related = getRelatedProducts(product, 8, getProducts(locale));
+  const reading = selectionReading(product, locale);
   const relatedScopeLabel = subCat ? subCat.label : product.parentCategory;
   const catContent = getCategoryContent(product.parentCategory, locale);
 
@@ -367,16 +370,16 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
         </div>
       </section>
 
-      {product.relatedReading && product.relatedReading.length > 0 && (
+      {reading.length > 0 && (
         <section className="section product-related-reading">
           <span className="section-mark" aria-hidden="true" />
-          <h2 className="sub-section-title">Related Reading</h2>
+          <h2 className="sub-section-title">{locale === "ru" ? "Материалы по подбору" : "Selection guides"}</h2>
           <div className="product-reading-grid">
-            {product.relatedReading.map((item) => (
+            {reading.map((item) => (
               <Link key={item.href} href={item.href} className="product-reading-card">
                 <strong>{item.title}</strong>
                 <p>{item.description}</p>
-                <span className="text-link">Read the guide →</span>
+                <span className="text-link">{locale === "ru" ? "Читать на английском" : "Read the guide"} →</span>
               </Link>
             ))}
           </div>
@@ -433,12 +436,12 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
       {related.length > 0 && (
         <section className="section product-related-section">
           <div className="product-related-head">
-            <h2 className="product-related-title">More in {relatedScopeLabel}</h2>
+            <h2 className="product-related-title">{locale === "ru" ? "Другие модели" : "More in"} {relatedScopeLabel}</h2>
             <Link
               className="text-link"
               href={collectionPath}
             >
-              View all
+              {locale === "ru" ? "Смотреть все" : "View all"}
             </Link>
           </div>
           <div className="product-related-grid">

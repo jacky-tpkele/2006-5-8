@@ -1,51 +1,70 @@
 import Image from "next/image";
 import { InquiryModal } from "@/components/InquiryModal";
+import { Link } from "@/i18n/navigation";
 
-export function OptionsGrid() {
+export function OptionsGrid({ locale }: { locale: string }) {
+  const ru = locale === "ru";
   const options = [
     {
-      name: "Type A RCBO",
-      description: "Detects AC and pulsating DC residual current — required for inverters, induction cooktops, LED drivers, EV chargers, and modern appliances.",
+      type: "A",
+      name: ru ? "Дифавтомат типа A" : "Type A RCBO",
+      description: ru
+        ? "Реагирует на синусоидальный переменный и пульсирующий постоянный дифференциальный ток. Уточните, какие документы есть для конкретной модели 1P+N."
+        : "Covers sinusoidal AC and pulsating DC residual currents. Ask which documents cover the exact 1P+N model you need.",
       image: "/assets/products/rcbo-1pn-18mm/rcbo-1pn-18mm-front.webp",
-      specs: ["1–40A", "10/30mA", "Type A", "IEC/EN & AS/NZS"],
     },
     {
-      name: "Type AC RCBO",
-      description: "Detects sinusoidal AC residual current only — suitable for resistive loads without electronic power conversion.",
+      type: "AC",
+      name: ru ? "Дифавтомат типа AC" : "Type AC RCBO",
+      description: ru
+        ? "Рассчитан на синусоидальный переменный дифференциальный ток. В таблице приведено сравнение типов и ссылка на австралийские ограничения для типа AC."
+        : "Covers sinusoidal AC residual current only. See the comparison table and the Australian notice on Type AC restrictions.",
       image: "/assets/products/rcbo-1pn-18mm/rcbo-1pn-18mm-side.webp",
-      specs: ["1–40A", "10/30mA", "Type AC", "IEC/EN & AS/NZS"],
     },
   ];
 
   return (
     <section className="section">
       <div className="section-heading centered">
-        <p className="eyebrow">Available Options</p>
-        <h2>Type A vs Type AC RCBO</h2>
+        <p className="eyebrow">{ru ? "Сравнение типов" : "Residual current types"}</p>
+        <h2>{ru ? "Чем отличаются дифавтоматы типов A и AC?" : "Type A vs Type AC RCBO"}</h2>
         <p style={{ color: "var(--muted)", marginTop: 12, maxWidth: 720, marginInline: "auto" }}>
-          Type A detects both AC and pulsating DC residual current — the safer choice for modern installations with electronic appliances, inverters, and EV chargers.
+          {ru ? "Для проверки предложения укажите тип, номинальный ток и чувствительность. " : "Check the type, current rating and sensitivity on your quote. "}
+          <Link className="text-link" href="/products/1pn-rcbo">
+            {ru ? "Характеристики дифавтомата 1P+N, 18 мм →" : "View 1P+N 18mm RCBO specifications →"}
+          </Link>
         </p>
       </div>
-      <div style={{ maxWidth: 1000, margin: "48px auto 0", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: 32 }}>
+      <div style={{ maxWidth: 1000, margin: "48px auto 0", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 320px), 1fr))", gap: 32 }}>
         {options.map((o) => (
           <div key={o.name} style={{ border: "1px solid var(--border)", borderRadius: 8, overflow: "hidden", background: "white" }}>
             <div style={{ position: "relative", width: "100%", aspectRatio: "1", background: "#f8f8f8" }}>
               <Image src={o.image} alt={`TPKELE ${o.name}`} fill sizes="(max-width: 640px) 100vw, 500px" style={{ objectFit: "contain", padding: 24 }} />
             </div>
-            <div style={{ padding: 24 }}>
+            <div id={o.type === "A" ? "type-a-documents" : undefined} style={{ padding: 24, scrollMarginTop: 110 }}>
               <h3 style={{ fontSize: 20, fontWeight: 600, marginBottom: 12 }}>{o.name}</h3>
               <p style={{ color: "var(--muted)", lineHeight: 1.6, marginBottom: 16 }}>{o.description}</p>
               <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 16 }}>
-                {o.specs.map((spec, idx) => (
-                  <span key={idx} style={{ padding: "4px 12px", background: "var(--muted-bg)", borderRadius: 4, fontSize: 14, color: "var(--muted)" }}>{spec}</span>
+                {["1P+N", ru ? "18 мм" : "18mm", ru ? "1–40 А" : "1–40A", ru ? "6 кА" : "6kA"].map((spec) => (
+                  <span key={spec} style={{ padding: "4px 12px", background: "var(--muted-bg)", borderRadius: 4, fontSize: 14, color: "var(--muted)" }}>{spec}</span>
                 ))}
               </div>
-              <InquiryModal
-                triggerLabel="Request Quote"
-                triggerClassName="btn primary"
-                product={o.name}
-                intent="quote"
-              />
+              {o.type === "A" ? (
+                <InquiryModal
+                  triggerLabel={ru ? "Уточнить наличие документов" : "Ask about Type A documents"}
+                  triggerClassName="btn primary"
+                  product="1P+N 18mm Type A RCBO"
+                  intent="datasheet"
+                  title={ru ? "Документы на дифавтомат 1P+N типа A" : "Documents for a 1P+N Type A RCBO"}
+                  initialMessage={ru
+                    ? "Какие технические описания и протоколы испытаний доступны для этой модели?\nСтрана поставки: \nНоминальный ток (А): \nЧувствительность (мА): "
+                    : "Which datasheet and test reports are available for this model?\nDestination country: \nRated current (A): \nSensitivity (mA): "}
+                />
+              ) : (
+                <Link className="btn ghost dark" href="/blog/rcbo-australia-new-zealand-selection-guide#type-a">
+                  {ru ? "Сравнить типы A и AC (англ.)" : "Compare Type A and Type AC"}
+                </Link>
+              )}
             </div>
           </div>
         ))}

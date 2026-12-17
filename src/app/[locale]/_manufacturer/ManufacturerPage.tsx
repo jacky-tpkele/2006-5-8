@@ -7,6 +7,7 @@ import "./manufacturer.css";
 
 export async function ManufacturerPage({ data, locale }: { data: ManufacturerData; locale: string }) {
   const t = await getTranslations({ locale, namespace: "manufacturer" });
+  const quoteTemplate = data.quoteTemplate?.[locale === "ru" ? "ru" : "en"];
 
   return (
     <main className="mfr-page">
@@ -37,6 +38,7 @@ export async function ManufacturerPage({ data, locale }: { data: ManufacturerDat
                 triggerLabel={t("requestQuote")}
                 triggerClassName="btn primary"
                 intent="quote"
+                initialMessage={quoteTemplate}
                 product={data.productLabel}
               />
               <InquiryModal
@@ -317,6 +319,7 @@ export async function ManufacturerPage({ data, locale }: { data: ManufacturerDat
           triggerLabel={t("requestQuote")}
           triggerClassName="btn primary"
           intent="quote"
+          initialMessage={quoteTemplate}
           product={data.productLabel}
         />
       </section>

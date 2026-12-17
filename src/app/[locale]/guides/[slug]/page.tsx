@@ -3,6 +3,7 @@ import { setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import GuideTemplate from "./components/GuideTemplate";
 import { getGuideBySlug, getAllGuideSlugs } from "@/data/guides";
+import { guideImage } from "@/data/guides/images";
 
 type PageProps = {
   params: Promise<{ locale: string; slug: string }>;
@@ -23,7 +24,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     };
   }
 
-  const title = `${guide.title} | TPKELE Technical Guides`;
+  const title = `${guide.title} | TPKELE`;
   const description = guide.description || `Complete technical guide for ${guide.title}`;
   const canonicalUrl = `https://www.tpkele.com/guides/${slug}`;
 
@@ -47,9 +48,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       type: "article",
       images: [
         {
-          url: `https://www.tpkele.com/images/guides/${slug}/hero.png`,
-          width: 1200,
-          height: 630,
+          url: `https://www.tpkele.com${guideImage(slug, "hero")}`,
           alt: guide.title,
         },
       ],
@@ -58,16 +57,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       card: "summary_large_image",
       title,
       description,
-      images: [`https://www.tpkele.com/images/guides/${slug}/hero.png`],
+      images: [`https://www.tpkele.com${guideImage(slug, "hero")}`],
     },
-    alternates: {
-      canonical: canonicalUrl,
-      languages: {
-        'en': canonicalUrl,
-        'ru': `https://www.tpkele.com/ru/guides/${slug}`,
-        'x-default': canonicalUrl,
-      },
-    },
+    // These guides currently share one English article in both site shells.
+    alternates: { canonical: canonicalUrl },
   };
 }
 
@@ -87,7 +80,7 @@ export default async function GuidePage({ params }: PageProps) {
     "@type": "TechArticle",
     headline: guide.title,
     description: guide.description,
-    image: `https://www.tpkele.com/images/guides/${slug}/hero.png`,
+    image: `https://www.tpkele.com${guideImage(slug, "hero")}`,
     author: {
       "@type": "Organization",
       name: "TPKELE Technical Team",
@@ -98,11 +91,10 @@ export default async function GuidePage({ params }: PageProps) {
       name: "TPKELE",
       logo: {
         "@type": "ImageObject",
-        url: "https://www.tpkele.com/icon.png",
+        url: "https://www.tpkele.com/icon-512.png",
       },
     },
     datePublished: "2026-09-07",
-    dateModified: "2026-09-07",
     mainEntityOfPage: {
       "@type": "WebPage",
       "@id": `https://www.tpkele.com/guides/${slug}`,

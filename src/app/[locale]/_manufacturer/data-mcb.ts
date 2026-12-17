@@ -4,6 +4,10 @@ export const mcbManufacturer: ManufacturerData = {
   slug: "mcb-manufacturer",
   category: "MCB",
   productLabel: "MCB",
+  quoteTemplate: {
+    en: "AC or DC and voltage: \nCurrent, poles and trip curve: \nBreaking capacity and standard: \nQuantity and destination: \nBranding or sample request: ",
+    ru: "Тип тока и напряжение: \nТок, полюса и характеристика: \nОтключающая способность и стандарт: \nКоличество и страна: \nМаркировка или образцы: ",
+  },
   heroTitle: "MCB Manufacturer in China for OEM Miniature Circuit Breaker Supply",
   heroSubtitle:
     "TPKELE builds AC and DC miniature circuit breakers for distributors, EPC contractors, panel builders and project buyers who need repeatable tolerances, real certification paper and consistent packaging across repeat orders.",
@@ -310,6 +314,10 @@ export const mcbManufacturer: ManufacturerData = {
   faqTitle: "MCB manufacturing questions buyers ask most",
   faq: [
     {
+      q: "How do I compare AC MCB supplier prices for a C curve breaker?",
+      a: "Ask each factory to quote the same current rating, poles, voltage and breaking capacity under the same standard. Request separate sample and batch prices, packaging costs, delivery terms and the model datasheet. A C curve designation alone leaves the rest of the specification open.",
+    },
+    {
       q: "Can I order AC and DC MCB on the same purchase order?",
       a: "Yes. Both series run on the same DIN rail footprint, which is why panel builders often standardise one enclosure and split protection between grid-side AC and PV-side DC. Specify the DC series explicitly, since the internal arc design differs from the AC build.",
     },
@@ -335,9 +343,9 @@ export const mcbManufacturer: ManufacturerData = {
     },
   ],
 
-  seoTitle: "MCB Manufacturer China — OEM Circuit Breaker Supplier",
+  seoTitle: "AC and DC MCB Manufacturer | OEM Circuit Breaker Supplier",
   seoDescription:
-    "TPKELE supplies AC & DC miniature circuit breakers for OEM buyers. 1P–4P, 6A–63A, B/C/D curves, IEC 60898-1 certified. Solar & distribution applications.",
+    "Compare AC and DC miniature circuit breakers from 1P to 4P. Request a factory quote by trip curve, rated current, packaging and order quantity.",
   seoKeywords: [
     "MCB manufacturer",
     "miniature circuit breaker manufacturer",
