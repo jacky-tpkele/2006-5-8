@@ -5,6 +5,7 @@ import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, expect, it, jest } from "@jest/globals";
 import { randomUUID } from "node:crypto";
 import { LeadForm } from "@/components/LeadForm";
+import { ModelDocuments } from "@/components/ModelDocuments";
 import { InquiryModal } from "@/components/InquiryModal";
 import { ContactPanel } from "@/components/box-configurator/ContactPanel";
 import { copy } from "@/components/box-configurator/copy";
@@ -59,6 +60,18 @@ function renderForm(element: React.ReactNode) {
 function submit(form: HTMLFormElement) {
   form.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
 }
+
+it.each(["en", "ru"])("uses the selected model once in the %s document request subject", (lang) => {
+  mockLocale = lang;
+  const name = "1P+N 18mm RCBO 6kA";
+  act(() => root.render(<ModelDocuments family="RCBO" name={name} ru={lang === "ru"} />));
+  act(() => node.querySelector("button")!.click());
+  const form = document.querySelector<HTMLFormElement>('[role="dialog"] form')!;
+  const data = new FormData(form);
+  expect(data.get("product")).toBe(name);
+  expect(data.get("subject")).toBe((lang === "ru" ? "Запрос документов на модель" : "Request model documents") + " — " + name);
+  expect(data.get("message")).toContain(name);
+});
 
 it.each(["AC MCB", "DC MCB", "Smart Wi-Fi MCB", "RCBO Australia NZ", "AC MCB 1P"])(
   "preserves %s in the product selector and submitted quotation",

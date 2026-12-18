@@ -37,7 +37,7 @@ export function ModelDocuments({ name, family, ru }: { name: string; family: Pro
       <div className="button-row">
         <InquiryModal triggerClassName="btn primary" intent="datasheet" product={name}
           triggerLabel={ru ? "Запросить документы на модель" : "Request model documents"}
-          initialSubject={(ru ? "Документы на " : "Model documents for ") + name}
+          initialSubject={ru ? "Запрос документов на модель" : "Request model documents"}
           initialMessage={message} />
         <Link className="btn ghost dark" href="/resources/buyer-support#upload">
           {ru ? "Прикрепить спецификацию" : "Attach a specification"}
