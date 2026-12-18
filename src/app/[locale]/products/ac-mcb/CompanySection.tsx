@@ -1,7 +1,10 @@
-import Image from "next/image";
+import { useLocale } from "next-intl";
 import { InquiryModal } from "@/components/InquiryModal";
+import { Link } from "@/i18n/navigation";
+import styles from "./SeriesSections.module.css";
 
 interface CompanySectionProps {
+  locale?: string;
   eyebrow?: string;
   title?: string;
   intros?: string[];
@@ -10,58 +13,51 @@ interface CompanySectionProps {
   ctaProduct?: string;
 }
 
-const DEFAULT_INTROS = [
-  "Based in Wenzhou — China's electrical manufacturing capital — TPKELE specializes in low-voltage circuit protection components for global distribution projects.",
-  "Our facility covers the full production cycle from mold tooling and injection to assembly, testing, and packaging. Every MCB batch undergoes 100% electrical verification before shipment.",
-];
-
-const DEFAULT_HIGHLIGHTS = [
-  "In-house production with full QC traceability",
-  "OEM/ODM capability — custom logo, label, and packaging",
-  "IEC 60898-1 and CE certified product lines",
-  "Export experience to 50+ countries",
-];
-
 export function CompanySection({
-  eyebrow = "About TPKELE",
-  title = "Your Dedicated MCB Supply Partner",
-  intros = DEFAULT_INTROS,
-  highlights = DEFAULT_HIGHLIGHTS,
-  ctaLabel = "Learn More About Our Factory",
-  ctaProduct = "AC MCB",
+  locale, eyebrow, title, intros, highlights, ctaLabel, ctaProduct = "AC MCB",
 }: CompanySectionProps = {}) {
+  const currentLocale = useLocale();
+  const ru = (locale ?? currentLocale) === "ru";
+  const description = intros ?? [ru
+    ? "TPKELE производит низковольтную защитную аппаратуру в Вэньчжоу, Китай. Пришлите перечень моделей, количество и страну поставки, чтобы уточнить условия изготовления образцов и серийной партии."
+    : "TPKELE manufactures low-voltage protection equipment in Wenzhou, China. Send the model numbers, quantities and destination country so we can review your sample and production requirements."];
+  const items = highlights ?? (ru ? [
+    "Чертёж и маркировка выбранной модели",
+    "Протоколы испытаний с перечнем моделей",
+    "Порядок контроля и идентификации партии",
+    "Варианты упаковки, стоимость образцов и сроки",
+  ] : [
+    "Model drawing and sample markings",
+    "Test reports and the models they cover",
+    "Inspection records and batch identification",
+    "Packaging options, sample costs and lead times",
+  ]);
+  const subject = ru ? "Сведения о производстве и образцы" : "Factory profile and samples";
+
   return (
-    <section className="section">
-      <div className="cb-company">
-        <div className="cb-company-main">
-          <div className="cb-company-photo-block">
-            <div className="cb-company-photo">
-              <Image src="/assets/landing/circuit-breakers/factory-building.png" alt="TPKELE manufacturing facility in Wenzhou, China" width={640} height={420} sizes="(max-width: 1024px) 100vw, 640px" />
-            </div>
-            <div className="cb-company-cta">
-              <InquiryModal triggerLabel={ctaLabel} triggerClassName="btn primary" intent="factory" product={ctaProduct} />
-            </div>
-          </div>
-          <div className="cb-company-text">
-            <p className="eyebrow">{eyebrow}</p>
-            <h2>{title}</h2>
-            {intros.map((p, i) => (
-              <p key={i}>{p}</p>
-            ))}
-            <ul className="cb-company-highlights">
-              {highlights.map((h) => (
-                <li key={h}>{h}</li>
-              ))}
-            </ul>
-          </div>
+    <section className={`section ${styles.company}`}>
+      <div>
+        <p className={styles.label}>{eyebrow ?? (ru ? "О компании TPKELE" : "About TPKELE")}</p>
+        <h2>{title ?? (ru ? "От образца до серийной партии" : "From sample approval to a production order")}</h2>
+        {description.map((text) => <p key={text}>{text}</p>)}
+        <div className="button-row">
+          <InquiryModal
+            triggerLabel={ctaLabel ?? (ru ? "Запросить сведения о заводе" : "Request a factory profile")}
+            triggerClassName="btn primary"
+            intent="factory"
+            product={ctaProduct}
+            title={subject}
+            initialSubject={subject}
+            initialMessage={ru
+              ? "Какие документы, фотографии сборки и записи о проверках доступны для выбранной модели? Уточните стоимость образцов, сроки и варианты упаковки."
+              : "Which documents, recent assembly photos and inspection records can you share for this model? Please confirm sample pricing, lead times and packing options."}
+          />
+          <Link className={styles.link} href="/about#factory-review">{ru ? "Как проверить производство" : "Factory review checklist"}</Link>
         </div>
-        <div className="cb-company-gallery">
-          <Image src="/assets/landing/circuit-breakers/factory-2.webp" alt="TPKELE MCB production line" width={380} height={260} sizes="(max-width: 640px) 50vw, 380px" />
-          <Image src="/assets/landing/circuit-breakers/factory-3.webp" alt="TPKELE quality testing equipment" width={380} height={260} sizes="(max-width: 640px) 50vw, 380px" />
-          <Image src="/assets/landing/circuit-breakers/exhibition-1.webp" alt="TPKELE at international electrical trade show" width={380} height={260} sizes="(max-width: 640px) 50vw, 380px" />
-          <Image src="/assets/landing/circuit-breakers/exhibition-2.webp" alt="TPKELE exhibition booth" width={380} height={260} sizes="(max-width: 640px) 50vw, 380px" />
-          <Image src="/assets/landing/circuit-breakers/exhibition-3.webp" alt="TPKELE team at industry expo" width={380} height={260} sizes="(max-width: 640px) 50vw, 380px" />
-        </div>
+      </div>
+      <div className={styles.checks}>
+        <h3>{ru ? "Что уточнить до заказа" : "What to confirm before ordering"}</h3>
+        <ul>{items.map((item) => <li key={item}>{item}</li>)}</ul>
       </div>
     </section>
   );

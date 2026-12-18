@@ -252,6 +252,13 @@ export function parseMarkdownToSections(markdown: string): BlogSection[] {
   return sections;
 }
 
+// The archived SNEC illustration has no verified event provenance. Use the product it discusses.
+function articleCover(src: string, alt: string) {
+  return src === "/assets/blog/exhibition.webp"
+    ? { image: "/assets/products/gallery/dc-spd-2p-1.webp", coverImageAlt: "Two-pole DC surge protector, catalogue example" }
+    : { image: src, coverImageAlt: alt };
+}
+
 export function normalizeBlogPost(row: Record<string, unknown>): BlogPost {
   const title = getString(row.title, "Untitled");
   const content = getString(row.content);
@@ -275,8 +282,7 @@ export function normalizeBlogPost(row: Record<string, unknown>): BlogPost {
     subKeywords: getArray<string>(row.sub_keywords),
     articleType: normalizeBlogCategory(row.article_type) || "product-knowledge",
     date: getDatePart(row.published_at, row.updated_at, row.created_at),
-    image,
-    coverImageAlt: getString(row.cover_image_alt, title),
+    ...articleCover(image, getString(row.cover_image_alt, title)),
     excerpt: createExcerpt(content, seoDescription),
     wordCount: getNumber(row.word_count),
     readingTime: getNumber(row.reading_time),
@@ -314,8 +320,7 @@ function normalizeStaticBlogPost(post: StaticBlogPost): BlogPost {
     subKeywords: [],
     articleType: STATIC_POST_CATEGORY[post.slug] ?? null,
     date: post.date,
-    image: post.image,
-    coverImageAlt: post.title,
+    ...articleCover(post.image, post.title),
     excerpt: post.excerpt,
     wordCount: 0,
     readingTime: 0,

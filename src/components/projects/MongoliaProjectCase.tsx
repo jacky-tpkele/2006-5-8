@@ -2,15 +2,9 @@ import Image from 'next/image';
 import { Link } from '@/i18n/navigation';
 import { getMongoliaCopy } from '@/data/mongolia-project';
 import { mongoliaProject } from '@/lib/projects';
-import ExistingProductImage from './ExistingProductImage';
 import { ProjectInquiryActions } from './ProjectInquiryActions';
 import { projectSources } from './project-inquiry';
 import styles from './projects.module.css';
-
-const layouts = [
-  { src: '/assets/projects/mongolia-layout-1.webp', width: 1200, height: 450 },
-  { src: '/assets/projects/mongolia-layout-2.webp', width: 1200, height: 540 },
-];
 
 export default function MongoliaProjectCase({ locale }: { locale: string }) {
   const c = getMongoliaCopy(locale);
@@ -18,10 +12,8 @@ export default function MongoliaProjectCase({ locale }: { locale: string }) {
   return (
     <main className={styles.page}>
       <section className={styles.projectHero}>
-        <Image src={mongoliaProject.hero} alt={c.heroAlt} fill priority sizes="100vw" className={styles.heroBackground} />
-        <div className={styles.projectHeroShade} />
         <div className={`${styles.container} ${styles.projectHeroInner}`}>
-          <nav className={styles.breadcrumbsLight} aria-label="Breadcrumb">
+          <nav className={styles.breadcrumbsLight} aria-label={locale === 'ru' ? 'Навигация' : 'Breadcrumb'}>
             <Link href="/">{c.breadcrumb.home}</Link><span>/</span><Link href="/projects">{c.breadcrumb.projects}</Link><span>/</span><span>{c.breadcrumb.current}</span>
           </nav>
           <span className={styles.eyebrowLight}>{c.eyebrow}</span>
@@ -31,7 +23,8 @@ export default function MongoliaProjectCase({ locale }: { locale: string }) {
             {c.facts.map(([label, value]) => <div key={label}><span>{label}</span><strong>{value}</strong></div>)}
           </div>
           <div className={styles.heroActions}>
-            <a href="#inquiry" className={styles.primaryButton}>{c.inquiry.shortcut}</a>
+            <a href="#system" className={styles.primaryButton}>{locale === 'ru' ? 'Смотреть чертёж' : 'View the 30 kW layout'}</a>
+            <a href="#inquiry" className={styles.secondaryButtonLight}>{c.inquiry.shortcut}</a>
           </div>
         </div>
       </section>
@@ -57,14 +50,13 @@ export default function MongoliaProjectCase({ locale }: { locale: string }) {
               <span className={styles.eyebrow}>{c.system.eyebrow}</span>
               <h2>{c.system.title}</h2>
               <p>{c.system.text}</p>
-              <div className={styles.layoutGrid}>
-                {layouts.map((img, i) => (
-                  <figure className={styles.layoutFigure} key={img.src}>
-                    <Image src={img.src} alt={c.system.captions[i][0]} width={img.width} height={img.height} />
-                    <figcaption>{c.system.captions[i][1]}</figcaption>
-                  </figure>
-                ))}
-              </div>
+              <figure className={styles.layoutFigure}>
+                <a href={mongoliaProject.hero} target="_blank" rel="noopener noreferrer">
+                  <Image src={mongoliaProject.hero} alt={c.system.caption[0]} width={971} height={365} unoptimized />
+                  <span className={styles.textLink}>{locale === 'ru' ? 'Открыть чертёж в новой вкладке' : 'Open full-size drawing in a new tab'} ↗</span>
+                </a>
+                <figcaption>{c.system.caption[1]}</figcaption>
+              </figure>
             </section>
 
             <section id="equipment">
@@ -94,7 +86,7 @@ export default function MongoliaProjectCase({ locale }: { locale: string }) {
                 ))}
               </div>
               <figure className={styles.panelFigure}>
-                <Image src="/assets/projects/mongolia-panel.webp" alt={c.custom.panelAlt} width={800} height={960} />
+                <Image src="/assets/projects/mongolia-panel.webp" alt={c.custom.panelAlt} width={1000} height={1200} sizes="(max-width: 520px) 94vw, 380px" />
                 <figcaption>{c.custom.panelCaption}</figcaption>
               </figure>
             </section>
@@ -106,9 +98,6 @@ export default function MongoliaProjectCase({ locale }: { locale: string }) {
               <div className={styles.productMatchGrid}>
                 {c.products.items.map((item) => (
                   <Link href={item.href} className={styles.productMatchCard} key={item.name}>
-                    <div className={styles.productImageBox}>
-                      <ExistingProductImage src={item.image} fallback={item.fallback} alt={`TPKELE ${item.name}`} className={styles.productImage} />
-                    </div>
                     <div className={styles.productMatchBody}>
                       <span className={item.fit === 'direct-family-fit' ? styles.fitDirect : styles.fitConfirm}>
                         {item.fit === 'direct-family-fit' ? c.products.fitDirect : c.products.fitConfirm}

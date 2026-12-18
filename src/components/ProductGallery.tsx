@@ -1,82 +1,46 @@
 "use client";
 
-import Image from "next/image";
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { viewCaption, type CatalogueView } from "@/data/catalogue-views";
+import { CatalogueImage } from "./CatalogueImage";
+import styles from "./ProductGallery.module.css";
 
-type ProductGalleryProps = {
-  images: string[];
-  alt: string;
-  productName?: string;
-  category?: string;
-};
-
-const galleryAltDescriptors = [
-  "front view with DIN rail mounting",
-  "internal mechanism and contact assembly",
-  "installation in electrical panel",
-  "side view showing terminals",
-  "top view of arc chamber",
-  "dimension diagram",
-  "wiring connection detail",
-  "complete unit with accessories",
-];
-
-export function ProductGallery({ images, alt, productName, category }: ProductGalleryProps) {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const active = images[activeIndex] ?? images[0];
-
-  // Generate descriptive alt for each gallery image
-  function getImageAlt(index: number): string {
-    if (!productName && !category) return alt;
-
-    const baseName = productName || alt;
-    const descriptor = galleryAltDescriptors[index] || `view ${index + 1}`;
-    const categoryPrefix = category ? `${category} ` : "";
-
-    return `${categoryPrefix}${baseName} - ${descriptor}`;
-  }
-
-  const mainImageAlt = getImageAlt(activeIndex);
-
+export function ProductGallery({ views, product, ru }: { views: CatalogueView[]; product: string; ru: boolean }) {
+  const [index, setIndex] = useState(0);
+  const [opened, setOpened] = useState(false);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const current = views[index] ?? views[0];
+  const caption = viewCaption(current, ru);
+  const label = product + " · " + caption;
   return (
-    <div className="product-gallery">
-      <div className="product-gallery-main">
-        <div className="product-gallery-main-stage">
-          <Image
-            key={active}
-            src={active}
-            alt={mainImageAlt}
-            width={620}
-            height={620}
-            priority
-            sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 620px"
-            className="product-gallery-main-image"
-          />
-        </div>
-        <div className="product-gallery-thumbs" role="tablist" aria-label="Product images">
-          {images.map((src, index) => (
-            <button
-              key={`${src}-${index}`}
-              type="button"
-              role="tab"
-              aria-selected={activeIndex === index}
-              aria-label={`Show image ${index + 1}: ${galleryAltDescriptors[index] || `view ${index + 1}`}`}
-              className={`product-gallery-thumb ${activeIndex === index ? "is-active" : ""}`}
-              onMouseEnter={() => setActiveIndex(index)}
-              onFocus={() => setActiveIndex(index)}
-              onClick={() => setActiveIndex(index)}
-            >
-              <Image
-                src={src}
-                alt=""
-                width={120}
-                height={120}
-                sizes="120px"
-              />
+    <figure className={styles.gallery} data-model-gallery="">
+      <button type="button" aria-haspopup="dialog" className={styles.main}
+        aria-label={(ru ? "Увеличить изображение " : "Enlarge ") + label}
+        onClick={() => { setOpened(true); dialog.current?.showModal(); }}>
+        <CatalogueImage view={current} alt={label} size="main" priority={index === 0} />
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden="true">
+          <circle cx="10" cy="10" r="6.5" /><path d="M10 6.5v7M6.5 10h7M15 15l6 6"/>
+        </svg>
+      </button>
+      <figcaption aria-live="polite">{caption}</figcaption>
+      {views.length > 1 && (
+        <div className={styles.choices} role="group" aria-label={ru ? "Виды изделия" : "Product views"}>
+          {views.map((view, i) => (
+            <button key={view.src + view.label} type="button" aria-pressed={i === index}
+              aria-label={viewCaption(view, ru)} onClick={() => setIndex(i)}>
+              <CatalogueImage view={view} alt="" size="thumb" />
             </button>
           ))}
         </div>
-      </div>
-    </div>
+      )}
+      <dialog ref={dialog} className={styles.zoom} aria-label={label}
+        onClick={e => { if (e.target === e.currentTarget) dialog.current?.close(); }}>
+        <div>
+          <form method="dialog"><button type="submit">{ru ? "Закрыть" : "Close"} ×</button></form>
+          {opened && <div className={styles.large}><CatalogueImage view={current} alt={label} size="large" /></div>}
+          <p>{label}</p>
+        </div>
+      </dialog>
+    </figure>
   );
 }

@@ -4212,6 +4212,24 @@ textarea {
   max-width: 680px;
   margin: 0 auto;
 }
+.blog-catalogue-example {
+  margin: 0 0 28px;
+  padding: 20px;
+  background: var(--wash);
+  border-radius: 12px;
+  text-align: center;
+}
+.blog-catalogue-example img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto 16px;
+  mix-blend-mode: multiply;
+}
+.blog-catalogue-example a {
+  color: #075439;
+  font-weight: 700;
+}
 .blog-article-hero {
   width: 100%;
   height: auto;
@@ -5255,6 +5273,14 @@ button.cb-option-card {
 }
 
 /* ============ Smart Circuit Breaker series page ============ */
+@media (max-width: 800px) {
+  .products-grid-section .products-grid {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 440px;
+    margin-inline: auto;
+  }
+}
+
 .products-grid-section .product-card-body h3 {
   font-size: 17px;
   font-weight: 800;

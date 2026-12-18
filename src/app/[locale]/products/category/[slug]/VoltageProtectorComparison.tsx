@@ -1,4 +1,5 @@
-import Image from "next/image";
+import { CatalogueImage } from "@/components/CatalogueImage";
+import { catalogueViews } from "@/data/catalogue-views";
 import { InquiryModal } from "@/components/InquiryModal";
 import type { Product } from "@/data/site";
 import { Link } from "@/i18n/navigation";
@@ -104,7 +105,7 @@ export function VoltageProtectorComparison({ items, ru }: { items: Product[]; ru
           return (
             <li key={model.slug} className={styles.row}>
               <Link href={`/products/${model.slug}`} className={styles.model}>
-                <Image src={model.image} width={58} height={58} alt="" />
+                <span style={{ width: 58, height: 58, flexShrink: 0 }}><CatalogueImage view={catalogueViews(model.slug, model.image)[0]} alt="" /></span>
                 <span>{model.shortName} →</span>
               </Link>
               <div>

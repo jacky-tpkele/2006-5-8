@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { InquiryModal } from "@/components/InquiryModal";
 import { Link } from "@/i18n/navigation";
 
@@ -11,7 +10,6 @@ export function OptionsGrid({ locale }: { locale: string }) {
       description: ru
         ? "Реагирует на синусоидальный переменный и пульсирующий постоянный дифференциальный ток. Уточните, какие документы есть для конкретной модели 1P+N."
         : "Covers sinusoidal AC and pulsating DC residual currents. Ask which documents cover the exact 1P+N model you need.",
-      image: "/assets/products/rcbo-1pn-18mm/rcbo-1pn-18mm-front.webp",
     },
     {
       type: "AC",
@@ -19,7 +17,6 @@ export function OptionsGrid({ locale }: { locale: string }) {
       description: ru
         ? "Рассчитан на синусоидальный переменный дифференциальный ток. В таблице приведено сравнение типов и ссылка на австралийские ограничения для типа AC."
         : "Covers sinusoidal AC residual current only. See the comparison table and the Australian notice on Type AC restrictions.",
-      image: "/assets/products/rcbo-1pn-18mm/rcbo-1pn-18mm-side.webp",
     },
   ];
 
@@ -38,9 +35,6 @@ export function OptionsGrid({ locale }: { locale: string }) {
       <div style={{ maxWidth: 1000, margin: "48px auto 0", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 320px), 1fr))", gap: 32 }}>
         {options.map((o) => (
           <div key={o.name} style={{ border: "1px solid var(--border)", borderRadius: 8, overflow: "hidden", background: "white" }}>
-            <div style={{ position: "relative", width: "100%", aspectRatio: "1", background: "#f8f8f8" }}>
-              <Image src={o.image} alt={`TPKELE ${o.name}`} fill sizes="(max-width: 640px) 100vw, 500px" style={{ objectFit: "contain", padding: 24 }} />
-            </div>
             <div id={o.type === "A" ? "type-a-documents" : undefined} style={{ padding: 24, scrollMarginTop: 110 }}>
               <h3 style={{ fontSize: 20, fontWeight: 600, marginBottom: 12 }}>{o.name}</h3>
               <p style={{ color: "var(--muted)", lineHeight: 1.6, marginBottom: 16 }}>{o.description}</p>

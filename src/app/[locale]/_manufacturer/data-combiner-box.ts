@@ -4,54 +4,54 @@ export const combinerBoxManufacturer: ManufacturerData = {
   slug: "combiner-box-manufacturer",
   category: "Combiner Box",
   productLabel: "Combiner Box",
-  heroTitle: "Combiner Box Manufacturer in China for OEM Solar PV Combiner Supply",
-  heroSubtitle:
-    "TPKELE produces IP65 photovoltaic combiner boxes for EPC contractors, solar system integrators and distributors who need string fusing, DC circuit breaking and surge protection in one weatherproof enclosure — built to the voltage and string count on their project.",
-  heroTags: ["1000V / 1500V DC", "IP65 Enclosure", "2–16 Strings", "IEC 62548 / IEC 60439"],
-  heroImage: "/assets/landing/circuit-breakers/factory-1.webp",
+  quoteTemplate: {
+    en: "Please quote the PV combiner box to the following requirements.\nString inputs and separate outputs: \nDesign voltage and current per string: \nEnclosure and site conditions: \nEmpty enclosure, kit or wired assembly: \nDrawing reference, quantity and destination: ",
+    ru: "Прошу рассчитать стоимость щита солнечных стрингов.\nЧисло входов и выходов: \nРасчётное напряжение и ток стринга: \nКорпус и условия эксплуатации: \nПустой корпус, комплект или щит в сборе: \nНомер чертежа, количество и страна поставки: ",
+  },
+  heroTitle: "PV Combiner Box Manufacturer for Custom Solar Projects",
+  heroSubtitle: "Compare plastic and metal enclosures, define the scope of assembly and send a project drawing for review.",
+  heroTags: ["Plastic and metal enclosures", "Parts kits", "Assembled boxes"],
+  heroImage: "/assets/enclosures/enclosure-ms-mf.webp",
 
-  checklistTitle: "What serious buyers usually check first",
+  checklistTitle: "What belongs in a combiner box quotation?",
   checklist: [
-    { title: "Whether the system voltage rating is 1000V or 1500V", text: "1000V and 1500V combiner boxes are not interchangeable. Component ratings inside the box — fuses, DC breaker, SPD — must all match the system voltage." },
-    { title: "Whether the string fuse rating matches the module Isc", text: "String fuse current must be selected based on module short-circuit current and the number of parallel strings. A generic fuse size is not a design." },
-    { title: "Whether the SPD inside is rated for DC and the correct voltage class", text: "An AC SPD inside a DC combiner box is a common error in low-cost units. Confirm the DC SPD voltage class per pole." },
-    { title: "Whether the IP65 seal is tested or labelled", text: "An IP65 label without a test report is a claim. Gland sealing, door gasket and cable entry design determine whether the box actually excludes water." },
-    { title: "Whether the monitoring output matches the data logger", text: "String current monitoring output type — 4-20mA, RS485, or pulse — must match the inverter or SCADA system the combiner box connects to." },
+    { title: "String inputs and outputs", text: "List the incoming strings and separate outgoing circuits for each box. Mark the inverter inputs on the project drawing." },
+    { title: "Electrical specification", text: "Provide the voltage and current figures from the approved design. Ask for a component schedule with an order code for each item." },
+    { title: "Enclosure details", text: "Specify the material, mounting position, cable entries and exposure conditions. Request a dimensioned layout." },
+    { title: "Supply and inspection scope", text: "Confirm whether the price includes internal wiring, labels, cable glands and inspection records. Ask which documents cover the assembled box." },
+    { title: "Monitoring requirements", text: "Name the logger and required readings. Request the proposed interface details and sample data if monitoring is part of the project." },
   ],
 
-  whyTitle: "Why a dedicated combiner box manufacturer is different from a generic trader",
-  whyIntro:
-    "A PV combiner box is assembled from matched components — fuses, DC breakers, DC SPD, busbars and an IP-rated enclosure — that need to work together at the rated system voltage. A manufacturer who designs and assembles these in-house can customise the configuration for the project; a trader who buys finished boxes from different sources cannot.",
+  whyTitle: "How to compare custom combiner box offers",
+  whyIntro: "Two boxes with the same number of inputs may differ in the output arrangement, supplied components and inspection scope. Review each offer against one drawing revision.",
   whyCards: [
-    { title: "Component matching for the system voltage", text: "Fuse rating, DC breaker voltage class and SPD Ucpv are selected together for the stated system voltage, not assembled from whatever components are available at the time of order." },
-    { title: "Enclosure design controlled at the factory", text: "IP65 gland sealing, cable entry size and busbar layout can be adjusted per project because the enclosure is produced in-house rather than sourced as a finished unit." },
-    { title: "Documentation matched to the installed configuration", text: "Test reports and certificates reference the specific string count, fuse rating and system voltage on the project order, so they can be submitted to the EPC engineer or site inspector without a mismatch." },
+    { title: "Component schedule", text: "Ask for manufacturer references and ratings for the components shown on the project drawing." },
+    { title: "Enclosure layout", text: "Check the proposed mounting position, cable entries and service space against the site plan." },
+    { title: "Assembly records", text: "Request a sample inspection record and confirm the link between each box reference and its drawing." },
   ],
 
   compare: {
-    title: "Manufacturer vs trader — what changes for the combiner box buyer",
-    headers: ["What a dedicated manufacturer gives you", "What usually happens with a generic trader"],
+    title: "How to review a project quotation",
+    headers: ["What a complete offer identifies", "What to clarify"],
     rows: [
-      { left: "Component ratings matched to the system voltage by the engineering team", right: "Standard configuration shipped regardless of whether it matches the project voltage" },
-      { left: "String fuse selection based on module Isc and string count", right: "Generic fuse size applied across all orders" },
-      { left: "DC SPD rated for the system voltage class per pole", right: "AC SPD or wrong voltage class SPD installed" },
-      { left: "IP65 gland sealing tested and documented", right: "IP65 labelled but gland selection and torque not controlled" },
-      { left: "Enclosure layout and cable entry configurable per project", right: "Fixed layout; site adapts the installation to the box rather than the other way around" },
-      { left: "Documentation references the shipped configuration and string count", right: "Generic certificate for the product family; project-specific configuration not documented" },
+      { left: "String inputs and output groups", right: "Only a total string count" },
+      { left: "Component list with references and quantities", right: "A single total without a parts list" },
+      { left: "Enclosure and entry details covered by the evidence", right: "An enclosure rating with no configuration identified" },
+      { left: "Wiring and labels included in the unit price", right: "Unclear distinction between a kit and an assembled box" },
+      { left: "Drawing revision and inspection records", right: "A generic family drawing" },
     ],
   },
 
-  scopeTitle: "Combiner box scope buyers should confirm by string count and system voltage",
-  scopeIntro:
-    "TPKELE PV combiner boxes are configured per order. String count, fuse rating, DC SPD class and whether string current monitoring is included are all confirmed at the quotation stage rather than selected from a fixed catalogue.",
+  scopeTitle: "Compare enclosures and specify the assembly",
+  scopeIntro: "Start with the housing if the components are already selected. For an assembled box, include the string diagram and bill of materials.",
   series: [
-    { label: "2–4 String · 1000V", meta: "Small rooftop · IP65", href: "/products/combiner-box" },
-    { label: "4–8 String · 1000V", meta: "Commercial rooftop · IP65", href: "/products/combiner-box" },
-    { label: "8–16 String · 1500V", meta: "Utility ground mount · IP65", href: "/products/combiner-box" },
-    { label: "With monitoring", meta: "String current · RS485 output", href: "/products/combiner-box" },
+    { label: "Plastic combiner boxes", meta: "Plastic enclosures", desc: "Review available space and cable entry positions.", href: "/products/plastic-box-series" },
+    { label: "Metal combiner boxes", meta: "Metal enclosures", desc: "Check the mounting layout, finish and internal arrangement.", href: "/products/metal-box-series" },
+    { label: "Assembly checklist", meta: "Order scope", desc: "Compare empty housings, component kits and wired assemblies.", href: "/guides/pv-combiner-box-guide#combiner-box-rfq" },
+    { label: "Send a drawing", meta: "Project quotation", desc: "Attach the single-line diagram or parts list for a project enquiry.", href: "/resources/buyer-support#upload" },
   ],
   scopeNote:
-    "Note: utility-scale projects typically use 1500V systems where higher DC voltage increases wire run efficiency. 1500V components throughout the combiner box are required — confirm system voltage before specifying fuse ratings, SPD type and DC breaker.",
+    "Ask for separate prices for optional monitoring, spare parts and any substitutions. Use the same drawing revision for each quotation.",
 
   buyerTitle: "What export buyers usually need from a PV combiner box factory",
   buyerIntro:
@@ -63,7 +63,7 @@ export const combinerBoxManufacturer: ManufacturerData = {
     },
     {
       title: "Certification clarity",
-      items: ["IP65 test report for the enclosure", "DC component certificates for fuses, breaker and SPD at system voltage", "IEC 62548 or IEC 60439 references for the assembled unit", "CE declaration for the shipped configuration", "RoHS declarations for the built product"],
+      items: ["Enclosure test reference and configuration", "Component reports matching the bill of materials", "Evidence for the assembled box and destination market"],
     },
     {
       title: "OEM and branding",
@@ -82,16 +82,16 @@ export const combinerBoxManufacturer: ManufacturerData = {
     { title: "02 · Approve the component selection", text: "Fuse type and rating, DC breaker model, SPD Ucpv and enclosure IP rating confirmed against the system specification." },
     { title: "03 · Approve sample and wiring", text: "Assembled sample inspected; wiring diagram, gland torque and component ratings verified." },
     { title: "04 · Lock branding and documentation", text: "Enclosure nameplate, terminal marking, wiring label language and documentation package proofed." },
-    { title: "05 · Release production and document", text: "Batch codes assigned; IP65 test reference and component certificates issued with the shipment." },
+    { title: "05 · Agree the document set", text: "Confirm batch identification and the specific inspection records to include with the shipment." },
     { title: "06 · Maintain configuration for repeat orders", text: "Component specification and artwork revision held on file so future project orders match the approved build." },
   ],
 
   factoryTitle: "Factory capability, quality control, and documentation for combiner box supply",
-  factoryIntro: "Combiner box quality is an assembly discipline: every component must be the right specification, every connection must be made correctly, and the enclosure must seal properly. These are verified during assembly, not at final inspection.",
+  factoryIntro: "Ask where the box is assembled and which inspection records identify the individual unit or batch. Confirm the following points before placing a repeat order.",
   factoryBlocks: [
     {
       title: "Factory and production capability",
-      items: ["In-house enclosure production and gland assembly", "Component selection and qualification by voltage class", "Assembly and wiring verification at each stage", "Support for both 1000V and 1500V system configurations", "Project-based production scheduling", "Documentation package assembly integrated into the production process"],
+      items: ["Enclosure supplier and final assembly site", "Component selection by project specification", "Wiring and assembly checks", "Production schedule", "Document preparation and sign-off"],
     },
     {
       title: "Quality control and testing workflow",
@@ -100,32 +100,32 @@ export const combinerBoxManufacturer: ManufacturerData = {
   ],
 
   docsTitle: "Documentation, sample handling, and project-order control",
-  docsIntro: "For project orders the documentation package ships with the goods and is presented to the site inspector. Agree the contents before production, not on delivery.",
+  docsIntro: "Confirm what the supplier can provide for the proposed configuration and agree on the delivery date for each document.",
   docsTable: {
     title: "Documentation checklist",
     headers: ["What to request", "Why it matters to the buyer"],
     rows: [
       { left: "Wiring diagram specific to the shipped string count and voltage", right: "Required by site installers and EPC engineers" },
-      { left: "IP65 test reference for the enclosure", right: "Required for site acceptance in exposed installations" },
+      { left: "Enclosure test reference", right: "Compare the tested configuration with the proposed enclosure and cable entries" },
       { left: "Component certificates for fuses, DC breaker and SPD", right: "Each component needs to be rated for the system voltage; certificates confirm this" },
       { left: "Insulation resistance and continuity test record", right: "Pre-shipment verification that the assembled unit passes basic electrical tests" },
       { left: "Batch code inside the enclosure", right: "Makes a field issue traceable to the production run" },
-      { left: "CE declaration for the assembled unit", right: "Required for EU project submissions" },
+      { left: "Declarations requested for the destination market", right: "Identify which assembly and components each document covers" },
     ],
   },
 
   standardsTitle: "How a reliable combiner box manufacturer should talk about standards",
-  standardsIntro: "PV combiner box standards reference the system voltage class and the individual component standards. A manufacturer should be able to discuss both rather than citing only a generic CE mark.",
+  standardsIntro: "Ask the project engineer to identify the applicable requirements and editions. Check the scope of the assembly and component documents separately.",
   standardsTable: {
     title: "Standards and approvals",
     headers: ["Standard or document", "What it should cover"],
     rows: [
       { left: "IEC 62548", right: "Photovoltaic array design requirements — relevant for how the combiner box integrates into the string design" },
-      { left: "IEC 60439 / IEC 61439", right: "Low voltage switchgear assemblies — applicable to the assembled combiner box" },
-      { left: "IEC 60529 (IP65)", right: "Ingress protection rating for the enclosure, verified by test" },
-      { left: "IEC 61643-31", right: "DC SPD standard for PV installations — the SPD inside the box must comply" },
+      { left: "Assembly documentation", right: "Confirm the applicable standard, edition and model references" },
+      { left: "Enclosure rating", right: "Check which housing and cable entry configuration the report covers" },
+      { left: "PV surge protective device", right: "Confirm the rated application and matching report reference" },
       { left: "IEC 60269 / IEC 60947-3", right: "Fuse and switch standards applicable to the string protection components" },
-      { left: "CE marking", right: "Declaration for the assembled unit, supported by component certificates at system voltage" },
+      { left: "Market-specific declarations", right: "Confirm the responsible party and the scope of each declaration" },
     ],
   },
 
@@ -147,15 +147,14 @@ export const combinerBoxManufacturer: ManufacturerData = {
 
   faqTitle: "PV combiner box manufacturing questions buyers ask most",
   faq: [
-    { q: "What is the difference between a 1000V and a 1500V combiner box?", a: "Every component inside — string fuses, DC circuit breaker, DC SPD and busbars — must be rated for the system voltage. A 1000V component cannot be used in a 1500V system. TPKELE supplies both voltage classes with matching component specifications." },
-    { q: "How is the string fuse rating selected?", a: "String fuse current is determined by the module short-circuit current (Isc) and the number of parallel strings per fuse. A generic fuse size applied across all orders is not a correct design. TPKELE confirms the fuse rating against the module Isc stated on the order." },
-    { q: "Is the DC SPD inside the box rated for DC or AC?", a: "TPKELE uses DC-rated surge protective devices compliant with IEC 61643-31. The SPD voltage class per pole is matched to the system voltage. Using an AC SPD in a DC application is a known failure mode in low-cost combiner boxes." },
-    { q: "What does the IP65 rating mean and how is it verified?", a: "IP65 means the enclosure is dust-tight and protected against water jets from any direction. The gland selection, cable entry sealing and door gasket all contribute to the rating. TPKELE verifies gland torque and seal condition per enclosure during production." },
-    { q: "Is string current monitoring available?", a: "Yes. String current monitoring with RS485 (Modbus) or 4-20mA output is available as an option. The output type must be confirmed against the inverter or SCADA system before production." },
-    { q: "What documentation ships with the combiner box?", a: "Wiring diagram for the shipped string count and voltage, IP65 test reference, component certificates for fuses, DC breaker and SPD, insulation resistance test record, and CE declaration. The batch code is affixed inside the enclosure." },
+    { q: "Can I order a PV combiner box from a drawing?", a: "Send the drawing revision, string count, outputs, enclosure requirements and destination. Identify the components that must remain unchanged and ask for a separate list of proposed substitutions." },
+    { q: "How should I specify string fuses and surge protection?", a: "Include the project engineer’s component schedule, voltage and current requirements. Ask for the exact fuse and PV DC SPD references on the proposed bill of materials." },
+    { q: "Does an enclosure rating apply to the assembled box?", a: "Request evidence for the quoted assembly, including the cable entries and sealing arrangement. Identify the model and configuration that each document covers." },
+    { q: "Can the quotation include string monitoring?", a: "Specify the readings, logger and communication requirements. Request separate pricing and written confirmation of interface compatibility." },
+    { q: "Which documents should be agreed before shipment?", a: "Ask about the wiring diagram, final component schedule, inspection records, labels and packing list. Agree which documents will accompany the delivery." },
   ],
 
-  seoTitle: "PV Combiner Box Manufacturer China — OEM Solar Supplier",
-  seoDescription: "TPKELE supplies IP65 PV combiner boxes for solar projects. 1000V/1500V DC, 2–16 strings, string monitoring available. OEM & project supply.",
+  seoTitle: "PV Combiner Box Manufacturer | Custom Solar Assemblies",
+  seoDescription: "Compare plastic and metal PV combiner boxes, specify string inputs and outputs, and submit a drawing for a component kit or wired assembly quote.",
   seoKeywords: ["combiner box manufacturer", "PV combiner box manufacturer", "solar combiner box manufacturer China", "OEM combiner box supplier", "1500V combiner box", "IP65 combiner box", "string combiner box factory"],
 };

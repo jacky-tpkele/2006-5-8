@@ -1,4 +1,5 @@
-import Image from "next/image";
+import { CatalogueImage } from "@/components/CatalogueImage";
+import { catalogueViews } from "@/data/catalogue-views";
 import { Link } from "@/i18n/navigation";
 
 export function ProductsGrid() {
@@ -47,7 +48,7 @@ export function ProductsGrid() {
         {products.map((product) => (
           <Link key={product.slug} href={`/products/${product.slug}`} className="product-card">
             <div className="product-card-image">
-              <Image src={product.image} alt={product.name} width={300} height={300} />
+              <CatalogueImage view={catalogueViews(product.slug, product.image)[0]} alt={product.name} />
             </div>
             <div className="product-card-body">
               <h3>{product.name}</h3>

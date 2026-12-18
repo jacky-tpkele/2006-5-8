@@ -139,8 +139,8 @@ export const guideVisuals: Record<string, GuideVisual> = {
     link: "/products/1pn-rcbo", action: "Compare RCBO variants",
   },
   "dc-isolator-selection-guide": {
-    cover: { src: "/assets/about/factory-2.webp", alt: "Production equipment and assembly stations at the TPKELE facility", wide: true },
-    label: "TPKELE · Production", href: "/about", section: "application-match",
+    cover: { src: "/assets/enclosures/enclosure-ms-mf.webp", alt: "Empty MS and MF enclosures for layout planning. No isolator is shown.", wide: true },
+    label: "Empty enclosures · layout examples", href: "/products/enclosures", section: "application-match",
     detail: { src: drawing, alt: "Equipment layout from the Ulaanbaatar storage project, shown as a drawing example", wide: true },
     heading: "What to mark on a project drawing",
     notes: [

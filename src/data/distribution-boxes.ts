@@ -223,7 +223,7 @@ export const boxTypes: BoxType[] = [
   },
   {
     slug: "ac-distribution-box",
-    image: "/assets/projects/mongolia-layout-2.webp",
+    image: "/assets/projects/mongolia-layout-1.webp",
     caseHref: "/projects/mongolia-ulaanbaatar-battery-storage",
     components: [
       { href: "/products/ac-mcb", label: { en: "AC MCB", ru: "Автоматы AC" } },

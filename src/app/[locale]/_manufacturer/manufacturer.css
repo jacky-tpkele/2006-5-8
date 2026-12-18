@@ -4,155 +4,121 @@
 ═══════════════════════════════════════════════════════════ */
 
 /* ── HERO ────────────────────────────────────────────────── */
+.mfr-page [id] { scroll-margin-top: 110px; }
 .mfr-hero {
-  position: relative;
-  min-height: 560px;
-  display: flex;
-  align-items: center;
-  overflow: hidden;
+  background: linear-gradient(112deg, #0b1b21 0%, #0d2828 62%, #123931 100%);
+  color: #fff;
 }
-
-.mfr-hero-bg {
-  object-fit: cover;
-  object-position: center;
-  filter: brightness(0.45) saturate(0.85);
-  z-index: 0;
-}
-
-/* Gradient scrim — darkest behind the left text column, lighter to the right */
-.mfr-hero::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  background:
-    linear-gradient(100deg, rgba(7, 16, 17, 0.9) 0%, rgba(7, 16, 17, 0.72) 42%, rgba(7, 16, 17, 0.42) 70%, rgba(7, 16, 17, 0.3) 100%),
-    linear-gradient(to bottom, rgba(7, 16, 17, 0.35) 0%, rgba(7, 16, 17, 0) 35%);
-  pointer-events: none;
-}
-
-.mfr-hero-inner {
-  position: relative;
-  z-index: 1;
+.mfr-hero-inner,
+.mfr-checks {
   display: grid;
-  grid-template-columns: 1fr 400px;
-  gap: 40px;
-  align-items: start;
   width: 100%;
   max-width: var(--max);
   margin: 0 auto;
-  padding: clamp(48px, 7vw, 80px) clamp(20px, 5vw, 56px);
+  padding: clamp(32px, 5vw, 62px) 20px;
+  align-items: center;
+  gap: clamp(24px, 6vw, 78px);
 }
-
-.mfr-hero-left h1 {
-  margin: 8px 0 16px;
-  color: #fff;
-  font-size: clamp(24px, 3.2vw, 38px);
-  font-weight: 900;
-  line-height: 1.18;
+.mfr-hero-inner {
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 36%);
 }
-
-.mfr-hero-sub {
-  margin: 0 0 22px;
-  color: rgba(255,255,255,0.78);
-  font-size: 16px;
-  line-height: 1.6;
-  max-width: 560px;
-}
-
-.mfr-hero-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 28px;
-}
-
-.mfr-tag {
-  padding: 4px 12px;
-  border: 1px solid rgba(255,255,255,0.35);
-  border-radius: 20px;
-  color: rgba(255,255,255,0.9);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-}
-
-.mfr-hero-cta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-
-/* Force ghost button to be white/visible on dark hero background */
-.mfr-hero .btn.ghost,
-.mfr-hero .btn.ghost.dark {
-  color: #fff;
-  border-color: rgba(255, 255, 255, 0.55);
-  background: rgba(255, 255, 255, 0.08);
-}
-
-.mfr-hero .btn.ghost:hover,
-.mfr-hero .btn.ghost.dark:hover {
-  background: rgba(255, 255, 255, 0.18);
-  border-color: rgba(255, 255, 255, 0.85);
-  color: #fff;
-}
-
-/* checklist card */
-.mfr-checklist-card {
-  background: rgba(255,255,255,0.97);
-  border-radius: 10px;
-  padding: 24px 26px;
-  box-shadow: 0 12px 32px rgba(0,0,0,0.18);
-}
-
-.mfr-checklist-title {
-  margin: 0 0 16px;
-  font-size: 11px;
-  font-weight: 900;
-  text-transform: uppercase;
-  letter-spacing: 0.02em;
-  color: var(--ink);
-  white-space: nowrap;
-}
-
-.mfr-checklist {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.mfr-checklist li {
-  display: flex;
-  gap: 12px;
-  align-items: flex-start;
-}
-
-.mfr-check-icon {
-  flex-shrink: 0;
-  margin-top: 2px;
-  color: var(--green);
-  font-size: 14px;
-  font-weight: 900;
-}
-
-.mfr-checklist li strong {
-  display: block;
+.mfr-hero .eyebrow {
+  color: #89e4b0;
   font-size: 13px;
+  letter-spacing: .08em;
+}
+.mfr-hero h1 {
+  margin: 10px 0 18px;
+  color: #fff;
+  font-size: clamp(28px, 3.55vw, 46px);
   font-weight: 800;
-  color: var(--ink);
-  margin-bottom: 3px;
+  line-height: 1.13;
+  letter-spacing: -.025em;
+  text-wrap: balance;
 }
-
-.mfr-checklist li p {
-  margin: 0;
-  font-size: 12px;
+.mfr-hero-sub {
+  margin: 0 0 24px;
+  color: #d6e6df;
+  font-size: 17px;
+  line-height: 1.55;
+  max-width: 58ch;
+}
+.mfr-hero-cta, .mfr-jumps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.mfr-hero .btn, .mfr-evidence .btn {
+  padding: 10px 18px;
+  min-height: 46px;
+  text-align: center;
+}
+.mfr-hero .btn.primary, .mfr-evidence .btn.primary { background: #087a40; }
+.mfr-hero .btn.primary:hover, .mfr-evidence .btn.primary:hover { background: #096135; }
+.mfr-hero .btn.ghost.dark { color: #fff; border-color: #8fa8a5; }
+.mfr-hero .btn.ghost.dark:hover { background: #214541; }
+.mfr-jumps { gap: 0 20px; margin-top: 15px; }
+.mfr-jumps a {
+  font-size: 14px;
+  padding: 9px 0;
+  color: #d5e9e1;
+  font-weight: 600;
+}
+.mfr-example { margin: 0; background: #fff; border-radius: 12px; padding: 14px 16px 0; }
+.mfr-example figcaption {
+  padding: 12px 0 14px;
+  border-top: 1px solid var(--line);
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  font-size: 13px;
   color: var(--muted);
-  line-height: 1.5;
 }
+.mfr-example a, .mfr-check-intro a { color: var(--green-dark); font-weight: 700; }
+.mfr-jumps a:hover, .mfr-example a:hover, .mfr-check-intro a:hover { text-decoration: underline; }
+.mfr-checks {
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.4fr);
+  align-items: start;
+  border-bottom: 1px solid var(--line);
+}
+.mfr-check-intro h2 { font-size: clamp(22px, 2.2vw, 28px); margin: 6px 0 12px; line-height: 1.25; }
+.mfr-check-intro a { display: block; padding: 7px 0; font-size: 15px; }
+.mfr-checklist details { border-bottom: 1px solid var(--line); }
+.mfr-checklist summary {
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1.4;
+  cursor: pointer;
+  padding: 14px 32px 14px 0;
+  list-style: none;
+  position: relative;
+}
+.mfr-checklist summary::-webkit-details-marker { display: none; }
+.mfr-checklist summary::after {
+  position: absolute;
+  right: 4px;
+  top: 10px;
+  content: "+";
+  color: var(--green-dark);
+  font-size: 20px;
+}
+.mfr-checklist details[open] summary::after { content: "−"; }
+.mfr-checklist p { margin: 0 0 14px; font-size: 15px; color: var(--muted); }
+.mfr-evidence {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--green-soft);
+  padding: 18px 22px;
+  margin-bottom: 18px;
+  border-radius: 8px;
+}
+.mfr-evidence p { margin: 0; font-size: 15px; max-width: 72ch; }
+.mfr-evidence .btn { flex-shrink: 0; }
 
 /* ── SECTION SHELLS ──────────────────────────────────────── */
 .mfr-section {
@@ -299,23 +265,6 @@
   border-color: var(--green);
   box-shadow: 0 4px 18px rgba(11, 155, 63, 0.12);
   transform: translateY(-2px);
-}
-
-.mfr-series-image {
-  width: 100%;
-  height: 180px;
-  background: linear-gradient(135deg, #f5f9f6 0%, #eef6f0 100%);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  border-bottom: 1px solid var(--line);
-}
-
-.mfr-series-image img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
 }
 
 .mfr-series-content {
@@ -474,14 +423,8 @@
 
 /* ── RESPONSIVE ──────────────────────────────────────────── */
 @media (max-width: 900px) {
-  .mfr-hero-inner {
-    grid-template-columns: 1fr;
-  }
-
-  .mfr-hero-right {
-    display: none;
-  }
-
+  .mfr-hero-inner { grid-template-columns: minmax(0, 1fr) 32%; }
+  .mfr-evidence { flex-wrap: wrap; }
   .mfr-cards-3 {
     grid-template-columns: 1fr 1fr;
   }
@@ -489,6 +432,27 @@
   .mfr-list-grid-2 {
     grid-template-columns: 1fr;
   }
+}
+
+@media (max-width: 720px) {
+  .mfr-hero-inner, .mfr-checks {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    padding: 26px 20px;
+  }
+  .mfr-hero h1 { margin: 8px 0 12px; }
+  .mfr-hero-sub { font-size: 15px; margin-bottom: 16px; }
+  .mfr-hero-cta .btn { padding: 9px 12px; flex: 1 1 128px; }
+  .mfr-jumps { margin-top: 8px; gap: 0 16px; }
+  .mfr-example { padding: 10px 14px; display: flex; align-items: center; gap: 16px; }
+  .mfr-example > button { flex: 0 0 45%; max-width: 172px; }
+  .mfr-example-portrait > button { flex-basis: 32%; max-width: 88px; }
+  .mfr-example figcaption { display: grid; padding: 0; border: 0; margin: 0; }
+  .mfr-example a { font-size: 14px; padding: 6px 0; }
+  .mfr-evidence .btn { flex-shrink: 1; }
+  .mfr-section { padding-block: 28px; }
+  .mfr-page .section-heading h2 { font-size: 22px; }
+  .mfr-intro { margin: 10px 0 20px; }
 }
 
 @media (max-width: 600px) {
@@ -501,6 +465,9 @@
   }
 
   .mfr-series-grid {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 198px), 1fr));
+    gap: 12px;
   }
+
+  .mfr-series-content { padding: 16px; gap: 6px; }
 }

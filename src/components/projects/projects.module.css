@@ -26,10 +26,57 @@
 .inquiryOptions a { margin-top: auto; text-align: center; }
 .inquiryOptions .primaryButton, .heroActions .primaryButton { background: var(--green-dark); }
 .section a.textLink { color: var(--green-dark); }
+.landingHero, .projectHero {
+  min-height: 0;
+  background: linear-gradient(115deg, #10283a, #103d3b);
+}
+.landingHeroInner, .projectHeroInner { max-width: 1180px; padding: 34px 0 48px; }
+.landingHeroInner h1, .projectHeroInner h1 { max-width: 940px; font-size: clamp(36px, 4.2vw, 54px); line-height: 1.1; }
+.landingHeroInner p { max-width: 820px; color: #e6efe9; }
+.breadcrumbsLight { flex-wrap: wrap; }
+.heroFacts { max-width: 980px; }
+.page .heroFacts { grid-template-columns: repeat(4, minmax(0,1fr)); }
+.featuredVisual {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 18px;
+  padding: clamp(18px, 3vw, 36px);
+  background: #f3f8f6;
+  color: #42596a;
+  font-size: 14px;
+}
+.featuredVisual img { display: block; width: 100%; height: auto; object-fit: contain; }
+.featuredVisual strong { color: var(--ink); font-size: 24px; }
+.brief { margin: 0; width: 100%; }
+.brief div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; border-top: 1px solid #cbdcd5; padding: 14px 0; }
+.brief dd { margin: 0; font-weight: 700; color: var(--ink); }
+.layoutFigure { margin-top: 24px; }
+.layoutFigure img { margin-bottom: 12px; }
+.panelFigure { max-width: 410px; }
+.productMatchCard { grid-template-columns: minmax(0, 1fr); }
+.supportActions .primaryButton { background: var(--green-dark); }
+.architectureMain { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.archStep { display: grid; }
+.archArrow { display: none; }
 @media (max-width: 760px) {
   .inquiryOptions { grid-template-columns: 1fr; }
   .inquiryOptions a { width: 100%; }
   .inquiryOptions > div + div { padding-top: 24px; border-top: 1px solid var(--line); }
   .projectSupport { padding: 24px 18px; }
   .landingHeroInner h1, .projectHeroInner h1 { font-size: clamp(28px, 8.8vw, 40px); }
+  .page .heroFacts, .architectureMain { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .heroFacts div { padding: 12px 10px; }
+  .sectionHeader { gap: 12px; }
+  .featuredContent { padding: 20px; }
+  .articleLayout { padding: 38px 0; }
+  .article section { margin-bottom: 50px; }
+  .architectureWrap { padding: 12px; }
+}
+@media (max-width: 480px) {
+  .heroActions a, .supportActions a { width: 100%; text-align: center; }
+  .architectureMain { grid-template-columns: 1fr; }
+  .archNode { min-height: 0; }
 }

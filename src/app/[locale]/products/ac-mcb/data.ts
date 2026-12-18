@@ -19,21 +19,25 @@ export const specs = [
 
 export const options = [
   {
+    slug: "ac-mcb-1p",
     name: "1P AC MCB",
     description: "Single-phase circuit protection for branch circuits in residential and light commercial panels.",
     image: "/assets/products/gallery/ac-mcb-1p-1.webp",
   },
   {
+    slug: "ac-mcb-2p",
     name: "2P AC MCB",
     description: "Line and neutral protection for single-phase systems requiring full isolation.",
     image: "/assets/products/gallery/ac-mcb-2p-1.webp",
   },
   {
+    slug: "ac-mcb-3p",
     name: "3P AC MCB",
     description: "Three-phase power distribution protection for commercial and industrial feeders.",
     image: "/assets/products/gallery/ac-mcb-3p-1.webp",
   },
   {
+    slug: "ac-mcb-4p",
     name: "4P AC MCB",
     description: "Three-phase with neutral protection where full four-pole isolation is required.",
     image: "/assets/products/gallery/ac-mcb-4p-1.webp",

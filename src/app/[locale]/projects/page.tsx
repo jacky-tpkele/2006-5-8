@@ -12,13 +12,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const ru = locale === 'ru';
   const title = ru ? 'Проекты солнечной энергетики и накопления энергии' : 'Solar PV and Battery Storage Projects | Distribution Boxes';
   const description = ru
-    ? 'Примеры проектов в Монголии и Зимбабве. Сравните комплектацию щитов и пришлите схему для расчёта собственного проекта.'
-    : 'See solar and battery projects in Mongolia and Zimbabwe. Review the scope of supply and send a diagram for a distribution box quote.';
+    ? 'Изучите компоновку щитов AC и DC для Монголии и требования к закупке оборудования в Зимбабве. Пришлите схему для расчёта щитов.'
+    : 'Review the AC and DC box layout for a Mongolia storage project and a Zimbabwe solar procurement brief. Send a diagram for a distribution box quote.';
   const canonical = localizedPath('/projects', locale);
   return {
     title, description,
     alternates: { canonical, languages: alternateLanguages('/projects') },
-    openGraph: { title, description, url: canonical, images: ['/assets/projects/projects-og.jpg'] },
+    openGraph: { title, description, url: canonical, images: ['/assets/projects/mongolia-layout-1.webp'] },
   };
 }
 

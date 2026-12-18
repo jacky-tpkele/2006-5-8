@@ -26,7 +26,7 @@ export function SensitivitySection() {
           30 mA is the standard for personal protection on final circuits. 10 mA provides enhanced protection for special locations. 50/100 mA is used for equipment or fire protection.
         </p>
       </div>
-      <div style={{ maxWidth: 1200, margin: "48px auto 0", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: 24 }}>
+      <div style={{ maxWidth: 1200, margin: "48px auto 0", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 300px), 1fr))", gap: 24 }}>
         {sensitivityOptions.map((item) => (
           <div key={item.sensitivity} style={{ padding: 24, background: "white", borderRadius: 8, border: "1px solid var(--border)" }}>
             <h3 style={{ fontSize: 24, fontWeight: 700, marginBottom: 8, color: "var(--primary)" }}>{item.sensitivity}</h3>

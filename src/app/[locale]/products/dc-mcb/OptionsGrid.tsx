@@ -1,4 +1,5 @@
-import Image from "next/image";
+import { CatalogueImage } from "@/components/CatalogueImage";
+import { catalogueViews } from "@/data/catalogue-views";
 import { InquiryModal } from "@/components/InquiryModal";
 import { options } from "./data";
 import { Link } from "@/i18n/navigation";
@@ -27,7 +28,7 @@ export function OptionsGrid({ locale = "en" }: { locale?: string }) {
           <article key={o.slug} className={styles.model}>
             <Link href={`/products/${o.slug}`}>
               <div className="cb-option-media">
-                <Image src={o.image} alt="" fill sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 280px" style={{ objectFit: "contain" }} />
+                <CatalogueImage view={catalogueViews(o.slug, o.image)[0]} alt={o.name} />
               </div>
               <div className="cb-option-body">
                 <h3>{o.name} →</h3>

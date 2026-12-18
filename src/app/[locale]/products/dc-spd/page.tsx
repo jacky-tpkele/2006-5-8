@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { pageTitle } from "@/lib/search-metadata";
 import { notFound } from "next/navigation";
 import Image from "next/image";
+import { CatalogueImage } from "@/components/CatalogueImage";
+import { catalogueViews } from "@/data/catalogue-views";
 import { Link } from "@/i18n/navigation";
 import { InquiryModal } from "@/components/InquiryModal";
 import { getTranslations } from "next-intl/server";
@@ -49,7 +51,7 @@ export default async function DcSpdPage({ params }: PageProps) {
   const subCat = getSubCategory("dc-spd", locale);
   if (!subCat) notFound();
   const items = getProducts(locale).filter((p) => p.subCategorySlug === "dc-spd");
-  const cover = items[0]?.image;
+  const cover = catalogueViews("dc-spd", items[0]?.image ?? "")[0].src;
   const category = "SPD";
 
   const jsonLd = {
@@ -124,7 +126,7 @@ export default async function DcSpdPage({ params }: PageProps) {
           {items.map((product) => (
             <article className="product-card" key={product.slug}>
               <div className="product-card-image">
-                <Image src={product.image} alt={product.name} width={220} height={220} />
+                <CatalogueImage view={catalogueViews(product.slug, product.image)[0]} alt={product.name} />
               </div>
               <div className="product-card-body">
                 <h3>{product.name}</h3>

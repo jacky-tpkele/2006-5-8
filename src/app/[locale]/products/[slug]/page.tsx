@@ -2,18 +2,17 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import { notFound } from "next/navigation";
-import { CertIcon } from "@/components/CertIcon";
+import { ModelDocuments } from "@/components/ModelDocuments";
+import { CatalogueImage } from "@/components/CatalogueImage";
+import { catalogueViews } from "@/data/catalogue-views";
 import { InquiryModal } from "@/components/InquiryModal";
 import { ProductGallery } from "@/components/ProductGallery";
 import { getTranslations } from "next-intl/server";
 import {
   categorySlugMap,
-  certifications,
-  getProductGallery,
   getProductKeyFeatures,
   getProductTechnicalSpecs,
   getRelatedProducts,
-  oemCapabilities,
   products,
   site,
 } from "@/data/site";
@@ -107,7 +106,7 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
       title: `${title} | TPKELE`,
       description,
       url: canonical,
-      images: [{ url: product.image, width: 600, height: 600, alt: product.name }],
+      images: [{ url: catalogueViews(slug, product.image)[0].src, alt: product.name }],
     },
   };
 }
@@ -130,7 +129,8 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
   const productPath = `/products/${product.slug}`;
   const pageUrl = (path: string) => `${site.url}${localizedPath(path, locale)}`;
 
-  const gallery = getProductGallery(product);
+  const views = catalogueViews(slug, product.image);
+  const gallery = [...new Set(views.map(view => view.src))];
   const keyFeatures = getProductKeyFeatures(product, 5);
   const technicalSpecs = getProductTechnicalSpecs(product);
   const related = getRelatedProducts(product, 8, getProducts(locale));
@@ -139,7 +139,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
   const ru = locale === "ru";
   const smart = product.subCategorySlug === "smart-circuit-breaker" ? smartBreakerDetails(slug, ru) : undefined;
   const catContent = smart ?? getCategoryContent(product.parentCategory, locale);
-  const inquiryTarget = smart ? { tabIndex: -1, style: { scrollMarginTop: 110 } } : {};
+  const inquiryTarget = { tabIndex: -1, style: { scrollMarginTop: 110 } };
 
   // This is a quote-only specification page. There is no published price or stock feed.
   const jsonLd = {
@@ -205,12 +205,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
       </nav>
 
       <section className="section product-detail-hero">
-        <ProductGallery
-          images={gallery}
-          alt={product.name}
-          productName={product.name}
-          category={product.parentCategory}
-        />
+        <ProductGallery key={slug} views={views} product={product.name} ru={ru} />
         <div className="product-detail-info">
           <p className="eyebrow">{product.category}{subCat ? ` / ${subCat.label}` : ""}</p>
           <h1>{product.name}</h1>
@@ -223,7 +218,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
               ))}
             </ul>
           </div>
-          <div className="button-row" id={smart ? "model-inquiry" : undefined} {...inquiryTarget}>
+          <div className="button-row" id="model-inquiry" {...inquiryTarget}>
             <InquiryModal
               triggerLabel={t('requestQuotation')}
               triggerClassName="btn primary"
@@ -238,14 +233,16 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
               title={t('askTechnical')}
             />
           </div>
-          <div className="inline-cta-card" id={smart ? "model-datasheet" : undefined} {...inquiryTarget}>
+          <div className="inline-cta-card" id="model-datasheet" {...inquiryTarget}>
             <p>{t('needDatasheet')}</p>
             <InquiryModal
               triggerLabel={t('getDatasheet')}
               triggerClassName="btn primary"
               product={product.name}
               intent="datasheet"
-              initialMessage={smart?.datasheetRequest}
+              initialMessage={smart?.datasheetRequest ?? (ru
+                ? `Прошу выслать паспорт и габаритный чертёж для ${product.name}.\nИсполнение: \nСтрана поставки: `
+                : `Please send the datasheet and dimension drawing for ${product.name}.\nVariant: \nDestination: `)}
               title={t('getDatasheet')}
             />
           </div>
@@ -408,29 +405,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
         </section>
       )}
 
-      {!smart && (
-        <section className="section">
-          <div className="trust-band-head">
-            <div>
-              <p className="eyebrow" style={{ marginBottom: 6 }}>Certifications & Standards</p>
-              <h2 className="sub-section-title">Verified to international standards for global tenders</h2>
-            </div>
-          </div>
-          <div className="cert-row">
-            {certifications.map((cert) => (
-              <div className="cert-chip" key={cert.code}>
-                <CertIcon code={cert.code} className="cert-chip-icon" />
-                <strong>{cert.label}</strong>
-                <span>
-                  {cert.code === "IEC" && product.certIecDescription
-                    ? product.certIecDescription
-                    : cert.description}
-                </span>
-              </div>
-            ))}
-          </div>
-        </section>
-      )}
+      <ModelDocuments name={product.name} family={product.parentCategory} ru={ru} />
 
       {reading.length > 0 && (
         <section className="section product-related-reading">
@@ -451,18 +426,19 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
       <section className="section muted">
         <div className="oem-band">
           <div>
-            <p className="eyebrow">{smart ? (ru ? "Образцы и OEM" : "Samples and OEM") : "OEM / ODM Available"}</p>
+            <p className="eyebrow">{smart ? (ru ? "Образцы и OEM" : "Samples and OEM") : (ru ? "Маркировка и упаковка" : "Private label options")}</p>
             <h2 className="sub-section-title">{smart
               ? (ru ? "Что указать при заказе" : "What to include in your order")
-              : `Private label this ${product.parentCategory} for your brand`}</h2>
+              : (ru ? "Как согласовать образец и упаковку" : "How to approve a sample for your brand")}</h2>
             <p style={{ color: "var(--muted)", marginTop: 10 }}>
               {smart
                 ? smart.variant + (ru ? " Добавьте напряжение сети, количество и страну поставки." : " Include the supply voltage, quantity and destination.")
-                : "Logo, color housing, packaging and certificate documentation tailored to distributor and brand-owner programs."}
+                : (ru ? "Укажите артикул, тираж и страну поставки. Запросите макет этикетки, информацию об упаковке, минимальной партии и сроках."
+                  : "Send the order code, quantity and destination. Ask for a label proof, carton details, minimum order and lead time for this variant.")}
             </p>
             <div className="button-row" style={{ marginTop: 16 }}>
               <InquiryModal
-                triggerLabel={smart && ru ? "Запросить условия OEM" : "Get OEM Proposal"}
+                triggerLabel={ru ? "Запросить условия OEM" : "Get OEM Proposal"}
                 triggerClassName="btn primary"
                 product={product.name}
                 intent="factory"
@@ -479,9 +455,9 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
             </ul>
           ) : (
             <ul>
-              {oemCapabilities.map((cap) => (
-                <li key={cap}>{cap}</li>
-              ))}
+              <li><a className="text-link" href="#model-documents">{ru ? "Проверить документы" : "Check the model documents"}</a></li>
+              <li><Link className="text-link" href="/about#certifications">{ru ? "Проверка поставщика" : "Review supplier information"}</Link></li>
+              <li><Link className="text-link" href="/resources/buyer-support#upload">{ru ? "Приложить макет" : "Attach packaging artwork"}</Link></li>
             </ul>
           )}
         </div>
@@ -528,7 +504,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                 href={`/products/${item.slug}`}
               >
                 <div className="product-related-image">
-                  <Image src={item.image} alt={item.name} width={220} height={220} />
+                  <CatalogueImage view={catalogueViews(item.slug, item.image)[0]} alt={item.name} />
                 </div>
                 <div className="product-related-body">
                   <h3>{item.name}</h3>

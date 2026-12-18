@@ -48,7 +48,7 @@ export const metadata: Metadata = {
     description: site.description,
     url: site.url,
     siteName: site.name,
-    images: [{ url: "/assets/factory-home.webp", width: 1672, height: 941, alt: "TPKELE manufacturing facility" }],
+    images: [{ url: "/assets/products/gallery/dc-spd-2p-1.webp", width: 1200, height: 1200, alt: "TPKELE DC SPD" }],
     type: "website",
     locale: "en_US",
   },
@@ -56,7 +56,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "TPKELE | Solar & Low Voltage Electrical Protection Manufacturer",
     description: site.description,
-    images: ["/assets/factory-home.webp"],
+    images: ["/assets/products/gallery/dc-spd-2p-1.webp"],
   },
 };
 

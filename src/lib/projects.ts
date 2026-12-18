@@ -11,8 +11,6 @@ export type ProductMatch = {
   fit: 'direct-family-fit' | 'technical-confirmation';
   role: string;
   href: string;
-  image: string;
-  fallback: string;
 };
 
 export const zimbabweProject = {
@@ -22,12 +20,10 @@ export const zimbabweProject = {
   organization: 'SIRDC',
   procurementReference: 'SIRDC 19/2026',
   officialTitle: 'Supply and Delivery of Solar Equipment and Accessories — SIRDC 19/2026',
-  displayTitle: 'Zimbabwe Solar PV & Battery Storage Project — SIRDC 19/2026',
-  seoTitle: 'Zimbabwe Solar PV & Battery Storage Project | SIRDC 19/2026',
+  displayTitle: 'Zimbabwe Solar PV and Battery Storage Procurement Brief',
+  seoTitle: 'Zimbabwe Solar Equipment Procurement | SIRDC 19/2026',
   summary:
-    'A buyer-provided solar equipment procurement reference in Zimbabwe covering bifacial PV modules, hybrid and off-grid inverters, 48V lithium battery storage, DC/AC protection, surge protection, automatic changeover and distribution equipment.',
-  hero: '/assets/projects/project-hero.webp',
-  og: '/assets/projects/zimbabwe-sirdc-project-og.jpg',
+    'Review the Zimbabwe SIRDC 19/2026 solar procurement brief for PV modules, inverters, battery storage, DC and AC protection and automatic changeover.',
   tags: ['Solar PV', 'Battery Storage', 'DC/AC Protection', 'Automatic Transfer', 'Power Distribution'],
 };
 
@@ -37,12 +33,12 @@ export const mongoliaProject = {
   country: 'Mongolia',
   city: 'Ulaanbaatar',
   completionDate: '2026-11-05',
-  displayTitle: 'Mongolia Solar + Battery Storage Distribution Box Project',
+  displayTitle: 'Custom AC and DC Distribution Boxes for Solar Storage in Mongolia',
   seoTitle: 'Mongolia Solar Battery Storage Distribution Box Project | Ulaanbaatar',
   summary:
     'Custom DC and AC distribution boxes for 30kW and 20kW hybrid solar + battery storage systems in Ulaanbaatar, Mongolia — built to the customer single-line diagram with 300A battery-side DC breakers, 4P AC breakers and 4P AC SPDs per inverter.',
-  hero: '/assets/projects/mongolia-layout-2.webp',
-  og: '/assets/projects/mongolia-layout-2.webp',
+  hero: '/assets/projects/mongolia-layout-1.webp',
+  og: '/assets/projects/mongolia-layout-1.webp',
   tags: ['Solar + Battery Storage', 'DC Distribution Box', 'AC Distribution Box', 'Three-Phase Hybrid Inverter', 'Custom Panel'],
 };
 
@@ -56,13 +52,13 @@ export const procurementEquipment: ProjectEquipment[] = [
   {
     title: 'Hybrid Inverter — 3 Phase',
     spec: '12kVA · Inbuilt MPPT · 2 MPPT or more · IP65 or better',
-    note: 'Deye / Sunsynk or equivalent; net metering, auxiliary load function and web/mobile monitoring are listed in the buyer specification.',
+    note: 'The buyer lists Deye / Sunsynk or equivalent, net metering, an auxiliary load function and web or mobile monitoring.',
     category: 'conversion',
   },
   {
     title: 'Hybrid Inverter — Single Phase',
     spec: '8kVA · Inbuilt MPPT · 2 MPPT or more · IP65 or better',
-    note: 'Deye / Sunsynk or equivalent; net metering, auxiliary load function and web/mobile monitoring are listed in the buyer specification.',
+    note: 'The buyer lists Deye / Sunsynk or equivalent, net metering, an auxiliary load function and web or mobile monitoring.',
     category: 'conversion',
   },
   {
@@ -79,7 +75,7 @@ export const procurementEquipment: ProjectEquipment[] = [
   },
   {
     title: 'Battery-Side Components',
-    spec: '250A battery fuse · 300A bus bar · 35mm / 25mm DC battery cables',
+    spec: '250A battery fuse · 300A bus bar · DC battery cables',
     note: 'These support the battery connection and DC distribution side of the system.',
     category: 'storage',
   },
@@ -102,10 +98,8 @@ export const productMatches: ProductMatch[] = [
     name: 'DC MCB — 63A Double Pole',
     procurementRequirement: 'Breaker DC · 63A · Double Pole · DIN type · Array',
     fit: 'direct-family-fit',
-    role: 'PV-array DC isolation and overcurrent protection. Final model still depends on confirmed PV string voltage and fault conditions.',
+    role: 'Request the maximum string voltage, prospective fault current and the connection diagram for the proposed DC breaker.',
     href: '/products/dc-mcb',
-    image: '/assets/products/gallery/dc-mcb-2p-1.webp',
-    fallback: '/assets/projects/fallbacks/dc-mcb.svg',
   },
   {
     name: 'DC SPD',
@@ -113,26 +107,20 @@ export const productMatches: ProductMatch[] = [
     fit: 'direct-family-fit',
     role: 'DC-side surge protection for the PV / inverter interface. System voltage and surge-protection design must be confirmed before selection.',
     href: '/products/dc-spd',
-    image: '/assets/home-products-normalized/spd.webp',
-    fallback: '/assets/projects/fallbacks/spd.svg',
   },
   {
     name: 'AC MCB — Single Phase',
     procurementRequirement: 'Breaker AC · DIN Type · 1 Phase · 63A · Double Pole',
     fit: 'direct-family-fit',
-    role: 'Two-pole protection and isolation for the single-phase inverter output / distribution circuits specified by the buyer.',
+    role: 'Confirm the output voltage, pole arrangement and required breaking capacity for this circuit.',
     href: '/products/ac-mcb',
-    image: '/assets/products/gallery/ac-mcb-2p-1.webp',
-    fallback: '/assets/projects/fallbacks/ac-mcb.svg',
   },
   {
     name: 'AC MCB — Three Phase',
     procurementRequirement: 'Breaker AC · DIN Type · 3 Phase · 63A',
     fit: 'direct-family-fit',
-    role: 'Three-phase output / distribution protection for the three-phase portion of the project.',
+    role: 'Confirm the number of poles and how the design treats the neutral conductor.',
     href: '/products/ac-mcb',
-    image: '/assets/products/gallery/ac-mcb-3p-1.webp',
-    fallback: '/assets/projects/fallbacks/ac-mcb.svg',
   },
   {
     name: 'AC SPD — Single & Three Phase',
@@ -140,35 +128,27 @@ export const productMatches: ProductMatch[] = [
     fit: 'direct-family-fit',
     role: 'AC-side surge protection for both single-phase and three-phase distribution sections.',
     href: '/products/ac-spd',
-    image: '/assets/home-products-normalized/spd.webp',
-    fallback: '/assets/projects/fallbacks/spd.svg',
   },
   {
     name: 'Automatic Transfer — Single Phase',
     procurementRequirement: 'Changeover Switch · Auto · 1 Phase · Compatible with inverter output',
     fit: 'technical-confirmation',
-    role: 'TPKELE automatic transfer switch families provide automatic source transfer, but final source pairing, neutral arrangement and inverter compatibility must be checked.',
+    role: 'Identify the two sources and confirm the inverter model, neutral arrangement and transfer sequence.',
     href: '/products/ats',
-    image: '/assets/products/gallery/ats-st-2p-1.webp',
-    fallback: '/assets/projects/fallbacks/ats.svg',
   },
   {
     name: 'Automatic Transfer — Three Phase',
     procurementRequirement: 'Changeover Switch · Auto · 3 Phase · Compatible with inverter output',
     fit: 'technical-confirmation',
-    role: 'Three-phase ATS configuration can align functionally with the changeover requirement after voltage, poles, transfer logic and neutral switching are confirmed.',
+    role: 'Request the three-phase source diagram and confirm the switching sequence, poles and control voltage.',
     href: '/products/ats',
-    image: '/assets/products/gallery/ats-w2r-3p-1.webp',
-    fallback: '/assets/projects/fallbacks/ats.svg',
   },
   {
     name: 'AVS / Voltage Protection',
     procurementRequirement: 'Digital DIN AVS · 60A · 3 Phase / 3 Pole + Digital DIN Type 1 Phase',
     fit: 'technical-confirmation',
-    role: 'TPKELE has single- and three-phase voltage-protection families, but this is not presented as a direct model match until the buyer AVS functions and thresholds are confirmed.',
+    role: 'Ask the buyer what AVS should detect, which output it should control and how it should reset.',
     href: '/products/voltage-protector',
-    image: '/assets/products/gallery/pn2-va2-1.webp',
-    fallback: '/assets/projects/fallbacks/voltage-protector.svg',
   },
 ];
 

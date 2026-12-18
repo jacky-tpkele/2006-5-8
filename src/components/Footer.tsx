@@ -1,5 +1,5 @@
 import { Link } from "@/i18n/navigation";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { BackToTop } from "@/components/BackToTop";
 import { ChatWidget } from "@/components/ChatWidget";
 import { blogPosts, categorySlugMap, site, subCategoryBySlug } from "@/data/site";
@@ -39,6 +39,7 @@ const companyLinkEntries: Array<{ key: string; href: string }> = [
 
 export async function Footer() {
   const t = await getTranslations("footer");
+  const ru = (await getLocale()) === "ru";
   const recentPosts = blogPosts.slice(0, 4);
 
   return (
@@ -49,7 +50,8 @@ export async function Footer() {
             <Link className="brand footer-brand" href="/">
               {site.name}
             </Link>
-            <p>{t("tagline")}</p>
+            <p>{ru ? "Компоненты защиты цепей DC и AC из Вэньчжоу, Китай. Запросите документы на выбранную модель для вашей страны."
+              : "Solar DC and low-voltage equipment from Wenzhou, China. Ask which documents are available for your model and destination."}</p>
             <p className="footer-contact-line">
               <strong>{t("address")}</strong>
               <span>{site.address}</span>

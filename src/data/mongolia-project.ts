@@ -5,7 +5,6 @@ type Pair = [string, string];
 export type MongoliaCopy = {
   seoTitle: string;
   seoDescription: string;
-  heroAlt: string;
   breadcrumb: { home: string; projects: string; current: string };
   eyebrow: string;
   title: string;
@@ -13,7 +12,7 @@ export type MongoliaCopy = {
   facts: Pair[];
   toc: Pair[];
   overview: { eyebrow: string; title: string; p1: string; p2: string };
-  system: { eyebrow: string; title: string; text: string; captions: Pair[] };
+  system: { eyebrow: string; title: string; text: string; caption: Pair };
   equipment: { eyebrow: string; title: string; text: string; items: ProjectEquipment[] };
   custom: { eyebrow: string; title: string; items: Pair[]; panelAlt: string; panelCaption: string };
   products: {
@@ -37,13 +36,12 @@ const sharedLinks = {
 };
 
 const en: MongoliaCopy = {
-  seoTitle: "Mongolia Solar Battery Storage Distribution Box Project | Ulaanbaatar",
+  seoTitle: "Custom AC and DC Distribution Boxes in Mongolia",
   seoDescription:
     "Custom DC and AC distribution boxes for 30kW and 20kW hybrid solar + battery storage systems in Ulaanbaatar, Mongolia: 300A battery-side DC MCCBs, 4P AC breakers and 4P AC SPDs per inverter, built to the customer single-line diagram.",
-  heroAlt: "Mongolia hybrid solar and battery storage system wall layout with distribution boxes",
   breadcrumb: { home: "Home", projects: "Projects", current: "Mongolia · Ulaanbaatar" },
   eyebrow: "MONGOLIA · SOLAR + BATTERY STORAGE PROJECT",
-  title: "Mongolia Solar + Battery Storage Distribution Box Project",
+  title: "AC and DC Distribution Boxes for Solar Storage in Mongolia",
   lead: "Custom DC and AC distribution boxes for 30kW and 20kW hybrid solar + battery storage systems in Ulaanbaatar, Mongolia, built to the customer single-line diagram.",
   facts: [
     ["Location", "Ulaanbaatar, Mongolia"],
@@ -70,11 +68,8 @@ const en: MongoliaCopy = {
   system: {
     eyebrow: "SYSTEM LAYOUT",
     title: "Battery, Hybrid Inverters and Distribution Boxes on One Wall",
-    text: "Wall layout drawings from the customer. Each inverter output gets its own 4P breaker and SPD in the AC box, and the battery bank connects through the DC box.",
-    captions: [
-      ["30kW system wall layout with three hybrid inverters, AC box and DC box", "30kW system: AC distribution box (left), three 10kW hybrid inverters, DC distribution box and battery cabinet (right)."],
-      ["20kW system wall layout with two hybrid inverters, AC box and DC box", "20kW system: AC distribution box (left), two 10kW hybrid inverters, DC distribution box and battery cabinet (right)."],
-    ],
+    text: "The customer’s 30 kW wall layout shows three inverters. Compare the three output circuits listed for AC-01 with the two specified for AC-02 in the separate 20 kW system.",
+    caption: ["30kW system wall layout with three hybrid inverters, AC box and DC box", "30kW system: AC distribution box (left), three 10kW hybrid inverters, DC distribution box and battery cabinet (right)."],
   },
   equipment: {
     eyebrow: "DISTRIBUTION BOX CONTENTS",
@@ -95,28 +90,28 @@ const en: MongoliaCopy = {
     items: [
       ["Built to the customer drawing", "Box contents follow the customer single-line diagram: one 4P breaker and one 4P SPD per inverter output, plus the outgoing feeders."],
       ["300A battery-side DC isolation", "Each DC box carries a 2P 300A DC MCCB between the LFP battery bank and the hybrid inverters."],
-      ["Repeatable AC-01 build", "The 30kW AC box is built as identical sets, so every site gets the same layout, labeling and spare parts."],
+      ["Separate AC schedules", "AC-01 lists six outgoing feeder breakers. The AC-02 schedule lists two inverter outputs. Check each box reference separately."],
       ["Earthing included", "AC-01 boxes include a PE busbar for SPD and enclosure earthing."],
       ["Cable entry planned", "PG21 cable glands are specified per box: 12 on each DC box, 6 on each AC-01 box."],
       ["UV-printed front panel", "Project panels are UV-printed with the box type and TPKELE branding."],
     ],
-    panelAlt: "UV-printed DC distribution box front panel with TPKELE branding",
-    panelCaption: "UV-printed front panel artwork for the DC distribution box.",
+    panelAlt: "TPKELE front panel artwork marked DC Distribution Box",
+    panelCaption: "Print artwork for the DC distribution box front panel. The project specification calls for UV printing.",
   },
   products: {
     eyebrow: "TPKELE PRODUCT FIT",
-    title: "TPKELE Products and Services in This Project",
-    text: "Standard TPKELE breakers and surge protectors where the specification matches a product family, assembled into boxes built to the customer drawing.",
+    title: "Compare the Project Parts List with Catalog Families",
+    text: "The ratings below come from this project. The links open catalog families for comparison. Request the exact part numbers and drawings for your installation.",
     fitDirect: "PRODUCT FAMILY FIT",
     fitConfirm: "PROJECT-SPECIFIED",
     requirement: "Project requirement",
     viewLink: "View details →",
     items: [
-      { name: "Battery-Side DC Distribution Box", procurementRequirement: "2P 300A DC MCCB · 12× PG21 per box", fit: "technical-confirmation", role: "The 300A MCCB is above the TPKELE DC MCB range (up to 125A) and is specified per project. The enclosure, layout and wiring are built to the customer drawing.", href: sharedLinks.dcBox, image: "/assets/projects/mongolia-panel.webp", fallback: "/assets/projects/fallbacks/dc-mcb.svg" },
-      { name: "AC MCB — 4P 25A", procurementRequirement: "4P 25A AC MCB for three-phase inverter output", fit: "direct-family-fit", role: "Three-phase + neutral protection for each inverter AC output.", href: "/products/ac-mcb", image: "/assets/products/gallery/ac-mcb-4p-1.webp", fallback: "/assets/projects/fallbacks/ac-mcb.svg" },
-      { name: "AC MCB — 2P 16A", procurementRequirement: "2P 16A AC MCB for outgoing feeders", fit: "direct-family-fit", role: "Two-pole protection for the outgoing feeders in the AC-01 box.", href: "/products/ac-mcb", image: "/assets/products/gallery/ac-mcb-2p-1.webp", fallback: "/assets/projects/fallbacks/ac-mcb.svg" },
-      { name: "AC 4P SPD — 20kA", procurementRequirement: "4P 20kA AC SPD for three-phase surge protection", fit: "direct-family-fit", role: "Four-pole surge protection on each inverter AC output (L1, L2, L3, N).", href: "/products/ac-spd-4p", image: "/assets/products/ac-spd-4p-2.webp", fallback: "/assets/projects/fallbacks/spd.svg" },
-      { name: "AC Distribution Box Assembly", procurementRequirement: "AC-01 / AC-02 boxes built to the customer single-line diagram", fit: "direct-family-fit", role: "Enclosure, component layout, PE busbar, cable glands and UV-printed front panel, assembled at the TPKELE factory.", href: sharedLinks.acBox, image: "/assets/projects/mongolia-layout-2.webp", fallback: "/assets/projects/fallbacks/ac-mcb.svg" },
+      { name: "Battery-Side DC Distribution Box", procurementRequirement: "2P 300A DC MCCB · 12× PG21 per box", fit: "technical-confirmation", role: "The 300A MCCB is above the TPKELE DC MCB range (up to 125A) and is specified per project. The enclosure, layout and wiring are built to the customer drawing.", href: sharedLinks.dcBox },
+      { name: "AC MCB — 4P 25A", procurementRequirement: "4P 25A AC MCB for three-phase inverter output", fit: "direct-family-fit", role: "Three-phase + neutral protection for each inverter AC output.", href: "/products/ac-mcb" },
+      { name: "AC MCB — 2P 16A", procurementRequirement: "2P 16A AC MCB for outgoing feeders", fit: "direct-family-fit", role: "Two-pole protection for the outgoing feeders in the AC-01 box.", href: "/products/ac-mcb" },
+      { name: "AC 4P SPD — 20kA", procurementRequirement: "4P 20kA AC SPD for three-phase surge protection", fit: "direct-family-fit", role: "Four-pole surge protection on each inverter AC output (L1, L2, L3, N).", href: "/products/ac-spd-4p" },
+      { name: "AC Distribution Box Assembly", procurementRequirement: "AC-01 / AC-02 boxes built to the customer single-line diagram", fit: "direct-family-fit", role: "Enclosure, component layout, PE busbar, cable glands and UV-printed front panel, assembled at the TPKELE factory.", href: sharedLinks.acBox },
     ],
   },
   technical: {
@@ -126,7 +121,7 @@ const en: MongoliaCopy = {
       ["DC-01 / DC-02", "2P 300A DC MCCB + 12× PG21 per box"],
       ["AC-01 (30kW)", "3× 4P 25A AC MCB + 6× 2P 16A AC MCB + 3× 4P 20kA AC SPD + PE busbar + 6× PG21"],
       ["AC-02 (20kW)", "2× 4P 25A AC MCB + 2× 4P 20kA AC SPD"],
-      ["Power path", "PV strings + LFP battery → DC box → 10kW hybrid inverters → AC box (4P MCB + 4P SPD per inverter) → 2P 16A outgoing feeders"],
+      ["Battery circuit", "Battery bank → DC-01 or DC-02 → hybrid inverters. The DC boxes listed here are on the battery side. Quote any PV string combiner separately."],
     ],
   },
   solutions: {
@@ -134,10 +129,11 @@ const en: MongoliaCopy = {
     title: "Explore Custom Distribution Boxes",
     more: "Learn more →",
     items: [
+      ["/guides/solar-pv-protection-system-guide#distribution-box-rfq", "Distribution box RFQ checklist", "Separate equipment by panel and specify the supply scope"],
       ["/products/distribution-boxes", "Custom Distribution Boxes", "PV combiner, DC, AC and ATS boxes built to your drawing"],
       [sharedLinks.dcBox, "DC Distribution Box", "Battery-side and DC bus distribution"],
       [sharedLinks.acBox, "AC Distribution Box", "Inverter AC output and feeder distribution"],
-      ["/products/ac-spd-4p", "AC 4P SPD", "Four-pole surge protection used in this project"],
+      ["/products/ac-spd-4p", "AC 4P SPD", "Compare the four-pole AC surge protection family"],
     ],
   },
   inquiry: {
@@ -152,7 +148,6 @@ const ru: MongoliaCopy = {
   seoTitle: "Проект щитов для солнечной системы с накопителем в Монголии | Улан-Батор",
   seoDescription:
     "Щиты постоянного и переменного тока на заказ для гибридных солнечных систем с накопителями 30 кВт и 20 кВт в Улан-Баторе: автоматы MCCB DC 300 А на стороне батарей, автоматы AC 4P и УЗИП 4P на каждый инвертор, по однолинейной схеме заказчика.",
-  heroAlt: "Схема размещения гибридной солнечной системы с накопителем и распределительными щитами в Монголии",
   breadcrumb: { home: "Главная", projects: "Проекты", current: "Монголия · Улан-Батор" },
   eyebrow: "МОНГОЛИЯ · СОЛНЕЧНАЯ СИСТЕМА С НАКОПИТЕЛЕМ",
   title: "Проект распределительных щитов для солнечной системы с накопителем в Монголии",
@@ -182,11 +177,8 @@ const ru: MongoliaCopy = {
   system: {
     eyebrow: "СХЕМА РАЗМЕЩЕНИЯ",
     title: "Батареи, гибридные инверторы и щиты на одной стене",
-    text: "Схемы размещения от заказчика. Выход каждого инвертора получает свой автомат 4P и УЗИП в щите AC, а батареи подключаются через щит DC.",
-    captions: [
-      ["Схема размещения системы 30 кВт: три гибридных инвертора, щит AC и щит DC", "Система 30 кВт: щит AC (слева), три гибридных инвертора по 10 кВт, щит DC и батарейный шкаф (справа)."],
-      ["Схема размещения системы 20 кВт: два гибридных инвертора, щит AC и щит DC", "Система 20 кВт: щит AC (слева), два гибридных инвертора по 10 кВт, щит DC и батарейный шкаф (справа)."],
-    ],
+    text: "На чертеже заказчика для системы 30 кВт показаны три инвертора. Для щита AC-01 предусмотрены три линии от инверторов. В системе 20 кВт на щит AC-02 приходят две линии.",
+    caption: ["Схема размещения системы 30 кВт: три гибридных инвертора, щит AC и щит DC", "Система 30 кВт: щит AC (слева), три гибридных инвертора по 10 кВт, щит DC и батарейный шкаф (справа)."],
   },
   equipment: {
     eyebrow: "СОСТАВ ЩИТОВ",
@@ -207,28 +199,28 @@ const ru: MongoliaCopy = {
     items: [
       ["По схеме заказчика", "Состав щитов соответствует однолинейной схеме: один автомат 4P и один УЗИП 4P на выход каждого инвертора плюс отходящие линии."],
       ["Отключение батарей 300 А", "В каждом щите DC установлен автомат MCCB DC 2P 300 А между батареями LFP и гибридными инверторами."],
-      ["Повторяемая сборка AC-01", "Щит AC системы 30 кВт собирается в одинаковых комплектах: на каждом объекте одинаковая компоновка, маркировка и ЗИП."],
+      ["Отдельные спецификации", "Для AC-01 указаны шесть автоматов отходящих линий. В спецификации AC-02 указаны два ввода от инверторов."],
       ["Заземление", "Щиты AC-01 комплектуются шиной PE для заземления УЗИП и корпуса."],
       ["Продуманный ввод кабелей", "Кабельные вводы PG21 заданы для каждого щита: 12 на щит DC, 6 на щит AC-01."],
       ["Панель с УФ-печатью", "Лицевые панели с УФ-печатью: тип щита и бренд TPKELE."],
     ],
-    panelAlt: "Лицевая панель щита DC с УФ-печатью и логотипом TPKELE",
+    panelAlt: "Макет лицевой панели щита постоянного тока с логотипом TPKELE",
     panelCaption: "Макет лицевой панели щита постоянного тока с УФ-печатью.",
   },
   products: {
     eyebrow: "ПРОДУКЦИЯ TPKELE",
-    title: "Продукция и услуги TPKELE в этом проекте",
-    text: "Стандартные автоматы и УЗИП TPKELE там, где спецификация совпадает с линейкой, собранные в щиты по схеме заказчика.",
+    title: "Позиции спецификации и серии из каталога",
+    text: "Параметры указаны по спецификации проекта. По ссылкам можно сравнить серии оборудования и запросить артикулы и чертежи для вашего объекта.",
     fitDirect: "СОВПАДАЕТ С ЛИНЕЙКОЙ",
     fitConfirm: "ПО ПРОЕКТУ",
     requirement: "Требование проекта",
     viewLink: "Подробнее →",
     items: [
-      { name: "Щит DC на стороне батарей", procurementRequirement: "Автомат MCCB DC 2P 300 А · 12× PG21 на щит", fit: "technical-confirmation", role: "Автомат MCCB на 300 А выходит за пределы линейки автоматов DC TPKELE (до 125 А) и подбирается под проект. Корпус, компоновка и монтаж — по схеме заказчика.", href: sharedLinks.dcBox, image: "/assets/projects/mongolia-panel.webp", fallback: "/assets/projects/fallbacks/dc-mcb.svg" },
-      { name: "Автомат AC 4P 25 А", procurementRequirement: "Автомат AC 4P 25 А на трёхфазный выход инвертора", fit: "direct-family-fit", role: "Защита трёх фаз и нейтрали на выходе каждого инвертора.", href: "/products/ac-mcb", image: "/assets/products/gallery/ac-mcb-4p-1.webp", fallback: "/assets/projects/fallbacks/ac-mcb.svg" },
-      { name: "Автомат AC 2P 16 А", procurementRequirement: "Автомат AC 2P 16 А на отходящие линии", fit: "direct-family-fit", role: "Двухполюсная защита отходящих линий в щите AC-01.", href: "/products/ac-mcb", image: "/assets/products/gallery/ac-mcb-2p-1.webp", fallback: "/assets/projects/fallbacks/ac-mcb.svg" },
-      { name: "УЗИП AC 4P 20 кА", procurementRequirement: "УЗИП AC 4P 20 кА для трёхфазной сети", fit: "direct-family-fit", role: "Четырёхполюсная защита от перенапряжений на выходе каждого инвертора (L1, L2, L3, N).", href: "/products/ac-spd-4p", image: "/assets/products/ac-spd-4p-2.webp", fallback: "/assets/projects/fallbacks/spd.svg" },
-      { name: "Сборка щитов AC", procurementRequirement: "Щиты AC-01 / AC-02 по однолинейной схеме заказчика", fit: "direct-family-fit", role: "Корпус, компоновка, шина PE, кабельные вводы и лицевая панель с УФ-печатью — сборка на заводе TPKELE.", href: sharedLinks.acBox, image: "/assets/projects/mongolia-layout-2.webp", fallback: "/assets/projects/fallbacks/ac-mcb.svg" },
+      { name: "Щит DC на стороне батарей", procurementRequirement: "Автомат MCCB DC 2P 300 А · 12× PG21 на щит", fit: "technical-confirmation", role: "Автомат MCCB на 300 А выходит за пределы линейки автоматов DC TPKELE (до 125 А) и подбирается под проект. Корпус, компоновка и монтаж — по схеме заказчика.", href: sharedLinks.dcBox },
+      { name: "Автомат AC 4P 25 А", procurementRequirement: "Автомат AC 4P 25 А на трёхфазный выход инвертора", fit: "direct-family-fit", role: "Защита трёх фаз и нейтрали на выходе каждого инвертора.", href: "/products/ac-mcb" },
+      { name: "Автомат AC 2P 16 А", procurementRequirement: "Автомат AC 2P 16 А на отходящие линии", fit: "direct-family-fit", role: "Двухполюсная защита отходящих линий в щите AC-01.", href: "/products/ac-mcb" },
+      { name: "УЗИП AC 4P 20 кА", procurementRequirement: "УЗИП AC 4P 20 кА для трёхфазной сети", fit: "direct-family-fit", role: "Четырёхполюсная защита от перенапряжений на выходе каждого инвертора (L1, L2, L3, N).", href: "/products/ac-spd-4p" },
+      { name: "Сборка щитов AC", procurementRequirement: "Щиты AC-01 / AC-02 по однолинейной схеме заказчика", fit: "direct-family-fit", role: "Корпус, компоновка, шина PE, кабельные вводы и лицевая панель с УФ-печатью — сборка на заводе TPKELE.", href: sharedLinks.acBox },
     ],
   },
   technical: {
@@ -238,7 +230,7 @@ const ru: MongoliaCopy = {
       ["DC-01 / DC-02", "Автомат MCCB DC 2P 300 А + 12× PG21 на щит"],
       ["AC-01 (30 кВт)", "3× автомат AC 4P 25 А + 6× автомат AC 2P 16 А + 3× УЗИП AC 4P 20 кА + шина PE + 6× PG21"],
       ["AC-02 (20 кВт)", "2× автомат AC 4P 25 А + 2× УЗИП AC 4P 20 кА"],
-      ["Путь питания", "Стринги PV + батареи LFP → щит DC → гибридные инверторы 10 кВт → щит AC (автомат 4P + УЗИП 4P на инвертор) → отходящие линии 2P 16 А"],
+      ["Цепь батарей", "Аккумуляторная батарея → DC-01 или DC-02 → гибридные инверторы. Если нужен щит объединения солнечных стрингов, укажите его отдельной позицией."],
     ],
   },
   solutions: {
@@ -246,10 +238,11 @@ const ru: MongoliaCopy = {
     title: "Распределительные щиты на заказ",
     more: "Подробнее →",
     items: [
+      ["/guides/solar-pv-protection-system-guide#distribution-box-rfq", "Данные для расчёта щита (EN)", "Укажите состав каждого щита и объём поставки"],
       ["/products/distribution-boxes", "Распределительные щиты на заказ", "Комбайнерные боксы, щиты DC, AC и АВР по вашей схеме"],
       [sharedLinks.dcBox, "Щит постоянного тока", "Сторона батарей и распределение по шине DC"],
       [sharedLinks.acBox, "Щит переменного тока", "Выход AC инверторов и отходящие линии"],
-      ["/products/ac-spd-4p", "УЗИП AC 4P", "Четырёхполюсная защита от перенапряжений из этого проекта"],
+      ["/products/ac-spd-4p", "УЗИП AC 4P", "Серия четырёхполюсных УЗИП переменного тока"],
     ],
   },
   inquiry: {

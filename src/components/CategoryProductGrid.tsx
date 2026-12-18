@@ -1,12 +1,17 @@
 "use client";
 
-import Image from "next/image";
+import { CatalogueImage } from "@/components/CatalogueImage";
+import { catalogueViews } from "@/data/catalogue-views";
 import { Link, useRouter, usePathname } from "@/i18n/navigation";
 import { Suspense, useEffect, useMemo, useState, useRef } from "react";
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { InquiryModal } from "@/components/InquiryModal";
 import type { Product, ProductCategory } from "@/data/site";
+
+const subCover: Record<string, string> = {
+  "ac-mcb": "ac-mcb-2p", "dc-mcb": "dc-mcb-3p", "smart-circuit-breaker": "wifi-smart-mcb-2p",
+};
 
 type SeriesOption = { label: string; href: string };
 
@@ -116,7 +121,7 @@ function CategoryProductGridInner({
           {subs.map((s) => (
             <Link key={s.slug} className="sub-card" href={`/products/category/${categorySlug}/${s.slug}`}>
               <div className="sub-card-image">
-                {s.image && <Image src={s.image} alt={s.label} width={320} height={320} sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 320px" />}
+                {s.image && <CatalogueImage view={catalogueViews(subCover[s.slug] ?? s.slug, s.image)[0]} alt={s.label} />}
               </div>
               <div className="sub-card-body">
                 <h3>{s.label}</h3>
@@ -173,7 +178,7 @@ function CategoryProductGridInner({
         {visible.map((product) => (
           <article className="product-card" key={product.slug}>
             <div className="product-card-image">
-              <Image src={product.image} alt={product.name} width={220} height={220} />
+              <CatalogueImage view={catalogueViews(product.slug, product.image)[0]} alt={product.name} />
             </div>
             <div className="product-card-body">
               <h3>{product.name}</h3>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { pageTitle } from "@/lib/search-metadata";
-import Image from "next/image";
+import { CatalogueImage } from "@/components/CatalogueImage";
+import { catalogueViews } from "@/data/catalogue-views";
 import { Link } from "@/i18n/navigation";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
@@ -133,7 +134,10 @@ export default async function SubCategoryPage({ params }: SubPageProps) {
         </div>
         {cover && (
           <div className="detail-visual">
-            <Image src={cover} alt={example ? subCat.label + (sub === "ac-spd" ? " 4P" : " 2P") : `${subCat.label} product family`} width={360} height={example ? 360 : 390} priority />
+            <div style={{ height: "clamp(244px, 29vw, 370px)" }}>
+              <CatalogueImage view={example ? { src: example.src, label: "model" } : catalogueViews(items[0].slug, cover)[0]}
+                alt={example?.alt ?? items[0].name} priority size="main" />
+            </div>
           </div>
         )}
       </section>
@@ -153,7 +157,7 @@ export default async function SubCategoryPage({ params }: SubPageProps) {
           {items.map((product) => (
             <article className="product-card" key={product.slug}>
               <div className="product-card-image">
-                <Image src={spdExample(product.slug)?.src ?? product.image} alt={product.name} width={220} height={220} />
+                <CatalogueImage view={catalogueViews(product.slug, product.image)[0]} alt={product.name} />
               </div>
               <div className="product-card-body">
                 <h3>{product.name}</h3>

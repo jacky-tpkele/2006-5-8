@@ -71,43 +71,45 @@ export default async function RcboAuNzPage({ params }: PageProps) {
     url: `${site.url}${localizedPath("/products/rcbo-australia-new-zealand", locale)}`,
   };
 
-  const companyIntros = [
-    "Based in Wenzhou — China's electrical manufacturing capital — TPKELE specializes in low-voltage protection components for global distribution markets. Our RCBO production line serves electrical wholesalers, switchboard builders, and private-label brands in Australia, New Zealand, Europe, and beyond.",
-    "Every RCBO batch undergoes 100% functional testing including residual current trip verification, overload trip testing, and short-circuit breaking capacity verification before shipment.",
-  ];
-
-  const companyHighlights = [
-    "In-house production with full QC traceability",
-    "OEM/ODM capability — custom logo, housing print, and packaging",
-    "Product lines built to IEC/EN 61009-1 and AS/NZS 61009.1 — test reports available per model",
-    "Export experience to 50+ countries — strong distributor client base",
-    "Sample preparation within 5–10 working days",
-  ];
+  const ru = locale === "ru";
+  const question = ru ? "Задать технический вопрос" : "Ask a technical question";
 
   return (
     <main>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <HeroSection />
+      <HeroSection locale={locale} />
       <OptionsGrid locale={locale} />
       <FeaturesGrid />
       <SpecsSection />
       <SensitivitySection />
       <CompanySection
-        title="Your Dedicated RCBO Supply Partner for AU/NZ"
-        intros={companyIntros}
-        highlights={companyHighlights}
+        locale={locale}
+        title={ru ? "Проверка образца дифавтомата для Австралии или Новой Зеландии" : "Review an RCBO sample for Australia or New Zealand"}
+        intros={[ru
+          ? "Сообщите страну установки и требования к щиту. Запросите у TPKELE артикул образца и уточните, какие документы охватывают это исполнение."
+          : "Tell TPKELE where the switchboard will be installed and which variant the schedule specifies. Ask for a sample code and check it against the model list in the supporting documents."]}
+        highlights={ru ? [
+          "Тип дифференциального тока и чувствительность",
+          "Номинальный ток, характеристика и отключающая способность",
+          "Ширина модуля и расположение клемм",
+          "Документы на модель для страны поставки",
+        ] : [
+          "Residual current type and sensitivity",
+          "Rated current, trip curve and breaking capacity",
+          "Module width and terminal positions",
+          "Model-specific documents for the destination market",
+        ]}
         ctaProduct="RCBO Australia NZ"
       />
       <BeyondSection locale={locale} />
       <section className="section cta-section">
         <div>
-          <h2>Ready to Source RCBO for Your Next Project?</h2>
-          <p>
-            Contact our technical sales team for datasheets, test reports, exact-model AS/NZS 61009.1 & IEC/EN 61009-1 documentation, pricing, and lead times.
-          </p>
+          <h2>{ru ? "Запросить предложение на дифавтоматы" : "Request an RCBO quotation"}</h2>
+          <p>{ru ? "Укажите количество по каждому номиналу, страну поставки и требуемые документы."
+            : "Include the quantity per rating, destination country and any reports your customer requires."}</p>
           <div className="button-row">
-            <InquiryModal triggerLabel="Request Quotation" triggerClassName="btn primary" product="RCBO Australia NZ" intent="quote" />
-            <InquiryModal triggerLabel="Ask Technical Question" triggerClassName="btn ghost dark" product="RCBO Australia NZ" intent="technical" title="Ask Technical Question" />
+            <InquiryModal triggerLabel={ru ? "Запросить цену" : "Request Quotation"} triggerClassName="btn primary" product="RCBO Australia NZ" intent="quote" />
+            <InquiryModal triggerLabel={question} triggerClassName="btn ghost dark" product="RCBO Australia NZ" intent="technical" title={question} />
           </div>
         </div>
       </section>

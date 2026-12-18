@@ -282,7 +282,19 @@ export default async function BlogArticlePage({ params }: { params: Promise<Rout
         </header>
 
         <GuideProductLinks slug={post.slug} locale={locale} />
-        <Image className="blog-article-hero" src={post.image} alt={post.title} width={1200} height={540} priority />
+        {post.slug === "tpkele-snec-2026" && post.image.endsWith("/dc-spd-2p-1.webp") ? (
+          <figure className="blog-catalogue-example">
+            <Image src={post.image} alt={post.coverImageAlt} width={320} height={320} priority />
+            <figcaption>
+              <Link href="/products/dc-spd-2p">
+                {locale === "ru" ? "Пример из каталога · Двухполюсное УЗИП постоянного тока" : "Catalogue example · Two-pole DC surge protector"}
+                {" →"}
+              </Link>
+            </figcaption>
+          </figure>
+        ) : (
+          <Image className="blog-article-hero" src={post.image} alt={post.coverImageAlt || post.title} width={1200} height={540} priority />
+        )}
 
         <div className="blog-article-body">
           {post.body.map((section, index) => (

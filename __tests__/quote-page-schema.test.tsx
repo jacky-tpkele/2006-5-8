@@ -8,6 +8,7 @@ import { EnclosureSeriesPage } from "@/components/distribution-boxes/EnclosurePa
 import { enclosureSeries } from "@/data/enclosures";
 import { site } from "@/data/site";
 
+jest.mock("next-intl", () => ({ useLocale: () => "en" }));
 jest.mock("next-intl/routing", () => ({ defineRouting: (config: unknown) => config }));
 jest.mock("next-intl/server", () => ({ getTranslations: async () => (key: string) => key }));
 jest.mock("@/i18n/navigation", () => ({ Link: "a" }));
@@ -35,6 +36,8 @@ describe.each(["en", "ru"])("Quote-only catalog pages (%s)", (locale) => {
       image: expect.arrayContaining([expect.stringMatching(/^https:\/\//)]), description: expect.any(String),
     });
     expect(html).toContain("<table");
+    expect(html).toContain('id="model-documents"');
+    expect(html).toContain(locale === "ru" ? "Что проверить до заказа" : "What to check before ordering");
     expect(breadcrumb["@type"]).toBe("BreadcrumbList");
     const paths = breadcrumb.itemListElement.map((item: { item: string }) => item.item);
     expect(paths[0]).toBe(locale === "ru" ? base : base + "/");

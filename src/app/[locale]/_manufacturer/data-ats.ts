@@ -4,40 +4,41 @@ export const atsManufacturer: ManufacturerData = {
   slug: "ats-manufacturer",
   category: "ATS",
   productLabel: "ATS",
-  heroTitle: "ATS Manufacturer in China for OEM Automatic Transfer Switch Supply",
-  heroSubtitle:
-    "TPKELE produces automatic transfer switches for distributors, panel builders and critical-power project buyers who need fast, reliable changeover between mains and backup with full documentation and consistent OEM packaging.",
-  heroTags: ["2P / 3P / 4P", "Up to 63A", "PC-class & CB-class", "IEC 60947-6-1"],
-  heroImage: "/assets/landing/circuit-breakers/factory-1.webp",
+  quoteTemplate: {
+    en: "Please confirm the ATS model and the ratings of the power and control circuits.\nNormal source and voltage: \nBackup source and voltage: \nFrequency and phase count: \nPoles, neutral arrangement and rated current: \nQuantity and destination: ",
+    ru: "Прошу подтвердить модель АВР и параметры силовой цепи и цепи управления.\nОсновной ввод и напряжение: \nРезервный ввод и напряжение: \nЧастота и число фаз: \nЧисло полюсов, нейтраль и номинальный ток: \nКоличество и страна поставки: ",
+  },
+  heroTitle: "Automatic Transfer Switch Manufacturer for OEM and Panel Orders",
+  heroSubtitle: "Compare ATS-ST, W2R, STQ1 and STQ2 transfer switches and request a drawing for your panel.",
+  heroTags: ["2P / 3P / 4P", "PC class", "CB class"],
+  heroImage: "/assets/products/gallery/ats-st-2p-1.webp",
 
-  checklistTitle: "What serious buyers usually check first",
+  checklistTitle: "What should I send an ATS supplier?",
   checklist: [
-    { title: "Whether the changeover time is confirmed", text: "Transfer time affects how long the load sees a voltage interruption. PC-class ATS and CB-class units have different transfer profiles — confirm which applies." },
-    { title: "Whether the neutral overlap or break-before-make is appropriate", text: "Some loads require neutral continuity during transfer; others require a clear break. The ATS design must match the load type." },
-    { title: "Whether the voltage sensing window is adjustable", text: "Under-voltage and over-voltage thresholds that can be set on site reduce commissioning calls and avoid nuisance transfers." },
-    { title: "Whether the certificate covers the exact pole count and rating", text: "IEC documentation must match the 2P, 3P or 4P configuration and current rating on your purchase order." },
-    { title: "Whether the enclosure and terminal layout suit the panel", text: "DIN rail fit, terminal torque and busbar spacing need to match the enclosure the ATS will be installed in." },
+    { title: "Source and control voltages", text: "For a 110 V ATS enquiry, identify which circuit the voltage refers to. Give the normal and backup source details and any separate controller supply. Ask for the exact order code and a matching nameplate." },
+    { title: "Pole count and neutral arrangement", text: "Include the approved single-line drawing. Ask the supplier to mark the switched poles and neutral arrangement on the proposed drawing." },
+    { title: "Transfer sequence", text: "Describe the two sources, the preferred source and any required transfer and return delays. Request the timing information for the proposed version." },
+    { title: "Model and test records", text: "Request the report reference, model list and current rating covered by the evidence. Check that the order suffix appears in the supplied documents." },
+    { title: "Panel layout", text: "Share the available mounting space. Ask for the outline dimensions and terminal drawing before approving the sample." },
   ],
 
-  whyTitle: "Why a dedicated ATS manufacturer is different from a generic trader",
-  whyIntro:
-    "An automatic transfer switch is an electromechanical device that operates under fault conditions. Its reliability depends on the actuator mechanism, contact design and control circuit — all of which need to be consistent across production batches, not just on the sample.",
+  whyTitle: "How to compare ATS suppliers",
+  whyIntro: "Use the same source details and panel drawing for each quotation. Check that the model code on the sample, drawing and test documents agrees.",
   whyCards: [
-    { title: "Consistent mechanical performance", text: "Contact mechanism, actuator spring force and transfer timing are held to the same tolerance across batches because they are calibrated on the production line, not just on the approval sample." },
-    { title: "Control circuit matched to the mechanism", text: "Voltage sensing thresholds, time delays and manual override are designed around the specific actuator rather than added as an aftermarket control board." },
-    { title: "Documentation for critical-power applications", text: "Panel builders and EPC contractors who install ATS in hospitals, data centres or telecoms sites need test reports and certificates that match what is installed, not a generic approval." },
+    { title: "Transfer performance", text: "Ask how the supplier records transfer timing and which source conditions apply to those measurements." },
+    { title: "Control circuit", text: "Request the controller reference and the supply options associated with the mechanism." },
+    { title: "Project documents", text: "Identify the documents the project owner needs and confirm their coverage before releasing an order." },
   ],
 
   compare: {
-    title: "Manufacturer vs trader — what changes for the ATS buyer",
-    headers: ["What a dedicated manufacturer gives you", "What usually happens with a generic trader"],
+    title: "How to review two ATS quotations",
+    headers: ["What a complete offer identifies", "What to clarify"],
     rows: [
-      { left: "Actuator mechanism and control circuit from the same engineering team", right: "Mechanical and control sourced separately and assembled without matched calibration" },
-      { left: "Transfer time verified per production batch", right: "Transfer time stated on datasheet but not tested per batch" },
-      { left: "IEC 60947-6-1 documentation for the exact pole count and rating", right: "Certificate covers the family; the specific configuration may not be tested" },
-      { left: "Voltage sensing thresholds documented and adjustable range confirmed", right: "Threshold range described verbally, not documented in the test report" },
-      { left: "OEM branding and panel cutout dimensions held stable", right: "Mechanical dimensions change between production runs without notification" },
-      { left: "Batch traceability so a field failure can be investigated", right: "No batch information available after goods have shipped" },
+      { left: "Normal, backup and control supply ratings", right: "One voltage with no circuit identified" },
+      { left: "Transfer timing and the conditions of the test", right: "A transfer time without a measurement reference" },
+      { left: "Model, pole count and rating in the report", right: "Only a family name on the report" },
+      { left: "Controller version and settings documentation", right: "Adjustability mentioned without a range" },
+      { left: "Approved terminal drawing and revision", right: "A general product photo" },
     ],
   },
 
@@ -63,7 +64,7 @@ export const atsManufacturer: ManufacturerData = {
     },
     {
       title: "Certification clarity",
-      items: ["IEC 60947-6-1 for the exact class, pole count and rated current", "Test report available in full", "CE declaration for the shipped configuration", "Neutral handling behaviour documented", "RoHS declarations for the shipped build"],
+      items: ["Applicable standard and edition", "Report scope and covered models", "Neutral switching diagram", "Declarations requested by the destination market"],
     },
     {
       title: "OEM and branding",
@@ -82,16 +83,16 @@ export const atsManufacturer: ManufacturerData = {
     { title: "02 · Approve sample and transfer test", text: "Sample produced on production tooling; transfer time and voltage threshold data attached to the sample record." },
     { title: "03 · Lock the branding", text: "Logo, label, panel cutout drawing and carton marking proofed as files." },
     { title: "04 · Set the inspection rule", text: "Transfer time check, contact resistance and acceptance limits agreed before the run." },
-    { title: "05 · Release and document", text: "Batch codes assigned; IEC certificate and test report issued against the shipped configuration." },
+    { title: "05 · Confirm documents", text: "Agree on the batch identification and which inspection records will accompany the shipment." },
     { title: "06 · Maintain across repeat orders", text: "Same actuator specification and artwork revision so later orders match the first." },
   ],
 
   factoryTitle: "Factory capability, quality control, and documentation for ATS supply",
-  factoryIntro: "ATS reliability is set during calibration, not at final inspection. Actuator spring force and control circuit thresholds need to be verified during assembly, not only on a sample at the end of the line.",
+  factoryIntro: "Ask the supplier to explain the production and inspection steps for the proposed model. Use this list to identify the records needed for your order.",
   factoryBlocks: [
     {
       title: "Factory and production capability",
-      items: ["Actuator assembly and calibration in-house", "Control circuit matched to the mechanical design", "PC-class and CB-class on shared documentation platform", "Volume capacity for repeat project orders", "Component lot traceability from intake to finished goods"],
+      items: ["Location of final assembly and calibration", "Controller and actuator references", "Capacity for repeat orders", "Traceability from component lots to finished products"],
     },
     {
       title: "Quality control and testing workflow",
@@ -105,7 +106,7 @@ export const atsManufacturer: ManufacturerData = {
     title: "Documentation checklist",
     headers: ["What to request", "Why it matters to the buyer"],
     rows: [
-      { left: "IEC 60947-6-1 test report for the shipped class and rating", right: "Required for project submission in most critical-power applications" },
+      { left: "Applicable test report for the quoted class and rating", right: "Compare the report scope with the project specification" },
       { left: "Certificate naming exact class, poles and current", right: "Prevents a mismatch between the document and the goods" },
       { left: "Sample record with transfer time data", right: "Reference if a later batch shows different changeover behaviour" },
       { left: "Control circuit threshold documentation", right: "Allows the buyer to set voltage windows correctly on site" },
@@ -115,7 +116,7 @@ export const atsManufacturer: ManufacturerData = {
   },
 
   standardsTitle: "How a reliable ATS manufacturer should talk about standards",
-  standardsIntro: "ATS applications in critical infrastructure are subject to project specifications that reference specific IEC clauses. A manufacturer who can answer questions at that level of detail is working from test data, not from a datasheet.",
+  standardsIntro: "Identify the documents requested by the project owner and destination market. Confirm which records are available for the exact configuration.",
   standardsTable: {
     title: "Standards and approvals",
     headers: ["Standard or document", "What it should cover"],
@@ -147,15 +148,15 @@ export const atsManufacturer: ManufacturerData = {
 
   faqTitle: "ATS manufacturing questions buyers ask most",
   faq: [
-    { q: "What is the difference between PC-class and CB-class ATS?", a: "PC-class (power controller class) ATS uses a dedicated switching mechanism designed specifically for transfer — it cannot interrupt fault current independently. CB-class uses two coordinated circuit breakers with a motorised interlock and can interrupt fault current. PC-class is faster; CB-class offers higher interrupting capacity. Both are available from TPKELE." },
-    { q: "Does the ATS handle neutral before live conductors during transfer?", a: "This depends on the configuration. Break-before-make prevents any parallel path between sources; overlap maintains neutral continuity during transfer for sensitive loads. The neutral handling behaviour is documented in the product specification and should be confirmed for the application before ordering." },
-    { q: "Can voltage sensing thresholds be adjusted on site?", a: "Yes. The under-voltage and over-voltage trip windows are adjustable within a defined range, which is documented in the product datasheet. Default factory settings are stated and can be confirmed at the sample stage." },
-    { q: "What documentation is available for project submission?", a: "IEC 60947-6-1 test report for the shipped class and rated current, CE declaration, and the approved sample record. The neutral handling behaviour is documented separately and available on request." },
-    { q: "Is OEM branding available?", a: "Yes. Logo on the housing, custom label and packaging language, and carton marking are all handled as normal OEM work. Artwork is proofed before the production run is released." },
-    { q: "What is the typical lead time?", a: "Sample and mass production lead times are quoted separately. The exact figure depends on pole count and class mix; repeat orders are faster because the technical scope is already on file." },
+    { q: "Can I request a 110 V automatic transfer switch?", a: "Yes. Include both source voltages, control supply, frequency, current and pole count in the request. Ask for confirmation of the exact version before ordering. A catalogue photo alone cannot establish the operating voltage." },
+    { q: "How do I compare PC-class and CB-class ATS quotations?", a: "Start with the class on the project specification. Request each proposed model’s switching ratings, protection arrangement and supporting documents for review by the panel designer." },
+    { q: "What determines how the neutral is switched?", a: "Send the project drawing and required neutral arrangement. Ask the supplier to confirm the pole diagram and switching sequence for the quoted version." },
+    { q: "Are voltage thresholds adjustable?", a: "Ask for the sensing ranges, available settings and controller manual for the exact model. These details may vary by version." },
+    { q: "Which documents can I request for a tender?", a: "List the required standard and edition, model drawings and test evidence. Ask the supplier to confirm what is available and which models each document covers." },
+    { q: "Can I request a private-label sample?", a: "Include the label artwork, packaging requirements and order quantity. Ask about minimum quantities and separate sample and production lead times." },
   ],
 
-  seoTitle: "ATS Manufacturer China — OEM Transfer Switch Supplier",
-  seoDescription: "TPKELE supplies PC & CB-class automatic transfer switches for OEM buyers. 2P–4P, up to 63A, IEC 60947-6-1 certified. Fast transfer, reliable changeover.",
+  seoTitle: "ATS Manufacturer | 2P, 3P and 4P Transfer Switches",
+  seoDescription: "Compare ATS-ST, W2R, STQ1 and STQ2 transfer switches. For a 110 V ATS request, confirm both power sources, control voltage and pole count before ordering.",
   seoKeywords: ["ATS manufacturer", "automatic transfer switch manufacturer", "OEM ATS supplier", "transfer switch factory China", "PC class ATS", "CB class ATS", "dual power transfer switch"],
 };

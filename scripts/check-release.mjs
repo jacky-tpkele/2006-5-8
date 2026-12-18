@@ -1,12 +1,45 @@
 // Inspect Next's built output, not the source routes. A rendered product can
 // still be unreachable if a legacy redirect takes precedence over the page.
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 
 const read = (file) => readFileSync(".next/" + file, "utf8");
 const { redirects } = JSON.parse(read("routes-manifest.json"));
 const redirectFor = (path) => redirects.find((rule) => new RegExp(rule.regex, "i").test(path));
 const appPage = (locale, path) => read("server/app/" + locale + path + ".html");
+const rendered = (html) => html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
+
+// Only rendered image sources count. A serialized product list can contain unused assets.
+function imageSources(html) {
+  const sources = [];
+  for (const [, src] of rendered(html).matchAll(/<img\b[^>]*?\ssrc="([^"]+)"/gi)) {
+    const url = new URL(src.replaceAll("&amp;", "&"), "https://www.tpkele.com");
+    // Next Image wraps a percent-encoded path in /_next/image?url=...&w=...
+    const asset = url.pathname === "/_next/image" ? url.searchParams.get("url") : url.pathname;
+    if (asset) sources.push(asset.replace(/%2f/gi, "/").split(/[?#]/)[0]);
+  }
+  return sources;
+}
+
+// Include model pages that Next prerendered even if they have no sitemap entry.
+let modelPages = 0;
+for (const file of readdirSync(".next/server/app", { recursive: true })) {
+  if (!file.endsWith(".html")) continue;
+  const html = read("server/app/" + file);
+  if (!html.includes('class="product-detail-info"')) continue;
+  const markup = rendered(html);
+  if (!markup.includes('class="product-detail-info"')) continue;
+  modelPages++;
+  assert.equal((markup.match(/\sdata-model-gallery(?=[=\s>])/g) ?? []).length, 1, "Missing or duplicate model gallery: " + file);
+  assert.equal((markup.match(/\sid="model-documents"/g) ?? []).length, 1, "Missing or duplicate model documents: " + file);
+}
+assert(modelPages > 0, "No rendered product detail pages found");
+
+const companyPages = [
+  "", "/about", "/mcb-manufacturer", "/spd-manufacturer", "/ats-manufacturer",
+  "/combiner-box-manufacturer", "/energy-meter-manufacturer", "/voltage-protector-manufacturer",
+];
+const retiredPhoto = /\/assets\/(?:factory-home|blog\/exhibition|about\/building|(?:about|landing\/circuit-breakers)\/(?:factory-(?:building|\d+)|exhibition-\d+))\.(?:webp|png|jpe?g)$/i;
 const liveProducts = [
   "ac-spd-4p", "dc-spd-2p", "ats-panel", "ats-st-2p", "ats-st-4p",
   "ats-w2r-2p", "ats-w2r-3p", "ats-w2r-4p",
@@ -65,6 +98,18 @@ for (const path of checklistGuides) assert(guidePaths.includes(path), "Missing b
 
 for (const locale of ["en", "ru"]) {
   const prefix = locale === "en" ? "" : "/" + locale;
+  const companyRoutes = [...companyPages];
+  if (paths.includes(prefix + "/blog/tpkele-snec-2026")) companyRoutes.push("/blog/tpkele-snec-2026");
+  for (const path of companyRoutes) {
+    for (const src of imageSources(appPage(locale, path))) {
+      assert(!retiredPhoto.test(src), "Retired factory or exhibition photo on /" + locale + path + ": " + src);
+    }
+  }
+  for (const path of ["/projects", "/projects/mongolia-ulaanbaatar-battery-storage", "/projects/zimbabwe-sirdc-solar-project"]) {
+    for (const src of imageSources(appPage(locale, path))) {
+      assert(!src.endsWith("/mongolia-layout-2.webp"), "Retired project image on /" + locale + path);
+    }
+  }
   const solar = appPage(locale, "/solar-dc-protection");
   const dc = appPage(locale, "/products/dc-mcb");
   for (const slug of ["dc-mcb", "dc-mcb-2p", "dc-spd", "dc-spd-2p", "category/combiner-box"]) {
@@ -96,7 +141,7 @@ for (const locale of ["en", "ru"]) {
   // article itself is in English. Only the canonical article is advertised.
   for (const path of guidePaths) {
     // Count actual rendered elements, excluding data serialized by React.
-    const article = appPage(locale, path).replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
+    const article = rendered(appPage(locale, path));
     const address = prefix + path;
     assert(article.includes('rel="canonical" href="https://www.tpkele.com' + path + '"'), "Guide canonical: " + prefix + path);
     assert.equal((article.match(/<h1\b/g) ?? []).length, 1, "Missing guide title: " + prefix + path);
@@ -132,4 +177,4 @@ for (const locale of ["en", "ru"]) {
     assert(!html.includes('"120V / 230V / 400V AC"'), "AC metadata on DC MCB " + poles + "P");
   }
 }
-console.log("Checked " + paths.length + " sitemap routes, product pages, guides and legacy redirects.");
+console.log("Checked " + paths.length + " sitemap routes, " + modelPages + " model pages, company and project images, guides and legacy redirects.");

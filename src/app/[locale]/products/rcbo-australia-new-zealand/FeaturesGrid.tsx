@@ -8,7 +8,7 @@ export function FeaturesGrid() {
         <p className="eyebrow">WHY CHOOSE TPKELE RCBO</p>
         <h2>Built for AU/NZ Switchboard Standards</h2>
       </div>
-      <div style={{ maxWidth: 1200, margin: "0 auto", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 32, marginTop: 48 }}>
+      <div style={{ maxWidth: 1200, margin: "0 auto", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 280px), 1fr))", gap: 32, marginTop: 48 }}>
         <div style={{ padding: "24px", background: "white", borderRadius: 8, border: "1px solid var(--border)" }}>
           <h3 style={{ fontSize: 18, fontWeight: 600, marginBottom: 12, color: "var(--primary)" }}>IEC/EN 61009-1 & AS/NZS 61009.1</h3>
           <p style={{ color: "var(--muted)", lineHeight: 1.6 }}>

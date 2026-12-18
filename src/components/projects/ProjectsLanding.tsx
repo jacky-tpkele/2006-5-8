@@ -21,22 +21,13 @@ export default function ProjectsLanding({ locale }: { locale: string }) {
   return (
     <main className={styles.page}>
       <section className={styles.landingHero}>
-        <Image
-          src="/assets/projects/landing-hero.webp"
-          alt=""
-          fill
-          priority
-          sizes="100vw"
-          className={styles.heroBackground}
-        />
-        <div className={styles.heroShade} />
         <div className={`${styles.container} ${styles.landingHeroInner}`}>
           <nav className={styles.breadcrumbsLight} aria-label={ru ? 'Навигация' : 'Breadcrumb'}><Link href="/">{ru ? 'Главная' : 'Home'}</Link><span>/</span><span>{ru ? 'Проекты' : 'Projects'}</span></nav>
           <span className={styles.eyebrowLight}>{ru ? 'ПРИМЕРЫ ПРОЕКТОВ' : 'PROJECT REFERENCES'}</span>
-          <h1>{ru ? 'Электрическая защита в реальных проектах' : 'Electrical Protection in Real Project Contexts'}</h1>
+          <h1>{ru ? 'Щиты для солнечных станций и накопителей' : 'Solar and Battery Storage Distribution Boxes'}</h1>
           <p>{ru
-            ? 'Посмотрите, как однолинейная схема заказчика определяет состав щитов, а перечень оборудования помогает уточнить требования к закупке.'
-            : 'See how a customer’s single-line diagram shaped a distribution box build and which questions a buyer’s equipment list leaves open.'}</p>
+            ? 'Сравните чертёж и состав щитов для объекта в Монголии с закупочной спецификацией SIRDC для Зимбабве.'
+            : 'Compare a customer layout and panel parts list from Mongolia with the equipment requirements in a Zimbabwe solar tender.'}</p>
           <div className={styles.heroActions}>
             <a className={styles.primaryButton} href="#featured">{ru ? 'Смотреть примеры' : 'Explore Projects'}</a>
             <a className={styles.secondaryButtonLight} href="#inquiry">{ru ? 'Запросить расчёт' : 'Request a Project Quote'}</a>
@@ -49,18 +40,20 @@ export default function ProjectsLanding({ locale }: { locale: string }) {
           <div className={styles.sectionHeader}>
             <div><span className={styles.eyebrow}>{ru ? 'ПРИМЕРЫ' : 'FEATURED REFERENCES'}</span><h2>{ru ? 'Щиты на заказ и требования к закупке' : 'A Custom Box Build and a Procurement Brief'}</h2></div>
             <p>{ru
-              ? 'В проекте из Монголии показаны изготовленные щиты. В примере из Зимбабве разобраны требования покупателя к оборудованию.'
-              : 'The Mongolia case shows the boxes built for the customer. The Zimbabwe example reviews the equipment requested in a procurement brief.'}</p>
+              ? 'Для Монголии приведены состав щитов AC и DC и чертёж заказчика. Для Зимбабве разобраны требования к защите и автоматическому переключению.'
+              : 'Use the Mongolia parts list to compare panel quantities. Use the Zimbabwe brief to identify missing specifications before requesting prices.'}</p>
           </div>
 
           <Link href={mongoliaProject.route} className={styles.featuredProjectCard}>
             <div className={styles.featuredVisual}>
-              <Image src="/assets/projects/mongolia-layout-2.webp" alt={ru ? 'Компоновка оборудования в Монголии' : 'Mongolia distribution box layout'} fill sizes="(max-width: 900px) 100vw, 55vw" />
+              <span className={styles.eyebrow}>{ru ? 'Чертёж заказчика · 30 кВт' : 'Customer layout · 30 kW'}</span>
+              <Image src={mongoliaProject.hero} alt={ru ? 'Расположение трёх инверторов и щитов на стене' : 'Wall layout of three inverters and the AC and DC boxes'} width={971} height={365} unoptimized />
+              <span>{ru ? 'Щит AC · 3 инвертора · Щит DC' : 'AC box · 3 hybrid inverters · DC box'}</span>
             </div>
             <div className={styles.featuredContent}>
               <div className={styles.badgeRow}><span>{ru ? 'Монголия · Улан-Батор' : 'Mongolia · Ulaanbaatar'}</span><span>{ru ? 'Ноябрь 2026' : 'Nov 2026'}</span></div>
               <h3>{ru ? 'Распределительные щиты для солнечной системы с накопителем в Монголии' : mongoliaProject.displayTitle}</h3>
-              <p>{ru ? 'Щиты AC и DC для систем 30 и 20 кВт собраны по однолинейной схеме заказчика.' : 'DC and AC distribution boxes for 30kW and 20kW hybrid solar and battery systems, built to the customer’s single-line diagram.'}</p>
+              <p>{ru ? 'Щиты AC и DC для систем 30 и 20 кВт собраны по однолинейной схеме заказчика.' : 'For the 30 kW and 20 kW systems, TPKELE built the distribution boxes. The customer supplied the inverters, batteries and PV modules.'}</p>
               <div className={styles.tagRow}>{(ru ? ['Накопители', 'Щиты DC', 'Щиты AC', 'Щиты на заказ'] : mongoliaProject.tags).map((tag) => <span key={tag}>{tag}</span>)}</div>
               <strong className={styles.textLink}>{ru ? 'Смотреть проект' : 'View project'} →</strong>
             </div>
@@ -68,7 +61,13 @@ export default function ProjectsLanding({ locale }: { locale: string }) {
 
           <Link href={zimbabweProject.route} className={styles.featuredProjectCard}>
             <div className={styles.featuredVisual}>
-              <Image src={zimbabweProject.hero} alt="" fill sizes="(max-width: 900px) 100vw, 55vw" />
+              <span className={styles.eyebrow}>{ru ? 'Требования покупателя' : 'Buyer requirements'}</span>
+              <strong>SIRDC 19/2026</strong>
+              <dl className={styles.brief}>
+                <div><dt>{ru ? 'Инверторы' : 'Inverters'}</dt><dd>{ru ? '12, 8 и 5 кВА' : '12, 8 and 5 kVA'}</dd></div>
+                <div><dt>{ru ? 'Аккумулятор' : 'Battery'}</dt><dd>{ru ? '48 В · 200 А·ч' : '48 V · 200 Ah'}</dd></div>
+                <div><dt>{ru ? 'Переключение' : 'Changeover'}</dt><dd>{ru ? '1 и 3 фазы' : 'Single and three-phase'}</dd></div>
+              </dl>
             </div>
             <div className={styles.featuredContent}>
               <div className={styles.badgeRow}><span>{ru ? 'Зимбабве' : 'Zimbabwe'}</span><span>SIRDC 19/2026</span></div>

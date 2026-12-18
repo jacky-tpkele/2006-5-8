@@ -1,3 +1,5 @@
+import { CatalogueImage } from "@/components/CatalogueImage";
+import { catalogueViews } from "@/data/catalogue-views";
 import type { Metadata } from "next";
 import { pageTitle } from "@/lib/search-metadata";
 import Image from "next/image";
@@ -186,7 +188,13 @@ export default async function CategoryPage({ params, searchParams }: CategoryPag
         </div>
         {heroImage && (
           <div className="detail-visual">
-            <Image src={heroImage} alt={example?.caption ?? (voltage ? items[0].name : `${category} product family`)} width={360} height={example?.photo.wide ? 217 : example ? 360 : 390} priority />
+            {example ? (
+              <Image src={heroImage} alt={example.caption} width={360} height={example.photo.wide ? 217 : 360} priority />
+            ) : (
+              <div style={{ height: "clamp(244px, 29vw, 370px)" }}>
+                <CatalogueImage view={catalogueViews(items[0].slug, heroImage)[0]} alt={items[0].name} priority size="main" />
+              </div>
+            )}
             {example && <p style={{ textAlign: "center", fontSize: 14, margin: "10px 4px 0" }}>{example.caption}</p>}
           </div>
         )}

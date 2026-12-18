@@ -7,6 +7,7 @@ module.exports = {
   roots: ['<rootDir>'],
   testMatch: ['**/__tests__/**/*.test.ts', '**/__tests__/**/*.test.tsx'],
   moduleNameMapper: {
+    '^.+\\.module\\.css$': '<rootDir>/__tests__/style-mock.js',
     '^@/(.*)$': '<rootDir>/src/$1',
   },
   collectCoverageFrom: [

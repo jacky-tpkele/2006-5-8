@@ -1,38 +1,30 @@
 import { Link } from "@/i18n/navigation";
-import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { InquiryModal } from "@/components/InquiryModal";
+import GuidePhoto from "@/components/technical-guide/GuidePhoto";
 import type { ManufacturerData } from "./types";
+import { purchaseReferences } from "./purchase-reference";
 import "./manufacturer.css";
 
 export async function ManufacturerPage({ data, locale }: { data: ManufacturerData; locale: string }) {
   const t = await getTranslations({ locale, namespace: "manufacturer" });
-  const quoteTemplate = data.quoteTemplate?.[locale === "ru" ? "ru" : "en"];
+  const ru = locale === "ru";
+  const reference = purchaseReferences[data.slug];
+  const quoteTemplate = data.quoteTemplate?.[ru ? "ru" : "en"] ?? (ru
+    ? "Модель и применение: \nНужные характеристики: \nОбразцы и объём партии: \nСтрана поставки: "
+    : "Model and application: \nRequired specifications: \nSamples and order quantity: \nDestination country: ");
+  const documentTitle = ru ? "Запрос документов на модель" : "Request model documents";
 
   return (
     <main className="mfr-page">
 
       {/* ── 1. HERO ──────────────────────────────────────────────── */}
       <section className="mfr-hero">
-        <Image
-          src={data.heroImage}
-          alt=""
-          fill
-          priority
-          sizes="100vw"
-          className="mfr-hero-bg"
-          aria-hidden
-        />
         <div className="mfr-hero-inner">
           <div className="mfr-hero-left">
-            <p className="eyebrow">TPKELE · {data.category} {t("manufacturing")}</p>
-            <h1>{data.heroTitle}</h1>
-            <p className="mfr-hero-sub">{data.heroSubtitle}</p>
-            <div className="mfr-hero-tags">
-              {data.heroTags.map((tag) => (
-                <span className="mfr-tag" key={tag}>{tag}</span>
-              ))}
-            </div>
+            <p className="eyebrow">TPKELE · {ru ? "Оптовые поставки и OEM" : "Wholesale and OEM supply"}</p>
+            <h1>{ru ? reference.titleRu : data.heroTitle}</h1>
+            <p className="mfr-hero-sub">{reference.question[ru ? 1 : 0]}</p>
             <div className="mfr-hero-cta">
               <InquiryModal
                 triggerLabel={t("requestQuote")}
@@ -48,23 +40,39 @@ export async function ManufacturerPage({ data, locale }: { data: ManufacturerDat
                 product={data.productLabel}
               />
             </div>
+            <nav className="mfr-jumps" aria-label={ru ? "Разделы страницы" : "On this page"}>
+              <a href="#product-scope">{ru ? "Подбор продукции" : "Compare options"} ↓</a>
+              <a href="#documents">{ru ? "Документы" : "Documents"} ↓</a>
+              <Link href="/resources/buyer-support#upload">{ru ? "Приложить файл" : "Attach a drawing"} →</Link>
+            </nav>
           </div>
-          <div className="mfr-hero-right">
-            <div className="mfr-checklist-card">
-              <p className="mfr-checklist-title">{data.checklistTitle}</p>
-              <ul className="mfr-checklist">
-                {data.checklist.map((item) => (
-                  <li key={item.title}>
-                    <span className="mfr-check-icon" aria-hidden>✔</span>
-                    <div>
-                      <strong>{item.title}</strong>
-                      <p>{item.text}</p>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
+          <figure className={reference.photo.crop ? "mfr-example mfr-example-portrait" : "mfr-example"}>
+            <GuidePhoto photo={reference.photo} view="cover" />
+            <figcaption>
+              <span>{ru ? "Фото из каталога" : "Catalogue image"}</span>
+              <Link href={reference.href}>{reference.label} →</Link>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section className="section mfr-checks" id="buyer-checks">
+        <div className="mfr-check-intro">
+          <p className="eyebrow">{ru ? "Перед заказом" : "Before you order"}</p>
+          <h2>{ru ? "Что проверить перед запросом цены" : data.checklistTitle}</h2>
+          {[reference.guide, reference.secondGuide].map(link => link && (
+            <Link key={link[0]} href={link[0]}>
+              {ru ? link[2] : link[1]}{ru && link[0].startsWith("/guides/") ? " (англ.)" : ""} →
+            </Link>
+          ))}
+        </div>
+        <div className="mfr-checklist" lang="en">
+          {data.checklist.map((item, index) => (
+            <details key={item.title} open={index === 0}>
+              <summary>{item.title}</summary>
+              <p>{item.text}</p>
+            </details>
+          ))}
         </div>
       </section>
 
@@ -114,7 +122,7 @@ export async function ManufacturerPage({ data, locale }: { data: ManufacturerDat
       </section>
 
       {/* ── 4. PRODUCT SCOPE BY SERIES ───────────────────────────── */}
-      <section className="section mfr-section">
+      <section className="section mfr-section" id="product-scope">
         <div className="section-heading">
           <p className="eyebrow">{t("productScope")}</p>
           <h2>{data.scopeTitle}</h2>
@@ -123,16 +131,11 @@ export async function ManufacturerPage({ data, locale }: { data: ManufacturerDat
         <div className="mfr-series-grid">
           {data.series.map((s, i) => (
             <Link href={s.href} className="mfr-series-card" key={`${s.href}-${i}`}>
-              {s.image && (
-                <div className="mfr-series-image">
-                  <Image src={s.image} alt={s.label} width={200} height={200} />
-                </div>
-              )}
               <div className="mfr-series-content">
                 <strong>{s.label}</strong>
                 <span className="mfr-series-meta">{s.meta}</span>
                 {s.desc && <p className="mfr-series-desc">{s.desc}</p>}
-                <span className="mfr-series-cta">View {s.label.split(' ')[0]} Series →</span>
+                <span className="mfr-series-cta">{ru ? "Подробнее" : "View details"} →</span>
               </div>
             </Link>
           ))}
@@ -209,11 +212,27 @@ export async function ManufacturerPage({ data, locale }: { data: ManufacturerDat
       </section>
 
       {/* ── 8. DOCUMENTATION TABLE ───────────────────────────────── */}
-      <section className="section mfr-section">
+      <section className="section mfr-section" id="documents">
         <div className="section-heading">
           <p className="eyebrow">{t("documentation")}</p>
           <h2>{data.docsTitle}</h2>
           <p className="mfr-intro">{data.docsIntro}</p>
+        </div>
+        <div className="mfr-evidence">
+          <p>{ru
+            ? "Укажите артикул и страну поставки. Уточните, какие чертежи, протоколы испытаний и записи о проверке партии доступны для этой модели."
+            : "Include your model code and destination country. Ask which drawings, test reports and batch inspection records cover the quoted version."}</p>
+          <InquiryModal
+            triggerLabel={documentTitle}
+            triggerClassName="btn primary"
+            intent="datasheet"
+            product={data.productLabel}
+            title={documentTitle}
+            initialSubject={documentTitle}
+            initialMessage={ru
+              ? "Какие документы и фотографии доступны для указанного исполнения?\nМодель и параметры: \nСтрана поставки: \nНужные документы: "
+              : "Which documents and product photos are available for this version?\nModel and ratings: \nDestination country: \nDocuments needed: "}
+          />
         </div>
         <div className="mfr-table-wrap">
           <table className="mfr-table">
@@ -292,7 +311,7 @@ export async function ManufacturerPage({ data, locale }: { data: ManufacturerDat
       </section>
 
       {/* ── 11. FAQ ──────────────────────────────────────────────── */}
-      <section className="mfr-section-wash">
+      <section className="mfr-section-wash" id="faq">
         <div className="section mfr-section">
           <div className="section-heading">
             <p className="eyebrow">{t("faq")}</p>

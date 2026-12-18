@@ -1,0 +1,46 @@
+.gallery {
+  align-self: start;
+  margin: 0;
+  border: 1px solid #dbe5e2;
+  border-radius: 14px;
+  padding: clamp(12px, 2vw, 26px);
+  background: #fff;
+  min-width: 0;
+  text-align: center;
+}
+.main {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: clamp(290px, 35vw, 464px);
+  background: white;
+  padding: 0;
+  border: none;
+  cursor: zoom-in;
+}
+.main svg {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  border-radius: 50%;
+  color: #10543a;
+  background: #fffffff5;
+  border: 1px solid #cdded3;
+  padding: 7px;
+}
+.gallery figcaption, .zoom p { color: #425c55; font-size: 15px; line-height: 1.45; margin: 14px 0 0; }
+.choices { margin-top: 16px; border-top: 1px solid #e1ebe8; padding-top: 14px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.choices button { width: 68px; height: 68px; border-radius: 8px; padding: 4px; background: #fff; border: 1px solid #c6d6d1; cursor: pointer; }
+.choices button[aria-pressed="true"] { border: 2px solid #0d8348; padding: 3px; }
+.choices button:hover { background: #e6f4ee; }
+.gallery button:focus-visible { outline: 3px solid #08744e; outline-offset: 2px; }
+.zoom { max-width: none; max-height: 95dvh; width: min(94vw, 980px); margin: auto; padding: 0; border: 0; border-radius: 16px; text-align: center; }
+.zoom::backdrop { background: rgb(6 21 37 / 76%); }
+.zoom > div { padding: 16px; }
+.zoom form { display: flex; justify-content: end; margin-bottom: 10px; }
+.zoom button { background: #135535; color: white; border: 0; border-radius: 6px; padding: 11px 18px; font: inherit; cursor: pointer; }
+.large { height: 68dvh; }
+@media (max-width: 768px) {
+  .main { height: clamp(220px, 65vw, 330px); }
+  .choices button { width: 58px; height: 58px; }
+}

@@ -1,3 +1,4 @@
+import { zimbabweProject } from '@/lib/projects';
 import ZimbabweProjectCase from '@/components/projects/ZimbabweProjectCase';
 import type { Metadata } from 'next';
 import { setRequestLocale } from 'next-intl/server';
@@ -7,18 +8,19 @@ type Props = {
 };
 
 export const metadata: Metadata = {
-  title: 'Zimbabwe Solar PV & Battery Storage Project | SIRDC 19/2026',
-  description: 'Buyer-provided procurement reference for solar PV modules, hybrid and off-grid inverters, 48V battery storage, DC/AC protection, surge protection, automatic changeover and distribution equipment in Zimbabwe.',
+  title: zimbabweProject.seoTitle,
+  description: zimbabweProject.summary,
   alternates: { canonical: '/projects/zimbabwe-sirdc-solar-project' },
   openGraph: {
-    title: 'Zimbabwe Solar PV & Battery Storage Project | SIRDC 19/2026',
-    description: 'Solar equipment procurement reference covering bifacial PV, hybrid inverters, battery storage, DC/AC protection, surge protection and automatic transfer systems.',
-    images: ['/assets/projects/zimbabwe-sirdc-project-og.jpg'],
+    title: zimbabweProject.seoTitle,
+    description: zimbabweProject.summary,
+    url: zimbabweProject.route,
+    images: [],
   },
 };
 
 export default async function ZimbabweProjectPage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
-  return <ZimbabweProjectCase />;
+  return <ZimbabweProjectCase locale={locale} />;
 }
