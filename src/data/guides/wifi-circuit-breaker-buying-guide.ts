@@ -3,6 +3,7 @@ import type { Guide } from "./index";
 const wifiGuide: Guide = {
   slug: "wifi-circuit-breaker-buying-guide",
   published: "2026-12-17",
+  updated: "2026-12-18",
   title: "Wi-Fi Circuit Breakers with kWh Metering: A Buyer’s Guide",
   description: "Compare 18 mm, 2P and earth leakage models. Check what the app measures, which documents to request and how to order a sample for your market.",
   product: "Smart Wi-Fi MCB",

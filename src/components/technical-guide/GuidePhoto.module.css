@@ -1,0 +1,54 @@
+.frame {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  width: 100%;
+  margin: auto;
+  background: white;
+}
+.enlarge {
+  position: relative;
+  display: block;
+  width: 100%;
+  background: #fff;
+  margin: 0;
+  border: 0;
+  border-radius: 10px;
+  padding: 0;
+  cursor: zoom-in;
+}
+.enlarge svg {
+  display: block;
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  padding: 6px;
+  color: #15523a;
+  background: #fffffff2;
+  border: 1px solid #d6e6dc;
+  border-radius: 50%;
+}
+.enlarge:is(:focus-visible,:hover) svg { color: white; background: #126441; }
+.dialog {
+  width: min(94vw, 960px);
+  max-width: none;
+  max-height: 94dvh;
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  margin: auto;
+  background: #fff;
+}
+.dialog > div { padding: 12px 16px 20px; }
+.dialog::backdrop { background: rgb(10 27 39 / 70%); }
+.dialog form { display: flex; justify-content: flex-end; margin-bottom: 8px; }
+.dialog button {
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 8px;
+  background: #104a36;
+  color: white;
+  font: 600 16px/1.5 Arial, sans-serif;
+  cursor: pointer;
+}
+.caption { text-align: center; margin: 16px auto 0; font-size: 16px; color: #344e43; }

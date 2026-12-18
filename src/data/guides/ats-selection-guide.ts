@@ -2,7 +2,7 @@ import { Guide } from "./index";
 
 const atsSelectionGuide: Guide = {
   slug: "ats-selection-guide",
-  updated: "2026-12-17",
+  updated: "2026-12-18",
   title: "How to Choose an ATS for Mains and Generator Backup",
   description: "Clarify single and dual inputs, compare mains and generator controls, and tell an industrial ATS supplier whether you need a switch or a complete panel.",
   product: "ATS",
@@ -39,10 +39,6 @@ const atsSelectionGuide: Guide = {
       content: `
         <p>An automatic transfer switch (ATS) moves a load between power sources. A controller monitors the supply and initiates a transfer when the specified conditions are met. The interruption depends on the availability of the alternative source, configured delays and the transfer equipment.</p>
         <p>In an open transition, the switch disconnects one source before connecting the other. A closed transition briefly connects both sources and requires suitable equipment and synchronised supplies. If the utility has already failed, the load may lose power while the generator starts.</p>
-        <figure class="guide-figure">
-          <img src="/images/guides/ats-selection-guide/figure.png" alt="Functional selection view for ATS" />
-          <figcaption>Figure 1. Functional selection view for ATS</figcaption>
-        </figure>
       `,
     },
     {
@@ -78,10 +74,6 @@ const atsSelectionGuide: Guide = {
           <li>Ask for a timing diagram from utility failure through generator start, source acceptance and load transfer.</li>
           <li>Check how long the controller waits after utility recovery, how it transfers back and what happens if the generator fails to start.</li>
         </ol>
-        <figure class="guide-figure">
-          <img src="/images/guides/ats-selection-guide/quick-flow.png" alt="Quick selection workflow for ATS" />
-          <figcaption>Figure 2. Quick selection workflow for ATS</figcaption>
-        </figure>
       `,
     },
     {
@@ -124,10 +116,6 @@ const atsSelectionGuide: Guide = {
       title: "Compare switch models and panel scope",
       content: `
         <p>Request drawings for the <a class="text-link" href="/products/ats-w2r-3p">ATS-W2R-3P</a> and <a class="text-link" href="/products/ats-w2r-4p">ATS-W2R-4P</a> to check the approved neutral arrangement. For an assembled panel, mark any required circuit protection, surge protection and metering on the diagram.</p>
-        <figure class="guide-figure">
-          <img src="/images/guides/ats-selection-guide/related-grid.png" alt="Related TPKELE product paths for ATS" />
-          <figcaption>Figure 3. Related TPKELE product paths for ATS</figcaption>
-        </figure>
       `,
     },
     {

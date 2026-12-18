@@ -3,7 +3,7 @@ import { setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import GuideTemplate from "./components/GuideTemplate";
 import { getGuideBySlug, getAllGuideSlugs } from "@/data/guides";
-import { guideImage } from "@/data/guides/images";
+import { guideImage, guideVisuals } from "@/data/guides/images";
 
 type PageProps = {
   params: Promise<{ locale: string; slug: string }>;
@@ -49,7 +49,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       images: [
         {
           url: `https://www.tpkele.com${guideImage(slug, "hero")}`,
-          alt: guide.title,
+          alt: guideVisuals[slug].cover.alt,
         },
       ],
     },

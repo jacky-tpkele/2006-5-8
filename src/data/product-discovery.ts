@@ -6,13 +6,45 @@ export const smartComparison = "/blog/smart-circuit-breaker-vs-traditional-break
 
 type Reading = NonNullable<Product["relatedReading"]>[number];
 
+export function spdPurchaseReading(sub: string, locale: string): Reading | undefined {
+  const ru = locale === "ru";
+  if (sub === "ac-spd") {
+    return {
+      href: "/blog/type-1-vs-type-2-spd-tests-ratings-and-installation-positions-2026-guide#ratings-to-check-before-specifying-a-model",
+      title: ru ? "Параметры и сменные модули УЗИП AC" : "AC SPD ratings and replacement checks",
+      description: ru
+        ? "Модули для сетей AC и солнечных цепей DC не взаимозаменяемы. Уточните у производителя артикул для каждой позиции основания УЗИП AC."
+        : "AC and PV DC modules are not interchangeable. Ask the manufacturer to confirm the spare part number for each position on the AC base.",
+    };
+  }
+  if (sub === "dc-spd") {
+    return {
+      href: "/guides/dc-spd-selection-guide#spd-replacement-rfq",
+      title: ru ? "Как запросить цену на сменный модуль УЗИП DC" : "DC SPD cartridge quotation checklist",
+      description: ru
+        ? "Запросите перечень совместимых оснований. Уточните, указана ли цена за один модуль, комплект или УЗИП с основанием."
+        : "Request the compatible base list. Check whether the price covers one cartridge, a set or the complete SPD with its base.",
+    };
+  }
+}
+
+// Use one card per article, even if the catalogue already links to its introduction.
+function withChecklist(product: Product, checklist: Reading): Reading[] {
+  const page = checklist.href.split("#")[0];
+  const others = product.relatedReading?.filter((item) => item.href.split("#")[0] !== page) ?? [];
+  return [checklist, ...others];
+}
+
 // Link by the product family, not by arbitrary matches in titles or descriptions.
 export function selectionReading(product: Product, locale: string): Reading[] {
   const ru = locale === "ru";
   const entry = (href: string, en: string, summary: string, titleRu: string, summaryRu: string): Reading =>
     ({ href, title: ru ? titleRu : en, description: ru ? summaryRu : summary });
   const readings: Reading[] = [];
-  switch (product.subCategorySlug ?? product.parentCategory) {
+  const family = product.subCategorySlug ?? product.parentCategory;
+  const spd = spdPurchaseReading(family, locale);
+  if (spd) return withChecklist(product, spd);
+  switch (family) {
     case "ac-mcb":
       readings.push(entry(acRatingArticle, "MCB ratings and trip curves", "Read rated current, breaking capacity and the trip curve on a breaker label.",
         "Маркировка автоматов AC", "Как различать номинальный ток, отключающую способность и характеристику срабатывания."));
@@ -40,11 +72,6 @@ export function selectionReading(product: Product, locale: string): Reading[] {
       readings.push(entry("/guides/voltage-protector-selection-guide", "Overvoltage and undervoltage protection", "Compare voltage limits, restart delay and installation requirements.",
         "Защита от скачков напряжения", "Сравните пороги отключения, задержку повторного включения и способ установки."));
       break;
-    case "dc-spd":
-      readings.push(entry("/guides/dc-spd-selection-guide", "DC surge protection for solar PV", "Check which SPD ratings to compare for your PV installation.",
-        "УЗИП для солнечных панелей", "Какие параметры УЗИП нужно сравнить для фотоэлектрической системы."));
-      break;
-    case "ac-spd":
     case "SPD":
       readings.push(entry("/blog/understanding-spd-surge", "How surge protection works", "Review the purpose of surge protection before comparing SPD models.",
         "Как работает УЗИП", "Назначение защиты от импульсных перенапряжений и сравнение устройств."));
@@ -54,13 +81,13 @@ export function selectionReading(product: Product, locale: string): Reading[] {
         "УЗО и дифавтоматы", "Сверьте необходимые функции защиты с требованиями к щиту."));
       break;
     case "Combiner Box":
-      readings.push(entry("/guides/pv-combiner-box-guide", "PV combiner box specifications", "Prepare string counts, enclosure requirements and component lists.",
-        "Комплектация щита для солнечных панелей", "Подготовьте число стрингов, требования к корпусу и перечень компонентов."));
-      break;
+      return withChecklist(product, entry("/guides/pv-combiner-box-guide#combiner-box-rfq",
+        "PV combiner box quotation checklist", "List the string inputs, outputs and drawing revision. Specify an empty enclosure, parts kit or wired assembly.",
+        "Запрос цены на щит для солнечных панелей", "Укажите число входов и выходов, версию чертежа и комплект поставки. Уточните, нужен ли пустой корпус, набор компонентов или щит в сборе."));
     case "Energy Meter":
-      readings.push(entry("/guides/din-rail-energy-meter-guide", "DIN rail energy meter selection", "Compare direct and transformer-connected metering for a panel.",
-        "Счётчики на DIN-рейку", "Сравните прямое подключение и подключение через трансформаторы тока."));
-      break;
+      return withChecklist(product, entry("/guides/din-rail-energy-meter-guide#energy-meter-rfq",
+        "Request a DIN rail meter sample", "Specify the readings you need, the connection method and any required accuracy reports for the exact model.",
+        "Как запросить образец прибора на DIN-рейку", "Укажите нужные показания, способ подключения и требования к документам о точности конкретной модели."));
   }
   return [...(product.relatedReading ?? []), ...readings];
 }

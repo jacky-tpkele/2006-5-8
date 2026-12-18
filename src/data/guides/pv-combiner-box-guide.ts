@@ -1,133 +1,94 @@
-import { Guide } from "./index";
+import type { Guide } from "./index";
 
 const pvCombinerBoxGuide: Guide = {
   slug: "pv-combiner-box-guide",
-  title: "PV Combiner Box Selection Guide for Solar Projects",
-  description: "Specify a PV combiner box by string quantity, protection architecture, enclosure class and project environment.",
+  updated: "2026-12-18",
+  title: "PV Combiner Box Selection Guide for Solar Arrays",
+  description: "Map PV strings to inverter inputs, compare plastic and metal enclosures and prepare a drawing and parts list for a custom solar combiner box quote.",
   product: "PV Combiner Box",
   application: "Solar PV",
   sections: [
     {
       id: "selection-overview",
-      title: "Selection Overview",
+      title: "How many strings go in and how many circuits come out?",
       content: `
-        <p>Selecting the right PV Combiner Box is critical for safety, reliability and commercial success. In real projects, a product decision should reflect the electrical system, the installation conditions and the buyer's documentation expectations, not just a basic catalogue line. This guide helps procurement teams, engineers and distributors move from a general product name to a usable specification path.</p>
-        <p>The correct PV Combiner Box selection process starts by understanding the actual application context. For TPKELE customers, this usually means matching product performance to solar PV, building electrical distribution or power-switching conditions, and then connecting the technical decision to quotation, export and project-delivery needs.</p>
-        <div class="callout">Do not select a PV Combiner Box only by one headline parameter. Review system voltage, current, switching duty, coordination and application context together.</div>
+        <p>A four-string PV combiner box inquiry gives the supplier an input count. Does the drawing show one combined output, two groups going to different inverter inputs, or four circuits that stay separate?</p>
+        <p>Mark each incoming string and each outgoing circuit on the single-line diagram. If the grouping is still under review, send the inverter model and mark it as pending. You can then <a class="text-link" href="#application-match">compare enclosure options</a> or go straight to the <a class="text-link" href="#combiner-box-rfq">PV combiner box quotation checklist</a>.</p>
       `,
     },
     {
       id: "what-is-it",
-      title: "What is a PV Combiner Box?",
+      title: "What is a PV combiner box?",
       content: `
-        <p>A PV Combiner Box is a low-voltage electrical product used to perform a defined protective, switching, control or monitoring function inside the system. Its real value is not the device alone, but how accurately it matches the circuit, the environment and the maintenance expectations of the user.</p>
-        <p>When evaluating products, understanding the operating duty, key ratings and failure modes is more important than comparing visual similarities across brands. That makes quotation more accurate and reduces risk during installation and commissioning.</p>
-        <figure class="guide-figure">
-          <img src="/images/guides/pv-combiner-box-guide/figure.png" alt="Functional selection view for PV Combiner Box" />
-          <figcaption>Figure 1. Functional selection view for PV Combiner Box</figcaption>
-        </figure>
+        <p>A PV combiner box brings solar array strings together on the DC side of the inverter. The design defines which strings share an output and which protective or switching devices sit in the enclosure. The inverter input schedule shows where each output goes.</p>
+        <p>Check the two ends of the circuit on the drawing. If they are a battery bank and an inverter, see the <a class="text-link" href="/products/dc-distribution-box">battery-side DC distribution box</a>. If the buyer only needs the housing, compare <a class="text-link" href="/products/enclosures">empty enclosures</a>.</p>
       `,
     },
     {
       id: "key-selection-parameters",
-      title: "Key Selection Parameters",
+      title: "What to mark on the string diagram",
       content: `
-        <p>Before comparing suppliers, buyers should list the parameters that truly determine whether the PV Combiner Box fits the project. Good product selection normally combines electrical ratings, application logic, physical arrangement and commercial documentation needs. That approach is more reliable than selecting by a model number alone.</p>
-        <p>The most efficient workflow for distributors, EPC engineers and procurement managers is to confirm the project conditions first, then compare a short list of technically suitable products, and finally review destination-market and quotation details.</p>
-        <table class="guide-table">
-          <thead>
-            <tr>
-              <th>Parameter</th>
-              <th>Meaning</th>
-              <th>Typical Options</th>
-              <th>Why It Matters</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>String Inputs</td>
-              <td>Number of PV strings entering the box</td>
-              <td>2 / 4 / 6 / 8 / 12+</td>
-              <td>Defines internal architecture</td>
-            </tr>
-            <tr>
-              <td>Protection Scheme</td>
-              <td>Internal protective arrangement</td>
-              <td>Fuse + SPD + Isolator</td>
-              <td>Determines safety and maintenance logic</td>
-            </tr>
-            <tr>
-              <td>Enclosure Class</td>
-              <td>Environmental protection level</td>
-              <td>IP65 / IP66</td>
-              <td>Important for outdoor reliability</td>
-            </tr>
-            <tr>
-              <td>Rated Voltage</td>
-              <td>Maximum DC system voltage</td>
-              <td>600V / 1000V / 1500V</td>
-              <td>Must match the PV system</td>
-            </tr>
-            <tr>
-              <td>Mounting / Cable Entry</td>
-              <td>Practical installation details</td>
-              <td>Wall / String routing</td>
-              <td>Improves site integration</td>
-            </tr>
-          </tbody>
-        </table>
-      `,
-    },
-    {
-      id: "application-match",
-      title: "Application Matching",
-      content: `
-        <p>The same PV Combiner Box family can be used in different projects, but the best specification often changes with the application. Residential systems usually focus on compactness, ease of installation and stable everyday use. Commercial and industrial projects may require higher ratings, more coordination and deeper documentation for internal review or export submission.</p>
-        <p>Next, shortlist products that fit the technical envelope, check supporting documents such as datasheets or test reports, and then align the final choice with the buyer type. For example, a distributor may care more about standardized models and market breadth, while a project buyer may prioritize exact ratings, lead time and documentation completeness.</p>
-        <figure class="guide-figure">
-          <img src="/images/guides/pv-combiner-box-guide/quick-flow.png" alt="Quick selection workflow for PV Combiner Box" />
-          <figcaption>Figure 2. Quick selection workflow for PV Combiner Box</figcaption>
-        </figure>
-      `,
-    },
-    {
-      id: "standards-and-compliance",
-      title: "Standards and Compliance Perspective",
-      content: `
-        <p>Technical standards and market-access expectations should be understood as related but separate topics. A technical standard helps define how a product is evaluated, tested or described. However, mentioning a standard does not automatically mean that every destination market imposes the same mandatory certification route for every product scope.</p>
-        <p>Commercially, another error is waiting too long to review certification documents and market-specific requirements. When this review happens late, quotation and shipment timelines become harder to control. A stronger process combines technical selection and document preparation from the beginning.</p>
-      `,
-    },
-    {
-      id: "faq",
-      title: "FAQ",
-      content: `
-        <div class="faq-section">
-          <div class="faq-item">
-            <h4>What defines the combiner box size?</h4>
-            <p>String quantity, protective devices, isolation requirements and enclosure layout all define the final box configuration.</p>
-          </div>
-          <div class="faq-item">
-            <h4>Why is enclosure protection important?</h4>
-            <p>Because UV, dust, rain and installation conditions directly affect reliability and safety.</p>
-          </div>
-          <div class="faq-item">
-            <h4>Is a combiner box a single product or a configured assembly?</h4>
-            <p>In many projects it is a configured assembly built around string count, fuse architecture, SPD choice and isolator arrangement.</p>
-          </div>
-          <div class="faq-item">
-            <h4>How does the advisor help after selection?</h4>
-            <p>It helps prepare for market and document discussions once the technical structure is clear.</p>
-          </div>
+        <p>Give the box a reference such as CB-01 and use it on the drawing, parts list and quotation. When the inverter has multiple maximum power point trackers (MPPTs), identify the intended input for each output using the inverter manufacturer's terminal names.</p>
+        <div class="tpk-guide__tableWrap">
+          <table class="guide-table">
+            <thead><tr><th scope="col">Drawing detail</th><th scope="col">What the supplier needs to see</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">String inputs</th><td>Module model, modules per string, string IDs, module open-circuit voltage (Voc) and short-circuit current (Isc). Attach the module datasheet.</td></tr>
+              <tr><th scope="row">Output groups</th><td>Which string IDs belong to each output, inverter model, input references and any spare circuits. Distinguish spare terminals from positions that need devices fitted.</td></tr>
+              <tr><th scope="row">Electrical design</th><td>Maximum array voltage at the specified site conditions, design currents, earthing arrangement and fault-current data from the project engineer.</td></tr>
+              <tr><th scope="row">Devices</th><td>Mark each specified fuse and holder, DC breaker, surge protective device (SPD) and isolator. Flag any equipment already included with the inverter.</td></tr>
+              <tr><th scope="row">Cable entries</th><td>Cable count, outside diameter, conductor size, terminal type and entry side. Mark the space available for the box and the direction the door can open.</td></tr>
+            </tbody>
+          </table>
         </div>
       `,
     },
     {
-      id: "related-products",
-      title: "Related Products and Next Steps",
+      id: "application-match",
+      title: "Plastic or metal enclosure for a solar combiner?",
       content: `
-        <p>A complete electrical protection system typically includes more than a single PV Combiner Box. Projects often combine these devices with related products such as circuit breakers, surge protection devices, and monitoring equipment to create a coordinated protection system.</p>
-        <p>After completing the technical review, open the TPKELE Market Access Advisor to continue with the next step: checking likely market requirements, evidence expectations and buyer-facing compliance context for the target product and application.</p>
+        <p>For the <a class="text-link" href="/products/plastic-box-series">plastic combiner box series</a>, compare rail space and cable entry positions. For the <a class="text-link" href="/products/metal-box-series">metal combiner box series</a>, request the proposed internal layout, mounting details and finish. Use the same site temperature range, exposure conditions and enclosure requirements when comparing both options.</p>
+        <p><strong>Example from the empty enclosure catalog.</strong> Both the <a class="text-link" href="/products/enclosure-ha">HA12</a> and <a class="text-link" href="/products/enclosure-hv">HV12</a> are 12-way housings. Their listed widths, heights and depths differ. The HA12 measures 298 × 258 × 122 mm and the HV12 measures 273 × 230 × 110 mm.</p>
+        <p>The way count describes space for modular devices. It does not tell you how many PV strings the assembled box can accept. Ask for a layout showing the selected components, wiring space and cable glands before approving a housing.</p>
+      `,
+    },
+    {
+      id: "combiner-box-rfq",
+      title: "PV combiner box RFQ checklist",
+      content: `
+        <p>For a request for quotation (RFQ), send the drawing revision and quantity for each box. State the destination, required delivery date and whether you need an empty enclosure, a loose parts kit or an assembled and wired unit.</p>
+        <div class="callout">
+          <p><strong>Example inquiry.</strong> “Please quote CB-01 to drawing revision B. The drawing shows four incoming strings and two separate outputs. Identify the terminals for each output on the proposed layout. Include internal wiring, labels and cable glands in the unit price. List any substitutions, exclusions and spare parts separately.”</p>
+        </div>
+        <p><a class="text-link" href="/resources/buyer-support#upload">Attach the single-line diagram and bill of materials</a> if available. For an early estimate, identify the known inputs and outputs and list the details your engineer still needs to confirm.</p>
+      `,
+    },
+    {
+      id: "standards-and-compliance",
+      title: "Which documents cover the complete box?",
+      content: `
+        <p>Request a drawing, component schedule and available verification records that identify the offered assembly. Check the scope of each record against the model codes, enclosure and cable entries on the offer.</p>
+        <p><a class="text-link" href="https://webstore.iec.ch/en/publication/79126">IEC 61439-8:2026</a> covers design and verification of PV assemblies within its scope. <a class="text-link" href="https://webstore.iec.ch/en/publication/2452">IEC 60529</a> defines the enclosure IP classification. If the tender specifies an IP rating, ask which configuration the evidence covers, including the fitted glands and openings.</p>
+      `,
+    },
+    {
+      id: "faq",
+      title: "Questions to resolve before accepting a quote",
+      content: `
+        <h3>Does every inverter need an external combiner box?</h3>
+        <p>Check the inverter's input arrangement and included protection with the project designer. Ask the supplier to price only the external functions shown on the approved drawing.</p>
+        <h3>Is a four-input quote comparable to another four-input quote?</h3>
+        <p>Compare the output groups, fitted devices per circuit, terminals, enclosure, internal wiring and test documentation. Ask each supplier to mark missing items against the same parts list.</p>
+        <h3>What changes when spare strings are planned?</h3>
+        <p>Specify whether the buyer wants space reserved, additional cable entries or fully equipped spare circuits. Request a separate price for the expansion items.</p>
+      `,
+    },
+    {
+      id: "related-products",
+      title: "Start a box specification",
+      content: `
+        <p><a class="text-link" href="/products/category/combiner-box">Compare PV combiner box series</a> before requesting a model-specific quote. To prepare a parts list, <a class="text-link" href="/products/distribution-boxes/configurator?type=dc">configure a DC box</a> or <a class="text-link" href="/products/distribution-boxes/configurator?type=empty">specify an empty housing</a> for local assembly.</p>
+        <p>For a hybrid plant with multiple panels, use the <a class="text-link" href="/guides/solar-pv-protection-system-guide">solar PV protection system guide</a> to separate the PV array, battery and AC box quotations.</p>
       `,
     },
   ],

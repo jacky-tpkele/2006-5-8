@@ -3,7 +3,7 @@ import { acRatingArticle } from "../product-discovery";
 
 const acMcbGuide: Guide = {
   slug: "ac-mcb-selection-guide",
-  updated: "2026-12-17",
+  updated: "2026-12-18",
   title: "AC MCB Selection Guide | How to Read a Breaker Rating",
   description: "Read a C16 breaker rating, check breaking capacity in kA and use a sample C-curve MCB enquiry to compare factory prices from AC MCB suppliers.",
   product: "AC MCB",
@@ -36,10 +36,6 @@ const acMcbGuide: Guide = {
       content: `
         <p>An AC miniature circuit breaker (MCB) provides overload and short-circuit protection for an alternating-current circuit. If the panel schedule also calls for residual current protection, look for the separate requirement in the design. A standard MCB does not provide that function.</p>
         <p>Compare the protection functions in the <a class="text-link" href="/guides/rccb-rcbo-selection-guide">RCCB and RCBO guide</a> before requesting a combined device.</p>
-        <figure class="guide-figure">
-          <img src="/images/guides/ac-mcb-selection-guide/figure.png" alt="Functional selection view for AC MCB" />
-          <figcaption>Figure 1. Functional selection view for AC MCB</figcaption>
-        </figure>
       `,
     },
     {
@@ -64,10 +60,6 @@ const acMcbGuide: Guide = {
       content: `
         <p><strong>Replacement order.</strong> Send the original part number, label photo and panel dimensions. Ask for a drawing showing module width, terminals and busbar connections so the panel builder can check fit.</p>
         <p><strong>New panel or distributor order.</strong> List each pole count, current and trip curve on its own line with a quantity. Keep the <a class="text-link" href="/products/ac-mcb-2p">2P</a>, <a class="text-link" href="/products/ac-mcb-3p">3P</a> and <a class="text-link" href="/products/ac-mcb-4p">4P</a> options separate when requesting samples.</p>
-        <figure class="guide-figure">
-          <img src="/images/guides/ac-mcb-selection-guide/quick-flow.png" alt="Quick selection workflow for AC MCB" />
-          <figcaption>Figure 2. Quick selection workflow for AC MCB</figcaption>
-        </figure>
       `,
     },
     {

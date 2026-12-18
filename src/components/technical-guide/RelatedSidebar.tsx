@@ -1,11 +1,12 @@
-import Image from "next/image";
+import GuidePhoto from "./GuidePhoto";
+import type { Photo } from "@/data/guides/images";
 import Link from "next/link";
 
 type RelatedProduct = {
   name: string;
   href: string;
   desc: string;
-  image?: string;
+  photo?: Photo;
 };
 
 type RelatedSidebarProps = {
@@ -22,20 +23,12 @@ export default function RelatedSidebar({ items }: RelatedSidebarProps) {
       <div className="tpk-guide__productList">
         {items.map((item) => (
           <Link key={item.name} href={item.href} className="tpk-guide__productItem">
-            {item.image ? (
+            {item.photo && (
               <div className="tpk-guide__productThumb">
-                <Image
-                  src={item.image}
-                  alt={item.name}
-                  width={58}
-                  height={58}
-                  className="tpk-guide__productThumbImg"
-                />
+                <GuidePhoto photo={item.photo} view="thumb" />
               </div>
-            ) : (
-              <div className="tpk-guide__productThumb" />
             )}
-            <div>
+            <div style={item.photo ? undefined : { gridColumn: "1 / -1" }}>
               <strong>{item.name}</strong>
               <p>{item.desc}</p>
               <span>View Product →</span>

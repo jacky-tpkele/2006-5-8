@@ -12,7 +12,9 @@ import {
   subCategories,
 } from "@/data/site";
 import { getProducts, getSubCategory } from "@/lib/i18n";
+import { spdExample } from "../purchase";
 import { modelCatalog } from "@/data/model-catalogs";
+import { spdPurchaseReading } from "@/data/product-discovery";
 import { alternateLanguages, localizedPath } from "@/lib/locale-path";
 
 type SubPageProps = {
@@ -62,8 +64,10 @@ export default async function SubCategoryPage({ params }: SubPageProps) {
   if (!subCat || !category || subCat.parent !== category) notFound();
 
   const items = getProducts(locale).filter((p) => p.subCategorySlug === sub);
-  const cover = items[0]?.image;
+  const example = spdExample(sub);
+  const cover = example?.src ?? items[0]?.image;
   const catalog = modelCatalog(sub, locale);
+  const spdReading = spdPurchaseReading(sub, locale);
   const pageUrl = (path: string) => site.url + localizedPath(path, locale);
   const url = pageUrl(`/products/category/${slug}/${sub}`);
 
@@ -129,7 +133,7 @@ export default async function SubCategoryPage({ params }: SubPageProps) {
         </div>
         {cover && (
           <div className="detail-visual">
-            <Image src={cover} alt={`${subCat.label} product family`} width={360} height={390} priority />
+            <Image src={cover} alt={example ? subCat.label + (sub === "ac-spd" ? " 4P" : " 2P") : `${subCat.label} product family`} width={360} height={example ? 360 : 390} priority />
           </div>
         )}
       </section>
@@ -149,7 +153,7 @@ export default async function SubCategoryPage({ params }: SubPageProps) {
           {items.map((product) => (
             <article className="product-card" key={product.slug}>
               <div className="product-card-image">
-                <Image src={product.image} alt={product.name} width={220} height={220} />
+                <Image src={spdExample(product.slug)?.src ?? product.image} alt={product.name} width={220} height={220} />
               </div>
               <div className="product-card-body">
                 <h3>{product.name}</h3>
@@ -189,6 +193,14 @@ export default async function SubCategoryPage({ params }: SubPageProps) {
               </Link>
             )}
           </div>
+          {spdReading && (
+            <p className="persona-note">
+              {spdReading.description}{" "}
+              <Link href={spdReading.href} className="text-link">
+                {spdReading.title}{locale === "ru" ? " (англ.)" : ""} →
+              </Link>
+            </p>
+          )}
         </section>
       )}
 

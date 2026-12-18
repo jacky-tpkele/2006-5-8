@@ -52,6 +52,17 @@ for (const family of ["ats", "ac-spd", "dc-spd"]) {
   assert.equal(redirectFor(path + "-123")?.destination, path, "Lost legacy redirect for " + path);
 }
 
+const guidePaths = paths.filter(path => path.startsWith("/guides/"));
+const checklistGuides = new Set([
+  "/guides/wifi-circuit-breaker-buying-guide", "/guides/ac-mcb-selection-guide",
+  "/guides/dc-mcb-selection-guide", "/guides/ats-selection-guide",
+  "/guides/voltage-protector-selection-guide", "/guides/dc-spd-selection-guide",
+  "/guides/din-rail-energy-meter-guide", "/guides/pv-combiner-box-guide",
+  "/guides/solar-pv-protection-system-guide",
+]);
+assert.equal(new Set(guidePaths).size, 11, "Expected 11 canonical guide routes");
+for (const path of checklistGuides) assert(guidePaths.includes(path), "Missing buyer guide: " + path);
+
 for (const locale of ["en", "ru"]) {
   const prefix = locale === "en" ? "" : "/" + locale;
   const solar = appPage(locale, "/solar-dc-protection");
@@ -83,14 +94,22 @@ for (const locale of ["en", "ru"]) {
   assert(paths.includes(guide), "Missing canonical combiner box guide");
   // The /ru navigation shell and legacy redirects still work while the
   // article itself is in English. Only the canonical article is advertised.
-  for (const path of paths.filter((path) => path.startsWith("/guides/"))) {
-    const article = appPage(locale, path);
+  for (const path of guidePaths) {
+    // Count actual rendered elements, excluding data serialized by React.
+    const article = appPage(locale, path).replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
+    const address = prefix + path;
     assert(article.includes('rel="canonical" href="https://www.tpkele.com' + path + '"'), "Guide canonical: " + prefix + path);
     assert.equal((article.match(/<h1\b/g) ?? []).length, 1, "Missing guide title: " + prefix + path);
     assert(!paths.includes("/ru" + path), "Duplicate English guide: " + path);
-    if (/\/(wifi-circuit-breaker-buying|ac-mcb-selection|dc-mcb-selection|ats-selection|voltage-protector-selection)-guide$/.test(path)) {
-      assert.equal((article.match(/<fieldset\b/g) ?? []).length, 1, "Missing or duplicate buyer checklist: " + path);
-      assert(article.includes("Review quote request"), "Missing review action: " + path);
+    assert.equal((article.match(/\sid="model-details"/g) ?? []).length, 1, "Missing or duplicate model details: " + address);
+    assert.equal((article.match(/<a\b[^>]*\sclass="next-step-card"[^>]*>/g) ?? []).length, 4,
+      "Expected four next-step cards: " + address);
+    assert.match(article, /<a\b[^>]*\shref="\/resources\/buyer-support#upload"/, "Missing file upload link: " + address);
+    assert.doesNotMatch(article.replace(/%2f/gi, "/"), /\/images\/(?:guides\/|blog\/smart-distribution-monitoring-concept\.webp)/i,
+      "Retired guide image: " + address);
+    if (checklistGuides.has(path)) {
+      assert.equal((article.match(/<fieldset\b/g) ?? []).length, 1, "Missing or duplicate buyer checklist: " + address);
+      assert(article.includes("Review quote request"), "Missing review action: " + address);
     }
   }
   for (const family of ["dc-spd", "ac-spd", "smart-circuit-breaker"]) {

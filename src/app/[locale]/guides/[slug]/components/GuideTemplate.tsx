@@ -1,14 +1,11 @@
-"use client";
-
-import Image from "next/image";
+import GuidePhoto from "@/components/technical-guide/GuidePhoto";
 import Link from "next/link";
 import type { Guide } from "@/data/guides";
-import { guideImage } from "@/data/guides/images";
+import { guideVisuals } from "@/data/guides/images";
 import OnThisPage from "@/components/technical-guide/OnThisPage";
 import QuickSupportCard from "@/components/technical-guide/QuickSupportCard";
 import GuideInquiry from "@/components/technical-guide/GuideInquiry";
 import RelatedSidebar from "@/components/technical-guide/RelatedSidebar";
-import ResourceList from "@/components/technical-guide/ResourceList";
 import { NextStep } from "@/components/resources/NextStep";
 import { ctaHref, guideCtaItem } from "@/components/box-configurator/ConfiguratorLink";
 import "./guide.css";
@@ -18,11 +15,37 @@ type GuideTemplateProps = {
   guide: Guide;
 };
 
-const rcboProduct = {
-  name: "1P+N RCBO",
-  href: "/products/1pn-rcbo",
-  desc: "Residual current and overcurrent protection in an 18 mm module",
-  image: "/assets/products/rcbo-1pn-18mm/rcbo-1pn-18mm-front.webp",
+// Reuse the same framing in the article and the product list.
+const ac = guideVisuals["ac-mcb-selection-guide"].cover;
+const dc = guideVisuals["dc-mcb-selection-guide"].cover;
+const spd = guideVisuals["dc-spd-selection-guide"];
+const wifi = guideVisuals["wifi-circuit-breaker-buying-guide"];
+const products = {
+  ac: { name: "AC MCB", href: "/products/ac-mcb", desc: "Building and industrial circuit protection", photo: ac },
+  dc: { name: "DC MCB", href: "/products/dc-mcb", desc: "PV string and combiner box protection", photo: dc },
+  dcSpd: { name: "DC SPD", href: "/products/dc-spd", desc: "Surge protection for PV circuits", photo: spd.cover },
+  acSpd: { name: "AC SPD", href: "/products/ac-spd", desc: "AC distribution surge protection", photo: spd.detail },
+  box: { name: "Combiner Box", href: "/products/combiner-box", desc: "PV string inputs and protection options" },
+  rcbo: { name: "1P+N RCBO", href: "/products/1pn-rcbo", desc: "Residual current and overcurrent protection", photo: guideVisuals["rccb-rcbo-selection-guide"].cover },
+  ats: { name: "ATS", href: "/products/ats", desc: "Automatic source transfer", photo: guideVisuals["ats-selection-guide"].cover },
+  voltage: { name: "Voltage Protector", href: "/products/voltage-protector", desc: "Overvoltage and undervoltage protection", photo: guideVisuals["voltage-protector-selection-guide"].cover },
+  meter: { name: "Energy Meter", href: "/products/energy-meter", desc: "DIN rail energy metering", photo: guideVisuals["din-rail-energy-meter-guide"].cover },
+  smart1: { name: "18 mm Wi-Fi 1P", href: "/products/wifi-smart-mcb-1p", desc: "Compact single-relay model", photo: wifi.detail },
+  smart2: { name: "2P Wi-Fi", href: "/products/wifi-smart-mcb-2p", desc: "Single or dual relay options", photo: wifi.cover },
+  leakage: { name: "Wi-Fi earth leakage model", href: "/products/wifi-earthleakage-mcb", desc: "Leakage current and temperature monitoring" },
+};
+const related: Record<string, (keyof typeof products)[]> = {
+  "wifi-circuit-breaker-buying-guide": ["smart1", "smart2", "leakage"],
+  "dc-mcb-selection-guide": ["dc", "dcSpd", "box"],
+  "dc-spd-selection-guide": ["dcSpd", "dc", "acSpd", "box"],
+  "ac-mcb-selection-guide": ["ac", "rcbo", "acSpd", "meter"],
+  "ats-selection-guide": ["ats", "ac", "acSpd", "meter"],
+  "voltage-protector-selection-guide": ["voltage", "acSpd", "ac", "meter"],
+  "din-rail-energy-meter-guide": ["meter", "ac", "voltage", "ats"],
+  "pv-combiner-box-guide": ["box", "dc", "dcSpd"],
+  "dc-isolator-selection-guide": ["dc", "dcSpd", "box"],
+  "rccb-rcbo-selection-guide": ["rcbo", "ac", "voltage", "acSpd"],
+  "solar-pv-protection-system-guide": ["dc", "dcSpd", "box", "ac"],
 };
 
 export default function GuideTemplate({ guide }: GuideTemplateProps) {
@@ -35,86 +58,8 @@ export default function GuideTemplate({ guide }: GuideTemplateProps) {
   const configItem = guideCtaItem[guide.slug];
   const configuratorUrl = configItem ? ctaHref(configItem) : null;
 
-  const heroImage = guideImage(guide.slug, "hero");
-  const quickFlowImage = guideImage(guide.slug, "quick-flow");
-
-  // Related products based on guide context — each guide shows its own relevant products
-  const relatedProductsMap: Record<string, { name: string; href: string; desc: string; image: string }[]> = {
-    "wifi-circuit-breaker-buying-guide": [
-      { name: "18 mm Wi-Fi 1P", href: "/products/wifi-smart-mcb-1p", desc: "Compact single-relay model", image: "/assets/products/smart-mcb-18mm.webp" },
-      { name: "2P Wi-Fi", href: "/products/wifi-smart-mcb-2p", desc: "Single or dual relay options", image: "/assets/products/smart-mcb-2p.webp" },
-      { name: "Wi-Fi earth leakage model", href: "/products/wifi-earthleakage-mcb", desc: "Leakage current and temperature monitoring", image: "/assets/products/smart-mcb-leakage.webp" },
-    ],
-    "dc-mcb-selection-guide": [
-      { name: "DC MCB", href: "/products/dc-mcb", desc: "PV string and combiner box overcurrent protection", image: "/assets/products/gallery/dc-mcb-1p-1.webp" },
-      { name: "DC SPD", href: "/products/dc-spd", desc: "Surge protection for PV DC circuits", image: "/assets/home-products-normalized/spd.webp" },
-      { name: "Combiner Box", href: "/products/combiner-box", desc: "PV string aggregation and protection enclosure", image: "/assets/home-products-normalized/combiner-box.webp" },
-    ],
-    "dc-spd-selection-guide": [
-      { name: "DC SPD", href: "/products/dc-spd", desc: "Surge protection for PV DC circuits", image: "/assets/home-products-normalized/spd.webp" },
-      { name: "DC MCB", href: "/products/dc-mcb", desc: "PV string and combiner box overcurrent protection", image: "/assets/products/gallery/dc-mcb-1p-1.webp" },
-      { name: "AC SPD", href: "/products/ac-spd", desc: "Surge protection for AC distribution systems", image: "/assets/home-products-normalized/spd.webp" },
-      { name: "Combiner Box", href: "/products/combiner-box", desc: "PV string aggregation and protection enclosure", image: "/assets/home-products-normalized/combiner-box.webp" },
-    ],
-    "ac-mcb-selection-guide": [
-      { name: "AC MCB", href: "/products/ac-mcb", desc: "Building and industrial circuit protection", image: "/assets/products/gallery/ac-mcb-1p-1.webp" },
-      rcboProduct,
-      { name: "AC SPD", href: "/products/ac-spd", desc: "Surge protection for AC distribution systems", image: "/assets/home-products-normalized/spd.webp" },
-      { name: "Energy Meter", href: "/products/energy-meter", desc: "DIN rail energy metering and monitoring", image: "/assets/home-products-normalized/din-rail-energy-meter.webp" },
-    ],
-    "ats-selection-guide": [
-      { name: "ATS", href: "/products/ats", desc: "Automatic source transfer for backup power", image: "/assets/products/gallery/ats-st-2p-1.webp" },
-      { name: "AC MCB", href: "/products/ac-mcb", desc: "Building and industrial circuit protection", image: "/assets/products/gallery/ac-mcb-1p-1.webp" },
-      { name: "AC SPD", href: "/products/ac-spd", desc: "Surge protection for AC distribution systems", image: "/assets/home-products-normalized/spd.webp" },
-      { name: "Energy Meter", href: "/products/energy-meter", desc: "DIN rail energy metering and monitoring", image: "/assets/home-products-normalized/din-rail-energy-meter.webp" },
-    ],
-    "voltage-protector-selection-guide": [
-      { name: "Voltage Protector", href: "/products/voltage-protector", desc: "Over/under voltage protection for sensitive loads", image: "/assets/products/gallery/pn2-va2-1.webp" },
-      { name: "AC SPD", href: "/products/ac-spd", desc: "Surge protection for AC distribution systems", image: "/assets/home-products-normalized/spd.webp" },
-      { name: "AC MCB", href: "/products/ac-mcb", desc: "Building and industrial circuit protection", image: "/assets/products/gallery/ac-mcb-1p-1.webp" },
-      { name: "Energy Meter", href: "/products/energy-meter", desc: "DIN rail energy metering and monitoring", image: "/assets/home-products-normalized/din-rail-energy-meter.webp" },
-    ],
-    "din-rail-energy-meter-guide": [
-      { name: "Energy Meter", href: "/products/energy-meter", desc: "DIN rail energy metering and monitoring", image: "/assets/home-products-normalized/din-rail-energy-meter.webp" },
-      { name: "AC MCB", href: "/products/ac-mcb", desc: "Building and industrial circuit protection", image: "/assets/products/gallery/ac-mcb-1p-1.webp" },
-      { name: "Voltage Protector", href: "/products/voltage-protector", desc: "Over/under voltage protection for sensitive loads", image: "/assets/products/gallery/pn2-va2-1.webp" },
-      { name: "ATS", href: "/products/ats", desc: "Automatic source transfer for backup power", image: "/assets/products/gallery/ats-st-2p-1.webp" },
-    ],
-    "pv-combiner-box-guide": [
-      { name: "Combiner Box", href: "/products/combiner-box", desc: "PV string aggregation and protection enclosure", image: "/assets/home-products-normalized/combiner-box.webp" },
-      { name: "DC MCB", href: "/products/dc-mcb", desc: "PV string and combiner box overcurrent protection", image: "/assets/products/gallery/dc-mcb-1p-1.webp" },
-      { name: "DC SPD", href: "/products/dc-spd", desc: "Surge protection for PV DC circuits", image: "/assets/home-products-normalized/spd.webp" },
-    ],
-    "dc-isolator-selection-guide": [
-      { name: "DC MCB", href: "/products/dc-mcb", desc: "PV string and combiner box overcurrent protection", image: "/assets/products/gallery/dc-mcb-1p-1.webp" },
-      { name: "DC SPD", href: "/products/dc-spd", desc: "Surge protection for PV DC circuits", image: "/assets/home-products-normalized/spd.webp" },
-      { name: "Combiner Box", href: "/products/combiner-box", desc: "PV string aggregation and protection enclosure", image: "/assets/home-products-normalized/combiner-box.webp" },
-    ],
-    "rccb-rcbo-selection-guide": [
-      rcboProduct,
-      { name: "AC MCB", href: "/products/ac-mcb", desc: "Building and industrial circuit protection", image: "/assets/products/gallery/ac-mcb-1p-1.webp" },
-      { name: "Voltage Protector", href: "/products/voltage-protector", desc: "Over/under voltage protection for sensitive loads", image: "/assets/products/gallery/pn2-va2-1.webp" },
-      { name: "AC SPD", href: "/products/ac-spd", desc: "Surge protection for AC distribution systems", image: "/assets/home-products-normalized/spd.webp" },
-    ],
-    "solar-pv-protection-system-guide": [
-      { name: "DC MCB", href: "/products/dc-mcb", desc: "PV string and combiner box overcurrent protection", image: "/assets/products/gallery/dc-mcb-1p-1.webp" },
-      { name: "DC SPD", href: "/products/dc-spd", desc: "Surge protection for PV DC circuits", image: "/assets/home-products-normalized/spd.webp" },
-      { name: "Combiner Box", href: "/products/combiner-box", desc: "PV string aggregation and protection enclosure", image: "/assets/home-products-normalized/combiner-box.webp" },
-      { name: "AC MCB", href: "/products/ac-mcb", desc: "Building and industrial circuit protection", image: "/assets/products/gallery/ac-mcb-1p-1.webp" },
-    ],
-  };
-
-  const relatedProducts = relatedProductsMap[guide.slug] || [
-    { name: "DC MCB", href: "/products/dc-mcb", desc: "PV string and combiner box overcurrent protection", image: "/assets/products/gallery/dc-mcb-1p-1.webp" },
-    { name: "DC SPD", href: "/products/dc-spd", desc: "Surge protection for PV DC circuits", image: "/assets/home-products-normalized/spd.webp" },
-    { name: "AC MCB", href: "/products/ac-mcb", desc: "Building and industrial circuit protection", image: "/assets/products/gallery/ac-mcb-1p-1.webp" },
-    { name: "ATS", href: "/products/ats", desc: "Automatic source transfer for backup power", image: "/assets/products/gallery/ats-st-2p-1.webp" },
-  ];
-
-  const resources = [
-    { title: "Technical Datasheet", href: "#", type: "PDF" },
-    { title: "Selection Guide", href: "#", type: "PDF" },
-  ];
+  const visual = guideVisuals[guide.slug];
+  const relatedProducts = related[guide.slug].map(key => products[key]);
 
   return (
     <main className="tpk-guide">
@@ -140,30 +85,37 @@ export default function GuideTemplate({ guide }: GuideTemplateProps) {
               </div>
               <h1>{guide.title}</h1>
               <p className="tpk-guide__intro">{guide.description}</p>
-              <div className="tpk-guide__meta">
-                <div className="tpk-guide__avatar" />
-                <div>
-                  <strong>TPKELE Technical Guides</strong>
-                  <div>Selection and quotation checklist</div>
-                </div>
-              </div>
+              <a className="tpk-guide__jump" href="#model-details">{visual.heading} ↓</a>
             </div>
-            <div className="tpk-guide__heroImageWrap">
-              <Image
-                src={heroImage}
-                alt={guide.title}
-                width={1600}
-                height={900}
-                className="tpk-guide__heroImage"
-                priority
-              />
-            </div>
+            <figure className="tpk-guide__cover">
+              <GuidePhoto photo={visual.cover} view="cover" />
+              <figcaption><Link href={visual.href}>{visual.label} →</Link></figcaption>
+            </figure>
           </section>
+
+          <details className="tpk-guide__contents">
+            <summary>In this guide</summary>
+            {guide.sections.map(s => <a key={s.id} href={`#${s.id}`}>{s.title}</a>)}
+          </details>
 
           {guide.sections.map((section, index) => (
             <section id={section.id} key={section.id} className="tpk-guide__section">
               <h2>{index + 1}. {section.title}</h2>
               <div dangerouslySetInnerHTML={{ __html: section.content }} />
+              {section.id === visual.section && (
+                <figure id="model-details" className="tpk-guide__detail">
+                  <GuidePhoto photo={visual.detail} view="detail" />
+                  <figcaption>
+                    <h3>{visual.heading}</h3>
+                    <dl>
+                      {visual.notes.map(([term, note]) => (
+                        <div key={term}><dt>{term}</dt><dd>{note}</dd></div>
+                      ))}
+                    </dl>
+                    <Link href={visual.link}>{visual.action} →</Link>
+                  </figcaption>
+                </figure>
+              )}
               <GuideInquiry section={section.id} product={guide.product} />
             </section>
           ))}
@@ -176,18 +128,6 @@ export default function GuideTemplate({ guide }: GuideTemplateProps) {
               </div>
               <Link href={configuratorUrl} className="tpk-guide__button">
                 Configure a Box Online
-              </Link>
-            </section>
-          )}
-
-          {marketAccessUrl && (
-            <section className="tpk-guide__advisorBlock">
-              <div>
-                <h2>Need market-specific export guidance?</h2>
-                <p>Use the TPKELE Market Access Advisor to review likely standards, document expectations and buyer-facing market information for the selected product and application.</p>
-              </div>
-              <Link href={marketAccessUrl} className="tpk-guide__button">
-                Open Market Access Advisor
               </Link>
             </section>
           )}
@@ -209,27 +149,23 @@ export default function GuideTemplate({ guide }: GuideTemplateProps) {
           )}
 
           <NextStep
-            title="Continue Your Journey"
-            description="Explore related resources to complete your product selection and compliance workflow"
+            title="Project resources"
+            description="Check local requirements or send your specifications for a quote."
             actions={[
               {
                 title: "Market Access Advisor",
                 href: marketAccessUrl || "/resources/market-access-advisor",
-                description: "Check country-specific standards and certification requirements for your target market",
-                icon: "✓",
-                badge: "COMPLIANCE",
+                description: "Check document requirements for your destination country.",
               },
               {
                 title: "Standards Database",
                 href: "/resources/standards-database",
-                description: "Browse IEC and UL technical standards relevant to this product category",
-                icon: "📚",
+                description: "Find the IEC or UL reference listed on a specification.",
               },
               {
                 title: "Application Solutions",
                 href: "/resources/application-solutions",
-                description: "See real-world system designs and application examples",
-                icon: "🔧",
+                description: "Compare typical layouts and equipment by application.",
               },
             ]}
           />
@@ -253,16 +189,6 @@ export default function GuideTemplate({ guide }: GuideTemplateProps) {
               </Link>
             </div>
           )}
-          <ResourceList items={resources} />
-          <div className="tpk-guide__sidebarCard">
-            <Image
-              src={quickFlowImage}
-              alt={guide.slug === "wifi-circuit-breaker-buying-guide" ? "2P Wi-Fi model dimensions" : "Quick selection flow"}
-              width={400}
-              height={500}
-              className="tpk-guide__sidebarImage"
-            />
-          </div>
         </aside>
       </div>
     </main>

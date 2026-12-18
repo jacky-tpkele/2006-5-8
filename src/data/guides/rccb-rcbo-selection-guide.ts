@@ -2,132 +2,79 @@ import { Guide } from "./index";
 
 const rccbRcboSelectionGuide: Guide = {
   slug: "rccb-rcbo-selection-guide",
-  title: "RCCB and RCBO Selection Guide for Leakage Protection",
-  description: "Know when to select RCCB or RCBO and how to match residual current protection to the circuit.",
+  updated: "2026-12-18",
+  title: "RCCB vs RCBO Selection Guide for Switchboards",
+  description: "Compare RCCB and RCBO protection, read C20 and 30 mA markings, and check Type A evidence and 1P+N dimensions before approving a switchboard order.",
   product: "RCCB / RCBO",
   application: "Residential",
   sections: [
     {
       id: "selection-overview",
-      title: "Selection Overview",
+      title: "RCCB or RCBO for each circuit?",
       content: `
-        <p>Selecting the right RCCB / RCBO is critical for safety, reliability and commercial success. In real projects, a product decision should reflect the electrical system, the installation conditions and the buyer's documentation expectations, not just a basic catalogue line. This guide helps procurement teams, engineers and distributors move from a general product name to a usable specification path.</p>
-        <p>The correct RCCB / RCBO selection process starts by understanding the actual application context. For TPKELE customers, this usually means matching product performance to solar PV, building electrical distribution or power-switching conditions, and then connecting the technical decision to quotation, export and project-delivery needs.</p>
-        <div class="callout">Do not select a RCCB / RCBO only by one headline parameter. Review system voltage, current, switching duty, coordination and application context together.</div>
+        <p>Start with the switchboard schedule. Find the device that provides residual current protection and the one that handles overloads and short circuits. This tells you whether to price separate devices or a combined unit.</p>
+        <div class="callout"><strong>Example for a four-circuit board</strong><p>One drawing may show a shared RCCB and four branch MCBs. Another may specify one RCBO per circuit. Compare the full parts lists, space and circuits affected by a trip. Ask the designer to approve any change between arrangements.</p></div>
       `,
     },
     {
       id: "what-is-it",
-      title: "What is a RCCB / RCBO?",
+      title: "What protection does each device provide?",
       content: `
-        <p>A RCCB / RCBO is a low-voltage electrical product used to perform a defined protective, switching, control or monitoring function inside the system. Its real value is not the device alone, but how accurately it matches the circuit, the environment and the maintenance expectations of the user.</p>
-        <p>When evaluating products, understanding the operating duty, key ratings and failure modes is more important than comparing visual similarities across brands. That makes quotation more accurate and reduces risk during installation and commissioning.</p>
-        <figure class="guide-figure">
-          <img src="/images/guides/rccb-rcbo-selection-guide/figure.png" alt="Functional selection view for RCCB / RCBO" />
-          <figcaption>Figure 1. Functional selection view for RCCB / RCBO</figcaption>
-        </figure>
+        <p><strong>RCCB.</strong> A residual current circuit breaker detects residual current. It relies on separate devices for overcurrent protection. Ask which breaker or fuse the design specifies and request the coordination details.</p>
+        <p><strong>RCBO.</strong> A residual current breaker with overcurrent protection combines residual current, overload and short-circuit protection. The <a class="text-link" href="/guides/ac-mcb-selection-guide">AC MCB guide</a> explains the current and trip-curve markings.</p>
       `,
     },
     {
       id: "key-selection-parameters",
-      title: "Key Selection Parameters",
+      title: "How to read an RCBO schedule",
       content: `
-        <p>Before comparing suppliers, buyers should list the parameters that truly determine whether the RCCB / RCBO fits the project. Good product selection normally combines electrical ratings, application logic, physical arrangement and commercial documentation needs. That approach is more reliable than selecting by a model number alone.</p>
-        <p>The most efficient workflow for distributors, EPC engineers and procurement managers is to confirm the project conditions first, then compare a short list of technically suitable products, and finally review destination-market and quotation details.</p>
+        <p>These example entries describe separate requirements. Confirm the combination for the exact order code.</p>
         <table class="guide-table">
-          <thead>
-            <tr>
-              <th>Parameter</th>
-              <th>Meaning</th>
-              <th>Typical Options</th>
-              <th>Why It Matters</th>
-            </tr>
-          </thead>
+          <thead><tr><th scope="col">Entry</th><th scope="col">What it tells the buyer</th></tr></thead>
           <tbody>
-            <tr>
-              <td>Rated Voltage</td>
-              <td>Maximum operating voltage</td>
-              <td>Application-specific</td>
-              <td>Must exceed the real system voltage</td>
-            </tr>
-            <tr>
-              <td>Rated Current</td>
-              <td>Continuous operating current</td>
-              <td>Standard current steps</td>
-              <td>Must match the circuit load</td>
-            </tr>
-            <tr>
-              <td>Breaking / Withstand Duty</td>
-              <td>Fault or switching performance</td>
-              <td>Model-specific</td>
-              <td>Ensures safe operation</td>
-            </tr>
-            <tr>
-              <td>Poles / Configuration</td>
-              <td>Mechanical and electrical arrangement</td>
-              <td>1P / 2P / 3P / 4P</td>
-              <td>Depends on system wiring</td>
-            </tr>
-            <tr>
-              <td>Standards Basis</td>
-              <td>Technical evaluation foundation</td>
-              <td>IEC / project-specific</td>
-              <td>Supports engineering review</td>
-            </tr>
+            <tr><th scope="row">C20</th><td>C is the overcurrent trip curve. The rated current is 20 A.</td></tr>
+            <tr><th scope="row">30 mA</th><td>Rated residual operating current. Check the sensitivity specified for this circuit.</td></tr>
+            <tr><th scope="row">Type A</th><td>Residual current waveforms the device detects. Confirm the type on the datasheet.</td></tr>
+            <tr><th scope="row">6 kA</th><td>Short-circuit breaking capacity. Check the voltage, test standard and project fault study.</td></tr>
           </tbody>
         </table>
       `,
     },
     {
       id: "application-match",
-      title: "Application Matching",
+      title: "Will a 1P+N RCBO fit the existing board?",
       content: `
-        <p>The same RCCB / RCBO family can be used in different projects, but the best specification often changes with the application. Residential systems usually focus on compactness, ease of installation and stable everyday use. Commercial and industrial projects may require higher ratings, more coordination and deeper documentation for internal review or export submission.</p>
-        <p>Next, shortlist products that fit the technical envelope, check supporting documents such as datasheets or test reports, and then align the final choice with the buyer type. For example, a distributor may care more about standardized models and market breadth, while a project buyer may prioritize exact ratings, lead time and documentation completeness.</p>
-        <figure class="guide-figure">
-          <img src="/images/guides/rccb-rcbo-selection-guide/quick-flow.png" alt="Quick selection workflow for RCCB / RCBO" />
-          <figcaption>Figure 2. Quick selection workflow for RCCB / RCBO</figcaption>
-        </figure>
+        <p>The <a class="text-link" href="/products/1pn-rcbo">TPKELE TPK L6-40 1P+N RCBO</a> lists an 18 mm width. Send the board reference and existing part number. Ask the panel builder to compare the terminal layout, neutral connections, busbar compatibility and enclosure clearance against the model drawing.</p>
       `,
     },
     {
       id: "standards-and-compliance",
-      title: "Standards and Compliance Perspective",
+      title: "Which documents cover the quoted variant?",
       content: `
-        <p>Technical standards and market-access expectations should be understood as related but separate topics. A technical standard helps define how a product is evaluated, tested or described. However, mentioning a standard does not automatically mean that every destination market imposes the same mandatory certification route for every product scope.</p>
-        <p>Commercially, another error is waiting too long to review certification documents and market-specific requirements. When this review happens late, quotation and shipment timelines become harder to control. A stronger process combines technical selection and document preparation from the beginning.</p>
+        <p>For household and similar uses, <a class="text-link" href="https://webstore.iec.ch/en/publication/67980">IEC 61008-1</a> covers RCCBs and <a class="text-link" href="https://webstore.iec.ch/en/publication/67981">IEC 61009-1</a> covers RCBOs. Request the model list covered by each report. Check the exact variant and destination-market requirements before accepting a supplier’s compliance claim.</p>
       `,
     },
     {
       id: "faq",
-      title: "FAQ",
+      title: "Questions about Type A and 30 mA",
       content: `
         <div class="faq-section">
           <div class="faq-item">
-            <h4>What is the first parameter to confirm?</h4>
-            <p>Start from the maximum system voltage and the actual circuit architecture before checking current and accessory details.</p>
+            <h3>Does 30 mA identify a Type A RCBO?</h3>
+            <p>No. A 30 mA marking can appear on either an RCCB or an RCBO. Check the device classification and residual current type separately.</p>
           </div>
           <div class="faq-item">
-            <h4>Can I select only by current rating?</h4>
-            <p>No. Current alone is not enough. Voltage, fault level, poles and application environment also matter.</p>
-          </div>
-          <div class="faq-item">
-            <h4>Why does breaking capacity matter?</h4>
-            <p>Because the device must safely interrupt the fault level that can appear at the installation point.</p>
-          </div>
-          <div class="faq-item">
-            <h4>How does the guide connect to export work?</h4>
-            <p>After product selection, use the Market Access Advisor to review likely standards, document expectations and market-specific questions.</p>
+            <h3>Can a supplier substitute Type AC for Type A?</h3>
+            <p>Type AC covers sinusoidal AC residual current. Type A also covers pulsating DC residual current. Check the equipment manufacturer’s instructions and local rules with the designer before considering a substitution.</p>
           </div>
         </div>
       `,
     },
     {
       id: "related-products",
-      title: "Related Products and Next Steps",
+      title: "Request a model-specific comparison",
       content: `
-        <p>A complete electrical protection system typically includes more than a single RCCB / RCBO. Projects often combine these devices with related products such as circuit breakers, surge protection devices, and monitoring equipment to create a coordinated protection system.</p>
-        <p>After completing the technical review, open the TPKELE Market Access Advisor to continue with the next step: checking likely market requirements, evidence expectations and buyer-facing compliance context for the target product and application.</p>
+        <p><a class="text-link" href="/resources/buyer-support#upload">Attach the circuit schedule or label photo</a> with the quantity per rating and destination country. For Australia or New Zealand, <a class="text-link" href="/products/rcbo-australia-new-zealand#type-a-documents">ask which documents cover the proposed Type A RCBO</a>.</p>
       `,
     },
   ],

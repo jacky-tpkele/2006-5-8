@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
-import { BoxHubPage } from "@/components/distribution-boxes/BoxHubPage";
-import { boxLocale, hubContent } from "@/data/distribution-boxes";
+import { BoxHubPage, getBoxHubContent } from "@/components/distribution-boxes/BoxHubPage";
 import { alternateLanguages, localizedPath } from "@/lib/locale-path";
 
 type PageProps = { params: Promise<{ locale: string }> };
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { locale } = await params;
-  const h = hubContent[boxLocale(locale)];
+  const h = getBoxHubContent(locale);
   const canonical = localizedPath("/products/distribution-boxes", locale);
   return {
     title: h.seoTitle,

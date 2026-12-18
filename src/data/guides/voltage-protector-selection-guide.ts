@@ -2,7 +2,7 @@ import type { Guide } from "./index";
 
 const voltageProtectorSelectionGuide: Guide = {
   slug: "voltage-protector-selection-guide",
-  updated: "2026-12-17",
+  updated: "2026-12-18",
   title: "Voltage Protector Selection Guide for Single- and Three-Phase AC",
   description: "Compare overvoltage and undervoltage protectors, monitoring relays, SPDs and MCBs. Check reset delays and find a DIN rail or plug-in model for a quote.",
   product: "Voltage Protector",
@@ -32,10 +32,6 @@ const voltageProtectorSelectionGuide: Guide = {
             </tbody>
           </table>
         </div>
-        <figure class="guide-figure">
-          <img src="/images/guides/voltage-protector-selection-guide/figure.png" alt="Voltage protector with monitoring, delay logic, display and switching output" />
-          <figcaption>Ask which terminals measure the supply and which switch the load or signal a control circuit.</figcaption>
-        </figure>
       `,
     },
     {

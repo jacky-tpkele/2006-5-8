@@ -1,133 +1,107 @@
-import { Guide } from "./index";
+import type { Guide } from "./index";
 
 const solarPvProtectionSystemGuide: Guide = {
   slug: "solar-pv-protection-system-guide",
-  title: "Solar PV Protection System Guide: MCB, SPD, Fuse, Isolator and Combiner Box",
-  description: "See how the main PV DC protection products work together and build a complete specification path for project supply.",
+  updated: "2026-12-18",
+  title: "Solar PV Protection Guide for Array, Battery and AC Boxes",
+  description: "Specify a custom power distribution box for each part of a solar project. Compare PV combiners, battery DC boxes and AC panels using a Mongolia project example.",
   product: "PV Protection System",
   application: "Solar PV",
   sections: [
     {
       id: "selection-overview",
-      title: "Selection Overview",
+      title: "Which box does the solar project need?",
       content: `
-        <p>Selecting the right PV Protection System is critical for safety, reliability and commercial success. In real projects, a product decision should reflect the electrical system, the installation conditions and the buyer's documentation expectations, not just a basic catalogue line. This guide helps procurement teams, engineers and distributors move from a general product name to a usable specification path.</p>
-        <p>The correct PV Protection System selection process starts by understanding the actual application context. For TPKELE customers, this usually means matching product performance to solar PV, building electrical distribution or power-switching conditions, and then connecting the technical decision to quotation, export and project-delivery needs.</p>
-        <div class="callout">Do not select a PV Protection System only by one headline parameter. Review system voltage, current, switching duty, coordination and application context together.</div>
+        <p>A request for a “solar distribution box” can describe several different assemblies. Start with the single-line diagram and give each box a reference. Write down what feeds it, what it supplies and which equipment the customer already owns.</p>
+        <p>For a hybrid installation, price the PV array, battery circuit and inverter AC output separately wherever the design shows separate boxes. The <a class="text-link" href="#application-match">Mongolia project example</a> shows how a buyer distinguished two of these assemblies on one order.</p>
       `,
     },
     {
       id: "what-is-it",
-      title: "What is a PV Protection System?",
+      title: "PV combiner box vs battery DC box vs AC panel",
       content: `
-        <p>A PV Protection System is a low-voltage electrical product used to perform a defined protective, switching, control or monitoring function inside the system. Its real value is not the device alone, but how accurately it matches the circuit, the environment and the maintenance expectations of the user.</p>
-        <p>When evaluating products, understanding the operating duty, key ratings and failure modes is more important than comparing visual similarities across brands. That makes quotation more accurate and reduces risk during installation and commissioning.</p>
-        <figure class="guide-figure">
-          <img src="/images/guides/solar-pv-protection-system-guide/figure.png" alt="Functional selection view for PV Protection System" />
-          <figcaption>Figure 1. Functional selection view for PV Protection System</figcaption>
-        </figure>
+        <div class="tpk-guide__tableWrap">
+          <table class="guide-table">
+            <thead><tr><th scope="col">Position on the drawing</th><th scope="col">What to put on the quotation line</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Solar array to inverter</th><td><a class="text-link" href="/products/combiner-box">PV combiner box</a>. Show the incoming strings, output groups and destination inverter inputs. Include the module datasheet and the protection shown for each group.</td></tr>
+              <tr><th scope="row">Battery bank to DC bus or inverter</th><td><a class="text-link" href="/products/dc-distribution-box">Battery DC distribution box</a>. Give the number of battery cabinets, nominal and maximum voltage, charge and discharge currents, and circuit references for the DC feeders.</td></tr>
+              <tr><th scope="row">Inverter AC output to loads or switchboard</th><td><a class="text-link" href="/products/ac-distribution-box">AC distribution box</a>. List the inverter outputs, voltage, phase and wire arrangement, outgoing feeders and any required metering.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>If a parts list just says “battery box”, clarify whether it means a cabinet holding battery modules or a separate electrical panel between the batteries and inverters. State who supplies the battery modules, racks and interconnecting cables.</p>
       `,
     },
     {
       id: "key-selection-parameters",
-      title: "Key Selection Parameters",
+      title: "How to read the protection schedule",
       content: `
-        <p>Before comparing suppliers, buyers should list the parameters that truly determine whether the PV Protection System fits the project. Good product selection normally combines electrical ratings, application logic, physical arrangement and commercial documentation needs. That approach is more reliable than selecting by a model number alone.</p>
-        <p>The most efficient workflow for distributors, EPC engineers and procurement managers is to confirm the project conditions first, then compare a short list of technically suitable products, and finally review destination-market and quotation details.</p>
-        <table class="guide-table">
-          <thead>
-            <tr>
-              <th>Product Block</th>
-              <th>Main Role</th>
-              <th>Typical Position</th>
-              <th>Selection Focus</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>DC MCB</td>
-              <td>Overcurrent protection</td>
-              <td>String / combiner / sub-circuit</td>
-              <td>Voltage, current and fault level</td>
-            </tr>
-            <tr>
-              <td>DC SPD</td>
-              <td>Surge protection</td>
-              <td>Combiner / inverter side</td>
-              <td>Ucpv and discharge current</td>
-            </tr>
-            <tr>
-              <td>PV Fuse</td>
-              <td>String-level fault protection</td>
-              <td>Combiner box</td>
-              <td>Current rating and fuse-holder coordination</td>
-            </tr>
-            <tr>
-              <td>DC Isolator</td>
-              <td>Safe maintenance isolation</td>
-              <td>Near inverter or rooftop array</td>
-              <td>Voltage, current and duty</td>
-            </tr>
-            <tr>
-              <td>PV Combiner Box</td>
-              <td>Integrated DC protection assembly</td>
-              <td>Field installation point</td>
-              <td>String count and enclosure structure</td>
-            </tr>
-          </tbody>
-        </table>
+        <p>Give each device in the bill of materials a circuit reference and a quantity per panel. These are the distinctions to check when a supplier proposes an alternative.</p>
+        <ul>
+          <li><strong>PV fuse and holder.</strong> Match both part numbers to the string circuit shown. Ask which fuse links ship installed and how many spares are included.</li>
+          <li><strong>DC circuit breaker.</strong> Distinguish a <a class="text-link" href="/products/dc-mcb">miniature breaker (MCB)</a> from a <a class="text-link" href="/products/dc-mccb">molded case breaker (MCCB)</a>. Request the DC voltage, rated current, pole diagram and breaking capacity for the proposed version.</li>
+          <li><strong>Surge protective device (SPD).</strong> Label the circuit on every line. A <a class="text-link" href="/products/dc-spd">PV DC SPD</a> on the array and an <a class="text-link" href="/products/ac-spd">AC SPD</a> on an inverter output have different applications. Ask for the device code and applicable voltage data for each position.</li>
+          <li><strong>DC isolator.</strong> Identify where the design calls for isolation. Ask for the switch designation, intended switching duty and whether the inverter already includes that function.</li>
+        </ul>
+        <p>Ask the project engineer to confirm the prospective fault current and protection requirements at each location. Keep any proposed substitutions visible until the engineer has checked them against the design.</p>
       `,
     },
     {
       id: "application-match",
-      title: "Application Matching",
+      title: "How the Mongolia project split the DC and AC boxes",
       content: `
-        <p>The same PV Protection System family can be used in different projects, but the best specification often changes with the application. Residential systems usually focus on compactness, ease of installation and stable everyday use. Commercial and industrial projects may require higher ratings, more coordination and deeper documentation for internal review or export submission.</p>
-        <p>Next, shortlist products that fit the technical envelope, check supporting documents such as datasheets or test reports, and then align the final choice with the buyer type. For example, a distributor may care more about standardized models and market breadth, while a project buyer may prioritize exact ratings, lead time and documentation completeness.</p>
-        <figure class="guide-figure">
-          <img src="/images/guides/solar-pv-protection-system-guide/quick-flow.png" alt="Quick selection workflow for PV Protection System" />
-          <figcaption>Figure 2. Quick selection workflow for PV Protection System</figcaption>
-        </figure>
+        <p>The <a class="text-link" href="/projects/mongolia-ulaanbaatar-battery-storage">Ulaanbaatar solar and battery project</a> covered two hybrid systems. The 30 kW system had three inverters and the 20 kW system had two. The customer supplied the PV modules, batteries and inverters. TPKELE's scope covered the distribution boxes.</p>
+        <ul>
+          <li><strong>DC-01 and DC-02.</strong> The project parts list specified a two-pole 300 A DC MCCB and twelve PG21 cable glands per battery-side box. These were requirements for this particular drawing.</li>
+          <li><strong>AC-01 and AC-02.</strong> The parts list included a four-pole AC breaker and a four-pole AC SPD for each inverter output. AC-01 also listed six outgoing feeders.</li>
+        </ul>
+        <p>Compare the <a class="text-link" href="/projects/mongolia-ulaanbaatar-battery-storage#equipment">box contents and customer-supplied equipment</a>. The inverter count explains the different quantities of AC devices. The DC box line identifies a battery feeder, even though the overall project includes solar strings.</p>
+      `,
+    },
+    {
+      id: "distribution-box-rfq",
+      title: "How to request a custom power distribution box quote",
+      content: `
+        <p>Send the latest drawing revision with a numbered equipment list. For repeat installations, separate the number of boxes from the number of devices inside each box.</p>
+        <ol>
+          <li><strong>Identify each panel.</strong> Supply the reference, quantity, circuit endpoints, equipment models and any reserved ways. Include the battery and inverter datasheets for storage projects.</li>
+          <li><strong>Define the enclosure.</strong> Mark the mounting location, available dimensions, entry side, cable sizes, environmental conditions and label language.</li>
+          <li><strong>Separate supply responsibilities.</strong> Identify who provides the breakers, glands, internal wiring, field cables and equipment outside the box.</li>
+          <li><strong>Compare the offers.</strong> Ask for unit prices by panel, the proposed parts list, marked-up drawing, exclusions and delivery schedule to the stated destination.</li>
+        </ol>
+        <div class="callout">
+          <p><strong>Drawing review question.</strong> “Does the quantity shown for AC-02 cover one panel or all identical panels? Please show the device count per panel and the total number of panels in separate columns.”</p>
+        </div>
+        <p><a class="text-link" href="/resources/buyer-support#upload">Attach the drawing and parts list</a>. If the drawing is still in progress, <a class="text-link" href="/resources/buyer-support#request">send the panel references and known equipment details</a> and flag any undecided items.</p>
       `,
     },
     {
       id: "standards-and-compliance",
-      title: "Standards and Compliance Perspective",
+      title: "Which requirements apply to each part of the system?",
       content: `
-        <p>Technical standards and market-access expectations should be understood as related but separate topics. A technical standard helps define how a product is evaluated, tested or described. However, mentioning a standard does not automatically mean that every destination market imposes the same mandatory certification route for every product scope.</p>
-        <p>Commercially, another error is waiting too long to review certification documents and market-specific requirements. When this review happens late, quotation and shipment timelines become harder to control. A stronger process combines technical selection and document preparation from the beginning.</p>
+        <p><a class="text-link" href="https://webstore.iec.ch/en/publication/110893">IEC 62548-1 with its 2025 amendment</a> addresses PV array design. Its scope includes provisions for arrays directly connected to batteries and excludes the storage devices themselves. <a class="text-link" href="https://webstore.iec.ch/en/publication/65748">IEC 60364-7-712:2025</a> addresses PV electrical installations, including installations with energy storage.</p>
+        <p>Ask the engineer and importer which editions and local requirements apply to the project. In the quotation, match the requested records to the relevant assembly, component or installation. Check that any test report identifies the item being offered.</p>
       `,
     },
     {
       id: "faq",
-      title: "FAQ",
+      title: "Questions about hybrid solar projects",
       content: `
-        <div class="faq-section">
-          <div class="faq-item">
-            <h4>Why show the full PV protection system together?</h4>
-            <p>Because EPCs and distributors often need a coordinated package rather than isolated product decisions.</p>
-          </div>
-          <div class="faq-item">
-            <h4>Which products usually appear together?</h4>
-            <p>DC MCB, DC SPD, PV fuse, DC isolator and PV combiner box are common building blocks.</p>
-          </div>
-          <div class="faq-item">
-            <h4>What is the biggest system-level mistake?</h4>
-            <p>Selecting products one by one without checking how voltage, fault coordination and enclosure design interact.</p>
-          </div>
-          <div class="faq-item">
-            <h4>Where does the advisor fit?</h4>
-            <p>After the system path is defined, the advisor helps review market-oriented evidence and document expectations.</p>
-          </div>
-        </div>
+        <h3>Can the supplier quote a battery DC box from the battery capacity in kWh?</h3>
+        <p>Energy capacity alone leaves the voltage, feeder currents and fault conditions open. Use the <a class="text-link" href="/guides/dc-mcb-selection-guide#battery-breaker-rfq">battery breaker checklist</a> to identify the missing inputs.</p>
+        <h3>Does a solar installation always need a separate PV combiner?</h3>
+        <p>Check the inverter input schedule and the external equipment on the approved drawing. A battery-side box on the equipment list does not establish that the array needs another enclosure.</p>
+        <h3>Where should automatic changeover appear?</h3>
+        <p>If the drawing calls for transfer between two power sources, specify those sources and the load supplied. Identify whether the buyer wants a separate <a class="text-link" href="/products/ats-panel">automatic transfer switch panel</a> or a section in another board. The <a class="text-link" href="/projects/zimbabwe-sirdc-solar-project">Zimbabwe procurement brief</a> shows how a buyer listed changeover equipment.</p>
       `,
     },
     {
       id: "related-products",
-      title: "Related Products and Next Steps",
+      title: "Prepare separate equipment lists",
       content: `
-        <p>A complete electrical protection system typically includes more than a single PV Protection System. Projects often combine these devices with related products such as circuit breakers, surge protection devices, and monitoring equipment to create a coordinated protection system.</p>
-        <p>After completing the technical review, open the TPKELE Market Access Advisor to continue with the next step: checking likely market requirements, evidence expectations and buyer-facing compliance context for the target product and application.</p>
+        <p><a class="text-link" href="/products/distribution-boxes">Compare custom power distribution boxes</a> across the project. For the solar array, use the <a class="text-link" href="/guides/pv-combiner-box-guide#combiner-box-rfq">PV combiner box RFQ checklist</a>. For the inverter output, <a class="text-link" href="/products/distribution-boxes/configurator?type=ac">start an AC panel configuration</a>.</p>
+        <p>For a battery feeder with a project-specific MCCB, include the breaker reference on the drawing. If the required device is missing from the configurator, list it separately for technical review.</p>
       `,
     },
   ],

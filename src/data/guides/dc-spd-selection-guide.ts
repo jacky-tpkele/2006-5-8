@@ -1,135 +1,108 @@
-import { Guide } from "./index";
+import type { Guide } from "./index";
 
 const dcSpdGuide: Guide = {
   slug: "dc-spd-selection-guide",
-  title: "DC SPD Selection Guide for PV Surge Protection",
-  description: "Understand how to choose a DC SPD for photovoltaic systems and protect inverters and strings from transient surges.",
+  updated: "2026-12-18",
+  title: "DC SPD Selection and Replacement Cartridges for Solar PV",
+  description: "Compare PV surge protector ratings, match a replacement cartridge to its base and see which documents to request from a DC SPD supplier.",
   product: "DC SPD",
   application: "Solar PV",
   sections: [
     {
       id: "selection-overview",
-      title: "Selection Overview",
+      title: "Complete SPD or spare cartridge?",
       content: `
-        <p>Selecting the right DC SPD is critical for safety, reliability and commercial success. In real projects, a product decision should reflect the electrical system, the installation conditions and the buyer's documentation expectations, not just a basic catalogue line. This guide helps procurement teams, engineers and distributors move from a general product name to a usable specification path.</p>
-        <p>The correct DC SPD selection process starts by understanding the actual application context. For TPKELE customers, this usually means matching product performance to solar PV, building electrical distribution or power-switching conditions, and then connecting the technical decision to quotation, export and project-delivery needs.</p>
-        <div class="callout">
-          <strong>Key Takeaway:</strong> Do not select a DC SPD only by one headline parameter. Review system voltage, current, switching duty, coordination and application context together.
-        </div>
+        <p>A parts list that says “1000 V DC, 40 kA” leaves the supplier with two questions. Does the price need to include the mounting base? If the base is already in the panel, which cartridge does it accept?</p>
+        <p>For a new combiner box, start with the <a class="text-link" href="#key-selection-parameters">PV design and ratings</a>. For a replaceable DC SPD cartridge, give the supplier the manufacturer, base reference and cartridge code. Use the <a class="text-link" href="#spd-replacement-rfq">replacement request checklist</a> to obtain a price for the correct part.</p>
       `,
     },
     {
       id: "what-is-it",
-      title: "What is a DC SPD?",
+      title: "What does a DC SPD do?",
       content: `
-        <p>A DC SPD is a low-voltage electrical product used to perform a defined protective, switching, control or monitoring function inside the system. Its real value is not the device alone, but how accurately it matches the circuit, the environment and the maintenance expectations of the user.</p>
-        <p>When evaluating products, understanding the operating duty, key ratings and failure modes is more important than comparing visual similarities across brands. That makes quotation more accurate and reduces risk during installation and commissioning.</p>
-        <figure class="guide-figure">
-          <img src="/images/guides/dc-spd-selection-guide/figure.png" alt="Functional selection view for DC SPD" />
-          <figcaption>Figure 1. Functional selection view for DC SPD</figcaption>
-        </figure>
+        <p>A surge protective device (SPD) limits transient overvoltages and diverts surge current. In a solar project, identify where the device appears on the electrical drawing. A PV combiner box and the AC distribution board at the inverter output can have different surge protection requirements.</p>
+        <p>On a pluggable model such as the <a class="text-link" href="/products/dc-spd-2p">TPKELE DC 2P SPD</a>, the base and replaceable module are separate parts. The complete device rating helps identify the assembly. The manufacturer’s spare-parts list identifies which module belongs in that base.</p>
       `,
     },
     {
       id: "key-selection-parameters",
-      title: "Key Selection Parameters",
+      title: "Which ratings belong on the quotation?",
       content: `
-        <p>Before comparing suppliers, buyers should list the parameters that truly determine whether the DC SPD fits the project. Good product selection normally combines electrical ratings, application logic, physical arrangement and commercial documentation needs. That approach is more reliable than selecting by a model number alone.</p>
-        <p>The most efficient workflow for distributors, EPC engineers and procurement managers is to confirm the project conditions first, then compare a short list of technically suitable products, and finally review destination-market and quotation details.</p>
+        <p>Use the approved project schedule and the supplier’s datasheet side by side. Ask the supplier to fill in missing fields for the exact order code.</p>
         <table class="guide-table">
-          <thead>
-            <tr>
-              <th>Parameter</th>
-              <th>Meaning</th>
-              <th>Typical Options</th>
-              <th>Why It Matters</th>
-            </tr>
-          </thead>
+          <thead><tr><th scope="col">Field</th><th scope="col">What to compare</th></tr></thead>
           <tbody>
-            <tr>
-              <td>Ucpv / MCOV</td>
-              <td>Maximum continuous operating voltage</td>
-              <td>600V / 1000V / 1500V DC</td>
-              <td>Must be above the normal PV circuit voltage</td>
-            </tr>
-            <tr>
-              <td>Imax</td>
-              <td>Maximum discharge current</td>
-              <td>20kA / 40kA</td>
-              <td>Defines the surge handling capability</td>
-            </tr>
-            <tr>
-              <td>Up / Protection Level</td>
-              <td>Voltage let-through at Iimp</td>
-              <td>Typically 1.5 - 3.5 kV</td>
-              <td>Determines downstream component protection</td>
-            </tr>
-            <tr>
-              <td>Class / Type</td>
-              <td>Installation point in the system</td>
-              <td>Type 1 / Type 2 / Type 1+2</td>
-              <td>Based on lightning zone and coordination</td>
-            </tr>
-            <tr>
-              <td>Poles</td>
-              <td>Number of protected lines</td>
-              <td>1P / 2P / 3P</td>
-              <td>Matches PV string configuration</td>
-            </tr>
+            <tr><th scope="row">PV voltage</th><td>Record the array’s maximum open-circuit voltage from the design and the SPD’s maximum continuous operating voltage (Ucpv) in separate fields.</td></tr>
+            <tr><th scope="row">Type and poles</th><td>Copy the specified SPD type and circuit arrangement. Ask for the manufacturer’s diagram showing the protection paths.</td></tr>
+            <tr><th scope="row">In and Imax</th><td>List nominal and maximum discharge current separately, with the test waveform. Ask which current the advertised kA rating refers to.</td></tr>
+            <tr><th scope="row">Up</th><td>Request the voltage protection level for each applicable protection path so the project engineer can review it against the equipment specification.</td></tr>
+            <tr><th scope="row">Base options</th><td>Check the mounting width, module references and any required remote alarm contact against the order drawing.</td></tr>
           </tbody>
         </table>
       `,
     },
     {
       id: "application-match",
-      title: "Application Matching",
+      title: "PV DC and AC models compared",
       content: `
-        <p>The same DC SPD family can be used in different projects, but the best specification often changes with the application. Residential systems usually focus on compactness, ease of installation and stable everyday use. Commercial and industrial projects may require higher ratings, more coordination and deeper documentation for internal review or export submission.</p>
-        <p>Next, shortlist products that fit the technical envelope, check supporting documents such as datasheets or test reports, and then align the final choice with the buyer type. For example, a distributor may care more about standardized models and market breadth, while a project buyer may prioritize exact ratings, lead time and documentation completeness.</p>
-        <figure class="guide-figure">
-          <img src="/images/guides/dc-spd-selection-guide/quick-flow.png" alt="Quick selection workflow for DC SPD" />
-          <figcaption>Figure 2. Quick selection workflow for DC SPD</figcaption>
-        </figure>
+        <p>These two TPKELE Type 2 assemblies both list a nominal discharge current of 20 kA and a maximum discharge current of 40 kA for an 8/20 µs waveform. Their voltage markings and base arrangements differ.</p>
+        <table class="guide-table">
+          <thead><tr><th scope="col">Assembly</th><th scope="col">Catalogue details to check</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><a class="text-link" href="/products/dc-spd-2p">DC 2P SPD</a></th><td>PV DC, two poles, Ucpv 1000 V DC, 36 mm wide. Request the PV cartridge reference for the exact base.</td></tr>
+            <tr><th scope="row"><a class="text-link" href="/products/ac-spd-4p">AC 4P SPD</a></th><td>Three phases and neutral, Uc 385 V AC, 72 mm wide. Ask the manufacturer to identify the replacement module for each required position.</td></tr>
+          </tbody>
+        </table>
+        <p>Keep separate stock codes for the two assemblies. A matching current rating, colour or housing width cannot establish cartridge compatibility.</p>
       `,
     },
     {
       id: "standards-and-compliance",
-      title: "Standards and Compliance Perspective",
+      title: "Which documents cover the assembly?",
       content: `
-        <p>Technical standards and market-access expectations should be understood as related but separate topics. A technical standard helps define how a product is evaluated, tested or described. However, mentioning a standard does not automatically mean that every destination market imposes the same mandatory certification route for every product scope.</p>
-        <p>Commercially, another error is waiting too long to review certification documents and market-specific requirements. When this review happens late, quotation and shipment timelines become harder to control. A stronger process combines technical selection and document preparation from the beginning.</p>
+        <p><a class="text-link" href="https://webstore.iec.ch/en/publication/26931">IEC 61643-31</a> covers product requirements and tests for SPDs on the DC side of PV installations. <a class="text-link" href="https://webstore.iec.ch/en/publication/30774">IEC 61643-32</a> covers selection and coordination in PV systems. For the AC side, check the scope of <a class="text-link" href="https://webstore.iec.ch/en/publication/65314">IEC 61643-11</a>.</p>
+        <p>Ask for the report number, edition tested and model list. If a report names the complete assembly while the quote names a loose cartridge, request the manufacturer’s document linking that spare to the tested assembly.</p>
+      `,
+    },
+    {
+      id: "spd-replacement-rfq",
+      title: "Request a replacement DC SPD cartridge",
+      content: `
+        <p>Send one line per base and cartridge combination. Copy the codes from existing equipment records, label photos or the original order. If a reference is missing, mark it as unknown.</p>
+        <ul>
+          <li><strong>Identify the device.</strong> Include the manufacturer, base code, cartridge code, position and voltage markings.</li>
+          <li><strong>Define the quantity.</strong> Specify individual cartridges, complete sets or complete SPDs with bases. Give the delivery country and required date.</li>
+          <li><strong>Ask for a written match.</strong> Request the spare part number, compatible base list, separate price and lead time. If the supplier can only offer a complete unit, ask for a separate quotation for engineering review.</li>
+        </ul>
+        <p>To send a label photo or parts list, use the <a class="text-link" href="/resources/buyer-support#upload">file enquiry form</a>. For an inverter’s AC output, use the <a class="text-link" href="/products/category/spd/ac-spd#replacement">AC SPD replacement module request</a>.</p>
       `,
     },
     {
       id: "faq",
-      title: "FAQ",
+      title: "Questions about replacement modules",
       content: `
         <div class="faq-section">
           <div class="faq-item">
-            <h3>What is the difference between Type 1 and Type 2 SPDs?</h3>
-            <p>Type 1 is used at the service entrance for direct lightning strikes, while Type 2 is used downstream for induced surges. For PV systems, Type 1+2 combined SPDs are often preferred.</p>
+            <h3>Can a supplier match a DC SPD cartridge from a photo?</h3>
+            <p>A legible photo can narrow down the series. Ask for the manufacturer’s compatibility list or a written cross-reference covering the exact base and module before ordering, especially if the proposed spare carries a different brand.</p>
           </div>
           <div class="faq-item">
-            <h3>How do I calculate the required MCOV?</h3>
-            <p>MCOV must be higher than the maximum open-circuit voltage (Voc) of the PV string at the coldest temperature. A safety margin of 20-30% is recommended.</p>
+            <h3>What if the manufacturer has renumbered an AC SPD replacement module?</h3>
+            <p>Request the change notice showing both codes, the affected base revisions and the applicable pole positions. Keep it with the purchase order so the receiving team can check the new label.</p>
           </div>
           <div class="faq-item">
-            <h3>Can I use AC SPDs for DC PV systems?</h3>
-            <p>No. DC SPDs are specifically designed for DC arc extinction and must be used in PV applications. AC SPDs will fail in DC circuits.</p>
-          </div>
-          <div class="faq-item">
-            <h3>How does the guide connect to export work?</h3>
-            <p>After product selection, use the Market Access Advisor to review likely standards, document expectations and market-specific questions.</p>
+            <h3>Does a pluggable design mean I can buy one spare?</h3>
+            <p>Separate supply depends on the model and packing policy. Ask whether the unit price covers one plug, a set or the complete assembly, and confirm the minimum order for that item.</p>
           </div>
         </div>
       `,
     },
     {
       id: "related-products",
-      title: "Related Products and Next Steps",
+      title: "Plan spare stock for a PV project",
       content: `
-        <p>A complete electrical protection system typically includes more than a single DC SPD. Projects often combine these devices with related products such as circuit breakers, surge protection devices, and monitoring equipment to create a coordinated protection system.</p>
-        <p>After completing the technical review, open the TPKELE Market Access Advisor to continue with the next step: checking likely market requirements, evidence expectations and buyer-facing compliance context for the target product and application.</p>
+        <p>Compare the <a class="text-link" href="/products/category/spd/dc-spd#replacement">DC SPD cartridge options</a> with the device list in the <a class="text-link" href="/guides/pv-combiner-box-guide">PV combiner box specification</a>. Keep the accepted spare code beside each installed base code.</p>
+        <p>For repeat orders, ask the <a class="text-link" href="/spd-manufacturer">SPD manufacturer</a> to confirm the packaging unit and how it will communicate changes to spare part numbers.</p>
       `,
     },
   ],

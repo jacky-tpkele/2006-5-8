@@ -31,6 +31,9 @@ const productCodes = new Map<string, string>([
   ["AC MCB", "ac-mcb"], ["DC MCB", "dc-mcb"], ["Smart Wi-Fi MCB", "smart-circuit-breaker"],
   ["RCBO Australia NZ", "rcbo-australia-new-zealand"], ["Solar DC & LV Protection", "solar-dc-protection"],
   ["Solar DC Protection", "solar-dc-protection"],
+  // DC SPD and Energy Meter already match the catalog and category above.
+  ["PV Combiner Box", "combiner-box"], ["PV Protection System", "distribution-boxes"],
+  ["Distribution Boxes", "distribution-boxes"], ["Распределительные щиты", "distribution-boxes"],
   ["Distribution Box Configurator", "distribution-boxes"], ["AC Distribution Box", "ac-distribution-box"],
   ["DC Distribution Box", "dc-distribution-box"], ["ATS Panel", "ats-panel"],
   ["OEM/ODM Project", "oem"], ["Проект OEM/ODM", "oem"],
@@ -39,6 +42,8 @@ const intents = new Set(["quote", "factory", "catalog", "datasheet", "specs", "t
 const knownPaths = new Set([
   "/", "/contact", "/about", "/privacy-policy", "/solar-dc-protection", "/blog", "/projects", "/products",
   "/projects/mongolia-ulaanbaatar-battery-storage", "/projects/zimbabwe-sirdc-solar-project",
+  "/guides/dc-spd-selection-guide", "/guides/din-rail-energy-meter-guide",
+  "/guides/pv-combiner-box-guide", "/guides/solar-pv-protection-system-guide",
   "/blog/complete-guide-to-dc-circuit-breaker-how-it-works-and-selection-tips",
   "/blog/how-to-choose-a-dc-circuit-breaker-for-solar-pv-and-battery-storage-systems",
   "/blog/ac-miniature-circuit-breaker-mcb-technical-guide-to-ratings-curves-selection-202",

@@ -2,7 +2,7 @@ import type { Guide } from "./index";
 
 const dcMcbGuide: Guide = {
   slug: "dc-mcb-selection-guide",
-  updated: "2026-12-17",
+  updated: "2026-12-18",
   title: "DC MCB Selection Guide for Solar PV and Battery Storage",
   description: "Compare a DC MCB vs MCCB for solar and battery circuits. Check voltage, poles and breaking capacity, then prepare a drawing and parts list for a quote.",
   product: "DC MCB",

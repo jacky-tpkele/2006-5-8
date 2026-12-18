@@ -16,6 +16,7 @@ import {
 import { getCategoryContent, getProducts, getSubCategories } from "@/lib/i18n";
 import { alternateLanguages, localizedPath } from "@/lib/locale-path";
 import { VoltageProtectorComparison, voltageOverview, voltageQuestions } from "./VoltageProtectorComparison";
+import { purchaseExample, spdExample } from "./purchase";
 import styles from "./VoltageProtectorComparison.module.css";
 
 type CategoryPageProps = {
@@ -34,8 +35,9 @@ export async function generateMetadata({ params }: CategoryPageProps): Promise<M
   const content = getCategoryContent(category, locale);
   const canonical = localizedPath(`/products/category/${slug}`, locale);
   const overview = slug === "voltage-protector" ? voltageOverview[locale === "ru" ? "ru" : "en"] : null;
-  const title = overview?.title ?? content.seoTitle;
-  const description = overview?.description ?? content.seoDescription;
+  const example = purchaseExample(slug, locale === "ru");
+  const title = overview?.title ?? example?.title ?? content.seoTitle;
+  const description = overview?.description ?? example?.description ?? content.seoDescription;
 
   return {
     title: pageTitle(title),
@@ -66,7 +68,8 @@ export default async function CategoryPage({ params, searchParams }: CategoryPag
   const items = getProducts(locale).filter((p) => p.parentCategory === category);
   const subs = getSubCategories(locale).filter((s) => s.parent === category);
   const hasSubs = subs.length > 0;
-  const heroImage = items[0]?.image;
+  const example = purchaseExample(slug, locale === "ru");
+  const heroImage = example?.photo.src ?? items[0]?.image;
   const voltage = slug === "voltage-protector";
   const ru = locale === "ru";
   const categoryUrl = site.url + localizedPath(`/products/category/${slug}`, locale);
@@ -116,7 +119,7 @@ export default async function CategoryPage({ params, searchParams }: CategoryPag
         slug: s.slug,
         label: s.label,
         count: items.filter((p) => p.subCategorySlug === s.slug).length,
-        image: items.find((p) => p.subCategorySlug === s.slug)?.image ?? heroImage ?? "",
+        image: spdExample(s.slug)?.src ?? items.find((p) => p.subCategorySlug === s.slug)?.image ?? heroImage ?? "",
       }))}
       categorySlug={slug}
     />
@@ -179,10 +182,12 @@ export default async function CategoryPage({ params, searchParams }: CategoryPag
               title={t("requestCatalog")}
             />
           </div>
+          {example && <p><Link href={example.href} className={styles.link}>{example.action} →</Link></p>}
         </div>
         {heroImage && (
           <div className="detail-visual">
-            <Image src={heroImage} alt={voltage ? items[0].name : `${category} product family`} width={360} height={390} priority />
+            <Image src={heroImage} alt={example?.caption ?? (voltage ? items[0].name : `${category} product family`)} width={360} height={example?.photo.wide ? 217 : example ? 360 : 390} priority />
+            {example && <p style={{ textAlign: "center", fontSize: 14, margin: "10px 4px 0" }}>{example.caption}</p>}
           </div>
         )}
       </section>
