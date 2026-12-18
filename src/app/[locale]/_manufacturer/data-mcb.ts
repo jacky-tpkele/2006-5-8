@@ -8,13 +8,13 @@ export const mcbManufacturer: ManufacturerData = {
     en: "AC or DC and voltage: \nCurrent, poles and trip curve: \nBreaking capacity and standard: \nQuantity and destination: \nBranding or sample request: ",
     ru: "Тип тока и напряжение: \nТок, полюса и характеристика: \nОтключающая способность и стандарт: \nКоличество и страна: \nМаркировка или образцы: ",
   },
-  heroTitle: "MCB Manufacturer in China for OEM Miniature Circuit Breaker Supply",
+  heroTitle: "AC and DC Miniature Circuit Breaker Manufacturer",
   heroSubtitle:
     "TPKELE builds AC and DC miniature circuit breakers for distributors, EPC contractors, panel builders and project buyers who need repeatable tolerances, real certification paper and consistent packaging across repeat orders.",
   heroTags: ["1P / 2P / 3P / 4P", "6A – 63A", "B / C / D Curve", "IEC 60898-1 / IEC 60947-2"],
   heroImage: "/assets/landing/circuit-breakers/factory-1.webp",
 
-  checklistTitle: "What serious buyers usually check first",
+  checklistTitle: "What should I specify for an MCB order?",
   checklist: [
     {
       title: "Whether the breaking capacity is tested or copied",
@@ -343,7 +343,7 @@ export const mcbManufacturer: ManufacturerData = {
     },
   ],
 
-  seoTitle: "AC and DC MCB Manufacturer | OEM Circuit Breaker Supplier",
+  seoTitle: "MCB Manufacturer | AC, DC and Wi-Fi Circuit Breakers",
   seoDescription:
     "Compare AC and DC miniature circuit breakers from 1P to 4P. Request a factory quote by trip curve, rated current, packaging and order quantity.",
   seoKeywords: [

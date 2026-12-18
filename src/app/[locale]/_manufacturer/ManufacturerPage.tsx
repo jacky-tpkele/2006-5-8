@@ -3,6 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { InquiryModal } from "@/components/InquiryModal";
 import GuidePhoto from "@/components/technical-guide/GuidePhoto";
 import type { ManufacturerData } from "./types";
+import { checksRu } from "./checks-ru";
 import { purchaseReferences } from "./purchase-reference";
 import "./manufacturer.css";
 
@@ -10,6 +11,8 @@ export async function ManufacturerPage({ data, locale }: { data: ManufacturerDat
   const t = await getTranslations({ locale, namespace: "manufacturer" });
   const ru = locale === "ru";
   const reference = purchaseReferences[data.slug];
+  const checklist = ru ? checksRu[data.slug].map(([title, text]) => ({ title, text })) : data.checklist;
+  const imageLabel = ru && data.slug === "combiner-box-manufacturer" ? "Пустые корпуса · MS / MF" : reference.label;
   const quoteTemplate = data.quoteTemplate?.[ru ? "ru" : "en"] ?? (ru
     ? "Модель и применение: \nНужные характеристики: \nОбразцы и объём партии: \nСтрана поставки: "
     : "Model and application: \nRequired specifications: \nSamples and order quantity: \nDestination country: ");
@@ -46,11 +49,10 @@ export async function ManufacturerPage({ data, locale }: { data: ManufacturerDat
               <Link href="/resources/buyer-support#upload">{ru ? "Приложить файл" : "Attach a drawing"} →</Link>
             </nav>
           </div>
-          <figure className={reference.photo.crop ? "mfr-example mfr-example-portrait" : "mfr-example"}>
-            <GuidePhoto photo={reference.photo} view="cover" />
+          <figure className="mfr-example" data-product-silhouette={data.slug}>
+            <GuidePhoto photo={ru ? { ...reference.photo, alt: imageLabel } : reference.photo} view="showcase" ru={ru} />
             <figcaption>
-              <span>{ru ? "Фото из каталога" : "Catalogue image"}</span>
-              <Link href={reference.href}>{reference.label} →</Link>
+              <Link href={reference.href}>{imageLabel} <span aria-hidden="true">→</span></Link>
             </figcaption>
           </figure>
         </div>
@@ -66,14 +68,25 @@ export async function ManufacturerPage({ data, locale }: { data: ManufacturerDat
             </Link>
           ))}
         </div>
-        <div className="mfr-checklist" lang="en">
-          {data.checklist.map((item, index) => (
+        <div className="mfr-checklist">
+          {checklist.map((item, index) => (
             <details key={item.title} open={index === 0}>
               <summary>{item.title}</summary>
               <p>{item.text}</p>
             </details>
           ))}
         </div>
+      </section>
+
+      <section className="section mfr-questions" id="buyer-questions"
+        aria-label={ru ? "Вопросы по выбору модели" : "Product selection questions"}>
+        {reference.buyerQuestions[ru ? "ru" : "en"].map(({ q, a, href, label }) => (
+          <article key={href}>
+            <h2>{q}</h2>
+            <p>{a}</p>
+            <Link href={href}>{label} <span aria-hidden="true">→</span></Link>
+          </article>
+        ))}
       </section>
 
       {/* ── 2. WHY DEDICATED MANUFACTURER ───────────────────────── */}

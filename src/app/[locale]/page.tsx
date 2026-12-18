@@ -1,6 +1,6 @@
 import { catalogueViews } from "@/data/catalogue-views";
 import { CatalogueImage } from "@/components/CatalogueImage";
-import styles from "./home-products.module.css";
+import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
@@ -35,11 +35,6 @@ export default async function HomePage({ params }: PageProps) {
   const { locale } = await params;
   const t = await getTranslations("home");
   const ru = locale === "ru";
-  const showcase = [
-    { slug: "ac-mcb-2p", label: "AC MCB", alt: ru ? "Двухполюсный автомат AC" : "Two-pole AC miniature circuit breaker" },
-    { slug: "dc-spd-2p", label: "DC SPD", alt: ru ? "Двухполюсное УЗИП DC" : "Two-pole DC surge protective device" },
-    { slug: "dds-series-energy-meter", label: ru ? "Счётчик" : "kWh meter", alt: ru ? "Счётчик серии DDS" : "DDS series DIN rail meter" },
-  ];
   const countByParent = (cat: string) => products.filter((p) => p.parentCategory === cat).length;
   const countBySub = (slug: string) => products.filter((p) => p.subCategorySlug === slug).length;
 
@@ -116,35 +111,60 @@ export default async function HomePage({ params }: PageProps) {
   return (
     <main>
 
-      <section className={styles.intro}>
-        <div className={styles.shell}>
-          <div className={styles.copy}>
-            <p className={styles.kicker}>{ru ? "TPKELE   /   Вэньчжоу, Китай" : "TPKELE   /   Wenzhou, China"}</p>
-            <h1>{ru ? "Защита цепей DC и низковольтных сетей" : "Solar DC & Low Voltage Protection"}</h1>
-            <p className={styles.lead}>{ru
-              ? "Выберите оборудование для солнечных установок и распределительных щитов. Пришлите артикул или схему для расчёта цены."
-              : "Compare circuit breakers, surge protectors and metering equipment. Send a model number or a single-line diagram for a project quote."}</p>
-            <div className={styles.actions}>
-              <Link className="btn primary" href="/solar-dc-protection">{t("hero.exploreButton")} →</Link>
-              <InquiryModal triggerLabel={t("hero.catalogButton")} triggerClassName="btn ghost dark" intent="catalog"
-                initialMessage={ru ? "Интересующая модель или задача: \nКоличество: \nСтрана поставки: \nНужные документы: " : "Product or application: \nQuantity: \nDestination: \nDocuments required: "} />
+      <section className="hero-banner" aria-label="TPKELE Solar DC and Low Voltage Protection Solutions">
+        <Image
+          src="/assets/factory-home.webp"
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="hero-banner-bg"
+          aria-hidden
+        />
+        <div className="hero-banner-inner">
+          <div className="hero-banner-top">
+            <div className="hero-banner-content">
+              <h1 className="hero-banner-title">{t("hero.title")}</h1>
+              <span className="hero-banner-rule" aria-hidden="true" />
+
+              <div className="hero-banner-tracks">
+                <Link className="hero-banner-track" href="/solar-dc-protection">
+                  <span className="hero-banner-track-icon" aria-hidden="true">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                      <circle cx="12" cy="12" r="4" />
+                      <path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1" />
+                    </svg>
+                  </span>
+                  <strong>{t("hero.solarButton")}</strong>
+                </Link>
+                <Link className="hero-banner-track" href="/products">
+                  <span className="hero-banner-track-icon" aria-hidden="true">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M12 3l8 3v6c0 4.5-3.4 8.5-8 9-4.6-.5-8-4.5-8-9V6l8-3z" />
+                      <path d="M9 12l2 2 4-4" />
+                    </svg>
+                  </span>
+                  <strong>{t("hero.lvButton")}</strong>
+                </Link>
+              </div>
+
+              <div className="hero-banner-cta">
+                <Link className="btn primary" href="/solar-dc-protection">
+                  {t("hero.exploreButton")}
+                </Link>
+                <InquiryModal triggerLabel={t("hero.catalogButton")} triggerClassName="btn ghost dark" intent="catalog" />
+              </div>
+
+              <div className="hero-banner-stats">
+                <div><strong>{t("hero.stat1Value")}</strong><span>{t("hero.stat1Label")}</span></div>
+                <div><strong>{t("hero.stat2Value")}</strong><span>{t("hero.stat2Label")}</span></div>
+                <div><strong>{t("hero.stat3Value")}</strong><span>{t("hero.stat3Label")}</span></div>
+                <div><strong>{t("hero.stat4Value")}</strong><span>{t("hero.stat4Label")}</span></div>
+              </div>
             </div>
-            <div className={styles.paths}>
-              <Link href="/products">{ru ? "Каталог" : "All products"} →</Link>
-              <Link href="/resources/buyer-support#upload">{ru ? "Загрузить схему" : "Upload a drawing"} →</Link>
-            </div>
-          </div>
-          <div className={styles.lineup}>
-            {showcase.map(({ slug, label, alt }) => (
-              <Link key={slug} href={`/products/${slug}`} className={styles.sample}>
-                <div className={styles.photo}>
-                  <CatalogueImage view={catalogueViews(slug, "")[0]} alt={alt} priority size="main" />
-                </div>
-                <span>{label} <span aria-hidden="true">↗</span></span>
-              </Link>
-            ))}
           </div>
         </div>
+
       </section>
 
       <section className="procurement-flow" aria-label="B2B Procurement Flow">

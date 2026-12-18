@@ -3,6 +3,8 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import sharp from "sharp";
 import { catalogueViews, viewCaption } from "@/data/catalogue-views";
+import { productOutline } from "@/data/product-outlines";
+import { purchaseReferences } from "@/app/[locale]/_manufacturer/purchase-reference";
 import { products } from "@/data/site";
 
 const viewsFor = (slug: string) => {
@@ -71,5 +73,37 @@ describe("catalogue views", () => {
     expect(viewsFor("metal-box-series")[0]).toMatchObject({
       src: "/assets/projects/mongolia-layout-1.webp", label: "layout",
     });
+  });
+});
+
+describe("manufacturer hero transparency", () => {
+  it.each(Object.entries(purchaseReferences))("uses an alpha channel or a fitted layout for %s", async (_, reference) => {
+    const src = reference.photo.src;
+    const file = sharp("public" + src);
+    if (productOutline(src)) {
+      expect(reference.photo.crop).toBeDefined();
+      return;
+    }
+    expect((await file.metadata()).hasAlpha).toBe(true);
+    const alpha = await file.extractChannel("alpha").raw().toBuffer();
+    expect(alpha.filter(pixel => pixel === 0).length).toBeGreaterThan(alpha.length / 5);
+  });
+
+  it.each([
+    "ats-st-2p", "ats-st-4p", "ats-w2r-2p", "ats-w2r-3p", "ats-w2r-4p",
+    "stq1-2p", "stq1-3p", "stq1-4p", "stq2-2p", "stq2-3p", "stq2-4p",
+    "pn2-va2", "pn2-va3", "pn2-va4", "pn2-va5", "pn2-vak", "pn2-vafdm",
+    "czva1", "czva2", "czva3",
+  ])("keeps the full %s silhouette in frame and leaves drawings intact", async slug => {
+    const [first, ...details] = viewsFor(slug);
+    const mask = productOutline(first.src);
+    expect(mask).toMatch(/^polygon\(/);
+    const { width, height } = await sharp("public" + first.src).metadata();
+    expect([width, height]).toEqual([800, 800]);
+    const [x, y, w, h] = first.crop!;
+    const points = [...mask!.matchAll(/([\d.]+)% ([\d.]+)%/g)];
+    expect(points.length).toBeGreaterThan(4);
+    expect(points.every(([, a, b]) => +a >= x && +a <= x + w && +b >= y && +b <= y + h)).toBe(true);
+    for (const detail of details) expect(productOutline(detail.src)).toBeUndefined();
   });
 });

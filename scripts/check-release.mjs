@@ -2,6 +2,7 @@
 // still be unreachable if a legacy redirect takes precedence over the page.
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
+import { JSDOM } from "jsdom";
 
 const read = (file) => readFileSync(".next/" + file, "utf8");
 const { redirects } = JSON.parse(read("routes-manifest.json"));
@@ -21,11 +22,80 @@ function imageSources(html) {
   return sources;
 }
 
+const homeBanner = "/assets/factory-home.webp";
+const retiredPhoto = /\/assets\/(?:factory-home|blog\/exhibition|about\/building|(?:about|landing\/circuit-breakers)\/(?:factory-(?:building|\d+)|exhibition-\d+))\.(?:webp|png|jpe?g)$/i;
+
+// Compare against the approved 7f45abf5 banner, independently of changes to the translations.
+const homeCopy = {
+  en: {
+    title: "Your Solar DC & Low Voltage Supply Partner",
+    tracks: ["SOLAR DC PROTECTION", "LOW VOLTAGE PROTECTION"],
+    actions: ["Explore Solar DC Range", "Request Catalog & Quote"],
+    stats: [["10+", "Years Manufacturing"], ["100+", "Countries Served"], ["1500V", "Solar DC Range"], ["72h", "Quotation SLA"]],
+  },
+  ru: {
+    title: "Ваш поставщик решений для защиты на постоянном токе и низком напряжении",
+    tracks: ["ЗАЩИТА НА ПОСТОЯННОМ ТОКЕ", "ЗАЩИТА НИЗКОГО НАПРЯЖЕНИЯ"],
+    actions: ["Смотреть DC-решения", "Запросить каталог и цену"],
+    stats: [["10+", "Лет производства"], ["100+", "Стран обслуживания"], ["1500V", "DC-диапазон"], ["72ч", "Срок расчёта"]],
+  },
+};
+
+function checkHome(html, locale, prefix) {
+  const page = JSDOM.fragment(rendered(html));
+  const copy = homeCopy[locale];
+  const hero = page.querySelector("main > section.hero-banner");
+  assert(hero, "Missing homepage banner: " + locale);
+  const bg = hero.querySelector('img.hero-banner-bg[aria-hidden="true"][alt=""]');
+  assert(bg && imageSources(bg.outerHTML)[0] === homeBanner, "Missing decorative homepage image: " + locale);
+  assert.equal(hero.querySelector("h1")?.textContent.trim(), copy.title, "Homepage title: " + locale);
+  const tracks = [...hero.querySelectorAll("a.hero-banner-track")];
+  assert.deepEqual(tracks.map(link => link.getAttribute("href")), [prefix + "/solar-dc-protection", prefix + "/products"],
+    "Homepage product destinations: " + locale);
+  assert.deepEqual(tracks.map(link => link.textContent.trim()), copy.tracks, "Homepage product labels: " + locale);
+  const actions = hero.querySelector(".hero-banner-cta");
+  assert.equal(actions?.querySelector("a")?.getAttribute("href"), prefix + "/solar-dc-protection", "Homepage range link: " + locale);
+  assert.equal(actions.querySelector("a").textContent.trim(), copy.actions[0], "Homepage range label: " + locale);
+  assert.equal(actions.querySelector("button")?.textContent.trim(), copy.actions[1], "Homepage quote button: " + locale);
+  const stats = [...hero.querySelectorAll(".hero-banner-stats > div")];
+  assert.deepEqual(stats.map(el => [el.querySelector("strong")?.textContent.trim(), el.querySelector("span")?.textContent.trim()]),
+    copy.stats, "Homepage statistics: " + locale);
+}
+
+const manufacturerLinks = {
+  "/mcb-manufacturer": ["category/mcb/smart-circuit-breaker", "dc-mcb"],
+  "/ats-manufacturer": ["ats-w2r-2p", "ats-panel"],
+  "/spd-manufacturer": ["ac-spd-4p", "category/spd/dc-spd#replacement"],
+  "/combiner-box-manufacturer": ["distribution-boxes", "distribution-boxes/configurator?type=dc"],
+  "/energy-meter-manufacturer": ["add-single-phase-energy-meter", "dds-series-energy-meter"],
+  "/voltage-protector-manufacturer": ["czva2", "pn2-vafdm"],
+};
+
+function checkManufacturer(html, path, prefix) {
+  const page = JSDOM.fragment(rendered(html));
+  const address = prefix + path;
+  const figure = page.querySelector("section.mfr-hero figure.mfr-example[data-product-silhouette]");
+  const image = figure?.querySelector("img[src]");
+  assert(figure?.dataset.productSilhouette === path.slice(1) && image, "Missing product silhouette: " + address);
+  if (path === "/ats-manufacturer") {
+    assert.match(image.getAttribute("style") ?? "", /clip-path:\s*polygon\(/, "Missing ATS outline: " + address);
+  }
+  const questions = page.querySelector("section#buyer-questions");
+  assert(questions && page.querySelector("#buyer-checks"), "Missing buyer questions or checks: " + address);
+  for (const target of manufacturerLinks[path]) {
+    const href = prefix + "/products/" + target;
+    assert(questions.querySelector('a[href="' + href + '"]')?.textContent.trim(), address + " missing buyer link " + href);
+  }
+}
+
 // Include model pages that Next prerendered even if they have no sitemap entry.
 let modelPages = 0;
 for (const file of readdirSync(".next/server/app", { recursive: true })) {
   if (!file.endsWith(".html")) continue;
   const html = read("server/app/" + file);
+  if (html.includes("factory-home.webp") && !/^(en|ru)\.html$/.test(file)) {
+    assert(!imageSources(html).includes(homeBanner), "Homepage banner used outside the homepage: " + file);
+  }
   if (!html.includes('class="product-detail-info"')) continue;
   const markup = rendered(html);
   if (!markup.includes('class="product-detail-info"')) continue;
@@ -35,11 +105,7 @@ for (const file of readdirSync(".next/server/app", { recursive: true })) {
 }
 assert(modelPages > 0, "No rendered product detail pages found");
 
-const companyPages = [
-  "", "/about", "/mcb-manufacturer", "/spd-manufacturer", "/ats-manufacturer",
-  "/combiner-box-manufacturer", "/energy-meter-manufacturer", "/voltage-protector-manufacturer",
-];
-const retiredPhoto = /\/assets\/(?:factory-home|blog\/exhibition|about\/building|(?:about|landing\/circuit-breakers)\/(?:factory-(?:building|\d+)|exhibition-\d+))\.(?:webp|png|jpe?g)$/i;
+const companyPages = ["", "/about", ...Object.keys(manufacturerLinks)];
 const liveProducts = [
   "ac-spd-4p", "dc-spd-2p", "ats-panel", "ats-st-2p", "ats-st-4p",
   "ats-w2r-2p", "ats-w2r-3p", "ats-w2r-4p",
@@ -101,9 +167,12 @@ for (const locale of ["en", "ru"]) {
   const companyRoutes = [...companyPages];
   if (paths.includes(prefix + "/blog/tpkele-snec-2026")) companyRoutes.push("/blog/tpkele-snec-2026");
   for (const path of companyRoutes) {
-    for (const src of imageSources(appPage(locale, path))) {
-      assert(!retiredPhoto.test(src), "Retired factory or exhibition photo on /" + locale + path + ": " + src);
-    }
+    const html = appPage(locale, path);
+    // Only the single background verified inside the homepage hero is exempt.
+    assert.deepEqual(imageSources(html).filter(src => retiredPhoto.test(src)), path === "" ? [homeBanner] : [],
+      "Unexpected factory or exhibition image on /" + locale + path);
+    if (path === "") checkHome(html, locale, prefix);
+    if (manufacturerLinks[path]) checkManufacturer(html, path, prefix);
   }
   for (const path of ["/projects", "/projects/mongolia-ulaanbaatar-battery-storage", "/projects/zimbabwe-sirdc-solar-project"]) {
     for (const src of imageSources(appPage(locale, path))) {

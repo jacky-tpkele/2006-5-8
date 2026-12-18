@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { CatalogueView } from "@/data/catalogue-views";
+import { productOutline } from "@/data/product-outlines";
 import styles from "./CatalogueImage.module.css";
 
 export function CatalogueImage({ view, alt, size = "card", priority = false }: {
@@ -17,6 +18,7 @@ export function CatalogueImage({ view, alt, size = "card", priority = false }: {
           priority={priority} unoptimized={size === "large" || (!!view.crop && size !== "thumb")}
           sizes={size === "thumb" ? "88px" : size === "card" ? "285px" : "(max-width: 768px) 100vw, 550px"}
           style={{
+            clipPath: productOutline(view.src),
             position: "absolute", objectFit: "contain", maxWidth: "none", maxHeight: "none",
             width: 10000 / width + "%", height: 10000 / height + "%",
             left: -100 * x / width + "%", top: -100 * y / height + "%",

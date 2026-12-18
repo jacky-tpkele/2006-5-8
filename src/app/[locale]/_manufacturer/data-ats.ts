@@ -156,7 +156,7 @@ export const atsManufacturer: ManufacturerData = {
     { q: "Can I request a private-label sample?", a: "Include the label artwork, packaging requirements and order quantity. Ask about minimum quantities and separate sample and production lead times." },
   ],
 
-  seoTitle: "ATS Manufacturer | 2P, 3P and 4P Transfer Switches",
+  seoTitle: "Automatic Transfer Switch Manufacturer | 2P–4P ATS",
   seoDescription: "Compare ATS-ST, W2R, STQ1 and STQ2 transfer switches. For a 110 V ATS request, confirm both power sources, control voltage and pole count before ordering.",
   seoKeywords: ["ATS manufacturer", "automatic transfer switch manufacturer", "OEM ATS supplier", "transfer switch factory China", "PC class ATS", "CB class ATS", "dual power transfer switch"],
 };

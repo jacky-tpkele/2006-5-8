@@ -6,7 +6,9 @@
 /* ── HERO ────────────────────────────────────────────────── */
 .mfr-page [id] { scroll-margin-top: 110px; }
 .mfr-hero {
-  background: linear-gradient(112deg, #0b1b21 0%, #0d2828 62%, #123931 100%);
+  background:
+    radial-gradient(ellipse 36% 88% at 79% 49%, #29605b 0%, transparent 76%),
+    linear-gradient(112deg, #0b1b21 0%, #0d2828 62%, #123931 100%);
   color: #fff;
 }
 .mfr-hero-inner,
@@ -64,20 +66,40 @@
   color: #d5e9e1;
   font-weight: 600;
 }
-.mfr-example { margin: 0; background: #fff; border-radius: 12px; padding: 14px 16px 0; }
-.mfr-example figcaption {
-  padding: 12px 0 14px;
-  border-top: 1px solid var(--line);
-  margin-top: 10px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 4px 10px;
-  font-size: 13px;
-  color: var(--muted);
+.mfr-example {
+  min-width: 0;
+  margin: 0;
+  text-align: center;
 }
-.mfr-example a, .mfr-check-intro a { color: var(--green-dark); font-weight: 700; }
+.mfr-example figcaption { margin-top: 14px; }
+.mfr-example[data-product-silhouette="combiner-box-manufacturer"] button[aria-haspopup] { padding-inline: 28px; }
+.mfr-example[data-product-silhouette="combiner-box-manufacturer"] button[aria-haspopup] > svg { right: 0; bottom: -12px; }
+.mfr-example a {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 6px;
+  color: #f3fffa;
+  font-weight: 700;
+  letter-spacing: .025em;
+  font-size: 15px;
+}
+.mfr-example a span { font-size: 21px; line-height: 1; color: #91efb7; }
+.mfr-check-intro a { color: var(--green-dark); font-weight: 700; }
+.mfr-questions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(26px, 5vw, 70px);
+  padding-block: 38px;
+  border-bottom: 1px solid var(--line);
+}
+.mfr-questions article { display: flex; flex-direction: column; align-items: flex-start; }
+.mfr-questions h2 { font-size: clamp(19px, 1.6vw, 23px); line-height: 1.3; margin: 0; }
+.mfr-questions p { line-height: 1.65; color: #415a64; margin: 12px 0 16px; }
+.mfr-questions a { margin-top: auto; font-weight: 700; color: #07623e; text-decoration: underline; text-underline-offset: 4px; }
+.mfr-questions a:hover { color: #063328; }
+.mfr-hero, .mfr-questions, .mfr-checks { overflow-wrap: anywhere; }
+.mfr-hero .btn { white-space: normal; }
 .mfr-jumps a:hover, .mfr-example a:hover, .mfr-check-intro a:hover { text-decoration: underline; }
 .mfr-checks {
   grid-template-columns: minmax(0, .8fr) minmax(0, 1.4fr);
@@ -442,13 +464,17 @@
   }
   .mfr-hero h1 { margin: 8px 0 12px; }
   .mfr-hero-sub { font-size: 15px; margin-bottom: 16px; }
-  .mfr-hero-cta .btn { padding: 9px 12px; flex: 1 1 128px; }
+  .mfr-hero-cta .btn { padding: 10px; flex: 1 1 165px; font-size: 13px; overflow-wrap: normal; }
   .mfr-jumps { margin-top: 8px; gap: 0 16px; }
-  .mfr-example { padding: 10px 14px; display: flex; align-items: center; gap: 16px; }
-  .mfr-example > button { flex: 0 0 45%; max-width: 172px; }
-  .mfr-example-portrait > button { flex-basis: 32%; max-width: 88px; }
-  .mfr-example figcaption { display: grid; padding: 0; border: 0; margin: 0; }
-  .mfr-example a { font-size: 14px; padding: 6px 0; }
+  .mfr-hero {
+    background:
+      radial-gradient(ellipse 74% 39% at 50% 78%, #285c57 0%, transparent 80%),
+      linear-gradient(140deg, #0b1b21, #11332f);
+  }
+  .mfr-example { width: min(100%, 332px); margin: 6px auto 0; }
+  .mfr-example figcaption { margin-top: 8px; }
+  .mfr-example a { font-size: 14px; }
+  .mfr-questions { grid-template-columns: minmax(0, 1fr); padding-block: 26px; }
   .mfr-evidence .btn { flex-shrink: 1; }
   .mfr-section { padding-block: 28px; }
   .mfr-page .section-heading h2 { font-size: 22px; }

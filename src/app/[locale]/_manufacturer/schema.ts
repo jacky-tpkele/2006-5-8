@@ -1,16 +1,38 @@
+import type { Metadata } from "next";
+import { alternateLanguages, localizedPath } from "@/lib/locale-path";
+import { pageTitle } from "@/lib/search-metadata";
+import { purchaseReferences } from "./purchase-reference";
 import { site } from "@/data/site";
 import type { ManufacturerData } from "./types";
 
-/**
- * Builds the JSON-LD graph for a manufacturer landing page.
- * CollectionPage + ItemList tells Google the page is a product-series hub,
- * not a company profile, so the series links get indexed with it.
- */
-export function buildManufacturerJsonLd(data: ManufacturerData) {
-  const pageUrl = `${site.url}/${data.slug}`;
+function searchCopy(data: ManufacturerData, locale: string) {
+  const reference = purchaseReferences[data.slug];
+  const url = site.url + localizedPath("/" + data.slug, locale);
+  const title = locale === "ru" ? reference.titleRu : data.seoTitle;
+  const description = locale === "ru" ? reference.question[1] : data.seoDescription;
+  return { title, description, url };
+}
 
+export function manufacturerMetadata(data: ManufacturerData, locale: string): Metadata {
+  const { title, description, url } = searchCopy(data, locale);
+  const languages = alternateLanguages("/" + data.slug);
+  return {
+    title: pageTitle(title),
+    description,
+    keywords: locale === "en" ? data.seoKeywords : undefined,
+    alternates: {
+      canonical: url,
+      languages: Object.fromEntries(Object.entries(languages).map(([lang, path]) => [lang, site.url + path])),
+    },
+    openGraph: { title, description, url, type: "website", siteName: site.name },
+  };
+}
+
+export function buildManufacturerJsonLd(data: ManufacturerData, locale = "en") {
+  const { title, description, url: pageUrl } = searchCopy(data, locale);
   const absolute = (href: string) =>
-    href.startsWith("http") ? href : `${site.url}${href.startsWith("/") ? href : `/${href}`}`;
+    href.startsWith("http") ? href : site.url + localizedPath(href, locale);
+  const questions = purchaseReferences[data.slug].buyerQuestions[locale === "ru" ? "ru" : "en"];
 
   return {
     "@context": "https://schema.org",
@@ -19,15 +41,16 @@ export function buildManufacturerJsonLd(data: ManufacturerData) {
         "@type": "CollectionPage",
         "@id": pageUrl,
         url: pageUrl,
-        name: data.seoTitle,
-        description: data.seoDescription,
+        name: title,
+        inLanguage: locale,
+        description,
         about: data.category,
         publisher: { "@id": `${site.url}/#organization` },
         isPartOf: { "@type": "WebSite", name: site.name, url: site.url },
         breadcrumb: {
           "@type": "BreadcrumbList",
           itemListElement: [
-            { "@type": "ListItem", position: 1, name: "Home", item: site.url },
+            { "@type": "ListItem", position: 1, name: locale === "ru" ? "Главная" : "Home", item: absolute("/") },
             { "@type": "ListItem", position: 2, name: data.productLabel, item: pageUrl },
           ],
         },
@@ -51,7 +74,7 @@ export function buildManufacturerJsonLd(data: ManufacturerData) {
       {
         "@type": "FAQPage",
         "@id": `${pageUrl}#faq`,
-        mainEntity: data.faq.map((item) => ({
+        mainEntity: [...questions, ...data.faq].map((item) => ({
           "@type": "Question",
           name: item.q,
           acceptedAnswer: { "@type": "Answer", text: item.a },

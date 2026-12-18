@@ -52,3 +52,34 @@
   cursor: pointer;
 }
 .caption { text-align: center; margin: 16px auto 0; font-size: 16px; color: #344e43; }
+
+/* Keep the manufacturer's original product markings visible over the hero. */
+.showcase {
+  --product-height: clamp(300px, 28vw, 390px);
+  width: 100%;
+  isolation: isolate;
+  border-radius: 0;
+  background: transparent;
+}
+.showcase .frame {
+  background: transparent;
+  filter: drop-shadow(0 14px 13px rgb(0 12 16 / 32%));
+}
+.showcase svg {
+  bottom: 0;
+  right: max(0px, 50% - var(--product-height) * .48);
+  background: #0a292db5;
+  border-color: #bcddd7a3;
+  color: #eafff7;
+  width: 36px;
+  height: 36px;
+  padding: 7px;
+}
+.showcase:is(:focus-visible,:hover) svg {
+  background: #edfff6;
+  color: #113a30;
+}
+.showcase:focus-visible { outline: 2px solid #96ecc5; outline-offset: 5px; }
+@media (max-width: 720px) {
+  .showcase { --product-height: clamp(175px, 51vw, 225px); }
+}
