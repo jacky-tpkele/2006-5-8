@@ -119,7 +119,26 @@ const retiredPaths = new Set([
   "/products/products/metal-box-series", "/solutions", "/blog/pv-combiner-box-components",
   "/blog/pv-combiner-box-selection", "/blog/dc-spd-installation",
   "/blog/surge-protection-basics", "/blog/solar-pv-protection-guide",
+  "/aboutabout", "/products/din-rail-energy-meter-0", "/products/category/combiner-boxcombiner",
+  "/products/category/mcb/dc-mcbdc-mcb", "/products/category/energy-metermeter",
+  "/blog/pv-combiner-box-fusing-vs-breaker", "/blog/dc-circuit-breaker-everything-you-need-to-know",
+  "/blog/dc-circuit-breaker-for-solar-systems", "/blog/solar-spd-installation",
 ]);
+for (const old of [...retiredPaths, "/ru/blog/solar-pv-protection-guide",
+  "/ru/blog/pv-combiner-box-fusing-vs-breaker", "/ru/blog/dc-circuit-breaker-everything-you-need-to-know"]) {
+  const rule = redirectFor(old);
+  assert(rule && (rule.statusCode === 308 || rule.permanent), "Missing permanent redirect for " + old);
+  const target = rule.destination.split("#")[0];
+  assert.equal(target.startsWith("/ru/"), old.startsWith("/ru/"), "Changed language on " + old);
+  assert(!redirectFor(target) && !retiredPaths.has(target), "Chained redirect for " + old);
+  // A CMS article may not be available when building offline.
+  if (!target.includes("/blog/")) {
+    assert(paths.includes(target.replace(/^\/ru\/guides\//, "/guides/")), "Unknown redirect target " + target);
+  }
+}
+for (const invalid of ["/&", "/$", "/products/not-a-real-item"]) {
+  assert(!redirectFor(invalid), "Unexpected catch-all for " + invalid);
+}
 const { routes } = JSON.parse(read("prerender-manifest.json"));
 for (const path of paths) {
   const redirect = redirectFor(path);
@@ -199,6 +218,19 @@ for (const locale of ["en", "ru"]) {
     assert(html.includes('href="' + prefix + '/products/' + model + '"'), "Missing product link: " + model);
   }
   const guide = "/guides/pv-combiner-box-guide";
+  for (const [product, target, label] of [
+    ["smart-circuit-breaker", "/guides/wifi-circuit-breaker-buying-guide#sample-request",
+      prefix ? "Запросить характеристики образца" : "Request a sample feature list"],
+    ["ac-mcb", "/guides/ac-mcb-selection-guide#c-curve-quote",
+      prefix ? "Запросить цены по списку" : "Request a line-by-line quote"],
+  ]) {
+    const page = JSDOM.fragment(rendered(appPage(locale, "/products/" + product)));
+    assert(page.querySelector('main a[href="' + prefix + target + '"]'), "Missing buyer checklist on " + product);
+    assert([...page.querySelectorAll("main button")].some(button => button.textContent.trim() === label),
+      "Missing direct inquiry on " + product);
+    const [guidePath, id] = target.split("#");
+    assert(appPage(locale, guidePath).includes('id="' + id + '"'), "Missing section " + target);
+  }
   // Category pages use the request's series filter. Check them via HTTP after startup.
   for (const slug of ["wifi-smart-mcb-1p", "wifi-smart-mcb-2p", "wifi-earthleakage-mcb"]) {
     const model = appPage(locale, "/products/" + slug);

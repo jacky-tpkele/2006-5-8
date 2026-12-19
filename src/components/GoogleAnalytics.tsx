@@ -3,7 +3,7 @@
 import Script from "next/script";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { CONSENT_CHANGED, cookieConsent, safePage, trackContactClick } from "@/lib/inquiry-analytics";
+import { CONSENT_CHANGED, cookieConsent, safePage, trackContactClick, trackInquiryStart } from "@/lib/inquiry-analytics";
 
 const GA_MEASUREMENT_ID = "G-NFNG4GKSE9";
 const DISABLE = `ga-disable-${GA_MEASUREMENT_ID}`;
@@ -52,6 +52,12 @@ export function GoogleAnalytics() {
       document.removeEventListener("click", trackContactClick, true);
     };
   }, [pathname]);
+
+  useEffect(() => {
+    if (!hasConsent) return;
+    document.addEventListener("input", trackInquiryStart, true);
+    return () => document.removeEventListener("input", trackInquiryStart, true);
+  }, [hasConsent]);
 
   if (!hasConsent) return null;
   return (

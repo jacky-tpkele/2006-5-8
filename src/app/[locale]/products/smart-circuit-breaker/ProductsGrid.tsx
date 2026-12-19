@@ -1,8 +1,12 @@
 import { CatalogueImage } from "@/components/CatalogueImage";
+import { InquiryModal } from "@/components/InquiryModal";
 import { catalogueViews } from "@/data/catalogue-views";
 import { Link } from "@/i18n/navigation";
+import { useLocale } from "next-intl";
 
 export function ProductsGrid() {
+  const ru = useLocale() === "ru";
+  const request = ru ? "Запросить характеристики образца" : "Request a sample feature list";
   const products = [
     {
       slug: "wifi-smart-mcb-1p",
@@ -33,14 +37,27 @@ export function ProductsGrid() {
         <p className="eyebrow">Product Range</p>
         <h2>Smart Wi-Fi Circuit Breaker Series</h2>
         <p style={{ color: "var(--muted)", marginTop: 12, maxWidth: 720, marginInline: "auto" }}>
-          Compare the space available on your DIN rail, the required number of poles and the monitoring functions for each model.
+          {ru
+            ? "Сравните ширину на DIN-рейке и число полюсов. Перед заказом образца уточните, какое приложение используется, нужен ли шлюз и какие показания доступны для выбранной модели."
+            : "Compare DIN rail width and pole count. Before ordering a sample, ask which app the model uses, whether it needs a gateway and which readings you can see on your phone."}
         </p>
         <div className="button-row" style={{ justifyContent: "center" }}>
-          <Link className="text-link" href="/guides/wifi-circuit-breaker-buying-guide">
-            Compare models with kWh metering →
+          <InquiryModal
+            triggerClassName="small-btn primary"
+            triggerLabel={request}
+            title={request}
+            product="Smart Wi-Fi MCB"
+            intent="technical"
+            initialSubject={ru ? "Характеристики образца" : "Sample feature list"}
+            initialMessage={ru
+              ? "Модель или число полюсов и ширина на DIN-рейке: \nСтрана и напряжение сети: \nКоличество образцов: \nУточните код модели, название приложения и нужен ли шлюз. Пришлите снимок экрана с доступными показаниями, включая кВт·ч, если есть."
+              : "Model or pole count and DIN rail width: \nDestination country and supply voltage: \nSample quantity: \nPlease confirm the order code, app name and gateway requirements. Please share a screenshot of the readings for this model, including kWh if available."}
+          />
+          <Link className="text-link" href="/guides/wifi-circuit-breaker-buying-guide#sample-request">
+            {ru ? "Проверка образца (EN)" : "Sample checklist"} →
           </Link>
           <Link className="text-link" href="/products/category/mcb/smart-circuit-breaker#manufacturer-questions">
-            Request a sample feature list →
+            {ru ? "Вопросы производителю" : "Manufacturer questions"} →
           </Link>
         </div>
       </div>

@@ -5,24 +5,27 @@ import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, expect, it, jest } from "@jest/globals";
 import { GoogleAnalytics } from "@/components/GoogleAnalytics";
 import { CookieConsent } from "@/components/CookieConsent";
+import { InquiryModal } from "@/components/InquiryModal";
 import { chooseConsent, cookieConsent, trackInquiry } from "@/lib/inquiry-analytics";
 import { track as trackConfigurator } from "@/components/box-configurator/model";
 
 // Never insert a real script or allow a link to navigate in these tests.
 jest.mock("next/script", () => () => require("react").createElement("span", { "data-script": "ga" }));
 jest.mock("next/navigation", () => ({ usePathname: () => window.location.pathname }));
-jest.mock("next-intl", () => ({ useTranslations: () => (key: string) => key }));
+jest.mock("next-intl", () => ({ useLocale: () => "en", useTranslations: () => (key: string) => key }));
 jest.mock("@/i18n/navigation", () => ({ Link: "a" }));
 jest.mock("../src/components/CookieConsent.module.css", () => ({}));
 
 const tag = jest.fn();
+const request = jest.fn<typeof fetch>();
 let node: HTMLDivElement;
 let root: Root;
 
 beforeEach(() => {
   localStorage.clear();
   tag.mockReset();
-  Object.assign(globalThis, { React, IS_REACT_ACT_ENVIRONMENT: true, gtag: tag });
+  request.mockReset().mockRejectedValue(new Error("offline test"));
+  Object.assign(globalThis, { React, IS_REACT_ACT_ENVIRONMENT: true, gtag: tag, fetch: request });
   node = document.createElement("div");
   document.body.appendChild(node);
   root = createRoot(node);
@@ -35,15 +38,90 @@ afterEach(() => {
   history.replaceState({}, "", "/");
 });
 
-function render() {
+function render(child?: React.ReactNode) {
   act(() => root.render(
     <React.StrictMode>
       <GoogleAnalytics />
       <CookieConsent />
       <input name="draft" />
+      {child}
     </React.StrictMode>,
   ));
 }
+
+const events = () => tag.mock.calls.filter(([type]) => type === "event");
+
+it("separates opening, first edit, WhatsApp, retries and one explicitly confirmed lead", async () => {
+  localStorage.setItem("cookie-consent", "accepted");
+  render(<InquiryModal triggerLabel="Open" product="DC MCB" intent="quote" initialMessage="Private draft" />);
+  act(() => node.querySelector("button")!.click());
+  const form = document.querySelector<HTMLFormElement>(".inquiry-modal form")!;
+  const name = form.querySelector<HTMLInputElement>("[name=name]")!;
+  const email = form.querySelector<HTMLInputElement>("[name=email]")!;
+  const whatsapp = form.querySelector<HTMLAnchorElement>('a[href^="https://wa.me/"]')!;
+  whatsapp.onclick = (e) => e.preventDefault();
+  const edit = (field: HTMLInputElement) => field.dispatchEvent(new Event("input", { bubbles: true }));
+  const names = () => events().map((call) => call[1]);
+  name.focus();
+  expect(names()).toEqual(["inquiry_open"]);
+  act(() => {
+    name.value = "Private buyer";
+    edit(name);
+    edit(name);
+    whatsapp.click();
+    form.requestSubmit(); // missing email
+  });
+  expect(request).not.toHaveBeenCalled();
+  expect(names()).toEqual(["inquiry_open", "inquiry_start", "contact_click"]);
+  expect(events()[2][2]).toMatchObject({ contact_channel: "whatsapp" });
+  request.mockResolvedValueOnce({ ok: true, json: async () => ({ ok: false }) } as Response);
+  await act(async () => {
+    email.value = "private@example.invalid";
+    edit(email);
+    form.requestSubmit();
+  });
+  let confirm!: (response: Response) => void;
+  request.mockImplementationOnce(() => new Promise((resolve) => { confirm = resolve; }));
+  act(() => { edit(name); form.requestSubmit(); form.requestSubmit(); });
+  expect(request).toHaveBeenCalledTimes(2);
+  expect(names()).toEqual([
+    "inquiry_open", "inquiry_start", "contact_click", "inquiry_submit", "inquiry_error", "inquiry_submit",
+  ]);
+  await act(async () => { confirm({ ok: true, json: async () => ({ ok: true }) } as Response); });
+  expect(names().slice(6)).toEqual(["generate_lead"]);
+  expect(name.value).toBe("");
+  for (const call of events()) {
+    expect(call[2]).toMatchObject({ inquiry_surface: "modal", inquiry_intent: "quote", product_code: "dc-mcb" });
+  }
+  expect(JSON.stringify(events())).not.toMatch(/private|example\.invalid|wa\.me|@/i);
+  act(() => { name.value = "Next buyer"; edit(name); });
+  expect(names().slice(7)).toEqual(["inquiry_start"]);
+});
+
+it.each([
+  ["contact", "lead-form", "other"],
+  ["configurator", "", "distribution-boxes"],
+  ["trade_support", "bts-form-shell", "other"],
+])("counts just the first consented edit in %s and ignores unrelated fields", (surface, className, code) => {
+  render(
+    <form className={className} data-configurator={surface === "configurator" ? "" : undefined}>
+      <input name="product" defaultValue="Private custom product" />
+      <textarea defaultValue="Private notes" />
+    </form>,
+  );
+  const edit = (selector: string) => {
+    node.querySelector(selector)!.dispatchEvent(new Event("input", { bubbles: true }));
+  };
+  act(() => { edit("textarea"); chooseConsent("rejected"); });
+  act(() => { edit("textarea"); chooseConsent("accepted"); });
+  act(() => { edit("[name=draft]"); });
+  expect(events()).toEqual([]);
+  act(() => { edit("textarea"); edit("[name=product]"); });
+  expect(events()).toEqual([["event", "inquiry_start", expect.objectContaining({
+    inquiry_surface: surface, product_code: code,
+  })]]);
+  expect(JSON.stringify(events())).not.toMatch(/private/i);
+});
 
 function clickLink(href: string) {
   const link = document.createElement("a");

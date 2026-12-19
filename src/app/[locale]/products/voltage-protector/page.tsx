@@ -44,6 +44,8 @@ export default async function VoltageProtectorCategoryPage({ params }: PageProps
   const { locale } = await params;
   const t = await getTranslations("common");
   const category = "Voltage Protector";
+  const ru = locale === "ru";
+  const url = site.url + localizedPath("/products/voltage-protector", locale);
   const content = getCategoryContent(category, locale);
   const items = getProducts(locale).filter((p) => p.parentCategory === category);
   const leadProduct = items[0];
@@ -67,13 +69,13 @@ export default async function VoltageProtectorCategoryPage({ params }: PageProps
     "@type": "CollectionPage",
     name: content.seoTitle,
     description: content.seoDescription,
-    url: `${site.url}/products/voltage-protector`,
+    url,
     breadcrumb: {
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: site.url },
-        { "@type": "ListItem", position: 2, name: "Products", item: `${site.url}/products` },
-        { "@type": "ListItem", position: 3, name: category, item: `${site.url}/products/voltage-protector` },
+        { "@type": "ListItem", position: 1, name: ru ? "Главная" : "Home", item: site.url + localizedPath("/", locale) },
+        { "@type": "ListItem", position: 2, name: ru ? "Продукция" : "Products", item: site.url + localizedPath("/products", locale) },
+        { "@type": "ListItem", position: 3, name: ru ? "Реле напряжения" : category, item: url },
       ],
     },
   };
@@ -86,11 +88,11 @@ export default async function VoltageProtectorCategoryPage({ params }: PageProps
       )}
 
       <nav className="slim-breadcrumb" aria-label="Breadcrumb">
-        <Link href="/">Home</Link>
+        <Link href="/">{ru ? "Главная" : "Home"}</Link>
         <span aria-hidden="true">/</span>
-        <Link href="/products">Products</Link>
+        <Link href="/products">{ru ? "Продукция" : "Products"}</Link>
         <span aria-hidden="true">/</span>
-        <span className="current">{category}</span>
+        <span className="current">{ru ? "Реле напряжения" : category}</span>
       </nav>
 
       <section className="section category-hero">
@@ -114,6 +116,10 @@ export default async function VoltageProtectorCategoryPage({ params }: PageProps
             <InquiryModal triggerLabel={t("requestQuotation")} triggerClassName="btn primary" product={category} intent="quote" />
             <InquiryModal triggerLabel={t("askTechnical")} triggerClassName="btn ghost dark" product={category} intent="technical" title={t("askTechnical")} />
           </div>
+          <Link className="text-link" style={{ display: "inline-block", marginTop: 16 }}
+            href="/products/category/voltage-protector#compare-models">
+            {ru ? "DIN-рейка или розетка" : "DIN rail vs plug-in models"} →
+          </Link>
         </div>
         {heroImage && (
           <div className="category-hero-image">
@@ -163,7 +169,7 @@ export default async function VoltageProtectorCategoryPage({ params }: PageProps
         <div className="trust-band-head">
           <div>
             <p className="eyebrow" style={{ marginBottom: 6 }}>Certifications &amp; Standards</p>
-            <h2 className="sub-section-title">Verified to international standards for global tenders</h2>
+            <h2 className="sub-section-title">{ru ? "Уточните документы для выбранной модели и рынка" : "Confirm the documents for your model and market"}</h2>
           </div>
         </div>
         <div className="cert-row">
@@ -181,9 +187,11 @@ export default async function VoltageProtectorCategoryPage({ params }: PageProps
         <div className="oem-band">
           <div>
             <p className="eyebrow">OEM / ODM Available</p>
-            <h2 className="sub-section-title">Private label this {category} for your brand</h2>
+            <h2 className="sub-section-title">{ru ? "Реле напряжения под вашим брендом" : "Private label voltage protectors"}</h2>
             <p style={{ color: "var(--muted)", marginTop: 10 }}>
-              Logo, color housing, packaging and certificate documentation tailored to distributor and brand-owner programs.
+              {ru
+                ? "Укажите страну, тип монтажа и количество. Перед согласованием упаковки запросите фото лицевой панели и инструкцию именно для выбранной версии."
+                : "Share the destination, mounting type and quantity. Ask for a front panel photo and manual for the exact version before approving your packaging."}
             </p>
             <div className="button-row" style={{ marginTop: 16 }}>
               <InquiryModal
@@ -192,6 +200,9 @@ export default async function VoltageProtectorCategoryPage({ params }: PageProps
                 product={category}
                 intent="factory"
               />
+              <Link className="text-link" href="/voltage-protector-manufacturer#buyer-questions">
+                {ru ? "Вопросы производителю" : "Manufacturer questions"} →
+              </Link>
             </div>
           </div>
           <ul>

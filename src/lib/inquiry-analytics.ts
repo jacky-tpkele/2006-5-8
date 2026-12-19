@@ -128,7 +128,7 @@ export function inquiryIntent(intent?: string) {
   return intent && intents.has(intent) ? intent : "general";
 }
 
-export function trackInquiry(event: "inquiry_open" | "inquiry_submit", source: InquirySource, product?: string) {
+export function trackInquiry(event: "inquiry_open" | "inquiry_start" | "inquiry_submit", source: InquirySource, product?: string) {
   try {
     if (cookieConsent() !== "accepted") return;
     const fields = {
@@ -144,6 +144,32 @@ export function trackInquiry(event: "inquiry_open" | "inquiry_submit", source: I
     }
   } catch {
     // No tracking if the page context is unavailable.
+  }
+}
+
+// Count the first edit of an inquiry, not a modal view, focus, prefill or retry.
+// The lead form resets on success. Other form instances expire when unmounted.
+const startedForms = new WeakSet<HTMLFormElement>();
+
+export function trackInquiryStart(event: Event) {
+  try {
+    const control = event.target;
+    if (!(control instanceof HTMLInputElement || control instanceof HTMLSelectElement || control instanceof HTMLTextAreaElement)) return;
+    const form = control.form;
+    if (!form || startedForms.has(form)) return;
+    const surface = form.matches(".lead-form") ? (form.closest(".inquiry-modal") ? "modal" : "contact")
+      : form.hasAttribute("data-configurator") ? "configurator"
+      : form.matches(".bts-form-shell") ? "trade_support" : null;
+    if (!surface || cookieConsent() !== "accepted") return;
+    startedForms.add(form);
+    form.addEventListener("reset", () => startedForms.delete(form), { once: true });
+    const intent = surface === "trade_support" ? "quote" : form.dataset.inquiryIntent;
+    // Only the catalog selector can supply a label for the existing product allowlist.
+    const product = surface === "configurator" ? "Distribution Box Configurator"
+      : form.querySelector<HTMLSelectElement>("select[name=product]")?.value;
+    trackInquiry("inquiry_start", { surface, intent }, product);
+  } catch {
+    // A blocked tracker must not interrupt editing.
   }
 }
 

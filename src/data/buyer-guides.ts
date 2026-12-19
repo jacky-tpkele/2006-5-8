@@ -3,6 +3,13 @@
 export const buyerGuides = {
   "complete-guide-to-dc-circuit-breaker-how-it-works-and-selection-tips": {
     product: "DC MCB",
+    comparison: {
+      heading: ["DC circuit breaker selection", "Подбор автоматов постоянного тока"],
+      links: [
+        ["/guides/dc-mcb-selection-guide#dc-mcb-vs-mccb", "Compare DC MCB vs MCCB", "Сравнить DC MCB и MCCB (EN)"],
+        ["/products/dc-mccb", "PVM3 DC MCCB", "DC MCCB серии PVM3"],
+      ],
+    },
     title: "What Is a DC Circuit Breaker? Operation and Selection",
     description: "Learn how a DC circuit breaker works and which ratings to check. Compare DC MCB pole options and request a model-specific wiring diagram.",
   },
