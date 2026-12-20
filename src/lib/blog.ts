@@ -505,6 +505,24 @@ export async function getPublishedBlogPostsWithFallback() {
   }
 }
 
+/** The homepage cards don't need article bodies, FAQs or rich layouts. Keep
+ * the same slug de-duplication and ordering as the full editorial listing. */
+export async function getLatestBlogCards(): Promise<BlogPost[]> {
+  let posts: BlogPost[] = [];
+  try {
+    const rows = await fetchSupabaseBlogRows(
+      "blog_posts?status=eq.published&order=published_at.desc&select=slug,title,published_at,updated_at,created_at,article_type,cover_image_url,image_url",
+      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
+      { next: { revalidate: BLOG_REVALIDATE_SECONDS }, signal: AbortSignal.timeout(4000) }
+    );
+    posts = rows.map(normalizeBlogPost);
+  } catch {
+    // A slow CMS must not hold up the rest of the homepage.
+    console.warn("Using local homepage articles because the blog summary feed was unavailable.");
+  }
+  return mergeStaticPosts(mergeRichPosts(posts)).slice(0, 3);
+}
+
 export async function getPublishedBlogPostWithFallback(slug: string) {
   try {
     return (await fetchPublishedBlogPost(slug)) || fallbackBlogPost(slug);

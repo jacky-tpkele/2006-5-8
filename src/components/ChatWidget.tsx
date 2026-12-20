@@ -15,14 +15,24 @@ const VISITOR_ID_KEY = "tpkele_chat_visitor_id";
 const SESSION_ID_KEY = "tpkele_chat_session_id";
 const OPEN_KEY = "tpkele_chat_open";
 
-function getOrCreateVisitorId(): string {
-  if (typeof window === "undefined") return "";
-  let id = localStorage.getItem(VISITOR_ID_KEY);
-  if (!id) {
-    id = (crypto.randomUUID?.() || Math.random().toString(36).slice(2) + Date.now().toString(36));
-    localStorage.setItem(VISITOR_ID_KEY, id);
+function newVisitorId() {
+  return window.crypto?.randomUUID?.() || Math.random().toString(36).slice(2) + Date.now().toString(36);
+}
+
+function loadVisitor(): { id: string; storage: Storage | null } {
+  let id: string | null = null;
+  try {
+    const storage = window.localStorage;
+    id = storage.getItem(VISITOR_ID_KEY);
+    if (!id) {
+      id = newVisitorId();
+      storage.setItem(VISITOR_ID_KEY, id);
+    }
+    return { id, storage };
+  } catch {
+    // Storage may be blocked or full. Keep this visitor and session in memory only.
+    return { id: id || newVisitorId(), storage: null };
   }
-  return id;
 }
 
 export function ChatWidget() {
@@ -38,18 +48,19 @@ export function ChatWidget() {
   const [error, setError] = useState("");
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const lastSeenAt = useRef<string | null>(null);
-  const visitorIdRef = useRef<string>("");
+  const visitorRef = useRef<ReturnType<typeof loadVisitor> | null>(null);
 
   // 启动时从 localStorage 恢复
   useEffect(() => {
-    visitorIdRef.current = getOrCreateVisitorId();
+    const { storage } = visitorRef.current ??= loadVisitor();
+    if (!storage) return;
     try {
-      if (localStorage.getItem(OPEN_KEY) === "1") setOpen(true);
-      const persistedName = localStorage.getItem("tpkele_chat_name") || "";
-      const persistedEmail = localStorage.getItem("tpkele_chat_email") || "";
+      if (storage.getItem(OPEN_KEY) === "1") setOpen(true);
+      const persistedName = storage.getItem("tpkele_chat_name") || "";
+      const persistedEmail = storage.getItem("tpkele_chat_email") || "";
       if (persistedName) setName(persistedName);
       if (persistedEmail) setEmail(persistedEmail);
-      const persistedSession = localStorage.getItem(SESSION_ID_KEY);
+      const persistedSession = storage.getItem(SESSION_ID_KEY);
       if (persistedSession && (persistedName || persistedEmail)) {
         // 之前已经开始过，自动续接
         startSession(persistedName, persistedEmail, true).catch(() => {});
@@ -60,7 +71,7 @@ export function ChatWidget() {
 
   // open 状态持久化
   useEffect(() => {
-    try { localStorage.setItem(OPEN_KEY, open ? "1" : "0"); } catch (_) {}
+    try { visitorRef.current?.storage?.setItem(OPEN_KEY, open ? "1" : "0"); } catch (_) {}
   }, [open]);
 
   // 轮询新消息
@@ -78,8 +89,7 @@ export function ChatWidget() {
 
   const startSession = useCallback(
     async (n: string, e: string, silent = false) => {
-      const visitorId = visitorIdRef.current || getOrCreateVisitorId();
-      visitorIdRef.current = visitorId;
+      const { id: visitorId, storage } = visitorRef.current ??= loadVisitor();
       try {
         const r = await fetch("/api/chat/visitor/start", {
           method: "POST",
@@ -94,9 +104,9 @@ export function ChatWidget() {
         if (!r.ok) throw new Error("start failed");
         const data = await r.json();
         setSessionId(data.session_id);
-        try { localStorage.setItem(SESSION_ID_KEY, data.session_id); } catch (_) {}
-        if (n) try { localStorage.setItem("tpkele_chat_name", n); } catch (_) {}
-        if (e) try { localStorage.setItem("tpkele_chat_email", e); } catch (_) {}
+        try { storage?.setItem(SESSION_ID_KEY, data.session_id); } catch (_) {}
+        if (n) try { storage?.setItem("tpkele_chat_name", n); } catch (_) {}
+        if (e) try { storage?.setItem("tpkele_chat_email", e); } catch (_) {}
         const msgs: ChatMessage[] = data.messages || [];
         setMessages(msgs);
         if (msgs.length) lastSeenAt.current = msgs[msgs.length - 1].created_at;
@@ -113,7 +123,8 @@ export function ChatWidget() {
   const pollNewMessages = useCallback(async () => {
     if (!sessionId) return;
     try {
-      const visitorId = visitorIdRef.current;
+      const visitorId = visitorRef.current?.id;
+      if (!visitorId) return;
       const qs = lastSeenAt.current ? `&after=${encodeURIComponent(lastSeenAt.current)}` : "";
       const r = await fetch(`/api/chat/visitor/poll?session_id=${sessionId}${qs}`, {
         headers: { "X-Visitor-Id": visitorId },
@@ -142,7 +153,8 @@ export function ChatWidget() {
 
   const handleSend = async (e: FormEvent) => {
     e.preventDefault();
-    if (!input.trim() || !sessionId || sending) return;
+    const visitorId = visitorRef.current?.id;
+    if (!input.trim() || !sessionId || sending || !visitorId) return;
     const text = input.trim();
     setInput("");
     setSending(true);
@@ -156,8 +168,8 @@ export function ChatWidget() {
     try {
       const r = await fetch("/api/chat/visitor/message", {
         method: "POST",
-        headers: { "Content-Type": "application/json", "X-Visitor-Id": visitorIdRef.current },
-        body: JSON.stringify({ visitor_id: visitorIdRef.current, session_id: sessionId, body: text }),
+        headers: { "Content-Type": "application/json", "X-Visitor-Id": visitorId },
+        body: JSON.stringify({ visitor_id: visitorId, session_id: sessionId, body: text }),
       });
       if (!r.ok) throw new Error("send failed");
       const data = await r.json();

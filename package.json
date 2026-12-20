@@ -3,7 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
+    "predev": "node scripts/build-icons.mjs",
     "dev": "next dev",
+    "prebuild": "node scripts/build-icons.mjs",
     "build": "next build",
     "verify:release": "npm run typecheck && npm test -- --runInBand && npm run build && node scripts/check-release.mjs",
     "start": "next start",

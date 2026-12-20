@@ -3,6 +3,20 @@
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import { JSDOM } from "jsdom";
+import sharp from "sharp";
+
+// A full-size source icon on every page can outweigh all of the CSS and JS combined.
+for (const [file, size] of [
+  ["src/app/icon.png", 48], ["public/favicon.png", 48],
+  ["src/app/apple-icon.png", 180], ["public/apple-icon.png", 180],
+  ["public/icon-192.png", 192], ["public/icon-512.png", 512],
+]) {
+  const bytes = readFileSync(file);
+  const info = await sharp(bytes).metadata();
+  assert.equal(info.format, "png");
+  assert.deepEqual([info.width, info.height], [size, size], "Unexpected icon dimensions: " + file);
+  assert(bytes.length < (size === 48 ? 8192 : 200000), "Unexpectedly large icon: " + file);
+}
 
 const read = (file) => readFileSync(".next/" + file, "utf8");
 const { redirects } = JSON.parse(read("routes-manifest.json"));

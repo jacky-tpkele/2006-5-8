@@ -76,7 +76,7 @@ function VoltageProtectorContent() {
               <strong>Voltage Protector:</strong> Protects against sustained over-voltage and under-voltage (seconds to
               minutes). Disconnects the load and reconnects automatically. Common in regions with unstable mains
               quality. Installed on sensitive branch circuits downstream of the{" "}
-              <Link href="/products/category/mcb/ac-mcb">AC MCB</Link>.
+              <Link href="/products/ac-mcb">AC MCB</Link>.
             </li>
             <li style={{ marginBottom: "8px" }}>
               <strong>Surge Protector (SPD):</strong> Protects against transient voltage spikes (microseconds to
@@ -145,7 +145,7 @@ function VoltageProtectorContent() {
             </li>
             <li style={{ marginBottom: "8px" }}>
               <strong>Current rating:</strong> Match or exceed the upstream branch circuit{" "}
-              <Link href="/products/category/mcb/ac-mcb">AC MCB</Link> rating. Common ratings: 40A, 63A, 80A, 100A. The
+              <Link href="/products/ac-mcb">AC MCB</Link> rating. Common ratings: 40A, 63A, 80A, 100A. The
               voltage protector must handle the full load current continuously.
             </li>
             <li style={{ marginBottom: "8px" }}>
@@ -172,7 +172,7 @@ function VoltageProtectorContent() {
           <ol style={{ marginBottom: "16px", paddingLeft: "24px" }}>
             <li style={{ marginBottom: "8px" }}>
               <strong>AC MCB</strong> (upstream): Provides overload and short-circuit protection. The MCB must be sized
-              to the cable and load. View our <Link href="/products/category/mcb/ac-mcb">AC MCB selection guide</Link>.
+              to the cable and load. View our <Link href="/products/ac-mcb">AC MCB selection guide</Link>.
             </li>
             <li style={{ marginBottom: "8px" }}>
               <strong>Voltage Protector</strong> (downstream of MCB): Protects against sustained voltage quality issues.
@@ -207,7 +207,7 @@ function VoltageProtectorContent() {
             </p>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: "16px" }}>
               <Link
-                href="/products/category/mcb/ac-mcb"
+                href="/products/ac-mcb"
                 style={{
                   display: "block",
                   padding: "16px",
@@ -327,7 +327,7 @@ function EnergyMeterContent() {
             <strong>Direct-connect meters</strong> (also called direct-wired or through-wired) pass the load current
             directly through the meter's terminals. This is the simpler and lower-cost option, suitable for circuits up to
             80A or 100A depending on the model. The meter sits in series with the load, typically installed on the DIN
-            rail adjacent to the branch circuit <Link href="/products/category/mcb/ac-mcb">AC MCB</Link>. Common in
+            rail adjacent to the branch circuit <Link href="/products/ac-mcb">AC MCB</Link>. Common in
             residential, light commercial and small industrial applications.
           </p>
           <p style={{ marginBottom: "16px" }}>
@@ -392,7 +392,7 @@ function EnergyMeterContent() {
           </h3>
           <p style={{ marginBottom: "16px" }}>
             Energy meters are installed on DIN rail inside distribution boards, typically adjacent to or downstream of the
-            circuit's <Link href="/products/category/mcb/ac-mcb">AC MCB</Link>. For direct-connect meters, the meter sits
+            circuit's <Link href="/products/ac-mcb">AC MCB</Link>. For direct-connect meters, the meter sits
             in series with the load: incoming supply connects to the meter input terminals, and the load connects to the
             meter output terminals. The meter must be protected by an upstream MCB sized to the cable and load.
           </p>
@@ -454,7 +454,7 @@ function EnergyMeterContent() {
             </p>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: "16px" }}>
               <Link
-                href="/products/category/mcb/ac-mcb"
+                href="/products/ac-mcb"
                 style={{
                   display: "block",
                   padding: "16px",
@@ -660,7 +660,7 @@ function SpdContent() {
           </p>
           <p style={{ marginBottom: "16px" }}>
             <strong>Upstream protection:</strong> Every SPD must have an upstream overcurrent protective device (
-            <Link href="/products/category/mcb/ac-mcb">AC MCB</Link> or fuse) to interrupt follow-on current if the SPD
+            <Link href="/products/ac-mcb">AC MCB</Link> or fuse) to interrupt follow-on current if the SPD
             fails short-circuit. The SPD datasheet specifies the maximum backup protection rating (e.g. "protected by 63A
             gG fuse" or "protected by C32 MCB"). Do not exceed this rating — an oversized MCB may not interrupt fault
             current fast enough, leading to fire hazard.
@@ -708,7 +708,7 @@ function SpdContent() {
             </p>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: "16px" }}>
               <Link
-                href="/products/category/mcb/ac-mcb"
+                href="/products/ac-mcb"
                 style={{
                   display: "block",
                   padding: "16px",
@@ -722,7 +722,7 @@ function SpdContent() {
                 <span style={{ fontSize: "14px", color: "#666" }}>Upstream backup protection for SPDs</span>
               </Link>
               <Link
-                href="/products/category/mcb/dc-mcb"
+                href="/products/dc-mcb"
                 style={{
                   display: "block",
                   padding: "16px",

@@ -3,6 +3,7 @@
 import { CatalogueImage } from "@/components/CatalogueImage";
 import { catalogueViews } from "@/data/catalogue-views";
 import { Link, useRouter, usePathname } from "@/i18n/navigation";
+import { productSeriesPath } from "@/lib/series-path";
 import { Suspense, useEffect, useMemo, useState, useRef } from "react";
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
@@ -119,7 +120,7 @@ function CategoryProductGridInner({
 
         <div className="sub-card-grid">
           {subs.map((s) => (
-            <Link key={s.slug} className="sub-card" href={`/products/category/${categorySlug}/${s.slug}`}>
+            <Link key={s.slug} className="sub-card" href={productSeriesPath(categorySlug, s.slug)}>
               <div className="sub-card-image">
                 {s.image && <CatalogueImage view={catalogueViews(subCover[s.slug] ?? s.slug, s.image)[0]} alt={s.label} />}
               </div>

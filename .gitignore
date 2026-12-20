@@ -10,6 +10,14 @@ node_modules/
 /.next/
 /out/
 
+# Built from scripts/assets/tpkele-icon.png by predev and prebuild
+/src/app/icon.png
+/src/app/apple-icon.png
+/public/apple-icon.png
+/public/favicon.png
+/public/icon-192.png
+/public/icon-512.png
+
 # production
 /build
 

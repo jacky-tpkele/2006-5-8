@@ -54,7 +54,9 @@ export function renderMarkdownInlineHtml(text: string) {
   });
 
   html = html.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_match, label, href) => {
-    const safeHref = escapeHtml(href);
+    // Some published articles still contain the old AC/DC series address.
+    const direct = href.replace(/^\/(ru\/)?products\/category\/mcb\/((?:ac|dc)-mcb)(?=[?#]|$)/, "/$1products/$2");
+    const safeHref = escapeHtml(direct);
     const externalAttrs = isExternalHref(href) ? ' target="_blank" rel="noopener noreferrer"' : "";
     return `<a href="${safeHref}" class="text-link"${externalAttrs}>${label}</a>`;
   });

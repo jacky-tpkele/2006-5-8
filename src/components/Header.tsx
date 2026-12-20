@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { type KeyboardEvent, type MouseEvent, useMemo, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import Image from "next/image";
@@ -117,6 +117,7 @@ export function Header() {
   const tMfr = useTranslations("manufacturerMenu");
   const tBlog = useTranslations("blog");
   const [menuOpen, setMenuOpen] = useState(false);
+  const [dismissedMenu, setDismissedMenu] = useState<string | null>(null);
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<ProductCategory>(productMenu[0].label);
@@ -195,13 +196,35 @@ export function Header() {
                   ? pathname.endsWith("-manufacturer")
                   : pathname.startsWith(item.href);
 
+            // The header survives client navigation. Suppress the selected panel even if
+            // the pointer still hovers over its trigger, until a fresh hover or focus.
+            const dismissed = dismissedMenu === item.href;
+            const panelStyle = dismissed && !menuOpen ? { display: "none" } : undefined;
+            const reopen = () => {
+              if (dismissed) setDismissedMenu(null);
+            };
+            const dropdownEvents = {
+              onMouseEnter: reopen,
+              onFocus: reopen,
+              onKeyDown(event: KeyboardEvent<HTMLDivElement>) {
+                if (event.key !== "Escape" || menuOpen) return;
+                event.currentTarget.querySelector("a")?.focus();
+                setDismissedMenu(item.href);
+              },
+            };
+            const followLink = (event: MouseEvent<HTMLAnchorElement>) => {
+              if (event.detail > 0) event.currentTarget.blur();
+              setDismissedMenu(item.href);
+              setMenuOpen(false);
+            };
+
             if (item.href === "/products") {
               return (
-                <div className="nav-dropdown product-dropdown" key={item.href}>
-                  <Link className={active ? "active" : undefined} href={item.href} onClick={() => setMenuOpen(false)}>
+                <div className="nav-dropdown product-dropdown" key={item.href} {...dropdownEvents}>
+                  <Link className={active ? "active" : undefined} href={item.href} onClick={followLink}>
                     {navLabel(item.href, item.label)}
                   </Link>
-                  <div className="products-mega-menu" aria-label={tProductNav("families")}>
+                  <div className="products-mega-menu" style={panelStyle} aria-label={tProductNav("families")}>
                     <div className="product-nav-rail">
                       <p className="product-nav-kicker">{tProductNav("families")}</p>
                       {productMenu.map((group) => (
@@ -231,13 +254,13 @@ export function Header() {
                           <h3>{tProductNav("series")}</h3>
                           <div className="product-nav-links">
                             {group.children.filter((child) => child.href !== group.href).map((child) => (
-                              <Link key={child.href} href={PRODUCT_NAV_DESTINATIONS[child.href] ?? child.href} onClick={() => setMenuOpen(false)}>
+                              <Link prefetch={false} key={child.href} href={PRODUCT_NAV_DESTINATIONS[child.href] ?? child.href} onClick={followLink}>
                                 <span>{productLabel(child.href, child.label)}</span>
                                 <span aria-hidden="true">→</span>
                               </Link>
                             ))}
                             {group.label === "Combiner Box" && (
-                              <Link className="product-nav-config" href="/products/distribution-boxes/configurator" onClick={() => setMenuOpen(false)}>
+                              <Link prefetch={false} className="product-nav-config" href="/products/distribution-boxes/configurator" onClick={followLink}>
                                 <span>{tProductNav("links.configurator" as never)}</span>
                                 <span className="product-nav-new">{tProductNav("newTag" as never)}</span>
                               </Link>
@@ -250,14 +273,14 @@ export function Header() {
                           <h3>{tProductNav("models")}</h3>
                           <div className="product-nav-models">
                             {featuredProducts.map((product) => (
-                              <Link key={product.slug} href={`/products/${product.slug}`} onClick={() => setMenuOpen(false)}>
+                              <Link prefetch={false} key={product.slug} href={`/products/${product.slug}`} onClick={followLink}>
                                 {product.shortName || product.name}
                               </Link>
                             ))}
                           </div>
                         </>
                       )}
-                      <Link className="product-nav-all" href={group.href} onClick={() => setMenuOpen(false)}>
+                      <Link prefetch={false} className="product-nav-all" href={group.href} onClick={followLink}>
                         {tProductNav("allCategory", { category: tProductNav(`categories.${selectedKey}` as never) })}
                         <span aria-hidden="true">→</span>
                       </Link>
@@ -266,7 +289,7 @@ export function Header() {
                       <Image src={categoryImage} alt="" width={600} height={600} sizes="190px" />
                       <strong>{tProductNav(`categories.${selectedKey}` as never)}</strong>
                       <p>{tProductNav(`descriptions.${selectedKey}` as never)}</p>
-                      <Link href={group.href} onClick={() => setMenuOpen(false)}>
+                      <Link prefetch={false} href={group.href} onClick={followLink}>
                         {tProductNav("explore")} <span aria-hidden="true">→</span>
                       </Link>
                     </div>
@@ -279,15 +302,15 @@ export function Header() {
 
             if (item.href === "/mcb-manufacturer") {
               return (
-                <div className="nav-dropdown" key={item.href}>
-                  <Link className={active ? "active" : undefined} href={item.href} onClick={() => setMenuOpen(false)}>
+                <div className="nav-dropdown" key={item.href} {...dropdownEvents}>
+                  <Link className={active ? "active" : undefined} href={item.href} onClick={followLink}>
                     {navLabel(item.href, item.label)}
                   </Link>
-                  <div className="mfr-dropdown-menu">
+                  <div className="mfr-dropdown-menu" style={panelStyle}>
                     <ul>
                       {manufacturerMenu.map((m) => (
                         <li key={m.href}>
-                          <Link href={m.href} onClick={() => setMenuOpen(false)}>
+                          <Link prefetch={false} href={m.href} onClick={followLink}>
                             {mfrLabel(m.href, m.label)}
                             <span className="mega-arrow">→</span>
                           </Link>
@@ -301,21 +324,21 @@ export function Header() {
 
             if (item.href === "/blog") {
               return (
-                <div className="nav-dropdown" key={item.href}>
-                  <Link className={active ? "active" : undefined} href={item.href} onClick={() => setMenuOpen(false)}>
+                <div className="nav-dropdown" key={item.href} {...dropdownEvents}>
+                  <Link className={active ? "active" : undefined} href={item.href} onClick={followLink}>
                     {navLabel(item.href, item.label)}
                   </Link>
-                  <div className="blog-dropdown-menu">
+                  <div className="blog-dropdown-menu" style={panelStyle}>
                     <ul>
                       <li>
-                        <Link href="/blog" onClick={() => setMenuOpen(false)}>
+                        <Link prefetch={false} href="/blog" onClick={followLink}>
                           {tBlog("navAll")}
                           <span className="mega-arrow">→</span>
                         </Link>
                       </li>
                       {BLOG_NAV_CATEGORIES.map((slug) => (
                         <li key={slug}>
-                          <Link href={`/blog/${slug}`} onClick={() => setMenuOpen(false)}>
+                          <Link prefetch={false} href={`/blog/${slug}`} onClick={followLink}>
                             {tBlog(`categories.${slug}.label`)}
                             <span className="mega-arrow">→</span>
                           </Link>
@@ -329,11 +352,11 @@ export function Header() {
 
             if (item.href === "/resources") {
               return (
-                <div className="nav-dropdown resources-dropdown" key={item.href}>
-                  <Link className={active ? "active" : undefined} href={item.href} onClick={() => setMenuOpen(false)}>
+                <div className="nav-dropdown resources-dropdown" key={item.href} {...dropdownEvents}>
+                  <Link className={active ? "active" : undefined} href={item.href} onClick={followLink}>
                     {navLabel(item.href, item.label)}
                   </Link>
-                  <div className="resources-mega-menu">
+                  <div className="resources-mega-menu" style={panelStyle}>
                     {resourcesMenu.map((group) => (
                       <div className={`mega-col mega-col-${group.label.toLowerCase()}`} key={group.label}>
                         <div className="mega-col-head">
@@ -347,7 +370,7 @@ export function Header() {
                         <ul className="mega-col-list">
                           {group.children.map((child) => (
                             <li key={child.href}>
-                              <Link href={child.href} onClick={() => setMenuOpen(false)}>
+                              <Link prefetch={false} href={child.href} onClick={followLink}>
                                 <div>
                                   <span className="mega-item-label">{resourcesLabel(child.href, child.label)}</span>
                                   <span className="mega-item-desc">{child.desc}</span>

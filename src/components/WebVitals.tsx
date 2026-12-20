@@ -1,5 +1,7 @@
 export function WebVitals() {
-  if (process.env.NODE_ENV !== "production") {
+  // No collector is configured on most deployments. Do not create observers
+  // or dispatch third-party beacons that cannot be attributed to this site.
+  if (process.env.NODE_ENV !== "production" || !process.env.NEXT_PUBLIC_VERCEL_ANALYTICS_ID?.trim()) {
     return null;
   }
 

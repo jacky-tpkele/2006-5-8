@@ -26,6 +26,7 @@ export function LanguageSwitcher() {
       {routing.locales.map((loc) => (
         <Link
           key={loc}
+          prefetch={false}
           href={pathname === "/" ? "/" : pathname}
           locale={loc}
           className={loc === locale ? "lang-option active" : "lang-option"}

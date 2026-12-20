@@ -17,6 +17,7 @@ import { spdExample } from "../purchase";
 import { modelCatalog } from "@/data/model-catalogs";
 import { spdPurchaseReading } from "@/data/product-discovery";
 import { alternateLanguages, localizedPath } from "@/lib/locale-path";
+import { productSeriesPath } from "@/lib/series-path";
 
 type SubPageProps = {
   params: Promise<{ slug: string; sub: string; locale: string }>;
@@ -294,7 +295,7 @@ export default async function SubCategoryPage({ params }: SubPageProps) {
           <h2 className="related-title">Other {category} Series</h2>
           <div className="related-grid">
             {otherSubs.map((s) => (
-              <Link key={s.slug} className="related-card" href={`/products/category/${slug}/${s.slug}`}>
+              <Link key={s.slug} className="related-card" href={productSeriesPath(slug, s.slug)}>
                 <span className="related-label">{s.label}</span>
                 <span className="related-arrow">→</span>
               </Link>

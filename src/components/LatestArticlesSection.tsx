@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
-import { getPublishedBlogPostsWithFallback, getBlogCategoryLabel, getBlogCategoryColor } from "@/lib/blog";
+import { getLatestBlogCards, getBlogCategoryLabel, getBlogCategoryColor } from "@/lib/blog";
 
 type LatestArticlesSectionProps = {
   locale: string;
@@ -8,8 +8,7 @@ type LatestArticlesSectionProps = {
 };
 
 export async function LatestArticlesSection({ locale, t }: LatestArticlesSectionProps) {
-  const allPosts = await getPublishedBlogPostsWithFallback();
-  const latestPosts = allPosts.slice(0, 3);
+  const latestPosts = await getLatestBlogCards();
 
   if (latestPosts.length === 0) {
     return null;
