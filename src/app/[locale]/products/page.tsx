@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { pageTitle } from "@/lib/search-metadata";
 import { alternateLanguages, localizedPath } from "@/lib/locale-path";
-import Image from "next/image";
+import { CatalogueImage } from "@/components/CatalogueImage";
+import { categoryCoverProduct } from "@/components/CategoryCover";
+import { catalogueViews } from "@/data/catalogue-views";
 import { Link } from "@/i18n/navigation";
 import { PageTitle } from "@/components/PageTitle";
 import { categorySlugMap, productMenu, products } from "@/data/site";
@@ -45,13 +47,13 @@ export default async function ProductsPage({ params }: PageProps) {
           {productMenu.map((group) => {
             const slug = categorySlugMap[group.label];
             const items = products.filter((p) => p.parentCategory === group.label);
-            const cover = items[0]?.image;
+            const cover = categoryCoverProduct(items);
             const categoryData = getCategoryContent(group.label, locale);
             const intro = categoryData.intro?.split(".")[0] + ".";
             return (
               <Link key={group.label} className="category-index-card" href={`/products/category/${slug}`}>
                 <div className="category-index-image">
-                  {cover && <Image src={cover} alt={group.label} width={260} height={260} />}
+                  {cover && <CatalogueImage view={catalogueViews(cover.slug, cover.image)[0]} alt={group.label} />}
                 </div>
                 <div className="category-index-body">
                   <h3>{group.label}</h3>

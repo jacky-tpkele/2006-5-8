@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { pageTitle } from "@/lib/search-metadata";
 import { ConfiguratorCta } from "@/components/box-configurator/ConfiguratorLink";
-import Image from "next/image";
+import { CategoryCover } from "@/components/CategoryCover";
 import { Link } from "@/i18n/navigation";
 import { getTranslations } from "next-intl/server";
 import { CategoryProductGrid } from "@/components/CategoryProductGrid";
@@ -44,7 +44,6 @@ export default async function CombinerBoxCategoryPage({ params }: PageProps) {
   const categoryLabel = tNav("links.pvCombinerBox");
   const content = getCategoryContent(category, locale);
   const items = getProducts(locale).filter((p) => p.parentCategory === category);
-  const heroImage = items[0]?.image;
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -98,11 +97,7 @@ export default async function CombinerBoxCategoryPage({ params }: PageProps) {
             <InquiryModal triggerLabel={t("askTechnical")} triggerClassName="btn ghost dark" product={category} intent="technical" title={t("askTechnical")} />
           </div>
         </div>
-        {heroImage && (
-          <div className="category-hero-image">
-            <Image src={heroImage} alt={`${category} products`} width={520} height={520} priority />
-          </div>
-        )}
+        <CategoryCover product={items[0]} />
       </section>
 
       <CategoryProductGrid

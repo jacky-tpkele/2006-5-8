@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import sharp from "sharp";
 import { catalogueViews, viewCaption } from "@/data/catalogue-views";
+import { catalogueOutline } from "@/data/catalogue-outlines";
 import { productOutline } from "@/data/product-outlines";
 import { purchaseReferences } from "@/app/[locale]/_manufacturer/purchase-reference";
 import { products } from "@/data/site";
@@ -47,6 +48,8 @@ describe("catalogue views", () => {
   it.each([
     ["ac-mcb-2p", "navigation/mcb.webp"],
     ["ac-mcb-4p", "gallery/ac-mcb-4p-2.webp"],
+    ["dc-mccb", "navigation/mccb.webp"],
+    ["dc-mcb-1p", "gallery/dc-mcb-1p-3.webp"],
     ["dc-mcb-2p", "gallery/dc-mcb-2p-4.webp"],
     ["dc-mcb-4p", "gallery/dc-mcb-4p-4.webp"],
     ["ac-spd-4p", "gallery/ac-spd-4p-4.webp"],
@@ -64,6 +67,27 @@ describe("catalogue views", () => {
     expect(viewsFor("green-spd-series")[0].label).toBe("green");
     expect(viewsFor("white-spd-series")[0].label).toBe("white");
     expect(viewsFor("green-spd-series")[0].src).not.toBe(viewsFor("white-spd-series")[0].src);
+  });
+
+  it.each(products)("shows $slug without a rectangular background on product cards", async ({ slug }) => {
+    const [view] = viewsFor(slug);
+    const mask = catalogueOutline(view.src);
+    if (view.label === "layout") {
+      // Preserve the page and annotation borders of the project drawing.
+      expect(mask).toBeUndefined();
+      return;
+    }
+    if (!mask) {
+      const file = sharp("public" + view.src);
+      expect((await file.metadata()).hasAlpha).toBe(true);
+      const alpha = await file.extractChannel("alpha").raw().toBuffer();
+      expect(alpha.filter(pixel => pixel === 0).length).toBeGreaterThan(alpha.length / 10);
+      return;
+    }
+    const [x, y, w, h] = view.crop ?? [0, 0, 100, 100];
+    const points = [...mask.matchAll(/([\d.]+)% ([\d.]+)%/g)];
+    expect(points.length).toBeGreaterThan(4);
+    expect(points.every(([, a, b]) => +a >= x && +a <= x + w && +b >= y && +b <= y + h)).toBe(true);
   });
 
   it("distinguishes empty housings from a project layout in combiner box listings", () => {

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { pageTitle } from "@/lib/search-metadata";
 import { ConfiguratorCta } from "@/components/box-configurator/ConfiguratorLink";
-import Image from "next/image";
+import { CategoryCover } from "@/components/CategoryCover";
 import { Link } from "@/i18n/navigation";
 import { getTranslations } from "next-intl/server";
 import { CategoryProductGrid } from "@/components/CategoryProductGrid";
@@ -49,7 +49,6 @@ export default async function VoltageProtectorCategoryPage({ params }: PageProps
   const content = getCategoryContent(category, locale);
   const items = getProducts(locale).filter((p) => p.parentCategory === category);
   const leadProduct = items[0];
-  const heroImage = leadProduct?.image;
   const technicalSpecs = leadProduct ? getProductTechnicalSpecs(leadProduct) : [];
 
   const faqJsonLd = content.faq?.length
@@ -121,11 +120,7 @@ export default async function VoltageProtectorCategoryPage({ params }: PageProps
             {ru ? "DIN-рейка или розетка" : "DIN rail vs plug-in models"} →
           </Link>
         </div>
-        {heroImage && (
-          <div className="category-hero-image">
-            <Image src={heroImage} alt={`${category} products`} width={520} height={520} priority />
-          </div>
-        )}
+        <CategoryCover product={leadProduct} />
       </section>
 
       <CategoryProductGrid

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { pageTitle } from "@/lib/search-metadata";
-import Image from "next/image";
+import { CategoryCover } from "@/components/CategoryCover";
 import { Link } from "@/i18n/navigation";
 import { getTranslations } from "next-intl/server";
 import { CategoryProductGrid } from "@/components/CategoryProductGrid";
@@ -44,7 +44,6 @@ export default async function SpdCategoryPage({ params }: PageProps) {
   const menuGroup = productMenu.find((g) => g.label === category);
   const items = getProducts(locale).filter((p) => p.parentCategory === category);
   const subs = getSubCategories(locale).filter((s) => s.parent === category);
-  const heroImage = items[0]?.image;
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -96,11 +95,7 @@ export default async function SpdCategoryPage({ params }: PageProps) {
             <InquiryModal triggerLabel={t("askTechnical")} triggerClassName="btn ghost dark" product={category} intent="technical" title={t("askTechnical")} />
           </div>
         </div>
-        {heroImage && (
-          <div className="category-hero-image">
-            <Image src={heroImage} alt={`${category} products`} width={520} height={520} priority />
-          </div>
-        )}
+        <CategoryCover product={items[0]} />
       </section>
 
       {subs.length > 0 && (

@@ -1,5 +1,4 @@
-import { CatalogueImage } from "@/components/CatalogueImage";
-import { catalogueViews } from "@/data/catalogue-views";
+import { CategoryCover, categoryCoverProduct } from "@/components/CategoryCover";
 import type { Metadata } from "next";
 import { pageTitle } from "@/lib/search-metadata";
 import Image from "next/image";
@@ -186,18 +185,12 @@ export default async function CategoryPage({ params, searchParams }: CategoryPag
           </div>
           {example && <p><Link href={example.href} className={styles.link}>{example.action} →</Link></p>}
         </div>
-        {heroImage && (
+        {example ? (
           <div className="detail-visual">
-            {example ? (
-              <Image src={heroImage} alt={example.caption} width={360} height={example.photo.wide ? 217 : 360} priority />
-            ) : (
-              <div style={{ height: "clamp(244px, 29vw, 370px)" }}>
-                <CatalogueImage view={catalogueViews(items[0].slug, heroImage)[0]} alt={items[0].name} priority size="main" />
-              </div>
-            )}
-            {example && <p style={{ textAlign: "center", fontSize: 14, margin: "10px 4px 0" }}>{example.caption}</p>}
+            <Image src={example.photo.src} alt={example.caption} width={360} height={example.photo.wide ? 217 : 360} priority />
+            <p style={{ textAlign: "center", fontSize: 14, margin: "10px 4px 0" }}>{example.caption}</p>
           </div>
-        )}
+        ) : <CategoryCover product={categoryCoverProduct(items)} />}
       </section>
 
       {voltage ? (

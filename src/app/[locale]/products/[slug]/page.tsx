@@ -10,6 +10,7 @@ import { ProductGallery } from "@/components/ProductGallery";
 import { getTranslations } from "next-intl/server";
 import {
   categorySlugMap,
+  getProductGallery,
   getProductKeyFeatures,
   getProductTechnicalSpecs,
   getRelatedProducts,
@@ -106,7 +107,7 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
       title: `${title} | TPKELE`,
       description,
       url: canonical,
-      images: [{ url: catalogueViews(slug, product.image)[0].src, alt: product.name }],
+      images: [{ url: getProductGallery(product)[0], alt: product.name }],
     },
   };
 }
@@ -129,8 +130,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
   const productPath = `/products/${product.slug}`;
   const pageUrl = (path: string) => `${site.url}${localizedPath(path, locale)}`;
 
-  const views = catalogueViews(slug, product.image);
-  const gallery = [...new Set(views.map(view => view.src))];
+  const gallery = getProductGallery(product);
   const keyFeatures = getProductKeyFeatures(product, 5);
   const technicalSpecs = getProductTechnicalSpecs(product);
   const related = getRelatedProducts(product, 8, getProducts(locale));
@@ -205,7 +205,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
       </nav>
 
       <section className="section product-detail-hero">
-        <ProductGallery key={slug} views={views} product={product.name} ru={ru} />
+        <ProductGallery key={slug} images={gallery} product={product.name} ru={ru} />
         <div className="product-detail-info">
           <p className="eyebrow">{product.category}{subCat ? ` / ${subCat.label}` : ""}</p>
           <h1>{product.name}</h1>

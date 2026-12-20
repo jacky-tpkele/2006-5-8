@@ -1,5 +1,5 @@
+// Listing and series illustrations only. Model galleries use getProductGallery.
 // Display regions are percentages of the square source, in left/top/width/height order.
-// Keep the original files unchanged. Measurements and report references belong to the quoted model.
 type Region = [number, number, number, number];
 const captions = {
   model: ["Catalogue view", "Вид модели"],
@@ -30,7 +30,6 @@ const series = (file: string, label: CatalogueView["label"] = "model", crop?: Re
 const front: Record<string, Region> = {
   "ac-mcb-1p": [26, 19, 42, 70],
   "ac-mcb-3p": [21, 22, 59, 74],
-  "dc-mcb-1p": [32, 8, 34, 71],
   "dc-mcb-3p": [17, 22, 66, 72],
   "pn2-va2": [51, 5, 43, 89],
   "pn2-va3": [52, 4, 43, 91],
@@ -52,7 +51,7 @@ const front: Record<string, Region> = {
   "stq2-2p": [1, 14, 98, 84],
   "stq2-3p": [0, 19, 100, 68],
   "stq2-4p": [0, 22, 100, 59],
-  "d52-2068-energy-meter": [19, 21, 62, 69],
+  "d52-2068-energy-meter": [22, 18, 56, 73],
 };
 const custom: Record<string, CatalogueView[]> = {
   "ac-mcb-2p": [
@@ -60,6 +59,7 @@ const custom: Record<string, CatalogueView[]> = {
     { src: "/assets/navigation/mcb.webp", label: "label", crop: [26, 19, 48, 35] },
   ],
   "ac-mcb-4p": [series("ac-mcb-4p-2", "angle", [16, 26, 69, 61])],
+  "dc-mcb-1p": [series("dc-mcb-1p-3", "angle", [34, 26, 31, 57])],
   "dc-mcb-2p": [series("dc-mcb-2p-4", "angle", [23, 29, 53, 67])],
   "dc-mcb-4p": [series("dc-mcb-4p-4", "model", [6, 29, 48, 50])],
   "ac-spd-4p": [series("ac-spd-4p-4"), series("ac-spd-4p-4", "label", [6, 19, 88, 56])],
@@ -74,9 +74,9 @@ const custom: Record<string, CatalogueView[]> = {
     { src: "/assets/navigation/energy-meter.webp", label: "display", crop: [27, 23, 46, 51] },
   ],
   "qy2p-display-meter": [series("qy2p-display-meter-1"), series("qy2p-display-meter-1", "display", [25, 18, 52, 58])],
-  "add-single-phase-energy-meter": [series("add-meter-1", "model", [39, 18, 23, 72]), series("add-meter-5", "sizes")],
+  "add-single-phase-energy-meter": [series("add-meter-1", "model", [39, 18, 22, 76]), series("add-meter-5", "sizes")],
   "ddr-din-rail-meter": [series("ddr-meter-1", "examples"), series("ddr-meter-6", "sizes")],
-  "dc-mccb": [series("dc-mccb-1"), series("dc-mccb-2", "terminals"), series("dc-mccb-3", "angle")],
+  "dc-mccb": [{ src: "/assets/navigation/mccb.webp", label: "model" }],
   "1pn-rcbo": [
     { src: "/assets/navigation/rcbo.webp", label: "model" },
     { src: "/images/blog/rcbo-australia-new-zealand/rcbo-rear-wiring-diagram-as-nzs-61009-1.webp", label: "side" },

@@ -115,6 +115,15 @@ for (const file of readdirSync(".next/server/app", { recursive: true })) {
   if (!markup.includes('class="product-detail-info"')) continue;
   modelPages++;
   assert.equal((markup.match(/\sdata-model-gallery(?=[=\s>])/g) ?? []).length, 1, "Missing or duplicate model gallery: " + file);
+  const figure = markup.match(/<figure\b[^>]*\bdata-model-gallery[^>]*>[\s\S]*?<\/figure>/)?.[0];
+  assert(figure, "Missing original gallery: " + file);
+  assert.doesNotMatch(figure, /clip-path:|object-fit:\s*cover|CatalogueImage-module/, "Cropped model photo: " + file);
+  const item = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+    .map(match => JSON.parse(match[1])).find(schema => schema["@type"] === "ItemPage");
+  assert(Array.isArray(item?.image) && item.image.length, "Missing model image list: " + file);
+  const sources = item.image.map(url => new URL(url).pathname);
+  // One full-size photo, then one thumbnail for every original, in order.
+  assert.deepEqual(imageSources(figure), [sources[0], ...sources], "Wrong model gallery order: " + file);
   assert.equal((markup.match(/\sid="model-documents"/g) ?? []).length, 1, "Missing or duplicate model documents: " + file);
 }
 assert(modelPages > 0, "No rendered product detail pages found");
