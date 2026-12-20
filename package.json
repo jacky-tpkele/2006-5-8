@@ -10,7 +10,9 @@
     "verify:release": "npm run typecheck && npm test -- --runInBand && npm run build && node scripts/check-release.mjs",
     "start": "next start",
     "typecheck": "tsc --noEmit",
+    "pretest": "node scripts/build-icons.mjs",
     "test": "jest",
+    "pretest:watch": "node scripts/build-icons.mjs",
     "test:watch": "jest --watch",
     "optimize-images": "node scripts/convert-images-to-webp.js",
     "list-images": "node scripts/list-images.js"
