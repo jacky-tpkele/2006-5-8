@@ -2,6 +2,7 @@ import { Link } from "@/i18n/navigation";
 import { catalogUploadHref } from "@/lib/catalog-upload";
 import { getTranslations } from "next-intl/server";
 import { InquiryModal } from "@/components/InquiryModal";
+import { MarketBrief } from "@/components/MarketBrief";
 import GuidePhoto from "@/components/technical-guide/GuidePhoto";
 import type { ManufacturerData } from "./types";
 import { checksRu } from "./checks-ru";
@@ -78,6 +79,8 @@ export async function ManufacturerPage({ data, locale }: { data: ManufacturerDat
           ))}
         </div>
       </section>
+
+      {data.slug === "voltage-protector-manufacturer" && <MarketBrief market="gb" ru={ru} />}
 
       <section className="section mfr-questions" id="buyer-questions"
         aria-label={ru ? "Вопросы по выбору модели" : "Product selection questions"}>

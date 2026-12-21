@@ -4,6 +4,7 @@ import { InquiryModal } from "@/components/InquiryModal";
 import { site } from "@/data/site";
 import { alternateLanguages, localizedPath } from "@/lib/locale-path";
 import { HeroSection } from "./HeroSection";
+import { MarketBrief } from "@/components/MarketBrief";
 import { OptionsGrid } from "./OptionsGrid";
 import { FeaturesGrid } from "./FeaturesGrid";
 import { SpecsSection } from "./SpecsSection";
@@ -23,7 +24,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   return {
     title: { absolute: t("acMcb.seoTitle") },
-    description: t("acMcb.seoDescription"),
+    description: seriesDescription(locale, t("acMcb.seoDescription")),
     alternates: {
       canonical: `https://www.tpkele.com${localizedPath("/products/ac-mcb", locale)}`,
       languages: Object.fromEntries(
@@ -47,6 +48,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   };
 }
 
+function seriesDescription(locale: string, fallback: string) {
+  return locale === "en"
+    ? "Compare AC MCB ratings, pole counts and trip curves. Send your panel BOQ for itemised supplier prices, model codes, lead times and matching datasheets."
+    : fallback;
+}
+
 export default async function CircuitBreakersPage({ params }: PageProps) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "categoryPage" });
@@ -55,7 +62,7 @@ export default async function CircuitBreakersPage({ params }: PageProps) {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
     name: "AC Miniature Circuit Breaker",
-    description: t("acMcb.seoDescription"),
+    description: seriesDescription(locale, t("acMcb.seoDescription")),
     url: `${site.url}${localizedPath("/products/ac-mcb", locale)}`,
   };
 
@@ -64,6 +71,7 @@ export default async function CircuitBreakersPage({ params }: PageProps) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <HeroSection />
       <OptionsGrid />
+      <MarketBrief market="in" ru={locale === "ru"} />
       <FeaturesGrid />
       <SpecsSection />
       <TripCurves />

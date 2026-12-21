@@ -1,4 +1,5 @@
 import { InquiryModal } from "@/components/InquiryModal";
+import { advisorHref } from "@/data/market-requests";
 import { Link } from "@/i18n/navigation";
 
 export function OptionsGrid({ locale }: { locale: string }) {
@@ -28,7 +29,7 @@ export function OptionsGrid({ locale }: { locale: string }) {
         <p style={{ color: "var(--muted)", marginTop: 12, maxWidth: 720, marginInline: "auto" }}>
           {ru ? "Для проверки предложения укажите тип, номинальный ток и чувствительность. " : "Check the type, current rating and sensitivity on your quote. "}
           <Link className="text-link" href="/products/1pn-rcbo">
-            {ru ? "Характеристики дифавтомата 1P+N, 18 мм →" : "View 1P+N 18mm RCBO specifications →"}
+            {ru ? "Модель TPK L6-40, 1P+N, 18 мм →" : "View the TPK L6-40 1P+N model →"}
           </Link>
         </p>
       </div>
@@ -51,13 +52,20 @@ export function OptionsGrid({ locale }: { locale: string }) {
                   intent="datasheet"
                   title={ru ? "Документы на дифавтомат 1P+N типа A" : "Documents for a 1P+N Type A RCBO"}
                   initialMessage={ru
-                    ? "Какие технические описания и протоколы испытаний доступны для этой модели?\nСтрана поставки: \nНоминальный ток (А): \nЧувствительность (мА): "
-                    : "Which datasheet and test reports are available for this model?\nDestination country: \nRated current (A): \nSensitivity (mA): "}
+                    ? "Какие документы доступны для образца TPK L6-40 типа A? Укажите артикул, маркировку, паспорт, номер протокола испытаний и перечень моделей в нём.\nСтрана поставки: \nНоминальный ток (А): \nЧувствительность (мА): \nТребования к документам: "
+                    : "Which documents are available for the TPK L6-40 Type A sample? Please identify the order code, label, datasheet, test report number and covered models.\nDestination country: \nRated current (A): \nSensitivity (mA): \nDocument requirements: "}
                 />
               ) : (
                 <Link className="btn ghost dark" href="/blog/rcbo-australia-new-zealand-selection-guide#type-a">
                   {ru ? "Сравнить типы A и AC (англ.)" : "Compare Type A and Type AC"}
                 </Link>
+              )}
+              {o.type === "A" && (
+                <p style={{ margin: "16px 0 0" }}>
+                  <a className="text-link" href={advisorHref("au")}>
+                    {ru ? "Документы для Австралии (EN)" : "Check Australian RCBO documents"} →
+                  </a>
+                </p>
               )}
             </div>
           </div>

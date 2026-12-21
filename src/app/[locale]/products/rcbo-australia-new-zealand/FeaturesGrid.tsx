@@ -1,38 +1,28 @@
-import Image from "next/image";
-import { Link } from "@/i18n/navigation";
-
-export function FeaturesGrid() {
+export function FeaturesGrid({ ru }: { ru: boolean }) {
+  const checks = ru ? [
+    ["Страна поставки", "Укажите Австралию или Новую Зеландию, место установки и требования заказчика к документам. Согласуйте перечень с местным импортёром."],
+    ["Артикул и маркировка", "Запросите фото маркировки образца. Сверьте тип A, номинальный ток и чувствительность с каждой позицией предложения."],
+    ["Протоколы испытаний", "Если требуются AS/NZS 61009.1 или IEC/EN 61009-1, запросите номер протокола, редакцию стандарта и перечень охваченных моделей."],
+    ["Условия партии", "Согласуйте количество по каждому артикулу, маркировку и упаковку. Попросите указать возможные замены до оформления заказа."],
+  ] : [
+    ["Destination market", "Specify Australia or New Zealand, the installation location and any documents your customer needs. Review the list with the local importer."],
+    ["Sample identification", "Ask for a photo of the sample label. Match the Type A marking, current rating and sensitivity to each line in the quote."],
+    ["Test report scope", "If your project calls for AS/NZS 61009.1 or IEC/EN 61009-1, ask for the report number, standard edition and list of covered models."],
+    ["Bulk order terms", "Confirm quantities per order code, label artwork and packing. Ask the supplier to list any substitutions before you place the order."],
+  ];
   return (
     <section className="section muted">
       <div className="section-heading centered">
-        <p className="eyebrow">WHY CHOOSE TPKELE RCBO</p>
-        <h2>Built for AU/NZ Switchboard Standards</h2>
+        <p className="eyebrow">{ru ? "Закупка дифавтоматов" : "RCBO procurement"}</p>
+        <h2>{ru ? "Что проверить перед оптовым заказом" : "What to verify before a bulk order"}</h2>
       </div>
-      <div style={{ maxWidth: 1200, margin: "0 auto", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 280px), 1fr))", gap: 32, marginTop: 48 }}>
-        <div style={{ padding: "24px", background: "white", borderRadius: 8, border: "1px solid var(--border)" }}>
-          <h3 style={{ fontSize: 18, fontWeight: 600, marginBottom: 12, color: "var(--primary)" }}>IEC/EN 61009-1 & AS/NZS 61009.1</h3>
-          <p style={{ color: "var(--muted)", lineHeight: 1.6 }}>
-            Designed to IEC/EN 61009-1 and AS/NZS 61009.1 with CE marking — request exact-model test reports and AU/NZ registration documents before ordering
-          </p>
-        </div>
-        <div style={{ padding: "24px", background: "white", borderRadius: 8, border: "1px solid var(--border)" }}>
-          <h3 style={{ fontSize: 18, fontWeight: 600, marginBottom: 12, color: "var(--primary)" }}>1P+N in 18mm Module</h3>
-          <p style={{ color: "var(--muted)", lineHeight: 1.6 }}>
-            Single-module RCBO combines earth leakage and overcurrent protection — saves switchboard space vs separate RCD + MCB
-          </p>
-        </div>
-        <div style={{ padding: "24px", background: "white", borderRadius: 8, border: "1px solid var(--border)" }}>
-          <h3 style={{ fontSize: 18, fontWeight: 600, marginBottom: 12, color: "var(--primary)" }}>Type A for Modern Loads</h3>
-          <p style={{ color: "var(--muted)", lineHeight: 1.6 }}>
-            Detects both AC and pulsating DC residual current — safe for inverters, induction cooktops, LED drivers, and EV chargers
-          </p>
-        </div>
-        <div style={{ padding: "24px", background: "white", borderRadius: 8, border: "1px solid var(--border)" }}>
-          <h3 style={{ fontSize: 18, fontWeight: 600, marginBottom: 12, color: "var(--primary)" }}>One RCBO Per Circuit</h3>
-          <p style={{ color: "var(--muted)", lineHeight: 1.6 }}>
-            Independent leakage protection for each final circuit — fault on one circuit does not trip others, standard AU/NZ layout
-          </p>
-        </div>
+      <div style={{ maxWidth: 1200, margin: "48px auto 0", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 280px), 1fr))", gap: 32 }}>
+        {checks.map(([title, text]) => (
+          <div key={title} style={{ padding: 24, background: "white", borderRadius: 8, border: "1px solid var(--border)" }}>
+            <h3 style={{ fontSize: 18, fontWeight: 600, marginBottom: 12, color: "var(--primary)" }}>{title}</h3>
+            <p style={{ color: "var(--muted)", lineHeight: 1.6 }}>{text}</p>
+          </div>
+        ))}
       </div>
     </section>
   );

@@ -4,7 +4,7 @@ import { InquiryModal } from "@/components/InquiryModal";
 import { alternateLanguages, localizedPath } from "@/lib/locale-path";
 import { CompanySection } from "@/app/[locale]/products/ac-mcb/CompanySection";
 import { BeyondSection } from "@/app/[locale]/products/ac-mcb/BeyondSection";
-import { HeroSection } from "./HeroSection";
+import { HeroSection, rcboQuote } from "./HeroSection";
 import { OptionsGrid } from "./OptionsGrid";
 import { FeaturesGrid } from "./FeaturesGrid";
 import { SpecsSection } from "./SpecsSection";
@@ -17,11 +17,11 @@ function productOverview(locale: string) {
   return locale === "ru"
     ? {
         title: "Дифавтомат типа A 1P+N для Австралии и Новой Зеландии",
-        description: "Сравните дифавтоматы типов A и AC. Уточните характеристики модели 1P+N шириной 18 мм и узнайте, какие документы можно получить для вашего рынка.",
+        description: "Запросите цены на образцы и партии дифавтоматов TPK L6-40 1P+N шириной 18 мм. Проверьте артикулы и документы для Австралии или Новой Зеландии.",
       }
     : {
-        title: "1P+N Type A RCBO for Australia & New Zealand | 18mm",
-        description: "Compare Type A and Type AC RCBOs, review 1P+N 18mm specifications and ask which datasheets and test reports cover your model for Australia or New Zealand.",
+        title: "Type A RCBO for Australia & New Zealand | 1P+N 18 mm",
+        description: "Request sample and bulk prices for the TPK L6-40 1P+N Type A RCBO. Check model codes, datasheets and test reports for Australia or New Zealand.",
       };
 }
 
@@ -37,12 +37,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       "RCBO New Zealand",
       "AS/NZS 61009.1 RCBO",
       "IEC 61009-1 RCBO",
-      "RCM RCBO",
       "1P+N RCBO",
       "18mm RCBO",
       "Type A RCBO",
       "30mA RCBO",
-      "RCBO manufacturer Australia",
+      "bulk RCBO quote",
       "switchboard RCBO",
       "RCBO supplier",
     ],
@@ -79,9 +78,9 @@ export default async function RcboAuNzPage({ params }: PageProps) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <HeroSection locale={locale} />
       <OptionsGrid locale={locale} />
-      <FeaturesGrid />
-      <SpecsSection />
-      <SensitivitySection />
+      <FeaturesGrid ru={ru} />
+      <SpecsSection ru={ru} />
+      <SensitivitySection ru={ru} />
       <CompanySection
         locale={locale}
         title={ru ? "Проверка образца дифавтомата для Австралии или Новой Зеландии" : "Review an RCBO sample for Australia or New Zealand"}
@@ -100,15 +99,16 @@ export default async function RcboAuNzPage({ params }: PageProps) {
           "Model-specific documents for the destination market",
         ]}
         ctaProduct="RCBO Australia NZ"
+        ctaLabel={ru ? "Запросить условия для образцов" : "Ask about RCBO samples"}
       />
       <BeyondSection locale={locale} />
-      <section className="section cta-section">
+      <section className="section cta-section" id="rcbo-bulk-quote" style={{ scrollMarginTop: 110 }}>
         <div>
           <h2>{ru ? "Запросить предложение на дифавтоматы" : "Request an RCBO quotation"}</h2>
           <p>{ru ? "Укажите количество по каждому номиналу, страну поставки и требуемые документы."
             : "Include the quantity per rating, destination country and any reports your customer requires."}</p>
           <div className="button-row">
-            <InquiryModal triggerLabel={ru ? "Запросить цену" : "Request Quotation"} triggerClassName="btn primary" product="RCBO Australia NZ" intent="quote" />
+            <InquiryModal triggerClassName="btn primary" {...rcboQuote(ru)} />
             <InquiryModal triggerLabel={question} triggerClassName="btn ghost dark" product="RCBO Australia NZ" intent="technical" title={question} />
           </div>
         </div>

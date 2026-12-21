@@ -14,6 +14,7 @@ import {
   getRichArticleToc,
 } from "@/data/blog/rcbo-au-nz-guide";
 import BlogJourneyNav from "./BlogJourneyNav";
+import { buyerAction } from "./buyer-action";
 import "./blog-rich.css";
 
 type RichBlogArticleProps = {
@@ -334,7 +335,8 @@ export default function RichBlogArticle({
           {article.sections.map((section) => (
             <section id={section.id} key={section.id}>
               <h2>{section.heading}</h2>
-              {section.blocks.map((block, blockIndex) => renderBlock(block, blockIndex))}
+              {section.blocks.map((block, blockIndex) =>
+                renderBlock(buyerAction(article.slug, section.id, block, locale), blockIndex))}
             </section>
           ))}
 

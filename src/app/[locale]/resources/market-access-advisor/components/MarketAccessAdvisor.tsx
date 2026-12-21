@@ -1,16 +1,24 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+import { InquiryModal } from "@/components/InquiryModal";
 import { advisorMarkup } from "./template";
 import { advisorStyles } from "./styles";
-import { initMarketAccessAdvisor } from "./initAdvisor";
+import { initMarketAccessAdvisor, type AdvisorDraft } from "./initAdvisor";
+
+const markup = { __html: advisorMarkup };
 
 export default function MarketAccessAdvisor() {
   const rootRef = useRef<HTMLDivElement>(null);
 
+  const [draft, setDraft] = useState<AdvisorDraft>();
+  const [slot, setSlot] = useState<HTMLElement | null>(null);
+
   useEffect(() => {
     if (!rootRef.current) return;
-    const cleanup = initMarketAccessAdvisor(rootRef.current);
+    setSlot(rootRef.current.querySelector<HTMLElement>("#advisorInquiry"));
+    const cleanup = initMarketAccessAdvisor(rootRef.current, setDraft);
     return () => {
       if (typeof cleanup === "function") cleanup();
     };
@@ -21,6 +29,7 @@ export default function MarketAccessAdvisor() {
       <style
         dangerouslySetInnerHTML={{
           __html: `${advisorStyles}
+.market-access-advisor { scroll-margin-top: 104px; }
 .market-access-advisor .hero {
   display: flex !important;
   flex-direction: column !important;
@@ -49,11 +58,23 @@ export default function MarketAccessAdvisor() {
         }}
       />
       <div
+        id="advisor"
         ref={rootRef}
         className="market-access-advisor"
-        data-tpkele-market-access-advisor="confirmed-pro"
-        dangerouslySetInnerHTML={{ __html: advisorMarkup }}
+        data-tpkele-market-access-advisor="checklist"
+        dangerouslySetInnerHTML={markup}
       />
+      {slot && draft && createPortal(
+        <InquiryModal
+          triggerClassName="action secondary"
+          triggerLabel="Ask a TPKELE Engineer"
+          intent="technical"
+          title="Request a market and model check"
+          product={draft.product}
+          initialSubject="Market access document request"
+          initialMessage={draft.message}
+        />, slot,
+      )}
     </>
   );
 }

@@ -1,0 +1,36 @@
+.brief, .examples {
+  width: min(1120px, calc(100% - 40px));
+  margin: 32px auto 44px;
+  color: var(--ink, #172329);
+  overflow-wrap: anywhere;
+  scroll-margin-top: 116px;
+}
+.brief {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: clamp(16px, 4vw, 52px);
+  background: #f3f9f5;
+  border-block: 1px solid #d6e8df;
+  padding: clamp(18px, 3vw, 36px);
+}
+.brief h2, .examples h2 {
+  margin: 8px 0 0;
+  font-size: clamp(22px, 2.3vw, 30px);
+  line-height: 1.22;
+  letter-spacing: -.02em;
+}
+.brief p, .examples p { margin: 0; line-height: 1.6; }
+.brief p.example { margin-block: 12px 18px; color: #42594f; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+.actions button { white-space: normal; height: auto; padding-block: 12px; max-width: 100%; }
+.actions a, .examples a { color: #07653a; font-weight: 700; line-height: 1.45; }
+.actions a:hover, .examples a:hover { text-decoration: underline; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 24px; }
+.grid article { border-top: 2px solid #177447; padding-top: 16px; }
+.grid h3 { font-size: 18px; line-height: 1.4; margin: 0; }
+.grid p { margin: 8px 0; color: #42594f; }
+@media(max-width: 760px) {
+  .brief, .grid { grid-template-columns: minmax(0, 1fr); }
+  .brief, .examples { width: calc(100% - 32px); }
+}
+@media print { .actions, .examples { display: none; } }
