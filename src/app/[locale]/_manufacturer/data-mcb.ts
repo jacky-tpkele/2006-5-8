@@ -5,355 +5,161 @@ export const mcbManufacturer: ManufacturerData = {
   category: "MCB",
   productLabel: "MCB",
   quoteTemplate: {
-    en: "AC or DC and voltage: \nCurrent, poles and trip curve: \nBreaking capacity and standard: \nQuantity and destination: \nBranding or sample request: ",
-    ru: "Тип тока и напряжение: \nТок, полюса и характеристика: \nОтключающая способность и стандарт: \nКоличество и страна: \nМаркировка или образцы: ",
+    en: "Destination and delivery terms: \nOne line per item — AC or DC, voltage, poles, current, trip curve, breaking capacity, standard, quantity: \nSample quantities: \nLogo and packaging needs: \nPlease quote each order code and minimum quantity. Separate sample, batch and OEM costs and confirm which items can share a shipment.",
+    ru: "Страна и условия поставки: \nПо каждой позиции — AC или DC, напряжение, число полюсов, ток, характеристика, отключающая способность, стандарт, количество: \nКоличество образцов: \nЛоготип и упаковка: \nУкажите цену и минимальную партию по каждому артикулу. Отдельно укажите стоимость образцов, партии и оформления OEM. Какие позиции можно отгрузить вместе?",
   },
-  heroTitle: "AC and DC Miniature Circuit Breaker Manufacturer",
-  heroSubtitle:
-    "TPKELE builds AC and DC miniature circuit breakers for distributors, EPC contractors, panel builders and project buyers who need repeatable tolerances, real certification paper and consistent packaging across repeat orders.",
-  heroTags: ["1P / 2P / 3P / 4P", "6A – 63A", "B / C / D Curve", "IEC 60898-1 / IEC 60947-2"],
+  heroTitle: "AC and DC MCB Manufacturer for Distributor Orders",
+  heroSubtitle: "Send the model list for a stock order, a sample request or a private label quotation.",
+  heroTags: ["AC and DC", "Distributor orders", "OEM packaging"],
   heroImage: "/assets/landing/circuit-breakers/factory-1.webp",
 
-  checklistTitle: "What should I specify for an MCB order?",
+  checklistTitle: "How to compare AC MCB supplier quotes",
   checklist: [
     {
-      title: "Whether the breaking capacity is tested or copied",
-      text: "6kA and 10kA claims should map to a real test report, not a datasheet inherited from another factory.",
+      title: "C curve MCB pricing",
+      text: "Give each supplier the same voltage, pole count, rated current, trip curve, breaking capacity and standard. Ask for a unit price and minimum order quantity (MOQ) for each line at your requested volume.",
     },
     {
-      title: "Whether trip curves stay inside band across batches",
-      text: "B, C and D curves need to hold their thermal and magnetic window after the third and tenth production run, not only on the sample.",
+      title: "Mixed ratings and carton quantities",
+      text: "List each rating separately. Ask which lines count toward a combined minimum, how many units fit one carton and whether partial cartons change the price.",
     },
     {
-      title: "Whether the DC series is actually a DC design",
-      text: "A relabelled AC breaker will not clear a DC arc. Real DC MCBs need arc chambers and polarity marking built for the job.",
+      title: "Separate sample and batch costs",
+      text: "Request separate prices for samples, delivery, stock units and custom packaging. Ask which one-time charges apply again on a repeat order.",
     },
     {
-      title: "Whether certificates match the model being shipped",
-      text: "CE and IEC documents must name the same series, pole count and current range that appear on your purchase order.",
+      title: "AC and DC documentation",
+      text: "Mark each item AC or DC and ask for its order code, ratings and drawing. Flag any difference from your project specification before approving the sample.",
     },
     {
-      title: "Whether OEM branding survives production",
-      text: "Logo print, packaging artwork and carton marking should stay identical from the sample to the container.",
+      title: "Delivery terms",
+      text: "Use the same destination, delivery terms and currency for each offer. Check the quote expiry date and which freight charges are included.",
     },
   ],
 
-  whyTitle: "Why a dedicated MCB manufacturer is different from a generic trader",
-  whyIntro:
-    "A trader can quote anything. A manufacturer has to live with the tolerance, the return rate and the certificate. When your customer opens a panel two years after installation, the difference shows up in whether the breaker still trips inside its published band.",
+  whyTitle: "Build a mixed order for your distribution business",
+  whyIntro: "A stock order can include several pole counts, current ratings and carton sizes. Use one row per item so your purchasing and warehouse teams can check the same list.",
   whyCards: [
-    {
-      title: "Repeatable product supply",
-      text: "Tooling, contact material and calibration stay under one roof, so the tenth order behaves like the first. Traders re-source between suppliers when price moves, and the tolerance moves with it.",
-    },
-    {
-      title: "Better technical communication",
-      text: "Questions about let-through energy, coordination with upstream devices or DC polarity go to engineers who built the product, not to a sales desk forwarding emails.",
-    },
-    {
-      title: "Stronger OEM fit",
-      text: "Logo, curve mix, packaging language and carton quantity can be set per order because the line is ours to schedule. OEM work is a normal workflow rather than a favour.",
-    },
+    { title: "First stock order", text: "Send the quantity you expect to buy per model. Ask for a price at that quantity and the next available price break." },
+    { title: "Trial order", text: "Identify the models you want to sample. Ask for the sample cost, dispatch date and any credit toward a later order." },
+    { title: "Replenishment", text: "Quote the previous purchase order and order codes. Ask for a list of changes to price, specification, packing or lead time." },
   ],
 
   compare: {
-    title: "Manufacturer vs trader — what changes for the buyer",
-    headers: ["What a dedicated manufacturer gives you", "What usually happens with a generic trader"],
+    title: "What to check on a factory or distributor quotation",
+    headers: ["Ready to compare", "Clarify with the supplier"],
     rows: [
-      {
-        left: "Stable factory code, one tooling set, traceable batch numbers",
-        right: "Source switches between factories when the market price moves",
-      },
-      {
-        left: "Test reports issued for the exact series and pole count you buy",
-        right: "Generic certificate covering a similar but different model",
-      },
-      {
-        left: "Engineering answers on trip coordination and DC arc behaviour",
-        right: "Datasheet forwarded without interpretation",
-      },
-      {
-        left: "Sample approval that binds the production run",
-        right: "Golden sample from one factory, mass order from another",
-      },
-      {
-        left: "Packaging and marking held constant across repeat orders",
-        right: "Carton artwork and logo drift between shipments",
-      },
-      {
-        left: "Direct escalation path when a batch needs review",
-        right: "Claim handling depends on whether the trader still buys from that plant",
-      },
+      { left: "Unit price for each order code at the requested volume", right: "One average price across several ratings" },
+      { left: "Minimum per model and any mixed-order conditions", right: "A total minimum without a breakdown" },
+      { left: "Sample, artwork, packaging and shipping costs shown separately", right: "A bundled price with unspecified extras" },
+      { left: "Availability and dispatch dates for each line", right: "One date with no explanation of backorders" },
     ],
   },
 
-  scopeTitle: "MCB product scope buyers should confirm by series",
-  scopeIntro:
-    "TPKELE supplies AC and DC miniature circuit breakers on the same DIN rail footprint, which lets a panel builder standardise one enclosure layout across grid-side and PV-side protection. Confirm the series, pole count and current band on your order rather than the family name alone.",
+  scopeTitle: "AC and DC miniature circuit breakers by pole count",
+  scopeIntro: "Open a model to review its specifications. For a distributor price list, include your own stock code next to each requested model.",
   series: [
-    { label: "AC MCB 1P", meta: "Branch circuit protection · 6A–63A", href: "/products/ac-mcb-1p" },
-    { label: "AC MCB 2P", meta: "Line + neutral · single phase", href: "/products/ac-mcb-2p" },
-    { label: "AC MCB 3P", meta: "Three phase distribution", href: "/products/ac-mcb-3p" },
-    { label: "AC MCB 4P", meta: "Three phase + neutral", href: "/products/ac-mcb-4p" },
-    { label: "DC MCB 1P", meta: "PV string protection", href: "/products/dc-mcb-1p" },
-    { label: "DC MCB 2P", meta: "PV positive and negative", href: "/products/dc-mcb-2p" },
+    { label: "AC MCB 1P", meta: "Single-pole AC model", href: "/products/ac-mcb-1p" },
+    { label: "AC MCB 2P", meta: "Two-pole AC model", href: "/products/ac-mcb-2p" },
+    { label: "AC MCB 3P", meta: "Three-pole AC model", href: "/products/ac-mcb-3p" },
+    { label: "AC MCB 4P", meta: "Four-pole AC model", href: "/products/ac-mcb-4p" },
+    { label: "DC MCB 1P", meta: "Single-pole DC model", href: "/products/dc-mcb-1p" },
+    { label: "DC MCB 2P", meta: "Two-pole DC model", href: "/products/dc-mcb-2p" },
+    { label: "DC MCB 3P", meta: "Three-pole DC model", href: "/products/dc-mcb-3p" },
+    { label: "DC MCB 4P", meta: "Four-pole DC model", href: "/products/dc-mcb-4p" },
   ],
-  scopeNote:
-    "Important: an AC breaker and a DC breaker can share an enclosure and still behave very differently under fault. If the application is photovoltaic or battery storage, specify the DC series explicitly and confirm the rated DC voltage per pole before sampling.",
+  scopeNote: "For a PV or battery project, include the circuit reference from the drawing and request a wiring diagram for the exact DC model.",
 
-  buyerTitle: "What export buyers usually need from an MCB factory",
-  buyerIntro:
-    "Most order problems are not about the breaker itself. They come from paperwork, packaging and tolerance drift that nobody agreed on in writing before production started.",
+  buyerTitle: "Details to send with your stock list",
+  buyerIntro: "For multiple destinations, group the items by market so each quotation can specify its documentation and packaging.",
   buyerBlocks: [
-    {
-      title: "Product consistency",
-      items: [
-        "Same contact material and coil calibration across batches",
-        "Trip curve verified per production lot, not per year",
-        "Housing colour and flame rating held stable",
-        "Terminal torque and busbar fit unchanged between runs",
-        "Batch code printed so a field issue can be traced back",
-      ],
-    },
-    {
-      title: "Certification clarity",
-      items: [
-        "Certificate lists the exact series, poles and current range",
-        "Test report available in full, not as a summary page",
-        "Standard version stated — IEC 60898-1 or IEC 60947-2",
-        "RoHS and REACH declarations issued for the shipped build",
-        "Factory audit report available when the buyer requires one",
-      ],
-    },
-    {
-      title: "OEM and branding",
-      items: [
-        "Laser or pad-printed logo on the breaker face",
-        "Custom label artwork and language per destination",
-        "Retail or bulk packaging per order",
-        "Carton marking that matches the buyer's warehouse system",
-        "Artwork proof approved before the run starts",
-      ],
-    },
-    {
-      title: "Commercial predictability",
-      items: [
-        "Lead time quoted separately for sample and mass order",
-        "Price tied to a stated current mix, not a single SKU",
-        "Repeat order pricing held for an agreed window",
-        "Shipping mode and carton dimensions confirmed early",
-        "Written policy on batch review and replacement",
-      ],
-    },
+    { title: "Product", items: ["Your stock code or drawing number", "Electrical ratings and standard", "Quantity per line"] },
+    { title: "Order", items: ["Sample and initial batch quantities", "Preferred shipment date", "Destination and delivery terms"] },
+    { title: "Packaging", items: ["Stock or private label", "Label language and barcode", "Units per box and boxes per carton"] },
+    { title: "Repeat supply", items: ["Previous order reference", "Approved artwork revision", "Any changes since the previous order"] },
   ],
 
-  oemTitle: "OEM miniature circuit breaker workflow for branded supply",
-  oemIntro:
-    "OEM supply works when each stage is signed off in order. Skipping a step usually means the disagreement surfaces after the container is loaded.",
+  oemTitle: "Planning a private label MCB order",
+  oemIntro: "Ask for a standard product quote alongside the OEM option to see the additional cost and timing of customization.",
   oemCards: [
-    {
-      title: "01 · Confirm the technical scope",
-      text: "Pole count, current band, curve mix, breaking capacity and standard version fixed in writing before any sample is cut.",
-    },
-    {
-      title: "02 · Approve the sample build",
-      text: "Sample produced on the same tooling as mass production, with the trip test data attached rather than described.",
-    },
-    {
-      title: "03 · Lock the branding",
-      text: "Logo placement, label artwork, language and carton marking proofed and approved as files, not as screenshots.",
-    },
-    {
-      title: "04 · Set the inspection rule",
-      text: "Sampling plan, trip test coverage and acceptance limits agreed so the pre-shipment check has a defined pass condition.",
-    },
-    {
-      title: "05 · Release the production run",
-      text: "Batch codes assigned, packaging staged and lead time confirmed against the approved sample and inspection rule.",
-    },
-    {
-      title: "06 · Keep the repeat order aligned",
-      text: "Same tooling, same specification file, same artwork revision — so the second and fifth order match the first.",
-    },
+    { title: "01 · Choose models", text: "Mark which order codes require your branding." },
+    { title: "02 · Review samples", text: "Check the sample code against the proposed specification and keep the approved reference." },
+    { title: "03 · Prepare artwork", text: "Supply logo files, languages and barcode data. Ask for a proof showing the label layout." },
+    { title: "04 · Confirm costs", text: "Check setup fees, printing minimums and the price per printed carton." },
+    { title: "05 · Approve packing", text: "Confirm the artwork revision, carton quantity and shipping marks in writing." },
+    { title: "06 · Reorder", text: "Send the previous order number and flag any revised labels or packaging." },
   ],
 
-  factoryTitle: "Factory capability, quality control, and documentation discipline",
-  factoryIntro:
-    "Capability is only useful if it is applied every run. The value of an in-house line is that calibration and testing sit in the same building as assembly, which shortens the loop when something drifts.",
+  factoryTitle: "Questions for a production review",
+  factoryIntro: "Agree on the records you need before placing a batch order.",
   factoryBlocks: [
-    {
-      title: "Factory and production capability",
-      items: [
-        "Production lines held on one tooling set per series",
-        "In-house calibration for thermal and magnetic trip elements",
-        "Assembly and testing under the same quality system",
-        "Support for AC and DC series on shared DIN footprint",
-        "Capacity planned for repeat-order volume rather than one-off runs",
-        "Product family continuity so replacements stay available",
-      ],
-    },
-    {
-      title: "Quality control and testing workflow",
-      items: [
-        "Incoming material inspection on contacts and housings",
-        "Assembly process control at defined stations",
-        "Trip curve verification per production lot",
-        "Dielectric and insulation resistance testing",
-        "Endurance sampling on mechanical and electrical operation",
-        "Pre-shipment sampling against the approved acceptance rule",
-      ],
-    },
+    { title: "Before production", items: ["Which sample identifies the approved version?", "How will changes to the specification be recorded?", "When can each line be ready?"] },
+    { title: "Before dispatch", items: ["Which inspections are included?", "What batch reference will appear on the cartons?", "Which records can accompany the shipment?"] },
   ],
 
-  docsTitle: "Documentation, sample handling, and repeat-order control buyers should confirm",
-  docsIntro:
-    "Paperwork is where most disputes are actually settled. Confirm what you will receive, in what format, and against which model number.",
+  docsTitle: "Documents for model and batch checks",
+  docsIntro: "Ask which documents are available for your exact item and market. List any required documents on the purchase order.",
   docsTable: {
-    title: "Documentation checklist",
-    headers: ["What to request", "Why it matters to the buyer"],
+    title: "Document checklist",
+    headers: ["Requested record", "What to verify"],
     rows: [
-      {
-        left: "Full test report for the shipped series",
-        right: "Lets you defend the specification to your own customer or inspector",
-      },
-      {
-        left: "Certificate naming exact poles and current range",
-        right: "Prevents a mismatch between the certificate and the goods on the invoice",
-      },
-      {
-        left: "Approved sample record with trip data",
-        right: "Gives a reference point if a later batch behaves differently",
-      },
-      {
-        left: "Artwork revision number on file",
-        right: "Stops packaging drift between the first and the fifth order",
-      },
-      {
-        left: "Batch code convention explained",
-        right: "Makes a field complaint traceable to a specific production run",
-      },
-      {
-        left: "Written inspection and acceptance rule",
-        right: "Turns pre-shipment checking into a pass or fail decision, not an opinion",
-      },
+      { left: "Datasheet and drawing", right: "Model code, dimensions and electrical ratings" },
+      { left: "Available test report", right: "Which versions and ratings the report covers" },
+      { left: "Sample approval", right: "Order code and approval date" },
+      { left: "Packaging proof", right: "Label language, barcode and artwork revision" },
     ],
   },
 
-  standardsTitle: "How a reliable MCB manufacturer should talk about standards and approvals",
-  standardsIntro:
-    "A standard number on a datasheet is a claim. What matters is which body issued the document, which model it covers, and whether the shipped build is the tested build.",
+  standardsTitle: "Matching documents to your market",
+  standardsIntro: "Include the standard and edition requested by your customer. Confirm the scope of any available evidence before agreeing to a substitution.",
   standardsTable: {
-    title: "Standards and approvals",
-    headers: ["Standard or document", "What it should cover"],
+    title: "Document scope",
+    headers: ["Reference in your request", "Question to ask"],
     rows: [
-      {
-        left: "IEC 60898-1",
-        right: "Circuit breakers for overcurrent protection in household and similar installations — the usual reference for AC MCB",
-      },
-      {
-        left: "IEC 60947-2",
-        right: "Low voltage switchgear circuit breakers, commonly referenced for industrial and DC applications",
-      },
-      {
-        left: "CE marking",
-        right: "Declaration supported by test evidence for the series and rating actually supplied",
-      },
-      {
-        left: "RoHS / REACH",
-        right: "Material compliance declarations issued against the shipped build",
-      },
-      {
-        left: "Factory quality system",
-        right: "Documented process control so the tested build and the produced build are the same product",
-      },
-      {
-        left: "Test report traceability",
-        right: "Report references the model, pole count and rating on your order rather than a similar variant",
-      },
+      { left: "Applicable standard", right: "Which standard and edition does the submitted report reference?" },
+      { left: "Tested model", right: "Does the report cover the quoted pole count and ratings?" },
+      { left: "Market documents", right: "Which declarations or approvals are available for this version and destination?" },
     ],
   },
 
-  commercialTitle: "Commercial points buyers should align before sample or quotation",
-  commercialIntro:
-    "Getting these on paper early removes most of the friction later. None of them are unusual requests for a factory that handles export orders regularly.",
+  commercialTitle: "Compare the cost of the first order and the reorder",
+  commercialIntro: "For each offer, multiply the unit price by the quantity on each line. Add the quoted packaging, setup and delivery costs once. Check which costs recur.",
   commercialTable: {
-    title: "Commercial alignment",
-    headers: ["Point to align", "What to put in writing"],
+    title: "Commercial terms",
+    headers: ["Cost or condition", "Ask for written confirmation"],
     rows: [
-      {
-        left: "Product scope",
-        right: "Series, pole count, current mix and curve mix per SKU",
-      },
-      {
-        left: "Sample terms",
-        right: "Sample lead time, cost treatment and whether it binds mass production",
-      },
-      {
-        left: "Quotation basis",
-        right: "Whether pricing assumes a current mix, a single rating or a full container load",
-      },
-      {
-        left: "Lead time",
-        right: "Separate figures for sample, first mass order and repeat order",
-      },
-      {
-        left: "Packaging",
-        right: "Retail or bulk, language per destination, carton quantity and marking",
-      },
-      {
-        left: "Inspection",
-        right: "Sampling plan, test coverage and acceptance limit before shipment",
-      },
-      {
-        left: "After-sales handling",
-        right: "How a batch review is raised and what replacement path applies",
-      },
+      { left: "Order minimum", right: "Minimum by code, rating, artwork or total order" },
+      { left: "Mixed cartons", right: "Allowed combinations and any handling charge" },
+      { left: "Repeat pricing", right: "Quote validity and the quantities needed for the same unit price" },
+      { left: "Split shipment", right: "Dispatch dates and freight cost for each shipment" },
     ],
   },
 
-  faqTitle: "MCB manufacturing questions buyers ask most",
+  faqTitle: "MCB wholesale and OEM questions",
   faq: [
     {
       q: "How do I compare AC MCB supplier prices for a C curve breaker?",
-      a: "Ask each factory to quote the same current rating, poles, voltage and breaking capacity under the same standard. Request separate sample and batch prices, packaging costs, delivery terms and the model datasheet. A C curve designation alone leaves the rest of the specification open.",
+      a: "Ask each factory to price the same C curve model specification and quantities. Match the voltage, rated current, pole count, breaking capacity and standard. Compare unit prices on the same delivery terms, then add the stated packing and shipping charges.",
     },
     {
-      q: "Can I order AC and DC MCB on the same purchase order?",
-      a: "Yes. Both series run on the same DIN rail footprint, which is why panel builders often standardise one enclosure and split protection between grid-side AC and PV-side DC. Specify the DC series explicitly, since the internal arc design differs from the AC build.",
+      q: "Can I combine AC and DC MCBs in one distributor order?",
+      a: "Send both groups on one list with separate quantities. Ask which models can ship together and whether the minimum applies to each order code, carton or combined order. Confirm any extra charges for mixed cartons.",
     },
     {
-      q: "What breaking capacity is available?",
-      a: "The AC series covers the common 6kA and 10kA levels used in residential, commercial and industrial distribution. Confirm the figure against the test report for the exact pole count and current range on your order rather than the family datasheet.",
+      q: "What is the minimum order quantity for each model?",
+      a: "Request a written minimum per order code and a separate minimum for each printed label or box design. Include your starting quantity so the quote can identify any shortfall.",
     },
     {
-      q: "Do you support OEM logo and packaging?",
-      a: "Yes. Logo printing on the breaker face, custom label artwork, destination language and carton marking are all part of normal OEM work. Artwork is proofed and approved as files before the production run is released.",
+      q: "Can I request samples before ordering private label packaging?",
+      a: "Specify the sample quantity and whether you need stock or branded samples. Ask for separate sample, artwork, packaging and delivery charges and confirm when you can review a proof.",
     },
     {
-      q: "How is trip curve consistency controlled between batches?",
-      a: "Trip curve verification runs per production lot, not per year. Thermal and magnetic elements are calibrated in-house, and batch codes are printed so any field question can be traced back to a specific run.",
-    },
-    {
-      q: "What documentation comes with the shipment?",
-      a: "Test report for the shipped series, certification naming the exact poles and current range, material compliance declarations, and the approved sample record. Ask for the full report rather than a summary page.",
-    },
-    {
-      q: "What is the typical lead time?",
-      a: "Sample and mass production are quoted separately, and repeat orders are usually faster because tooling, artwork revision and inspection rule are already on file. Exact figures depend on the current mix and packaging format, so they are confirmed at quotation.",
+      q: "What should I send for a repeat order?",
+      a: "Include the previous purchase order, model codes, artwork revision and new quantities. Ask for a revised price, dispatch schedule and written notice of any substitutions.",
     },
   ],
 
-  seoTitle: "MCB Manufacturer | AC, DC and Wi-Fi Circuit Breakers",
-  seoDescription:
-    "Compare AC and DC miniature circuit breakers from 1P to 4P. Request a factory quote by trip curve, rated current, packaging and order quantity.",
-  seoKeywords: [
-    "MCB manufacturer",
-    "miniature circuit breaker manufacturer",
-    "OEM MCB supplier",
-    "MCB factory China",
-    "AC MCB manufacturer",
-    "DC MCB manufacturer",
-    "circuit breaker OEM",
-    "IEC 60898 MCB supplier",
-  ],
+  seoTitle: "MCB Manufacturer | AC and DC Wholesale and OEM Orders",
+  seoDescription: "Compare AC MCB supplier prices by trip curve, pole count and quantity. Request a mixed AC and DC order quote with minimums per model and separate OEM costs.",
+  seoKeywords: ["MCB manufacturer", "AC MCB supplier", "DC MCB supplier", "MCB distributor orders", "OEM MCB"],
 };

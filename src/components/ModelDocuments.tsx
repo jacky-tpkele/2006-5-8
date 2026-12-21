@@ -1,4 +1,5 @@
 import { Link } from "@/i18n/navigation";
+import { catalogUploadHref } from "@/lib/catalog-upload";
 import type { ProductCategory } from "@/data/site";
 import { InquiryModal } from "./InquiryModal";
 import styles from "./ModelDocuments.module.css";
@@ -15,7 +16,7 @@ const checks: Record<ProductCategory, [string, string]> = {
   "Combiner Box": ["Input groups, cable entries and parts list", "Группы вводов, кабельные вводы и перечень аппаратов"],
 };
 
-export function ModelDocuments({ name, family, ru }: { name: string; family: ProductCategory; ru: boolean }) {
+export function ModelDocuments({ slug, name, family, ru }: { slug?: string; name: string; family: ProductCategory; ru: boolean }) {
   const check = checks[family][ru ? 1 : 0];
   const items = ru ? [
     ["Маркировка образца", "Запросите фото с обозначением модели. Сверьте его с кодом в предложении."],
@@ -39,7 +40,7 @@ export function ModelDocuments({ name, family, ru }: { name: string; family: Pro
           triggerLabel={ru ? "Запросить документы на модель" : "Request model documents"}
           initialSubject={ru ? "Запрос документов на модель" : "Request model documents"}
           initialMessage={message} />
-        <Link className="btn ghost dark" href="/resources/buyer-support#upload">
+        <Link className="btn ghost dark" href={catalogUploadHref(slug)}>
           {ru ? "Прикрепить спецификацию" : "Attach a specification"}
         </Link>
       </div>

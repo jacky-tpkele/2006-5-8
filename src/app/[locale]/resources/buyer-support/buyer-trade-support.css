@@ -198,6 +198,21 @@
   padding-bottom: 74px;
 }
 
+.bts-upload-anchor {
+  display: block;
+  height: 0;
+  scroll-margin-top: inherit;
+}
+
+.bts-model {
+  overflow-wrap: anywhere;
+}
+
+.bts-model a {
+  color: var(--green-dark);
+  text-decoration: underline;
+}
+
 .bts-main section {
   scroll-margin-top: 96px;
   padding: 0 0 56px;

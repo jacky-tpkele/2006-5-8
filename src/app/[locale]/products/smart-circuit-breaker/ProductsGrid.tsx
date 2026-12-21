@@ -10,32 +10,32 @@ export function ProductsGrid() {
   const products = [
     {
       slug: "wifi-smart-mcb-1p",
-      name: "18mm Wi-Fi Smart Circuit Breaker",
+      name: ru ? "Автомат Wi-Fi 1P, 18 мм" : "18mm Wi-Fi Smart Circuit Breaker",
       image: "/assets/products/smart-mcb-18mm.webp",
-      summary: "Ultra-compact 18mm smart MCB with WiFi remote control and real-time monitoring.",
-      features: ["18×84×68mm", "Single relay", "1-63A configurable", "WiFi + Tuya Smart"],
+      summary: ru ? "Уточните глубину установки и запросите образец экрана с показаниями." : "Ask for a side drawing and an example of the energy history screen for the 18 mm model.",
+      features: ["18 × 84 × 68 mm", ru ? "Одно реле" : "Single relay", "Tuya Smart"],
     },
     {
       slug: "wifi-smart-mcb-2p",
-      name: "2P Wi-Fi Smart Circuit Breaker",
+      name: ru ? "Автомат Wi-Fi 2P" : "2P Wi-Fi Smart Circuit Breaker",
       image: "/assets/products/smart-mcb-2p.webp",
-      summary: "Dual-pole smart MCB with single/dual relay options for commercial applications.",
-      features: ["36×84×68mm", "2P", "Single/Dual relay", "kWh monitoring"],
+      summary: ru ? "Укажите число реле в заказе и сверьте схему клемм для выбранной версии." : "Specify the relay version in your order and match its terminal drawing to the sample.",
+      features: ["36 × 84 × 68 mm", "2P", ru ? "Одно или два реле" : "Single or dual relay"],
     },
     {
       slug: "wifi-earthleakage-mcb",
-      name: "Wi-Fi Smart Earth Leakage Circuit Breaker",
+      name: ru ? "Модель Wi-Fi с контролем утечки" : "Wi-Fi Smart Earth Leakage Circuit Breaker",
       image: "/assets/products/smart-mcb-leakage.webp",
-      summary: "Review leakage current and energy readings in the app. Request test documents for the intended application.",
-      features: ["36×85×65mm", "2P", "Leakage display", "Temperature monitoring"],
+      summary: ru ? "Сравните показания тока утечки и энергии в приложении. Запросите протоколы для выбранной модели." : "Review leakage current and energy readings in the app. Request test documents for the intended application.",
+      features: ["36 × 85 × 65 mm", ru ? "Ток утечки" : "Leakage display", ru ? "Температура" : "Temperature monitoring"],
     },
   ];
 
   return (
     <section className="section products-grid-section">
       <div className="section-heading centered">
-        <p className="eyebrow">Product Range</p>
-        <h2>Smart Wi-Fi Circuit Breaker Series</h2>
+        <p className="eyebrow">{ru ? "Модели" : "Product Range"}</p>
+        <h2>{ru ? "Автоматы Wi-Fi для установки на DIN-рейку" : "Smart Wi-Fi Circuit Breaker Series"}</h2>
         <p style={{ color: "var(--muted)", marginTop: 12, maxWidth: 720, marginInline: "auto" }}>
           {ru
             ? "Сравните ширину на DIN-рейке и число полюсов. Перед заказом образца уточните, какое приложение используется, нужен ли шлюз и какие показания доступны для выбранной модели."
@@ -59,6 +59,9 @@ export function ProductsGrid() {
           <Link className="text-link" href="/products/category/mcb/smart-circuit-breaker#manufacturer-questions">
             {ru ? "Вопросы производителю" : "Manufacturer questions"} →
           </Link>
+          <a className="text-link" href="#oem-order">
+            {ru ? "Цены для дистрибьюторов" : "Distributor pricing and OEM orders"} ↓
+          </a>
         </div>
       </div>
       <div className="products-grid">
@@ -75,7 +78,7 @@ export function ProductsGrid() {
                   <li key={idx}>{feature}</li>
                 ))}
               </ul>
-              <span className="product-card-cta">View Details →</span>
+              <span className="product-card-cta">{ru ? "Характеристики" : "View Details"} →</span>
             </div>
           </Link>
         ))}

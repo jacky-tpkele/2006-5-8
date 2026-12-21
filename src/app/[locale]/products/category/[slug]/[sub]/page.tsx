@@ -188,9 +188,14 @@ export default async function SubCategoryPage({ params }: SubPageProps) {
               title={catalog.subject} initialSubject={catalog.subject} initialMessage={catalog.template}
               product={catalog.product} intent="technical" />
             {sub === "smart-circuit-breaker" && (
-              <Link href="/guides/wifi-circuit-breaker-buying-guide#sample-request" className="text-link">
-                {locale === "ru" ? "Что запросить для образца (на английском)" : "Wi-Fi sample and export checklist"} →
-              </Link>
+                <>
+                  <Link href="/tools/wifi-breaker-oem-checklist" className="text-link">
+                    {locale === "ru" ? "Сверить образец и первую партию" : "OEM sample comparison sheet"} →
+                  </Link>
+                  <Link href="/guides/wifi-circuit-breaker-buying-guide#sample-request" className="text-link">
+                    {locale === "ru" ? "Что запросить для образца (на английском)" : "Wi-Fi sample and export checklist"} →
+                  </Link>
+                </>
             )}
             {catalog.template && (
               <Link href="/resources/buyer-support#upload" className="text-link">

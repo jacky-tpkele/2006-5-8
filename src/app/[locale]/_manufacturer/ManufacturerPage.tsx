@@ -1,4 +1,5 @@
 import { Link } from "@/i18n/navigation";
+import { catalogUploadHref } from "@/lib/catalog-upload";
 import { getTranslations } from "next-intl/server";
 import { InquiryModal } from "@/components/InquiryModal";
 import GuidePhoto from "@/components/technical-guide/GuidePhoto";
@@ -46,7 +47,7 @@ export async function ManufacturerPage({ data, locale }: { data: ManufacturerDat
             <nav className="mfr-jumps" aria-label={ru ? "Разделы страницы" : "On this page"}>
               <a href="#product-scope">{ru ? "Подбор продукции" : "Compare options"} ↓</a>
               <a href="#documents">{ru ? "Документы" : "Documents"} ↓</a>
-              <Link href="/resources/buyer-support#upload">{ru ? "Приложить файл" : "Attach a drawing"} →</Link>
+              <Link href={catalogUploadHref(data.slug)}>{ru ? "Приложить файл" : "Attach a drawing"} →</Link>
             </nav>
           </div>
           <figure className="mfr-example" data-product-silhouette={data.slug}>

@@ -3,7 +3,7 @@ import type { Guide } from "./index";
 const wifiGuide: Guide = {
   slug: "wifi-circuit-breaker-buying-guide",
   published: "2026-12-17",
-  updated: "2026-12-18",
+  updated: "2026-12-21",
   title: "Wi-Fi Circuit Breakers with kWh Metering: A Buyer’s Guide",
   description: "Compare 18 mm, 2P and earth leakage models. Check what the app measures, which documents to request and how to order a sample for your market.",
   product: "Smart Wi-Fi MCB",
@@ -45,7 +45,8 @@ const wifiGuide: Guide = {
       title: "What should an importer request before a bulk order?",
       content: `
         <p>Send the <a class="text-link" href="/products/smart-circuit-breaker">Wi-Fi circuit breaker manufacturer</a> the destination, panel space, supply details, sample quantity and estimated order size. If you need your own brand, include the label language, packaging and user manual requirements.</p>
-        <p>Ask the exporter to identify the sample version on the quote. Keep its label photo, dimension drawing and app screens with your purchase specification so you can compare the first shipment with the approved sample.</p>`,
+        <p>Ask the exporter to identify the sample version on the quote. Keep its label photo, dimension drawing and app screens with your purchase specification so you can compare the first shipment with the approved sample.</p>
+        <p>Use the <a class="text-link" href="/tools/wifi-breaker-oem-checklist">Wi-Fi breaker OEM checklist</a> to flag differences in the relay option, app settings and carton labels. Print a copy for the receiving team or export the comparison as a CSV file.</p>`,
     },
   ],
   relatedReading: [{

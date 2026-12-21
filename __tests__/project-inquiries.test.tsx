@@ -6,6 +6,9 @@ import { afterEach, beforeEach, expect, it, jest } from "@jest/globals";
 import MongoliaProjectCase from "@/components/projects/MongoliaProjectCase";
 import ProjectsLanding from "@/components/projects/ProjectsLanding";
 import BuyerTradeSupport from "@/app/[locale]/resources/buyer-support/components/BuyerTradeSupport";
+import { catalogUploadHref, uploadLabels } from "@/lib/catalog-upload";
+import { getProducts } from "@/lib/i18n";
+import { trackInquiryStart } from "@/lib/inquiry-analytics";
 
 let mockLocale = "en";
 jest.mock("next-intl", () => ({ useLocale: () => mockLocale }));
@@ -40,7 +43,7 @@ afterEach(() => {
 
 function openForm(path: string) {
   window.history.replaceState(null, "", path);
-  act(() => root.render(<BuyerTradeSupport />));
+  act(() => root.render(<BuyerTradeSupport uploadLabels={uploadLabels(mockLocale)} />));
   return node.querySelector("form")!;
 }
 
@@ -49,6 +52,78 @@ function choose(...files: File[]) {
   Object.defineProperty(picker, "files", { value: files, configurable: true });
   act(() => { picker.dispatchEvent(new Event("change", { bubbles: true })); });
 }
+
+it.each(["en", "ru"])("links each %s catalog entry to a native upload anchor without extra query URLs", (locale) => {
+  mockLocale = locale;
+  openForm("/resources/buyer-support#upload");
+  const labels = uploadLabels(locale);
+  for (const { slug, name } of getProducts(locale)) {
+    expect(labels[slug]).toBe(name);
+  }
+  for (const slug of Object.keys(labels)) {
+    const href = catalogUploadHref(slug);
+    expect(href).toBe("/resources/buyer-support#upload-" + slug);
+    expect(document.getElementById(href.split("#")[1])?.closest("section")?.id).toBe("upload");
+  }
+  expect(request).not.toHaveBeenCalled();
+});
+
+it.each([
+  ["en", "stats-05"], ["ru", "stats-05"], ["en", "mcb-manufacturer"], ["ru", "ats-manufacturer"],
+])("prefills the editable %s product for %s without submitting or sending the hash to analytics", (locale, slug) => {
+  mockLocale = locale;
+  const gtag = jest.fn();
+  Object.assign(window, { gtag });
+  localStorage.setItem("cookie-consent", "accepted");
+  const form = openForm(catalogUploadHref(slug));
+  const product = form.querySelector<HTMLInputElement>('[name="product"]')!;
+  expect(product.value).toBe(uploadLabels(locale)[slug]);
+  expect(product.value).toMatch(locale === "ru" ? /[А-Яа-я]/ : /STATS|MCB/);
+  expect(new FormData(form).get("notes")).toBe("");
+  expect(node.querySelector('#upload a[href="#request"]')).not.toBeNull();
+  expect(gtag).not.toHaveBeenCalled();
+  form.addEventListener("input", trackInquiryStart, { once: true });
+  act(() => {
+    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")!.set!.call(product, "Private change");
+    product.dispatchEvent(new Event("input", { bubbles: true }));
+  });
+  act(() => {
+    history.replaceState(null, "", "#upload-ac-mcb-2p");
+    window.dispatchEvent(new HashChangeEvent("hashchange"));
+  });
+  expect(new FormData(form).get("product")).toBe("Private change");
+  expect(request).not.toHaveBeenCalled();
+  expect(gtag).toHaveBeenCalledWith("event", "inquiry_start", expect.objectContaining({
+    source_path: "/resources/buyer-support", product_code: "other",
+  }));
+  expect(JSON.stringify(gtag.mock.calls)).not.toMatch(/Private|#upload/);
+});
+
+it("switches catalog targets until the buyer deliberately edits or clears the model", () => {
+  const form = openForm(catalogUploadHref("stats-05"));
+  const product = form.querySelector<HTMLInputElement>('[name="product"]')!;
+  function navigate(hash: string) {
+    history.replaceState(null, "", hash);
+    window.dispatchEvent(new HashChangeEvent("hashchange"));
+  }
+  act(() => navigate("#upload-ats-manufacturer"));
+  expect(product.value).toBe("ATS");
+  act(() => {
+    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")!.set!.call(product, "");
+    product.dispatchEvent(new Event("input", { bubbles: true }));
+  });
+  act(() => navigate("#upload-stats-05"));
+  expect(product.value).toBe("");
+});
+
+it.each(["__proto__", "constructor", "unknown-model", "private@example.invalid", "stats-05%20secret", "stats-05&notes=secret"])(
+  "discards unknown or edited catalog fragments (%s)", (id) => {
+    expect(catalogUploadHref(id)).toBe("/resources/buyer-support#upload");
+    const form = openForm("/resources/buyer-support#upload-" + id);
+    expect(new FormData(form).get("product")).toBe("");
+    expect(new FormData(form).get("notes")).toBe("");
+  },
+);
 
 it.each(["en", "ru"])("takes %s project visitors to a real upload control and editable inquiry", async (locale) => {
   mockLocale = locale;

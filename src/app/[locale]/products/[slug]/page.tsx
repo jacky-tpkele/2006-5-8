@@ -3,6 +3,7 @@ import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import { notFound } from "next/navigation";
 import { ModelDocuments } from "@/components/ModelDocuments";
+import { catalogUploadHref } from "@/lib/catalog-upload";
 import { CatalogueImage } from "@/components/CatalogueImage";
 import { catalogueViews } from "@/data/catalogue-views";
 import { InquiryModal } from "@/components/InquiryModal";
@@ -422,7 +423,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
         </section>
       )}
 
-      <ModelDocuments name={product.name} family={product.parentCategory} ru={ru} />
+      <ModelDocuments slug={product.slug} name={product.name} family={product.parentCategory} ru={ru} />
 
       {reading.length > 0 && (
         <section className="section product-related-reading">
@@ -464,6 +465,9 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
           </div>
           {smart ? (
             <ul>
+              <li><Link className="text-link" style={{ display: "inline-block", paddingBlock: 4 }} href={`/tools/wifi-breaker-oem-checklist#${product.slug}`}>
+                {ru ? "Чек-лист образца OEM" : "OEM sample checklist"} →
+              </Link></li>
               <li><a className="text-link" href="#model-inquiry">{ru ? "Цена и сроки поставки" : "Pricing and lead time"}</a></li>
               <li><a className="text-link" href="#model-datasheet">{ru ? "Паспорт и схема подключения" : "Datasheet and wiring diagram"}</a></li>
               <li><a className="text-link" href="/guides/wifi-circuit-breaker-buying-guide#metering-checks" hrefLang="en">
@@ -474,7 +478,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
             <ul>
               <li><a className="text-link" href="#model-documents">{ru ? "Проверить документы" : "Check the model documents"}</a></li>
               <li><Link className="text-link" href="/about#certifications">{ru ? "Проверка поставщика" : "Review supplier information"}</Link></li>
-              <li><Link className="text-link" href="/resources/buyer-support#upload">{ru ? "Приложить макет" : "Attach packaging artwork"}</Link></li>
+              <li><Link className="text-link" href={catalogUploadHref(product.slug)}>{ru ? "Приложить макет" : "Attach packaging artwork"}</Link></li>
             </ul>
           )}
         </div>

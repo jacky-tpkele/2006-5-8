@@ -1,0 +1,112 @@
+.page {
+  --ink: #102e29;
+  --action: #06643b;
+  --stroke: #d3e3db;
+  background: linear-gradient(#f0f8f4, #fff 460px);
+  color: var(--ink);
+  padding: 24px 5vw 72px;
+  overflow-wrap: anywhere;
+}
+
+.container { max-width: 1080px; margin: 0 auto; }
+.page a { color: var(--action); font-weight: 650; text-underline-offset: 4px; }
+.page a:hover { text-decoration: underline; }
+.trail, .actions, .panel, .totals, .request, .links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+}
+.trail { font-size: 14px; margin-bottom: clamp(24px,4vw,52px); gap: 10px; }
+.eyebrow {
+  color: var(--action);
+  text-transform: uppercase;
+  font-weight: 750;
+  letter-spacing: .09em;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+.page h1 {
+  font-size: clamp(32px,4vw,50px);
+  letter-spacing: -.035em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+.lead { font-size: 18px; max-width: 74ch; margin: 16px 0 28px; line-height: 1.55; }
+.panel {
+  background: white;
+  padding: 18px 22px;
+  border: 1px solid var(--stroke);
+  border-radius: 12px;
+  align-items: flex-end;
+}
+.panel > div:first-child { min-width: 0; }
+.panel a { padding: 12px 0; font-size: 15px; }
+.panel label { display: block; margin-bottom: 6px; font-size: 14px; }
+.page label { font-weight: 700; line-height: 1.35; }
+.actions { gap: 10px; margin-left: auto; }
+.page select, .primary, .secondary {
+  font: inherit;
+  font-size: 15px;
+  line-height: 1.35;
+  border: 1px solid #b3c9be;
+  border-radius: 6px;
+  min-height: 44px;
+  padding: 10px 12px;
+  max-width: 100%;
+  background: white;
+  color: var(--ink);
+  cursor: pointer;
+}
+.primary, .secondary { padding-inline: 17px; font-weight: 700; }
+.primary { background: var(--action); color: white; border-color: var(--action); }
+.primary:hover { background: #054428; }
+.secondary:hover { background: #f0f8f4; }
+.page :focus-visible { outline: 3px solid #2882ba; outline-offset: 3px; }
+.help, .footnote { margin: 12px 0 24px; color: #445d55; font-size: 14px; line-height: 1.6; }
+.totals {
+  color: white;
+  background: #123c34;
+  padding: 16px 22px;
+  border-radius: 10px 10px 0 0;
+  font-size: 15px;
+}
+.totals progress { accent-color: #41da9a; height: 10px; min-width: 0; flex: 1; }
+.rows { margin: 0; padding: 0; list-style: none; border: 1px solid var(--stroke); border-radius: 0 0 10px 10px; }
+.rows li {
+  display: grid;
+  grid-template-columns: 1fr 2.6fr minmax(165px,auto);
+  align-items: center;
+  gap: 12px 24px;
+  padding: 18px 22px;
+}
+.rows li + li { border-top: 1px solid var(--stroke); }
+.rows li[data-status="clarify"] { background: #fff9ee; }
+.rows li[data-status="match"] select { background: #eefaf3; color: var(--action); }
+.rows p, .request p { margin: 0; font-size: 16px; color: #41534f; line-height: 1.5; }
+.request { margin-top: 28px; padding: 24px; background: #eef8f2; border-radius: 10px; justify-content: space-between; }
+.request h2 { font-size: 24px; line-height: 1.2; margin: 0 0 8px; }
+.request p { max-width: 60ch; }
+.printModel, .printStatus, .source { display: none; }
+@media (max-width: 800px) {
+  .rows li { grid-template-columns: minmax(0,1fr); }
+  .panel, .rows li, .totals, .request { padding: 16px; }
+  .actions { margin-left: 0; }
+  .page select { font-size: 16px; width: 100%; }
+}
+@media (max-width: 540px) {
+  .panel > div:first-child { width: 100%; }
+  .panel a { padding: 4px 0; }
+  .totals { justify-content: space-between; font-size: 14px; gap: 10px; }
+  .totals progress { flex: 0 0 100%; order: 3; }
+  .lead { font-size: 16px; }
+}
+@media print {
+  :global(body):has(.page) > :not(.page):not(:has(.page)) { display: none !important; }
+  .trail, .lead, .panel, .help, .totals, .rows select, .request, .links { display: none; }
+  .page { background: white; color: black; padding: 0; }
+  .page h1 { font-size: 20pt; }
+  .printModel, .printStatus, .source { display: block; margin: 8pt 0; font-size: 10pt; }
+  .rows li { grid-template-columns: 1fr 2.5fr 1fr; padding: 7pt; gap: 10pt; break-inside: avoid; }
+  .rows label, .rows p, .footnote { font-size: 10pt; line-height: 1.3; color: black; }
+}

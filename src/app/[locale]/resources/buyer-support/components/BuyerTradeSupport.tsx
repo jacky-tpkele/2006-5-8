@@ -100,10 +100,10 @@ function SelectCard({
   );
 }
 
-export default function BuyerTradeSupport() {
+export default function BuyerTradeSupport({ uploadLabels }: { uploadLabels?: Record<string, string> }) {
   const locale = useLocale();
   const ru = locale === "ru";
-  const [draft, setDraft] = useState({ product: "", notes: "" });
+  const [draft, setDraft] = useState({ product: "", notes: "", productEdited: false });
   const [requirements, setRequirements] = useState<RequirementState>(emptyRequirements);
   const [active, setActive] = useState("overview");
   const [files, setFiles] = useState<File[]>([]);
@@ -122,11 +122,25 @@ export default function BuyerTradeSupport() {
 
   useEffect(() => {
     const preset = projectDraft(window.location.search, locale);
-    if (preset) setDraft((current) => ({
-      product: current.product || preset.product,
-      notes: current.notes || preset.notes,
-    }));
-  }, [locale]);
+    if (preset) {
+      setDraft((current) => ({
+        ...current,
+        product: current.productEdited ? current.product : preset.product,
+        notes: current.notes || preset.notes,
+      }));
+      return;
+    }
+    if (!uploadLabels || new URLSearchParams(window.location.search).has("from")) return;
+    function prefillProduct() {
+      const id = window.location.hash.match(/^#upload-([a-z0-9-]+)$/)?.[1];
+      if (!id || !uploadLabels || !Object.prototype.hasOwnProperty.call(uploadLabels, id)) return;
+      const product = uploadLabels[id];
+      setDraft(current => current.productEdited || current.product === product ? current : { ...current, product });
+    }
+    prefillProduct();
+    window.addEventListener("hashchange", prefillProduct);
+    return () => window.removeEventListener("hashchange", prefillProduct);
+  }, [locale, uploadLabels]);
 
   useEffect(() => {
     const sections = NAV_ITEMS.map(([id]) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
@@ -989,8 +1003,18 @@ export default function BuyerTradeSupport() {
           </section>
 
           <section id="upload" tabIndex={-1}>
+            {/* Native fragment links keep the same upload target even before hydration. */}
+            {Object.keys(uploadLabels ?? {}).map(slug => (
+              <span key={slug} className="bts-upload-anchor" aria-hidden="true" id={`upload-${slug}`} />
+            ))}
             <div className="bts-kicker">{ru ? "08 / Файлы" : "08 / Files"}</div>
             <h2>{ru ? "Прикрепите схему или список оборудования" : "Attach a Drawing or Parts List"}</h2>
+            {draft.product && !draft.productEdited && (
+              <p className="bts-model">
+                <strong>{draft.product}</strong>{" · "}
+                <a href="#request">{ru ? "Изменить в запросе" : "Edit in the inquiry form"}</a>
+              </p>
+            )}
             <p className="bts-lead">
               {ru
                 ? "Выберите однолинейную схему, спецификацию или образец упаковки. Если файла нет, перейдите к форме. Вложения отправятся только вместе с запросом."
@@ -1083,7 +1107,7 @@ export default function BuyerTradeSupport() {
                   <div className="bts-field">
                     <label htmlFor="bts-product">{ru ? "Изделие или модель" : "Product / Model"} *</label>
                     <input id="bts-product" name="product" required placeholder="DC MCB / SPD / ATS"
-                      value={draft.product} onChange={(e) => setDraft({ ...draft, product: e.target.value })} />
+                      value={draft.product} onChange={(e) => setDraft({ ...draft, product: e.target.value, productEdited: true })} />
                   </div>
                   <div className="bts-field">
                     <label htmlFor="bts-qty">{ru ? "Примерное количество" : "Estimated Quantity"} *</label>

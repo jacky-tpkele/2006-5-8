@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
+import { uploadLabels } from "@/lib/catalog-upload";
 import BuyerTradeSupport from "./components/BuyerTradeSupport";
 import "./buyer-trade-support.css";
 
@@ -74,7 +75,7 @@ export default async function BuyerTradeSupportPage({ params }: PageProps) {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
-      <BuyerTradeSupport />
+      <BuyerTradeSupport uploadLabels={uploadLabels(locale)} />
     </>
   );
 }

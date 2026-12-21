@@ -51,6 +51,7 @@ const productCodes = new Map<string, string>([
 ]);
 const intents = new Set(["quote", "factory", "catalog", "datasheet", "specs", "technical", "technical-support", "support"]);
 const knownPaths = new Set([
+  "/tools/wifi-breaker-oem-checklist",
   "/", "/contact", "/about", "/privacy-policy", "/solar-dc-protection", "/blog", "/projects", "/products",
   "/projects/mongolia-ulaanbaatar-battery-storage", "/projects/zimbabwe-sirdc-solar-project",
   "/guides/dc-spd-selection-guide", "/guides/din-rail-energy-meter-guide",
