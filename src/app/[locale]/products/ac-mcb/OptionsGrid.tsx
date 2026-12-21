@@ -1,5 +1,6 @@
 import { CatalogueImage } from "@/components/CatalogueImage";
 import { catalogueViews } from "@/data/catalogue-views";
+import { findProduct } from "@/data/site";
 import { InquiryModal } from "@/components/InquiryModal";
 import { Link } from "@/i18n/navigation";
 import { useLocale } from "next-intl";
@@ -47,7 +48,7 @@ export function OptionsGrid() {
                 </div>
               </>
             }
-            product={o.name}
+            product={findProduct(o.slug)?.name ?? o.name}
             intent="quote"
             initialMessage={details}
           />

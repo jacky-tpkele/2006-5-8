@@ -11,14 +11,13 @@ import { getTranslations } from "next-intl/server";
 import {
   categorySlugMap,
   getProductGallery,
-  getProductKeyFeatures,
-  getProductTechnicalSpecs,
   getRelatedProducts,
   products,
   site,
 } from "@/data/site";
 import { getCategoryContent, getProduct, getProducts, getSubCategory } from "@/lib/i18n";
 import { modelSearchCopy, selectionReading } from "@/data/product-discovery";
+import { modelDetails, transferDetails } from "@/data/model-details";
 import { alternateLanguages, localizedPath } from "@/lib/locale-path";
 import { ApplicationLinks, appContextForProduct } from "@/components/distribution-boxes/ApplicationLinks";
 import { ConfiguratorCta, ctaItemForProduct } from "@/components/box-configurator/ConfiguratorLink";
@@ -131,14 +130,14 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
   const pageUrl = (path: string) => `${site.url}${localizedPath(path, locale)}`;
 
   const gallery = getProductGallery(product);
-  const keyFeatures = getProductKeyFeatures(product, 5);
-  const technicalSpecs = getProductTechnicalSpecs(product);
+  const { keyFeatures, technicalSpecs } = modelDetails(product);
   const related = getRelatedProducts(product, 8, getProducts(locale));
   const reading = selectionReading(product, locale);
   const relatedScopeLabel = subCat ? subCat.label : product.parentCategory;
   const ru = locale === "ru";
   const smart = product.subCategorySlug === "smart-circuit-breaker" ? smartBreakerDetails(slug, ru) : undefined;
-  const catContent = smart ?? getCategoryContent(product.parentCategory, locale);
+  const transfer = transferDetails(product, ru);
+  const catContent = smart ?? transfer ?? getCategoryContent(product.parentCategory, locale);
   const inquiryTarget = { tabIndex: -1, style: { scrollMarginTop: 110 } };
 
   // This is a quote-only specification page. There is no published price or stock feed.
@@ -224,6 +223,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
               triggerClassName="btn primary"
               product={product.name}
               intent="quote"
+              initialMessage={transfer?.quote}
             />
             <InquiryModal
               triggerLabel={t('askTechnical')}

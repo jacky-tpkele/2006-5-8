@@ -6,6 +6,10 @@ import { afterEach, beforeEach, expect, it, jest } from "@jest/globals";
 import { GoogleAnalytics } from "@/components/GoogleAnalytics";
 import { CookieConsent } from "@/components/CookieConsent";
 import { InquiryModal } from "@/components/InquiryModal";
+import { OptionsGrid } from "@/app/[locale]/products/ac-mcb/OptionsGrid";
+import CategoryPage from "@/app/[locale]/products/category/[slug]/page";
+import { enclosureHub, enclosureSeries } from "@/data/enclosures";
+import { boxTypes } from "@/data/distribution-boxes";
 import { chooseConsent, cookieConsent, trackInquiry } from "@/lib/inquiry-analytics";
 import { track as trackConfigurator } from "@/components/box-configurator/model";
 
@@ -13,6 +17,10 @@ import { track as trackConfigurator } from "@/components/box-configurator/model"
 jest.mock("next/script", () => () => require("react").createElement("span", { "data-script": "ga" }));
 jest.mock("next/navigation", () => ({ usePathname: () => window.location.pathname }));
 jest.mock("next-intl", () => ({ useLocale: () => "en", useTranslations: () => (key: string) => key }));
+jest.mock("next-intl/server", () => ({ getTranslations: async () => (key: string) => key }));
+jest.mock("next-intl/routing", () => ({ defineRouting: (config: unknown) => config }));
+jest.mock("next/image", () => () => null);
+jest.mock("@/components/CategoryProductGrid", () => ({ CategoryProductGrid: () => null }));
 jest.mock("@/i18n/navigation", () => ({ Link: "a" }));
 jest.mock("../src/components/CookieConsent.module.css", () => ({}));
 
@@ -50,6 +58,44 @@ function render(child?: React.ReactNode) {
 }
 
 const events = () => tag.mock.calls.filter(([type]) => type === "event");
+
+it("describes the catalog form as a request and preserves its category", async () => {
+  localStorage.setItem("cookie-consent", "accepted");
+  render(await CategoryPage({ params: Promise.resolve({ locale: "en", slug: "mccb" }), searchParams: Promise.resolve({}) }));
+  const button = node.querySelector<HTMLButtonElement>('.category-hero button[aria-label="requestCatalog"]')!;
+  act(() => button.click());
+  expect(document.querySelector<HTMLSelectElement>('.inquiry-modal select[name="product"]')?.value).toBe("MCCB");
+  expect(events()).toEqual([["event", "inquiry_open", expect.objectContaining({
+    inquiry_intent: "catalog", product_code: "mccb",
+  })]]);
+});
+
+it.each([1, 2, 3, 4])("preselects a single catalog entry for the %iP AC MCB card", (poles) => {
+  localStorage.setItem("cookie-consent", "accepted");
+  render(<OptionsGrid />);
+  act(() => node.querySelectorAll<HTMLButtonElement>(".cb-option-card")[poles - 1].click());
+  const select = document.querySelector<HTMLSelectElement>('.inquiry-modal select[name="product"]')!;
+  expect(select.value).toBe(`AC MCB ${poles}P`);
+  expect(Array.from(select.options, option => option.value)).not.toContain(`${poles}P AC MCB`);
+  expect(events()[0][2]).toMatchObject({ inquiry_intent: "quote", product_code: `ac-mcb-${poles}p` });
+});
+
+it.each(["en", "ru"] as const)("recognises %s enclosure and box labels using only public codes", (locale) => {
+  localStorage.setItem("cookie-consent", "accepted");
+  for (const { slug, label } of [
+    { slug: "enclosures", label: enclosureHub[locale].label },
+    ...enclosureSeries.map(s => ({ slug: s.slug, label: s.name[locale] })),
+    ...boxTypes.map(b => ({ slug: b.slug, label: b.content[locale].label })),
+  ]) {
+    const path = "/products/" + slug;
+    history.replaceState({}, "", (locale === "ru" ? "/ru" : "") + path + "?email=private");
+    trackInquiry("inquiry_open", { surface: "modal", intent: "quote" }, label);
+    expect(tag).toHaveBeenLastCalledWith("event", "inquiry_open", expect.objectContaining({
+      source_path: path, product_code: slug, site_language: locale,
+    }));
+  }
+  expect(JSON.stringify(events())).not.toMatch(/private|@/);
+});
 
 it("separates opening, first edit, WhatsApp, retries and one explicitly confirmed lead", async () => {
   localStorage.setItem("cookie-consent", "accepted");
@@ -202,6 +248,7 @@ it("does not expose arbitrary dynamic paths, configurator sources or user-suppli
 });
 
 it.each([
+  ["/products/rcbo-australia-new-zealand", "1P+N 18mm Type A RCBO", "1pn-rcbo"],
   ["/blog/complete-guide-to-dc-circuit-breaker-how-it-works-and-selection-tips", "Solar DC Protection", "solar-dc-protection"],
   ["/blog/how-to-choose-a-dc-circuit-breaker-for-solar-pv-and-battery-storage-systems", "DC SPD", "dc-spd"],
   ["/blog/ac-miniature-circuit-breaker-mcb-technical-guide-to-ratings-curves-selection-202", "AC SPD", "ac-spd"],

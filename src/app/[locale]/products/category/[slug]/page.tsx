@@ -176,7 +176,7 @@ export default async function CategoryPage({ params, searchParams }: CategoryPag
               initialMessage={overview?.quote}
             />
             <InquiryModal
-              triggerLabel={t(voltage ? "requestCatalog" : "downloadCatalog")}
+              triggerLabel={t("requestCatalog")}
               triggerClassName="btn ghost dark"
               product={category}
               intent="catalog"

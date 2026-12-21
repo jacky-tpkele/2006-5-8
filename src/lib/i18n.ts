@@ -22,6 +22,9 @@ import {
   subCategoriesRu,
 } from "@/data/site.ru";
 
+import { transferCopy } from "@/data/model-details";
+import { orderingCopy } from "@/data/category-ordering";
+
 export const DEFAULT_LOCALE = "en";
 
 type Overrides = Record<string, Record<string, unknown>>;
@@ -53,14 +56,13 @@ function merge<T extends Record<string, unknown>>(
 
 export function getProducts(locale: string): Product[] {
   const overrides = PRODUCT_OVERRIDES[locale];
-  if (!overrides) return products;
-  return products.map((p) => merge(p, overrides[p.slug]));
+  return products.map((p) => transferCopy(merge(p, overrides?.[p.slug]), locale === "ru"));
 }
 
 export function getProduct(slug: string, locale: string): Product | undefined {
   const base = products.find((p) => p.slug === slug);
   if (!base) return undefined;
-  return merge(base, PRODUCT_OVERRIDES[locale]?.[slug]);
+  return transferCopy(merge(base, PRODUCT_OVERRIDES[locale]?.[slug]), locale === "ru");
 }
 
 // ── 分类内容 ──────────────────────────────────────────────
@@ -69,7 +71,8 @@ export function getCategoryContent(
   category: ProductCategory,
   locale: string
 ): CategoryContent {
-  return merge(categoryContent[category], CATEGORY_OVERRIDES[locale]?.[category]);
+  const translated = merge(categoryContent[category], CATEGORY_OVERRIDES[locale]?.[category]);
+  return orderingCopy(category, translated, locale === "ru");
 }
 
 // ── 子分类 ────────────────────────────────────────────────

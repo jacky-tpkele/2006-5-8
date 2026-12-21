@@ -1,4 +1,5 @@
 import type { Product } from "./site";
+import { transferModels } from "./transfer-models";
 
 export const acRatingArticle = "/blog/ac-miniature-circuit-breaker-mcb-technical-guide-to-ratings-curves-selection-202";
 export const dcSolarArticle = "/blog/how-to-choose-a-dc-circuit-breaker-for-solar-pv-and-battery-storage-systems";
@@ -93,6 +94,10 @@ export function selectionReading(product: Product, locale: string): Reading[] {
 }
 
 export function modelSearchCopy(product: Product, locale: string) {
+  if (transferModels.some(model => model.slug === product.slug)) {
+    const title = locale === "ru" ? product.name : product.shortName + " 3-Input Automatic Transfer Switch";
+    return { title, description: product.description };
+  }
   if (product.subCategorySlug === "smart-circuit-breaker" && locale === "en") {
     return { title: product.name + " | kWh Monitoring", description: product.summary };
   }

@@ -3,6 +3,7 @@
 import { FormEvent, useMemo, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { products, site } from "@/data/site";
+import { transferModels, transferName } from "@/data/transfer-models";
 import { useLeadSubmission } from "./useLeadSubmission";
 import { inquiryIntent } from "@/lib/inquiry-analytics";
 
@@ -18,6 +19,10 @@ export function LeadForm({ initialProduct, initialIntent, initialSubject, initia
   const t = useTranslations("form");
   const labels = useTranslations();
   const ru = useLocale() === "ru";
+  const choices = useMemo(() => products.map(item => {
+    const transfer = transferModels.find(m => m.slug === item.slug);
+    return { slug: item.slug, name: transfer ? transferName(transfer.code, ru) : item.name };
+  }), [ru]);
   const { status, reference, send, invalidate, clearStatus } = useLeadSubmission({ surface, intent: initialIntent });
   const sending = status === "sending";
   const preset = typeof initialProduct === "string" ? initialProduct.trim() : "";
@@ -101,10 +106,10 @@ export function LeadForm({ initialProduct, initialIntent, initialSubject, initia
         <span className="label-text">{t("product")}</span>
         <select name="product" value={product} disabled={sending} onChange={(event) => setProduct(event.target.value)}>
           <option value="">{t("productPlaceholder")}</option>
-          {preset && preset !== t("oemOption") && !products.some((item) => item.name === preset) && (
+          {preset && preset !== t("oemOption") && !choices.some((item) => item.name === preset) && (
             <option value={preset}>{preset}</option>
           )}
-          {products.map((item) => (
+          {choices.map((item) => (
             <option value={item.name} key={item.slug}>
               {item.name}
             </option>

@@ -1,4 +1,5 @@
 import { categorySlugMap, products, site } from "@/data/site";
+import { transferModels, transferName } from "@/data/transfer-models";
 
 export const CONSENT_CHANGED = "tpkele:cookie-consent";
 type Consent = "accepted" | "rejected";
@@ -27,15 +28,25 @@ export function chooseConsent(value: Consent) {
 // Never use query parameters, arbitrary URL segments, product labels or free text as tags.
 const productCodes = new Map<string, string>([
   ...products.map(({ name, slug }) => [name, slug] as const),
+  ...transferModels.flatMap(({ code, slug }) => [false, true].map(ru => [transferName(code, ru), slug] as const)),
   ...Object.entries(categorySlugMap),
   ["AC MCB", "ac-mcb"], ["DC MCB", "dc-mcb"], ["Smart Wi-Fi MCB", "smart-circuit-breaker"],
   ["RCBO Australia NZ", "rcbo-australia-new-zealand"], ["Solar DC & LV Protection", "solar-dc-protection"],
+  ["1P+N 18mm Type A RCBO", "1pn-rcbo"],
   ["Solar DC Protection", "solar-dc-protection"],
   // DC SPD and Energy Meter already match the catalog and category above.
   ["PV Combiner Box", "combiner-box"], ["PV Protection System", "distribution-boxes"],
   ["Distribution Boxes", "distribution-boxes"], ["Распределительные щиты", "distribution-boxes"],
   ["Distribution Box Configurator", "distribution-boxes"], ["AC Distribution Box", "ac-distribution-box"],
   ["DC Distribution Box", "dc-distribution-box"], ["ATS Panel", "ats-panel"],
+  ["Щит постоянного тока", "dc-distribution-box"], ["Щит переменного тока", "ac-distribution-box"], ["Щит АВР", "ats-panel"],
+  // Keep the long bilingual enclosure specifications out of the analytics client bundle.
+  ["Enclosures", "enclosures"], ["Корпуса щитов", "enclosures"],
+  ["HT Waterproof Distribution Box", "enclosure-ht"], ["Влагозащищённый щит HT", "enclosure-ht"],
+  ["HA Waterproof Distribution Box", "enclosure-ha"], ["Влагозащищённый щит HA", "enclosure-ha"],
+  ["HV Waterproof Distribution Box", "enclosure-hv"], ["Влагозащищённый щит HV", "enclosure-hv"],
+  ["TPMS / TPMF Indoor Distribution Box", "enclosure-ms-mf"], ["Щиты для помещений TPMS / TPMF", "enclosure-ms-mf"],
+  ["PZ30 Metal Distribution Box", "enclosure-pz30"], ["Металлический щит PZ30", "enclosure-pz30"],
   ["OEM/ODM Project", "oem"], ["Проект OEM/ODM", "oem"],
 ]);
 const intents = new Set(["quote", "factory", "catalog", "datasheet", "specs", "technical", "technical-support", "support"]);

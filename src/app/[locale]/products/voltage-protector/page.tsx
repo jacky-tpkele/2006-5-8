@@ -9,7 +9,6 @@ import { CertIcon } from "@/components/CertIcon";
 import { InquiryModal } from "@/components/InquiryModal";
 import {
   certifications,
-  getProductTechnicalSpecs,
   oemCapabilities,
   site,
 } from "@/data/site";
@@ -49,7 +48,7 @@ export default async function VoltageProtectorCategoryPage({ params }: PageProps
   const content = getCategoryContent(category, locale);
   const items = getProducts(locale).filter((p) => p.parentCategory === category);
   const leadProduct = items[0];
-  const technicalSpecs = leadProduct ? getProductTechnicalSpecs(leadProduct) : [];
+  const technicalSpecs = leadProduct?.technicalSpecs ?? [];
 
   const faqJsonLd = content.faq?.length
     ? {
@@ -142,9 +141,9 @@ export default async function VoltageProtectorCategoryPage({ params }: PageProps
         </section>
       )}
 
-      {technicalSpecs.length > 0 && (
+      {leadProduct && technicalSpecs.length > 0 && (
         <section className="section product-spec-section">
-          <h2 className="product-spec-title">Technical Specifications</h2>
+          <h2 className="product-spec-title">{leadProduct.shortName} — {ru ? "Характеристики этой модели" : "Example model specifications"}</h2>
           <div className="product-spec-table-wrap">
             <table className="product-spec-table">
               <tbody>

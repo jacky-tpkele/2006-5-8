@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { pageTitle } from "@/lib/search-metadata";
+import { SeriesBreadcrumb, seriesCopy, seriesLabel, seriesMetadata, SpdOrder } from "../spd/SpdOrder";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import { CatalogueImage } from "@/components/CatalogueImage";
@@ -7,42 +7,18 @@ import { catalogueViews } from "@/data/catalogue-views";
 import { Link } from "@/i18n/navigation";
 import { InquiryModal } from "@/components/InquiryModal";
 import { getTranslations } from "next-intl/server";
-import {
-  site,
-} from "@/data/site";
 import { getProducts, getSubCategories, getSubCategory } from "@/lib/i18n";
 import { ApplicationLinks } from "@/components/distribution-boxes/ApplicationLinks";
-import { alternateLanguages, localizedPath } from "@/lib/locale-path";
 import { ApplicationsSection } from "./ApplicationsSection";
 import { SelectionGuide } from "./SelectionGuide";
 import { FAQSection } from "./FAQSection";
 import { RelatedArticles } from "./RelatedArticles";
 
-
 type PageProps = { params: Promise<{ locale: string }> };
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { locale } = await params;
-  const subCat = getSubCategory("dc-spd", locale);
-  if (!subCat) return {};
-
-  const canonical = localizedPath("/products/dc-spd", locale);
-
-  return {
-    title: pageTitle(subCat.seoTitle),
-    description: subCat.seoDescription,
-    keywords: subCat.seoKeywords,
-    alternates: {
-      canonical,
-      languages: alternateLanguages("/products/dc-spd"),
-    },
-    openGraph: {
-      title: subCat.seoTitle,
-      description: subCat.seoDescription,
-      url: canonical,
-      type: "website",
-    },
-  };
+  return seriesMetadata("dc-spd", locale);
 }
 
 export default async function DcSpdPage({ params }: PageProps) {
@@ -54,56 +30,13 @@ export default async function DcSpdPage({ params }: PageProps) {
   const cover = catalogueViews("dc-spd", items[0]?.image ?? "")[0].src;
   const category = "SPD";
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "CollectionPage",
-    name: subCat.seoTitle,
-    description: subCat.seoDescription,
-    url: `${site.url}/products/dc-spd`,
-    breadcrumb: {
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: site.url },
-        { "@type": "ListItem", position: 2, name: "Products", item: `${site.url}/products` },
-        { "@type": "ListItem", position: 3, name: category, item: `${site.url}/products/spd` },
-        { "@type": "ListItem", position: 4, name: subCat.label, item: `${site.url}/products/dc-spd` },
-      ],
-    },
-  };
-
   const otherSubs = getSubCategories(locale).filter((s) => s.parent === category && s.slug !== "dc-spd");
 
   return (
     <main>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-
-      <nav className="slim-breadcrumb" aria-label="Breadcrumb">
-        <Link href="/">Home</Link>
-        <span aria-hidden="true">/</span>
-        <Link href="/products">Products</Link>
-        <span aria-hidden="true">/</span>
-        <Link href="/products/spd">{category}</Link>
-        <span aria-hidden="true">/</span>
-        <span className="current">{subCat.label}</span>
-      </nav>
-
+      <SeriesBreadcrumb slug="dc-spd" locale={locale} />
       <section className="section category-hero">
-        <div>
-          <p className="eyebrow">{category} / {subCat.label}</p>
-          <h1>{subCat.hero}</h1>
-          <p className="detail-copy">{subCat.intro}</p>
-          <div className="button-row">
-            <InquiryModal
-              triggerLabel={t("requestQuote")}
-              triggerClassName="btn primary"
-              product={subCat.label}
-              intent="quote"
-            />
-            <Link className="btn ghost dark" href="/products/spd">
-              ← {category}
-            </Link>
-          </div>
-        </div>
+        <SpdOrder slug="dc-spd" locale={locale} />
         {cover && (
           <div className="detail-visual">
             <Image src={cover} alt={`${subCat.label} product family`} width={360} height={390} priority />
@@ -115,10 +48,10 @@ export default async function DcSpdPage({ params }: PageProps) {
         <div className="category-grid-head">
           <div>
             <span className="section-mark" aria-hidden="true" />
-            <h2 className="category-grid-title">{subCat.label} Products</h2>
+            <h2 className="category-grid-title">{locale === "ru" ? `Модели ${seriesLabel("dc-spd", locale)}` : `${subCat.label} Products`}</h2>
           </div>
           <p className="muted">
-            {items.length} {items.length > 1 ? "products" : "product"}
+            {locale === "ru" ? `Моделей в каталоге — ${items.length}` : `${items.length} ${items.length === 1 ? "product" : "products"}`}
           </p>
         </div>
 
@@ -155,13 +88,13 @@ export default async function DcSpdPage({ params }: PageProps) {
 
       {otherSubs.length > 0 && (
         <section className="section related-categories">
-          <h2 className="sub-section-title">More in {category}</h2>
+          <h2 className="sub-section-title">{locale === "ru" ? "Другие серии УЗИП" : `More in ${category}`}</h2>
           <div className="sub-category-grid">
             {otherSubs.map((sub) => (
               <Link key={sub.slug} href={`/products/${sub.slug}`} className="sub-category-card">
-                <h3>{sub.label}</h3>
-                <p>{sub.intro}</p>
-                <span className="text-link">View {sub.label} →</span>
+                <h3>{sub.slug === "ac-spd" ? seriesLabel(sub.slug, locale) : sub.label}</h3>
+                <p>{sub.slug === "ac-spd" ? seriesCopy(sub.slug, locale).description : sub.intro}</p>
+                <span className="text-link">{locale === "ru" ? "Смотреть серию" : `View ${sub.label}`} →</span>
               </Link>
             ))}
           </div>
@@ -169,11 +102,6 @@ export default async function DcSpdPage({ params }: PageProps) {
       )}
       <ApplicationLinks context="dc" locale={locale} item="dc-spd" />
       <ApplicationsSection />
-      <section className="section">
-        <Link className="text-link" href="/products/category/spd/dc-spd#replacement">
-          {locale === "ru" ? "Как запросить сменный модуль УЗИП DC" : "Check a DC SPD replacement cartridge"} →
-        </Link>
-      </section>
       <SelectionGuide />
       <FAQSection />
       <RelatedArticles />
