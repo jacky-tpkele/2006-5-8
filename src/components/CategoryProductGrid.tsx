@@ -34,6 +34,13 @@ type Props = {
   categorySlug: string;
 };
 
+// The menu uses "ATS-ST Series", the directory uses "ats-st" and the
+// Russian catalog translates the series name. Model codes remain unchanged.
+function atsFamily(value: string) {
+  const match = /^(?:Серия )?(ATS-ST|ATS-W2R|STQ[12])(?: Series)?$/i.exec(value);
+  return match ? match[1].toLowerCase() : value;
+}
+
 export function CategoryProductGrid(props: Props) {
   return (
     <Suspense fallback={null}>
@@ -97,12 +104,13 @@ function CategoryProductGridInner({
     router.replace(newUrl, { scroll: false });
   };
 
+  const selected = category === "ATS" ? atsFamily(series) : series;
   const visible = useMemo(
     () =>
-      series
-        ? products.filter((p) => p.series === series || p.seriesAliases?.includes(series))
+      selected
+        ? products.filter((p) => p.series === selected || p.seriesAliases?.includes(selected))
         : products,
-    [products, series],
+    [products, selected],
   );
 
   if (hasSubs) {
@@ -146,7 +154,7 @@ function CategoryProductGridInner({
           <h2 className="category-grid-title">{productHeading ?? t("productsHeading", { category })}</h2>
         </div>
         <p className="muted">
-          {t("productsAvailable", { count: products.length })}
+          {t("productsAvailable", { count: category === "ATS" ? visible.length : products.length })}
         </p>
       </div>
 
@@ -161,11 +169,12 @@ function CategoryProductGridInner({
           </button>
           {seriesOptions.map((opt) => {
             const value = decodeURIComponent(opt.href.split("series=")[1] || "");
+            const active = selected === (category === "ATS" ? atsFamily(value) : value);
             return (
               <button
                 key={opt.label}
                 type="button"
-                className={`series-chip ${series === value ? "active" : ""}`}
+                className={`series-chip ${active ? "active" : ""}`}
                 onClick={() => updateSeriesUrl(value)}
               >
                 {opt.label}

@@ -4,6 +4,7 @@ import { InquiryModal } from "@/components/InquiryModal";
 import { alternateLanguages, localizedPath } from "@/lib/locale-path";
 import { CompanySection } from "@/app/[locale]/products/ac-mcb/CompanySection";
 import { BeyondSection } from "@/app/[locale]/products/ac-mcb/BeyondSection";
+import { dcMcbQuote } from "./quote";
 import { HeroSection } from "./HeroSection";
 import { OptionsGrid } from "./OptionsGrid";
 import { FeaturesGrid } from "./FeaturesGrid";
@@ -109,9 +110,9 @@ export default async function DcCircuitBreakersPage({ params }: PageProps) {
       <section className="section cta-section">
         <div>
           <p className="eyebrow">{ru ? "Запрос цены на DC MCB" : "DC MCB quotation"}</p>
-          <h2>{ru ? "Укажите модель, количество и страну назначения" : "Send your model, quantity and destination for pricing"}</h2>
+          <h2>{ru ? "Запросите цену по каждой позиции вашего проекта" : "Request a price for each item on your DC breaker list"}</h2>
         </div>
-        <InquiryModal triggerLabel={t("dcMcb.requestQuote")} triggerClassName="btn primary" intent="quote" product="DC MCB" />
+        <InquiryModal triggerLabel={t("dcMcb.requestQuote")} triggerClassName="btn primary" {...dcMcbQuote(ru)} />
       </section>
       <ApplicationLinks context="dc" locale={locale} />
     </main>

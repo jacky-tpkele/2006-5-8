@@ -6,6 +6,8 @@ import { InquiryModal } from "@/components/InquiryModal";
 import { PageTitle } from "@/components/PageTitle";
 import { site } from "@/data/site";
 import { getTranslations } from "next-intl/server";
+import { QuoteComparison } from "./QuoteComparison";
+import styles from "./QuoteComparison.module.css";
 
 type PageProps = { params: Promise<{ locale: string }> };
 
@@ -119,7 +121,12 @@ export default async function SolarDcProtectionPage({ params }: PageProps) {
           <span className="track-tag">{t("trackTag")}</span>
           <h2 className="logo-color-title">{t("heading")}</h2>
           <p>{t("intro")}</p>
-          <div style={{ marginTop: 18 }}>{inquiry}</div>
+          <div className={styles.actions}>
+            {inquiry}
+            <a className={styles.link} href="#quote-comparison">
+              {ru ? "Таблица сравнения цен (CSV)" : "Quote comparison sheet (CSV)"} ↓
+            </a>
+          </div>
         </div>
 
         <div className="family-grid family-grid-3">
@@ -144,6 +151,8 @@ export default async function SolarDcProtectionPage({ params }: PageProps) {
           ))}
         </div>
       </section>
+
+      <QuoteComparison ru={ru} />
 
       <section className="section muted">
         <div className="section-heading centered">
@@ -190,7 +199,7 @@ export default async function SolarDcProtectionPage({ params }: PageProps) {
         </div>
       </section>
 
-      <section className="section cta-section">
+      <section id="solar-inquiry" className={`section cta-section ${styles.target}`}>
         <div>
           <p className="eyebrow">{t("ctaEyebrow")}</p>
           <h2>{t("ctaHeading")}</h2>

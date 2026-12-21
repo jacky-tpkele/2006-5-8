@@ -100,6 +100,7 @@ function safePath(path: string, currentPage = false) {
 const knownReferrers = new Set([
   "google.com", "www.google.com", "bing.com", "www.bing.com", "yandex.ru", "yandex.com", "ya.ru",
   "duckduckgo.com", "search.yahoo.com", "www.linkedin.com", "www.facebook.com", "www.youtube.com",
+  "enfsolar.com", "www.enfsolar.com", "enf.com.cn", "www.enf.com.cn", "thepvindex.com", "www.thepvindex.com",
 ]);
 
 function safeReferrer() {

@@ -3,6 +3,12 @@ const en = {
   description: "Meet TPKELE in Wenzhou, China. Request a factory profile, model-specific reports, samples or a private-label quote for solar and low-voltage protection products.",
   heading: "About TPKELE",
   location: "Wenzhou, Zhejiang, China",
+  supplier: {
+    label: "Supplier verification",
+    heading: "Check a TPKELE quotation",
+    text: "Send us the quote number, date and model codes. We can check who issued the offer and confirm the items, packaging and delivery terms it covers.",
+    sheet: "Compare solar equipment quotes",
+  },
   introduction: "We manufacture electrical protection products for solar installations and low-voltage distribution boards. Our range includes circuit breakers, surge protection devices, PV combiner boxes, transfer switches and DIN rail energy meters.",
   buyers: "Distributors and panel builders can send a parts list or a photo of an existing unit. Include the destination country so we can check which documents you need.",
   profile: {
@@ -77,6 +83,12 @@ const ru: typeof en = {
   description: "TPKELE, Вэньчжоу, Китай. Запросите сведения о заводе, протоколы испытаний выбранной модели, образцы или расчёт партии под вашей маркой.",
   heading: "О компании TPKELE",
   location: "Вэньчжоу, провинция Чжэцзян, Китай",
+  supplier: {
+    label: "Проверка поставщика",
+    heading: "Как проверить предложение TPKELE",
+    text: "Пришлите номер и дату предложения и коды моделей. Мы проверим, кто подготовил расчёт, и уточним комплектацию, упаковку и условия поставки.",
+    sheet: "Сравнить предложения на оборудование для СЭС",
+  },
   introduction: "Мы производим защитную аппаратуру для солнечных электростанций и низковольтных щитов. В ассортименте есть автоматические выключатели, УЗИП, щиты объединения солнечных цепей, устройства АВР и счётчики на DIN-рейку.",
   buyers: "Если вы закупаете оборудование для перепродажи или сборки щитов, пришлите спецификацию или фото изделия. Укажите страну поставки, чтобы мы могли уточнить, какие документы нужны.",
   profile: {

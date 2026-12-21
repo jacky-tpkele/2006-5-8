@@ -194,7 +194,29 @@
   background: var(--green-soft);
 }
 
+.about .supplier {
+  padding-block: 28px;
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 22px 6%;
+}
+
+.supplier h2 {
+  font-size: clamp(23px, 2.2vw, 30px);
+  text-wrap: balance;
+}
+
+.contacts {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  overflow-wrap: anywhere;
+}
+
 @media (max-width: 800px) {
+  .about .supplier,
   .intro,
   .documents,
   .steps {

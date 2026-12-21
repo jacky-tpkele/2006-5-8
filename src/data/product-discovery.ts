@@ -94,6 +94,15 @@ export function selectionReading(product: Product, locale: string): Reading[] {
 }
 
 export function modelSearchCopy(product: Product, locale: string) {
+  if (product.slug === "dc-mccb") {
+    return locale === "ru" ? {
+      title: "DC MCCB PVM3 для СЭС | Модели от 250H до 800H",
+      description: "Сравните пять типоразмеров PVM3 по габаритам и числу полюсов. Укажите параметры цепи и количество для запроса цены, паспорта и чертежа.",
+    } : {
+      title: "PVM3 DC MCCB for Solar PV | 250H to 800H Models",
+      description: "Compare five PVM3 molded case circuit breaker frames for solar DC panels. Check dimensions and pole options, then request unit prices and a model drawing.",
+    };
+  }
   if (transferModels.some(model => model.slug === product.slug)) {
     const title = locale === "ru" ? product.name : product.shortName + " 3-Input Automatic Transfer Switch";
     return { title, description: product.description };

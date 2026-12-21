@@ -137,6 +137,18 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
   const ru = locale === "ru";
   const smart = product.subCategorySlug === "smart-circuit-breaker" ? smartBreakerDetails(slug, ru) : undefined;
   const transfer = transferDetails(product, ru);
+  const isPvm3 = product.slug === "dc-mccb";
+  const pvm3Quote = ru ? [
+    "Код модели PVM3 или типоразмер: ",
+    "Напряжение DC, расчётный ток и число полюсов по проекту: ",
+    "Количество и страна поставки: ",
+    "Укажите код заказа, цену за единицу и срок поставки. Приложите паспорт и габаритный чертёж выбранного исполнения.",
+  ] : [
+    "PVM3 model or frame reference: ",
+    "Project DC voltage, design current and pole count: ",
+    "Quantity and destination country: ",
+    "Please quote the order code, unit price and lead time. Include the datasheet and dimension drawing for the offered version.",
+  ];
   const catContent = smart ?? transfer ?? getCategoryContent(product.parentCategory, locale);
   const inquiryTarget = { tabIndex: -1, style: { scrollMarginTop: 110 } };
 
@@ -223,7 +235,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
               triggerClassName="btn primary"
               product={product.name}
               intent="quote"
-              initialMessage={transfer?.quote}
+              initialMessage={isPvm3 ? pvm3Quote.join("\n") : transfer?.quote}
             />
             <InquiryModal
               triggerLabel={t('askTechnical')}
@@ -246,6 +258,11 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
               title={t('getDatasheet')}
             />
           </div>
+          {isPvm3 && (
+            <p><Link className="text-link" href="/solar-dc-protection#quote-comparison">
+              {ru ? "Скачать таблицу для сравнения предложений на DC MCCB" : "Compare DC MCCB quotes in a downloadable worksheet"} →
+            </Link></p>
+          )}
         </div>
       </section>
 

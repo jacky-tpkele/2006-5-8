@@ -232,6 +232,21 @@ it("reports only the contact channel, never the actual URL, personal fields, que
   expect(JSON.stringify(tag.mock.calls)).not.toMatch(/secret|private|12345678|wa\.me|mailto:|tel:|@|\?|#/);
 });
 
+it.each([
+  ["www.enfsolar.com", "https://www.enfsolar.com/"],
+  ["www.enf.com.cn", "https://www.enf.com.cn/"],
+  ["thepvindex.com", "https://thepvindex.com/"],
+  ["www.enfsolar.com.example.org", ""],
+  ["solarpage.org", ""],
+])("keeps only approved industry hosts in consented contact events (%s)", (host, expected) => {
+  localStorage.setItem("cookie-consent", "accepted");
+  jest.spyOn(document, "referrer", "get").mockReturnValue(`https://${host}/private?token=secret#phone`);
+  render();
+  clickLink("mailto:private@example.invalid");
+  expect(tag).toHaveBeenCalledWith("event", "contact_click", expect.objectContaining({ page_referrer: expected }));
+  expect(JSON.stringify(tag.mock.calls)).not.toMatch(/secret|private|#phone/);
+});
+
 it("does not expose arbitrary dynamic paths, configurator sources or user-supplied labels", () => {
   localStorage.setItem("cookie-consent", "accepted");
   history.replaceState({}, "", "/blog/preview/12345678?from=secret");

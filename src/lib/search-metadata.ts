@@ -24,7 +24,10 @@ export const organizationSchema = {
     streetAddress: site.address,
     addressCountry: "CN",
   },
-  sameAs: [site.social.linkedin],
+  sameAs: [
+    site.social.linkedin,
+    "https://www.enfsolar.com/tpkele-electric?directory=component&list=combiner_box",
+  ],
   contactPoint: {
     "@type": "ContactPoint",
     contactType: "Sales",

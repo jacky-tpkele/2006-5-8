@@ -1,6 +1,7 @@
 import { CatalogueImage } from "@/components/CatalogueImage";
 import { catalogueViews } from "@/data/catalogue-views";
 import { InquiryModal } from "@/components/InquiryModal";
+import { dcMcbQuote } from "./quote";
 import { options } from "./data";
 import { Link } from "@/i18n/navigation";
 import { findProduct } from "@/data/site";
@@ -16,6 +17,10 @@ export function OptionsGrid({ locale = "en" }: { locale?: string }) {
         <p>
           <Link className="text-link" href="/guides/dc-mcb-selection-guide#dc-mcb-vs-mccb">
             {ru ? "Сравнить DC MCB и DC MCCB (EN)" : "DC MCB vs MCCB"}
+          </Link>
+          {" · "}
+          <Link className="text-link" href="/products/dc-mccb">
+            {ru ? "Автомат в литом корпусе PVM3" : "PVM3 DC molded case breaker"}
           </Link>
           {" · "}
           <Link className="text-link" href="/guides/dc-mcb-selection-guide#battery-breaker-rfq">
@@ -35,6 +40,12 @@ export function OptionsGrid({ locale = "en" }: { locale?: string }) {
                 <p>{ru ? o.ru : o.description}</p>
               </div>
             </Link>
+            <InquiryModal
+              triggerLabel={ru ? "Запросить цену" : "Request a quote"}
+              triggerAriaLabel={`${ru ? "Запросить цену" : "Request a quote"} · ${o.name}`}
+              triggerClassName={styles.request}
+              {...dcMcbQuote(ru, findProduct(o.slug)?.name ?? o.name)}
+            />
             <InquiryModal triggerLabel={ru ? "Техпаспорт" : "Datasheet"}
               triggerAriaLabel={`${ru ? "Техпаспорт" : "Datasheet"} · ${o.name}`}
               triggerClassName={styles.request} product={findProduct(o.slug)?.name ?? o.name}

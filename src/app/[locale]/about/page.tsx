@@ -56,9 +56,20 @@ export default async function AboutPage({ params }: PageProps) {
   const { locale } = await params;
   const t = await getTranslations({ locale });
   const copy = aboutContent(locale);
+  const url = new URL(localizedPath("/about", locale), organizationSchema.url).href;
+  const about = {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    "@id": url + "#about",
+    url,
+    inLanguage: locale,
+    name: copy.heading,
+    mainEntity: { "@id": organizationSchema["@id"] },
+  };
 
   return (
     <main className={styles.about}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(about) }} />
       <PageTitle title={copy.heading} crumb={t("about.pageTitle")} homeLabel={t("about.breadcrumbHome")} locale={locale} />
 
       <section className={`section ${styles.intro}`}>
@@ -82,6 +93,19 @@ export default async function AboutPage({ params }: PageProps) {
             <Link className={styles.link} href="/products/1pn-rcbo">{copy.model}</Link>
           </figcaption>
         </figure>
+      </section>
+
+      <section id="supplier-details" className={`section ${styles.supplier}`}>
+        <div>
+          <p className={styles.eyebrow}>{copy.supplier.label}</p>
+          <h2>{copy.supplier.heading}</h2>
+          <p>{copy.supplier.text}</p>
+        </div>
+        <div className={styles.contacts}>
+          <a className={styles.link} href={`mailto:${organizationSchema.email}`}>{organizationSchema.email}</a>
+          <a className={styles.link} href={`tel:${organizationSchema.telephone.replace(/\s/g, "")}`}>{organizationSchema.telephone}</a>
+          <Link className={styles.link} href="/solar-dc-protection#quote-comparison">{copy.supplier.sheet} →</Link>
+        </div>
       </section>
 
       <section id="factory-review" className={styles.review}>

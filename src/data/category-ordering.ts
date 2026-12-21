@@ -118,7 +118,12 @@ export function orderingCopy(category: ProductCategory, base: CategoryContent, r
         applications: base.applications?.filter(a => !/life-safety|больниц/i.test(a)),
         bullets: base.bullets.filter(line => !/W2R/.test(line) || /ATS-ST/.test(line)),
         faq: [
-          ...base.faq.filter(item => !/make-before-break/.test(item.a)),
+          ...base.faq.filter(item => !/make-before-break|parallel multiple ATS/i.test(item.a)),
+          {
+            q: text("What load information should I include in an ATS quote request?", "Какие данные о нагрузке нужны для расчёта цены АВР?"),
+            a: text("Include the load schedule, design current, pole count and panel drawing reference. Ask for the exact model code and its rating sheet with the quotation.",
+              "Приложите перечень нагрузок, укажите расчётный ток, число полюсов и номер чертежа щита. Запросите точный код модели и паспорт вместе с предложением."),
+          },
           {
             q: text("How can I confirm the transfer sequence and voltage protection?", "Как уточнить порядок переключения и защиту по напряжению?"),
             a: text("Send both source voltages and the exact order code. Request the switching sequence, timing record and list of protection functions for that version.",
