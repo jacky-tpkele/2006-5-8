@@ -13,6 +13,15 @@ Object.assign(globalThis, { React });
 const article = "complete-guide-to-dc-circuit-breaker-how-it-works-and-selection-tips";
 const guide = "/guides/dc-mcb-selection-guide";
 
+it.each(["en", "ru"])("links the US quote sheet and OEM tool only from the smart breaker comparison in %s", locale => {
+  for (const slug of Object.keys(buyerGuides)) {
+    const html = renderToStaticMarkup(<GuideProductLinks slug={slug} locale={locale} />);
+    const expected = slug === "smart-circuit-breaker-vs-traditional-breaker" ? 1 : 0;
+    expect(html.split('href="/products/smart-circuit-breaker#us-wifi-sample"').length - 1).toBe(expected);
+    expect(html.split('href="/tools/wifi-breaker-oem-checklist"').length - 1).toBe(expected);
+  }
+});
+
 it.each(["en", "ru"])("offers the comparison, both model paths and battery checklist once in %s", locale => {
   const html = renderToStaticMarkup(<GuideProductLinks slug={article} locale={locale} />);
   const hrefs = Array.from(html.matchAll(/href="([^"]+)"/g), match => match[1]);

@@ -25,6 +25,13 @@ export const buyerGuides = {
   },
   "smart-circuit-breaker-vs-traditional-breaker": {
     product: "Smart Wi-Fi MCB",
+    comparison: {
+      heading: ["Wi-Fi breaker selection and pricing for US projects", "Подбор и цены автоматов Wi-Fi для США"],
+      links: [
+        ["/products/smart-circuit-breaker#us-wifi-sample", "Compare supplier quotes for the US", "Сравнить предложения для США"],
+        ["/tools/wifi-breaker-oem-checklist", "Review an OEM sample", "Проверить образец OEM"],
+      ],
+    },
     title: "Smart Circuit Breaker vs Traditional Breaker",
     description: "Compare remote switching, energy monitoring and protective functions. See what to verify on a Wi-Fi breaker sample before replacing a conventional MCB.",
   },

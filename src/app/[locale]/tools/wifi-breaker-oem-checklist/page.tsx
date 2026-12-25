@@ -60,6 +60,7 @@ export default async function ChecklistPage({ params }: Props) {
           : "Use this record for purchasing. Check performance and market compliance separately against the documents for the exact model."}</p>
         <p className={styles.source}>{url}</p>
         <div className={styles.links}>
+          <Link href="/products/smart-circuit-breaker#us-wifi-sample">{ru ? "Сравнить предложения для США" : "US supplier quote sheet"} →</Link>
           <Link href="/products/category/mcb/smart-circuit-breaker">{ru ? "Сравнить три исполнения" : "Compare the three models"} →</Link>
           <a href="/guides/wifi-circuit-breaker-buying-guide#sample-request" hrefLang="en">{ru ? "Руководство по закупке (EN)" : "Wi-Fi breaker buying guide"} →</a>
         </div>

@@ -5,25 +5,25 @@ import styles from "./MarketBrief.module.css";
 const copy = {
   us: {
     en: {
-      title: "What should a US buyer check on a Wi-Fi breaker sample?",
-      text: "Ask the manufacturer to show which functions work without the app. Compare a remote switch and a breaker with protective functions as separate items, even if their cases look alike.",
-      example: "For a private label, match the radio module ID, firmware version and app listing to the sample you approved. Request a fresh review if any of these change.",
+      title: "Compare Wi-Fi breaker quotes for a US order",
+      text: "Does your project specify 120 V or 240 V? The catalog lists 110 V or 220 V AC at 50/60 Hz, depending on the version. Before ordering, request written confirmation of the exact voltage rating, order code and documents for the intended use.",
+      example: "Two 36 mm quotes can cover different devices. For a 2P model, compare the relay count and the conductors switched on each drawing. For leakage monitoring, request separate evidence for any required trip function.",
       action: "Request a US sample review",
       message: [
         "US delivery state and supply voltage / frequency", "Panel drawing or space available", "Required switching, protection and metering functions",
         "Samples and first order quantity", "Documents requested by our US importer",
-        "Please quote the exact model. Include the nameplate, wireless module ID, firmware, US app link, offline functions and available evidence for this version."
+        "Please confirm the rating in writing. Include the order code, nameplate, terminal drawing, wireless module ID, firmware, US app link, offline functions and model-specific reports. Quote sample and bulk prices separately, including delivery terms."
       ],
     },
     ru: {
-      title: "Как проверить образец автомата Wi-Fi для США?",
-      text: "Попросите показать, какие функции работают без приложения. Сравнивайте дистанционный выключатель и автомат с защитой как разные позиции, даже если корпуса похожи.",
-      example: "Для своей марки сверьте идентификатор радиомодуля, версию прошивки и приложение с утверждённым образцом. Запросите повторную проверку при их замене.",
+      title: "Сравнение предложений на автоматы Wi-Fi для США",
+      text: "В проекте указано 120 или 240 В? В каталоге указано 110 или 220 В переменного тока при 50/60 Гц в зависимости от исполнения. До заказа письменно уточните номинальное напряжение, артикул и документы для конкретного применения.",
+      example: "Корпуса шириной 36 мм могут отличаться по функциям. Для 2P сверьте число реле и коммутируемые проводники по схемам. Для модели с контролем утечки запросите отдельные подтверждения требуемых функций отключения.",
       action: "Запросить проверку образца для США",
       message: [
         "Штат поставки, напряжение и частота", "Чертёж щита или свободное место", "Функции коммутации, защиты и учёта",
         "Количество образцов и объём партии", "Документы для импортёра в США",
-        "Укажите цену и артикул. Нужны фото маркировки, код радиомодуля, версия прошивки, ссылка на приложение для США, функции без сети и документы на эту версию."
+        "Подтвердите номинал письменно. Укажите артикул, схему клемм, фото маркировки, код радиомодуля, версию прошивки, ссылку на приложение для США, функции без сети и протоколы для этой модели. Отдельно укажите цены образца и партии и условия доставки."
       ],
     },
   },
@@ -82,6 +82,17 @@ export function MarketBrief({ market, ru }: { market: Exclude<BuyerMarket, "au">
       <div>
         <p className="eyebrow">{ru ? "Для закупки" : "Buyer’s checklist"}</p>
         <h2 id={id + "-heading"}>{title}</h2>
+        {market === "us" && (
+          <div className={styles.sheet}>
+            <p>{ru
+              ? "Сравните двух поставщиков по 31 пункту. Для каждого артикула сопоставьте стоимость с доставкой при одинаковом количестве и адресе."
+              : "Check two suppliers side by side. Use one sheet per model and compare delivered unit costs at the same quantity and ZIP code."}</p>
+            <a href={`/resources/tpkele-wifi-supplier-comparison-${ru ? "ru" : "en"}.csv`} download>
+              {ru ? "Скачать таблицу сравнения" : "Download the 31-point quote sheet"} ↓
+            </a>
+            <small>{ru ? "CSV для Excel · Без регистрации" : "CSV for Excel · No sign-up"}</small>
+          </div>
+        )}
       </div>
       <div>
         <p>{text}</p>
@@ -89,7 +100,7 @@ export function MarketBrief({ market, ru }: { market: Exclude<BuyerMarket, "au">
         <div className={styles.actions}>
           <InquiryModal intent={market === "us" ? "technical" : "quote"} triggerClassName="small-btn primary"
             triggerLabel={action} title={action} product={label}
-            initialSubject={ru ? action : destination + " · " + label} initialMessage={draft} />
+            initialSubject={ru || market === "us" ? action : destination + " · " + label} initialMessage={draft} />
           <a href={advisorHref(market)}>{ru ? "Сверить документы (EN)" : "Check market documents"} →</a>
         </div>
       </div>

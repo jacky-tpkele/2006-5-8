@@ -12,8 +12,8 @@ jest.mock("next-intl", () => ({ useLocale: () => "en", useTranslations: () => (k
 jest.mock("@/components/box-configurator/ConfiguratorNudge", () => ({ ConfiguratorNudge: () => null }));
 jest.mock("@/lib/inquiry-analytics", () => ({ trackInquiry: jest.fn() }));
 jest.mock("@/components/LeadForm", () => ({
-  LeadForm: ({ initialProduct, initialMessage }: { initialProduct: string; initialMessage: string }) =>
-    <textarea aria-label={initialProduct} defaultValue={initialMessage} />,
+  LeadForm: ({ initialProduct, initialMessage, initialSubject }: { initialProduct: string; initialMessage: string; initialSubject?: string }) =>
+    <textarea aria-label={initialProduct} title={initialSubject} defaultValue={initialMessage} />,
 }));
 
 let node: HTMLDivElement;
@@ -46,10 +46,28 @@ it.each(Object.keys(marketRequests) as BuyerMarket[])("preserves the %s brief in
   for (const value of [preset.market, preset.application, preset.buyer]) expect(message).toContain(value);
 });
 
+it.each(["en", "ru"])("provides the US comparison worksheet and model checks in %s", (locale) => {
+  act(() => root.render(<MarketBrief market="us" ru={locale === "ru"} />));
+  const brief = node.querySelector("#us-wifi-sample")!;
+  expect(brief.querySelector("a[download]")!.getAttribute("href")).toBe(
+    `/resources/tpkele-wifi-supplier-comparison-${locale}.csv`,
+  );
+  expect(brief.textContent).toMatch(/110.*220/);
+  expect(brief.textContent).toMatch(/120.*240/);
+  act(() => brief.querySelector("button")!.click());
+  expect(document.querySelector("textarea")!.value).toMatch(/firmware|прошивки/);
+  expect(document.querySelector("textarea")!.title).toBe(
+    locale === "ru" ? "Запросить проверку образца для США" : "Request a US sample review",
+  );
+});
+
 it.each(["us", "in", "gb"] as const)("opens the %s product brief and links to its matching preset", (key) => {
   act(() => root.render(<MarketBrief market={key} ru={false} />));
   const brief = node.querySelector("#" + marketRequests[key].id)!;
-  expect(brief.querySelector("a")!.getAttribute("href")).toBe(advisorHref(key));
+  expect(brief.querySelector("a:not([download])")!.getAttribute("href")).toBe(advisorHref(key));
+  expect(brief.querySelector("a[download]")?.getAttribute("href")).toBe(
+    key === "us" ? "/resources/tpkele-wifi-supplier-comparison-en.csv" : undefined,
+  );
   act(() => brief.querySelector("button")!.click());
   expect(document.querySelector("textarea")!.value).toContain({ us: "firmware", in: "BOQ", gb: "Northern Ireland" }[key]);
 });

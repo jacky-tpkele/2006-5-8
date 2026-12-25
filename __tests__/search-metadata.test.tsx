@@ -14,6 +14,7 @@ import en from "../messages/en.json";
 import ru from "../messages/ru.json";
 
 jest.mock("next/image", () => () => null);
+jest.mock("next-intl", () => ({ useLocale: () => "en" }));
 jest.mock("@/components/InquiryModal", () => ({ InquiryModal: () => null }));
 // Jest uses the classic JSX runtime, unlike Next's automatic runtime.
 Object.assign(globalThis, { React });

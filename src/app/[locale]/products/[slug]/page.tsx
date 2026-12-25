@@ -74,10 +74,10 @@ function smartBreakerDetails(slug: string, ru: boolean) {
           ? "Пришлите паспорт, схему подключения и доступные протоколы испытаний функции обнаружения тока утечки."
           : "Please send the datasheet, wiring diagram and available test reports for the earth leakage function.",
         faq: ru ? [
-          { q: "Чем эта модель отличается от обычной Wi-Fi 2P?", a: "Оба корпуса имеют ширину 36 мм. Для этой версии дополнительно указаны обнаружение тока утечки и температурная защита. При заказе укажите полное название модели." },
+          { q: "Чем эта модель отличается от обычной Wi-Fi 2P?", a: "Оба корпуса имеют ширину 36 мм. Для этой версии дополнительно указан контроль тока утечки и температуры. При заказе укажите полное название модели." },
           { q: "Какие данные запросить по току утечки?", a: "Запросите условия и время срабатывания, порядок возврата в рабочее состояние и доступные протоколы испытаний именно этой модели. Передайте документы проектировщику." },
         ] : [
-          { q: "How does this model differ from the standard Wi-Fi 2P?", a: "Both housings are 36 mm wide. This version also lists earth leakage detection and temperature protection. Specify the full model name when ordering." },
+          { q: "How does this model differ from the standard Wi-Fi 2P?", a: "Both housings are 36 mm wide. This version also lists leakage current and temperature monitoring. Specify the full model name when ordering." },
           { q: "What should I request for the earth leakage function?", a: "Ask for the trip conditions, response time, reset procedure and available test reports for the exact model. Have the project engineer review these documents." },
         ],
       };
@@ -470,6 +470,9 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                 {ru ? "Чек-лист образца OEM" : "OEM sample checklist"} →
               </Link></li>
               <li><a className="text-link" href="#model-inquiry">{ru ? "Цена и сроки поставки" : "Pricing and lead time"}</a></li>
+              <li><Link className="text-link" href="/products/smart-circuit-breaker#us-wifi-sample">
+                {ru ? "Сравнение предложений для США" : "Compare US supplier quotes"} →
+              </Link></li>
               <li><a className="text-link" href="#model-datasheet">{ru ? "Паспорт и схема подключения" : "Datasheet and wiring diagram"}</a></li>
               <li><a className="text-link" href="/guides/wifi-circuit-breaker-buying-guide#metering-checks" hrefLang="en">
                 {ru ? "Как проверить учёт энергии в кВт·ч (на английском)" : "What to check for kWh metering"}

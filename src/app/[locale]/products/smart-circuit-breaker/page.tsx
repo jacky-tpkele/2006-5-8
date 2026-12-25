@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { ConfiguratorCta } from "@/components/box-configurator/ConfiguratorLink";
-import { getTranslations } from "next-intl/server";
 import { InquiryModal } from "@/components/InquiryModal";
 import { alternateLanguages, localizedPath } from "@/lib/locale-path";
 import { CompanySection } from "@/app/[locale]/products/ac-mcb/CompanySection";
@@ -14,11 +13,12 @@ type PageProps = { params: Promise<{ locale: string }> };
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "categoryPage" });
 
   return {
-    title: "Smart Wi-Fi Circuit Breaker Manufacturer | IoT MCB Remote Control",
-    description: "TPKELE Smart Wi-Fi Circuit Breakers: Remote app control, real-time monitoring, energy metering, overvoltage/undervoltage protection. 18mm & 2P models, Tuya Smart compatible, for smart homes and commercial buildings.",
+    title: locale === "ru" ? "Производитель автоматов Wi-Fi | Образцы OEM" : "Wi-Fi Circuit Breaker Manufacturer | OEM Samples",
+    description: locale === "ru"
+      ? "Сравните модели Wi-Fi 1P и 2P с Tuya Smart. Запросите цены на образцы и партии OEM, схемы клемм и таблицу сравнения предложений для США."
+      : "Compare 1P and 2P Tuya smart breakers. Get OEM sample and bulk pricing, terminal drawings and a free US supplier quote comparison sheet.",
     alternates: {
       canonical: localizedPath("/products/smart-circuit-breaker", locale),
       languages: alternateLanguages("/products/smart-circuit-breaker"),
@@ -40,26 +40,27 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function SmartMcbPage({ params }: PageProps) {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "categoryPage" });
 
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    name: "Smart Wi-Fi Circuit Breaker",
-    description: "IoT-enabled circuit breakers with remote control, real-time monitoring, and programmable protection via smartphone app.",
+    name: locale === "ru" ? "Автоматы Wi-Fi на DIN-рейку" : "Smart Wi-Fi Circuit Breakers",
+    description: locale === "ru"
+      ? "Сравните ширину корпуса, варианты реле и функции учёта перед заказом образца OEM."
+      : "Compare DIN rail widths, relay options and energy monitoring for a Wi-Fi breaker OEM order.",
     url: `https://www.tpkele.com${localizedPath("/products/smart-circuit-breaker", locale)}`,
     inLanguage: locale,
   };
 
   const companyIntros = [
     "TPKELE combines traditional circuit breaker manufacturing expertise with IoT innovation. Our Smart Wi-Fi MCB series brings remote control and real-time monitoring to low-voltage distribution.",
-    "Built on the Tuya Smart ecosystem, our smart breakers integrate seamlessly with existing smart home platforms while maintaining the reliability expected from industrial-grade protection devices.",
+    "For a private-label order, ask us to match the Tuya Smart app screens, terminal drawing and packaging proof to the sample you approve.",
   ];
 
   const companyHighlights = [
     "Tuya Smart app control and kWh monitoring",
     "Real-time electrical parameter monitoring via app",
-    "Programmable protection settings and timer functions",
+    "Timer schedules and app controls",
     "Ask for documentation for your model and destination",
   ];
 

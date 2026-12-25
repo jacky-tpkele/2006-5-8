@@ -22,6 +22,7 @@ export function FeaturesGrid() {
   ];
   return (
     <>
+    <MarketBrief market="us" ru={ru} />
     <section className="section features-grid-section" id="oem-order" style={{ scrollMarginTop: 110 }}>
       <div className="section-heading centered">
         <p className="eyebrow">{ru ? "Закупка для дистрибьюторов" : "Distributor purchasing"}</p>
@@ -47,7 +48,6 @@ export function FeaturesGrid() {
             : "Model and relay option: \nDestination and supply voltage: \nSamples and first order quantities: \nLabel language and carton artwork: \nPlease separate minimums by model, artwork charges, sample and bulk unit prices, and lead times."} />
       </div>
     </section>
-    <MarketBrief market="us" ru={ru} />
     </>
   );
 }
