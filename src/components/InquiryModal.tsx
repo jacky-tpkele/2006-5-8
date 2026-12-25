@@ -17,6 +17,7 @@ type InquiryModalProps = {
   title?: string;
   initialSubject?: string;
   initialMessage?: string;
+  modelOem?: boolean;
 };
 
 export function InquiryModal({
@@ -29,6 +30,7 @@ export function InquiryModal({
   title,
   initialSubject,
   initialMessage,
+  modelOem,
 }: InquiryModalProps) {
   const t = useTranslations("form");
   const locale = useLocale();
@@ -91,6 +93,7 @@ export function InquiryModal({
                     initialIntent={intent}
                     initialSubject={initialSubject}
                     initialMessage={initialMessage}
+                    modelOem={modelOem}
                     surface="modal"
                   />
                   <ConfiguratorNudge locale={locale} onNavigate={() => setOpen(false)} className="configurator-nudge configurator-nudge--modal" />

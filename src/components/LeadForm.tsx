@@ -3,6 +3,7 @@
 import { FormEvent, useMemo, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { products, site } from "@/data/site";
+import { oemRequest } from "@/data/model-oem";
 import { transferModels, transferName } from "@/data/transfer-models";
 import { useLeadSubmission } from "./useLeadSubmission";
 import { inquiryIntent } from "@/lib/inquiry-analytics";
@@ -12,10 +13,11 @@ type LeadFormProps = {
   initialIntent?: string;
   initialSubject?: string;
   initialMessage?: string;
+  modelOem?: boolean;
   surface?: "modal" | "contact";
 };
 
-export function LeadForm({ initialProduct, initialIntent, initialSubject, initialMessage, surface = "contact" }: LeadFormProps) {
+export function LeadForm({ initialProduct, initialIntent, initialSubject, initialMessage, modelOem, surface = "contact" }: LeadFormProps) {
   const t = useTranslations("form");
   const labels = useTranslations();
   const ru = useLocale() === "ru";
@@ -28,6 +30,7 @@ export function LeadForm({ initialProduct, initialIntent, initialSubject, initia
   const preset = typeof initialProduct === "string" ? initialProduct.trim() : "";
   const [product, setProduct] = useState(preset);
   const [customSubject, setCustomSubject] = useState<string | null>(null);
+  const [editedOemMessage, setEditedOemMessage] = useState<string | null>(null);
   const intent = typeof initialIntent === "string" ? initialIntent : "";
   const intentLabel = (() => {
     switch (intent) {
@@ -46,7 +49,10 @@ export function LeadForm({ initialProduct, initialIntent, initialSubject, initia
     ? [subjectLabel, product].filter(Boolean).join(" — ")
     : product ? t("quotationFor", { product }) : t("productInquiry");
   const subject = customSubject ?? defaultSubject;
-  const defaultMessage = initialMessage ?? (() => {
+  const presetMessage = modelOem && product !== preset
+    ? oemRequest(choices.find(item => item.name === product)?.slug ?? "", ru).initialMessage
+    : initialMessage;
+  const defaultMessage = presetMessage ?? (() => {
     if (intent === "factory") return t("messageFactory");
     if (intent === "catalog") return t("messageCatalog");
     if (intent === "datasheet") return ru ? "Пришлите, пожалуйста, техническую документацию на изделие." : "Please send the product datasheet.";
@@ -88,6 +94,7 @@ export function LeadForm({ initialProduct, initialIntent, initialSubject, initia
     form.reset();
     setProduct(preset);
     setCustomSubject(null);
+    setEditedOemMessage(null);
   }
 
   return (
@@ -134,7 +141,10 @@ export function LeadForm({ initialProduct, initialIntent, initialSubject, initia
         <textarea
           name="message"
           rows={initialMessage ? Math.min(8, initialMessage.split("\n").length + 2) : 2}
-          defaultValue={defaultMessage}
+          {...(modelOem ? {
+            value: editedOemMessage ?? defaultMessage,
+            onChange: (event: React.ChangeEvent<HTMLTextAreaElement>) => setEditedOemMessage(event.target.value),
+          } : { defaultValue: defaultMessage })}
           placeholder={defaultMessage ? undefined : messageHint}
           readOnly={sending}
           required

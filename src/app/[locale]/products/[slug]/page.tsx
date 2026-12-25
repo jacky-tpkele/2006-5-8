@@ -8,6 +8,7 @@ import { CatalogueImage } from "@/components/CatalogueImage";
 import { catalogueViews } from "@/data/catalogue-views";
 import { InquiryModal } from "@/components/InquiryModal";
 import { ProductGallery } from "@/components/ProductGallery";
+import { oemRequest } from "@/data/model-oem";
 import { getTranslations } from "next-intl/server";
 import {
   categorySlugMap,
@@ -459,7 +460,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                 triggerLabel={ru ? "Запросить условия OEM" : "Get OEM Proposal"}
                 triggerClassName="btn primary"
                 product={product.name}
-                intent="factory"
+                {...oemRequest(product.slug, ru)}
               />
             </div>
           </div>

@@ -5,6 +5,7 @@ import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, expect, it, jest } from "@jest/globals";
 import { randomUUID } from "node:crypto";
 import { LeadForm } from "@/components/LeadForm";
+import { oemRequest } from "@/data/model-oem";
 import { ModelDocuments } from "@/components/ModelDocuments";
 import { InquiryModal } from "@/components/InquiryModal";
 import { ContactPanel } from "@/components/box-configurator/ContactPanel";
@@ -60,6 +61,35 @@ function renderForm(element: React.ReactNode) {
 function submit(form: HTMLFormElement) {
   form.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
 }
+
+it.each(["en", "ru"])("updates only untouched OEM drafts when the %s buyer changes model", lang => {
+  mockLocale = lang;
+  const ru = lang === "ru";
+  const name = "2P Wi-Fi Smart Circuit Breaker";
+  act(() => root.render(<InquiryModal triggerLabel="OEM" product={name} {...oemRequest("wifi-smart-mcb-2p", ru)} />));
+  act(() => node.querySelector("button")!.click());
+  const form = document.querySelector<HTMLFormElement>('[role="dialog"] form')!;
+  const model = form.querySelector("select")!;
+  const message = form.querySelector("textarea")!;
+  const change = (next: string) => act(() => {
+    model.value = next;
+    model.dispatchEvent(new Event("change", { bubbles: true }));
+  });
+  expect(form.dataset.inquiryIntent).toBe("quote");
+  expect(new FormData(form).get("subject")).toBe(oemRequest("wifi-smart-mcb-2p", ru).initialSubject + " — " + name);
+  expect(message.value).toContain(ru ? "Число реле" : "Relay option");
+  change("AC MCB 1P");
+  expect(message.value).toContain(ru ? "кА" : "kA");
+  expect(message.value).not.toContain(ru ? "Число реле" : "Relay option");
+  expect(new FormData(form).get("subject")).toContain("AC MCB 1P");
+  act(() => {
+    Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value")!.set!.call(message, "My own specification");
+    message.dispatchEvent(new Event("input", { bubbles: true }));
+  });
+  change(name);
+  expect(message.value).toBe("My own specification");
+  expect(submitRequest).not.toHaveBeenCalled();
+});
 
 it.each(["en", "ru"])("uses the selected model once in the %s document request subject", (lang) => {
   mockLocale = lang;

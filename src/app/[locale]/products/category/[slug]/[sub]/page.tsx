@@ -69,6 +69,7 @@ export default async function SubCategoryPage({ params }: SubPageProps) {
   const example = spdExample(sub);
   const cover = example?.src ?? items[0]?.image;
   const catalog = modelCatalog(sub, locale);
+  const isSpd = sub === "ac-spd" || sub === "dc-spd";
   const spdReading = spdPurchaseReading(sub, locale);
   const pageUrl = (path: string) => site.url + localizedPath(path, locale);
   const url = pageUrl(`/products/category/${slug}/${sub}`);
@@ -180,7 +181,7 @@ export default async function SubCategoryPage({ params }: SubPageProps) {
       </section>
 
       {catalog && (
-        <section className="section muted" id={catalog.template ? "replacement" : "manufacturer-questions"}>
+        <section className="section muted" id={isSpd ? "replacement" : "manufacturer-questions"}>
           <h2 className="sub-section-title">{catalog.question}</h2>
           <p className="detail-copy">{catalog.answer}</p>
           <div className="button-row">
@@ -197,7 +198,7 @@ export default async function SubCategoryPage({ params }: SubPageProps) {
                   </Link>
                 </>
             )}
-            {catalog.template && (
+            {isSpd && (
               <Link href="/resources/buyer-support#upload" className="text-link">
                 {locale === "ru" ? "Приложить фото или паспорт" : "Attach a label photo or datasheet"} →
               </Link>

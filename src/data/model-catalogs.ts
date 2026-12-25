@@ -15,6 +15,9 @@ export function modelCatalog(slug: string, locale: string) {
       product: "Smart Wi-Fi MCB",
       request: ru ? "Запросить список функций" : "Request a model feature list",
       subject: ru ? "Функции и образцы автоматов Wi-Fi" : "Wi-Fi breaker features and sample request",
+      template: ru
+        ? "Модель или число полюсов и ширина на DIN-рейке: \nСтрана и напряжение сети: \nКоличество образцов: \nПришлите перечень функций выбранной модели. Уточните код модели, название приложения и нужен ли шлюз. Пришлите снимок экрана с доступными показаниями, включая кВт·ч, если есть."
+        : "Model or pole count and DIN rail width: \nDestination country and supply voltage: \nSample quantity: \nPlease send a feature list for this model. Confirm the order code, app name and gateway requirements. Please share a screenshot of the readings, including kWh if available.",
     };
   }
   if (slug !== "ac-spd" && slug !== "dc-spd") return;
