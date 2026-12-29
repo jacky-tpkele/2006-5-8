@@ -70,6 +70,7 @@ it.each(["en", "ru"])("links each %s catalog entry to a native upload anchor wit
 
 it.each([
   ["en", "stats-05"], ["ru", "stats-05"], ["en", "mcb-manufacturer"], ["ru", "ats-manufacturer"],
+  ["ru", "distribution-boxes"], ["ru", "ac-distribution-box"], ["ru", "ats-panel"],
 ])("prefills the editable %s product for %s without submitting or sending the hash to analytics", (locale, slug) => {
   mockLocale = locale;
   const gtag = jest.fn();

@@ -5,6 +5,7 @@ import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, expect, it, jest } from "@jest/globals";
 import { randomUUID } from "node:crypto";
 import { LeadForm } from "@/components/LeadForm";
+import { getProduct } from "@/lib/i18n";
 import { oemRequest } from "@/data/model-oem";
 import { ModelDocuments } from "@/components/ModelDocuments";
 import { InquiryModal } from "@/components/InquiryModal";
@@ -65,7 +66,7 @@ function submit(form: HTMLFormElement) {
 it.each(["en", "ru"])("updates only untouched OEM drafts when the %s buyer changes model", lang => {
   mockLocale = lang;
   const ru = lang === "ru";
-  const name = "2P Wi-Fi Smart Circuit Breaker";
+  const name = getProduct("wifi-smart-mcb-2p", lang)!.name;
   act(() => root.render(<InquiryModal triggerLabel="OEM" product={name} {...oemRequest("wifi-smart-mcb-2p", ru)} />));
   act(() => node.querySelector("button")!.click());
   const form = document.querySelector<HTMLFormElement>('[role="dialog"] form')!;
@@ -78,10 +79,11 @@ it.each(["en", "ru"])("updates only untouched OEM drafts when the %s buyer chang
   expect(form.dataset.inquiryIntent).toBe("quote");
   expect(new FormData(form).get("subject")).toBe(oemRequest("wifi-smart-mcb-2p", ru).initialSubject + " — " + name);
   expect(message.value).toContain(ru ? "Число реле" : "Relay option");
-  change("AC MCB 1P");
+  const ac = getProduct("ac-mcb-1p", lang)!.name;
+  change(ac);
   expect(message.value).toContain(ru ? "кА" : "kA");
   expect(message.value).not.toContain(ru ? "Число реле" : "Relay option");
-  expect(new FormData(form).get("subject")).toContain("AC MCB 1P");
+  expect(new FormData(form).get("subject")).toContain(ac);
   act(() => {
     Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value")!.set!.call(message, "My own specification");
     message.dispatchEvent(new Event("input", { bubbles: true }));
@@ -89,6 +91,45 @@ it.each(["en", "ru"])("updates only untouched OEM drafts when the %s buyer chang
   change(name);
   expect(message.value).toBe("My own specification");
   expect(submitRequest).not.toHaveBeenCalled();
+});
+
+it.each(["Россия", "Казахстан", "Узбекистан"])("keeps the destination and avoids stale model text in a Russian request for %s", async country => {
+  mockLocale = "ru";
+  const preset = getProduct("pn2-va2", "ru")!.name;
+  const next = getProduct("ats-st-2p", "ru")!.name;
+  const form = renderForm(<LeadForm initialProduct={preset} initialIntent="quote" initialMessage="Цена PN2-VA2" />);
+  const select = form.querySelector("select")!;
+  expect(Array.from(select.options).filter(o => o.text.includes("PN2-VA2"))).toHaveLength(1);
+  const change = (name: string) => act(() => {
+    select.value = name;
+    select.dispatchEvent(new Event("change", { bubbles: true }));
+  });
+  const field = form.querySelector("textarea")!;
+  change(next);
+  expect(new FormData(form).get("subject")).toBe("Запрос цены на " + next);
+  expect(field.value).not.toContain("PN2-VA2");
+  expect(field.value).toContain("Страна и город поставки");
+  const note = "Прошу рассчитать цену партии. Количество 100 шт. " + country;
+  act(() => {
+    Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value")!.set!.call(field, note);
+    field.dispatchEvent(new Event("input", { bubbles: true }));
+  });
+  change(preset);
+  expect(field.value).toBe(note);
+  expect(decodeURIComponent(form.querySelector<HTMLAnchorElement>('a[href^="https://wa.me/"]')!.href)).not.toContain(country);
+  await act(async () => { submit(form); });
+  expect(JSON.parse(String(submitRequest.mock.calls[0][1]?.body))).toMatchObject({ product: preset, message: note });
+  expect(field.value).toBe(note);
+  expect(JSON.stringify(track.mock.calls)).not.toContain(country);
+});
+
+it("uses a Russian category name for quotation subjects and WhatsApp", () => {
+  mockLocale = "ru";
+  const form = renderForm(<LeadForm initialProduct="Voltage Protector" initialIntent="quote" />);
+  expect(new FormData(form).get("product")).toBe("Реле напряжения");
+  const target = new URL(form.querySelector<HTMLAnchorElement>('a[href^="https://wa.me/"]')!.href);
+  expect(target.searchParams.get("text")).toContain("Реле напряжения");
+  expect(target.searchParams.get("text")).not.toContain("Voltage Protector");
 });
 
 it.each(["en", "ru"])("uses the selected model once in the %s document request subject", (lang) => {

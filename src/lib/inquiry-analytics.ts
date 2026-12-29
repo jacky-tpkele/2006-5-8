@@ -1,5 +1,6 @@
-import { categorySlugMap, products, site } from "@/data/site";
-import { transferModels, transferName } from "@/data/transfer-models";
+import { categorySlugMap, products, site, type ProductCategory } from "@/data/site";
+import { getProducts } from "@/lib/i18n";
+import { categoryLabel } from "@/lib/category-label";
 
 export const CONSENT_CHANGED = "tpkele:cookie-consent";
 type Consent = "accepted" | "rejected";
@@ -28,7 +29,8 @@ export function chooseConsent(value: Consent) {
 // Never use query parameters, arbitrary URL segments, product labels or free text as tags.
 const productCodes = new Map<string, string>([
   ...products.map(({ name, slug }) => [name, slug] as const),
-  ...transferModels.flatMap(({ code, slug }) => [false, true].map(ru => [transferName(code, ru), slug] as const)),
+  ...["en", "ru"].flatMap(locale => getProducts(locale).map(({ name, slug }) => [name, slug] as const)),
+  ...Object.entries(categorySlugMap).map(([key, slug]) => [categoryLabel(key as ProductCategory, true), slug] as const),
   ...Object.entries(categorySlugMap),
   ["AC MCB", "ac-mcb"], ["DC MCB", "dc-mcb"], ["Smart Wi-Fi MCB", "smart-circuit-breaker"],
   ["RCBO Australia NZ", "rcbo-australia-new-zealand"], ["Solar DC & LV Protection", "solar-dc-protection"],

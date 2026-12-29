@@ -9,6 +9,9 @@ const families = [
   ["energy-meter-manufacturer", "Energy Meter", "Счётчики электроэнергии"],
   ["combiner-box-manufacturer", "PV Combiner Box", "Щит объединения строк PV"],
   ["voltage-protector-manufacturer", "Voltage Protector", "Реле напряжения"],
+  ["distribution-boxes", "Distribution Boxes", "Распределительные щиты"],
+  ["ac-distribution-box", "AC Distribution Box", "Щит переменного тока"],
+  ["ats-panel", "ATS Panel", "Щит АВР"],
 ] as const;
 
 function labels(locale: string): Record<string, string> {

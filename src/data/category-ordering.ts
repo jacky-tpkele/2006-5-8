@@ -115,10 +115,28 @@ export function orderingCopy(category: ProductCategory, base: CategoryContent, r
     case "ATS":
       return {
         ...base,
+        ...(ru && {
+          seoTitle: "АВР для сети и генератора оптом — 2P, 3P и 4P | TPKELE",
+          seoDescription: "Сравните переключатели АВР серий ATS-ST, ATS-W2R, STQ1 и STQ2. Укажите напряжение обоих вводов, ток и количество для расчёта цены и срока поставки.",
+          hero: "Автоматический ввод резерва для сети, генератора или инвертора",
+          intro: "Подбираете переключатель АВР для сборки щита? Сравните четыре серии TPKELE. Для подбора модели укажите оба источника питания, напряжение на каждом вводе и ток нагрузки.",
+          bullets: [
+            "Серии ATS-ST и ATS-W2R класса PC, STQ1 и STQ2 класса CB",
+            "Исполнения на 2, 3 или 4 полюса в зависимости от серии",
+            "Для расчёта оптовой цены укажите количество и город поставки",
+          ],
+          buyerPersona: "Сборщики щитов и дистрибьюторы могут запросить цены по артикулам, образцы и условия поставки под своей маркой.",
+        }),
         applications: base.applications?.filter(a => !/life-safety|больниц/i.test(a)),
-        bullets: base.bullets.filter(line => !/W2R/.test(line) || /ATS-ST/.test(line)),
+        ...(!ru && { bullets: base.bullets.filter(line => !/W2R/.test(line) || /ATS-ST/.test(line)) }),
         faq: [
-          ...base.faq.filter(item => !/make-before-break|parallel multiple ATS/i.test(item.a)),
+          ...(ru ? [{
+            q: "В чём разница между переключателем АВР и щитом АВР в сборе?",
+            a: "Для установки в свой щит запросите отдельный переключатель. Если нужен щит в сборе, приложите однолинейную схему и уточните состав аппаратов, корпус и внутреннюю разводку.",
+          }, {
+            q: "Как запросить оптовую цену на несколько моделей АВР?",
+            a: "Пришлите список с артикулом и количеством по каждой позиции. Если код неизвестен, укажите параметры обоих вводов и число полюсов. Уточните минимальную партию и сроки по каждой модели.",
+          }] : base.faq.filter(item => !/make-before-break|parallel multiple ATS/i.test(item.a))),
           {
             q: text("What load information should I include in an ATS quote request?", "Какие данные о нагрузке нужны для расчёта цены АВР?"),
             a: text("Include the load schedule, design current, pole count and panel drawing reference. Ask for the exact model code and its rating sheet with the quotation.",

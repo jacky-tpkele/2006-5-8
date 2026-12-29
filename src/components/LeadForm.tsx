@@ -2,9 +2,10 @@
 
 import { FormEvent, useMemo, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { products, site } from "@/data/site";
+import { categorySlugMap, site, type ProductCategory } from "@/data/site";
+import { categoryLabel } from "@/lib/category-label";
+import { getProducts } from "@/lib/i18n";
 import { oemRequest } from "@/data/model-oem";
-import { transferModels, transferName } from "@/data/transfer-models";
 import { useLeadSubmission } from "./useLeadSubmission";
 import { inquiryIntent } from "@/lib/inquiry-analytics";
 
@@ -21,16 +22,15 @@ export function LeadForm({ initialProduct, initialIntent, initialSubject, initia
   const t = useTranslations("form");
   const labels = useTranslations();
   const ru = useLocale() === "ru";
-  const choices = useMemo(() => products.map(item => {
-    const transfer = transferModels.find(m => m.slug === item.slug);
-    return { slug: item.slug, name: transfer ? transferName(transfer.code, ru) : item.name };
-  }), [ru]);
+  const choices = useMemo(() => getProducts(ru ? "ru" : "en"), [ru]);
   const { status, reference, send, invalidate, clearStatus } = useLeadSubmission({ surface, intent: initialIntent });
   const sending = status === "sending";
-  const preset = typeof initialProduct === "string" ? initialProduct.trim() : "";
+  const supplied = typeof initialProduct === "string" ? initialProduct.trim() : "";
+  const preset = ru && Object.hasOwn(categorySlugMap, supplied)
+    ? categoryLabel(supplied as ProductCategory, true) : supplied;
   const [product, setProduct] = useState(preset);
   const [customSubject, setCustomSubject] = useState<string | null>(null);
-  const [editedOemMessage, setEditedOemMessage] = useState<string | null>(null);
+  const [editedMessage, setEditedMessage] = useState<string | null>(null);
   const intent = typeof initialIntent === "string" ? initialIntent : "";
   const intentLabel = (() => {
     switch (intent) {
@@ -49,12 +49,17 @@ export function LeadForm({ initialProduct, initialIntent, initialSubject, initia
     ? [subjectLabel, product].filter(Boolean).join(" — ")
     : product ? t("quotationFor", { product }) : t("productInquiry");
   const subject = customSubject ?? defaultSubject;
-  const presetMessage = modelOem && product !== preset
+  // Model-specific notes must not accompany a different product. Keep any
+  // text the buyer has already typed, including an intentionally empty field.
+  const modelDraft = modelOem || Boolean(initialMessage && preset && (intent === "quote" || intent === "datasheet"));
+  const changed = modelDraft && product !== preset;
+  const presetMessage = !changed ? initialMessage : modelOem
     ? oemRequest(choices.find(item => item.name === product)?.slug ?? "", ru).initialMessage
-    : initialMessage;
+    : undefined;
   const defaultMessage = presetMessage ?? (() => {
     if (intent === "factory") return t("messageFactory");
     if (intent === "catalog") return t("messageCatalog");
+    if (changed && ru && intent === "quote") return "Прошу указать цену, минимальный заказ и срок поставки.\nКоличество: \nСтрана и город поставки: ";
     if (intent === "datasheet") return ru ? "Пришлите, пожалуйста, техническую документацию на изделие." : "Please send the product datasheet.";
     if (intentLabel) return "";
     if (intent && intent !== "quote") return t("messageGeneric", { intent });
@@ -94,7 +99,7 @@ export function LeadForm({ initialProduct, initialIntent, initialSubject, initia
     form.reset();
     setProduct(preset);
     setCustomSubject(null);
-    setEditedOemMessage(null);
+    setEditedMessage(null);
   }
 
   return (
@@ -141,9 +146,9 @@ export function LeadForm({ initialProduct, initialIntent, initialSubject, initia
         <textarea
           name="message"
           rows={initialMessage ? Math.min(8, initialMessage.split("\n").length + 2) : 2}
-          {...(modelOem ? {
-            value: editedOemMessage ?? defaultMessage,
-            onChange: (event: React.ChangeEvent<HTMLTextAreaElement>) => setEditedOemMessage(event.target.value),
+          {...(modelDraft ? {
+            value: editedMessage ?? defaultMessage,
+            onChange: (event: React.ChangeEvent<HTMLTextAreaElement>) => setEditedMessage(event.target.value),
           } : { defaultValue: defaultMessage })}
           placeholder={defaultMessage ? undefined : messageHint}
           readOnly={sending}

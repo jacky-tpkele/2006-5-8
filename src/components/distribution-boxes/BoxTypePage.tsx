@@ -3,6 +3,8 @@ import { Link } from "@/i18n/navigation";
 import { InquiryModal } from "@/components/InquiryModal";
 import { site } from "@/data/site";
 import { boxLocale, boxTypes, hubContent, type BoxType } from "@/data/distribution-boxes";
+import { catalogUploadHref } from "@/lib/catalog-upload";
+import { localizedPath } from "@/lib/locale-path";
 import styles from "./boxes.module.css";
 import { ConfiguratorLink } from "@/components/box-configurator/ConfiguratorLink";
 
@@ -50,15 +52,19 @@ export function BoxTypePage({ box, locale }: { box: BoxType; locale: string }) {
   const c = box.content[lang];
   const t = ui[lang];
   const others = boxTypes.filter((b) => b.slug !== box.slug);
+  const pageUrl = (path: string) => site.url + localizedPath(path, lang);
+  const quoteButton = (
+    <InquiryModal triggerLabel={t.quote} triggerClassName="btn primary" product={c.label} intent="quote" initialMessage={c.quoteTemplate} />
+  );
 
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: t.home, item: site.url },
-      { "@type": "ListItem", position: 2, name: t.products, item: `${site.url}/products` },
-      { "@type": "ListItem", position: 3, name: t.hub, item: `${site.url}/products/distribution-boxes` },
-      { "@type": "ListItem", position: 4, name: c.label, item: `${site.url}/products/${box.slug}` },
+      { "@type": "ListItem", position: 1, name: t.home, item: pageUrl("/") },
+      { "@type": "ListItem", position: 2, name: t.products, item: pageUrl("/products") },
+      { "@type": "ListItem", position: 3, name: t.hub, item: pageUrl("/products/distribution-boxes") },
+      { "@type": "ListItem", position: 4, name: c.label, item: pageUrl(`/products/${box.slug}`) },
     ],
   };
   const faqLd = {
@@ -72,7 +78,7 @@ export function BoxTypePage({ box, locale }: { box: BoxType; locale: string }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
 
-      <nav className="slim-breadcrumb" aria-label="Breadcrumb">
+      <nav className="slim-breadcrumb" aria-label={lang === "ru" ? "Навигационная цепочка" : "Breadcrumb"}>
         <Link href="/">{t.home}</Link>
         <span aria-hidden="true">/</span>
         <Link href="/products">{t.products}</Link>
@@ -88,7 +94,7 @@ export function BoxTypePage({ box, locale }: { box: BoxType; locale: string }) {
           <h1>{c.hero}</h1>
           <p className="detail-copy">{c.intro}</p>
           <div className="button-row">
-            <InquiryModal triggerLabel={t.quote} triggerClassName="btn primary" product={c.label} intent="quote" />
+            {quoteButton}
             <InquiryModal triggerLabel={t.technical} triggerClassName="btn ghost dark" product={c.label} intent="technical" title={t.technical} />
             {box.slug !== "ats-panel" ? <ConfiguratorLink locale={locale} type={box.slug === "ac-distribution-box" ? "ac" : "dc"} /> : null}
           </div>
@@ -189,7 +195,12 @@ export function BoxTypePage({ box, locale }: { box: BoxType; locale: string }) {
         <div className={styles.ctaBox}>
           <h2>{t.ctaTitle}</h2>
           <p>{t.ctaText} <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
-          <InquiryModal triggerLabel={t.quote} triggerClassName="btn primary" product={c.label} intent="quote" />
+          {lang === "ru" && box.slug !== "dc-distribution-box" ? (
+            <div className="button-row">
+              {quoteButton}
+              <Link className="btn ghost dark" href={catalogUploadHref(box.slug)}>Прикрепить схему</Link>
+            </div>
+          ) : quoteButton}
         </div>
       </section>
     </main>

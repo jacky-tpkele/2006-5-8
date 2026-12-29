@@ -3,6 +3,7 @@ import { Link } from "@/i18n/navigation";
 import { InquiryModal } from "@/components/InquiryModal";
 import { site } from "@/data/site";
 import { boxLocale, boxTypes, hubContent } from "@/data/distribution-boxes";
+import { catalogUploadHref } from "@/lib/catalog-upload";
 import { localizedPath } from "@/lib/locale-path";
 import { ui } from "./BoxTypePage";
 import styles from "./boxes.module.css";
@@ -13,11 +14,6 @@ export function getBoxHubContent(locale: string) {
   const h = hubContent[lang];
   return lang === "ru" ? {
     ...h,
-    seoTitle: "Распределительные щиты на заказ по вашей схеме",
-    seoDescription: "Сравните щиты для солнечных панелей, аккумуляторов и выходов инверторов, а также щиты АВР. Пришлите однолинейную схему или перечень линий для расчёта цены.",
-    hero: "Щиты для солнечных станций и накопителей энергии",
-    intro: "Укажите, что подключается ко входам и выходам каждого щита. Если однолинейная схема ещё не готова, начните с моделей оборудования, напряжения и количества линий.",
-    typesTitle: "Какой щит нужен на каждом участке схемы?",
     upload: "Прикрепить схему",
     quoteTemplate: "Тип и количество щитов: \nВводы и отходящие линии: \nНапряжение и модели оборудования: \nСтрана поставки: ",
   } : {
@@ -38,6 +34,7 @@ export function BoxHubPage({ locale }: { locale: string }) {
   const ru = lang === "ru";
   const h = getBoxHubContent(locale);
   const t = ui[lang];
+  const uploadHref = catalogUploadHref(ru ? "distribution-boxes" : undefined);
   const pageUrl = (path: string) => site.url + localizedPath(path, lang);
 
   const jsonLd = {
@@ -76,7 +73,7 @@ export function BoxHubPage({ locale }: { locale: string }) {
           <p className="detail-copy">{h.intro}</p>
           <div className="button-row">
             <InquiryModal triggerLabel={t.quote} triggerClassName="btn primary" product={t.hub} intent="quote" initialMessage={h.quoteTemplate} />
-            <Link className="btn ghost dark" href="/resources/buyer-support#upload">{h.upload}</Link>
+            <Link className="btn ghost dark" href={uploadHref}>{h.upload}</Link>
             <ConfiguratorLink locale={locale} />
           </div>
         </div>
@@ -159,7 +156,7 @@ export function BoxHubPage({ locale }: { locale: string }) {
           <h2>{t.ctaTitle}</h2>
           <p>{ru ? "Отправьте схему и спецификацию через форму или по адресу " : "Send your drawing and parts list through the form or email them to "}<a href={`mailto:${site.email}`}>{site.email}</a>.</p>
           <div className="button-row">
-            <Link className="btn primary" href="/resources/buyer-support#upload">{h.upload}</Link>
+            <Link className="btn primary" href={uploadHref}>{h.upload}</Link>
             <InquiryModal triggerLabel={t.technical} triggerClassName="btn ghost dark" product={t.hub} intent="technical" title={t.technical} />
           </div>
         </div>

@@ -1,56 +1,40 @@
-import { Metadata } from "next";
+import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
 import Link from "next/link";
 import { InquiryModal } from "@/components/InquiryModal";
 import { NextStep } from "@/components/resources/NextStep";
+import { alternateLanguages, localizedPath } from "@/lib/locale-path";
+import { russianCategories } from "./faq.ru";
 import "./faq.css";
-
-export const metadata: Metadata = {
-  title: { absolute: "FAQ Knowledge Base | TPKELE Resources" },
-  description:
-    "Frequently asked questions about electrical protection products, customization, certification, ordering and delivery. Get answers from TPKELE experts.",
-  keywords: [
-    "product FAQ",
-    "OEM customization",
-    "certification questions",
-    "ordering FAQ",
-    "electrical products FAQ",
-    "MCB questions",
-    "SPD questions",
-    "technical support",
-  ],
-  openGraph: {
-    title: "FAQ Knowledge Base - Your Questions Answered | TPKELE",
-    description:
-      "Get answers to frequently asked questions about electrical protection products, OEM services, certification, and ordering.",
-    url: "https://www.tpkele.com/resources/faq",
-    siteName: "TPKELE",
-    type: "website",
-    images: [
-      {
-        url: "https://www.tpkele.com/images/resources/faq-og.png",
-        width: 1200,
-        height: 630,
-        alt: "TPKELE FAQ Knowledge Base",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "FAQ Knowledge Base - Your Questions Answered",
-    description: "Frequently asked questions about electrical protection products, OEM, certification, and ordering.",
-    images: ["https://www.tpkele.com/images/resources/faq-og.png"],
-  },
-  alternates: {
-    canonical: "https://www.tpkele.com/resources/faq",
-  },
-};
 
 type PageProps = {
   params: Promise<{ locale: string }>;
 };
 
-const faqCategories = [
+const faqPath = "/resources/faq";
+
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { locale } = await params;
+  const ru = locale === "ru";
+  const canonical = localizedPath(faqPath, locale);
+  const title = ru ? "Вопросы о заказе, документах и поставках | TPKELE" : "FAQ Knowledge Base | TPKELE Resources";
+  const description = ru
+    ? "Как подобрать оборудование TPKELE, запросить сертификаты и протоколы для конкретной модели, согласовать образцы, маркировку OEM и сроки поставки."
+    : "Frequently asked questions about electrical protection products, customization, certification, ordering and delivery. Get answers from TPKELE experts.";
+  const images = ["/assets/products/gallery/dc-spd-2p-1.webp"];
+  return {
+    title: { absolute: title },
+    description,
+    keywords: ru
+      ? ["подбор оборудования", "сертификаты на оборудование", "заказ OEM", "сроки поставки", "техническая поддержка"]
+      : ["product FAQ", "OEM customization", "certification questions", "ordering FAQ", "electrical products FAQ", "MCB questions", "SPD questions", "technical support"],
+    alternates: { canonical, languages: alternateLanguages(faqPath) },
+    openGraph: { title, description, url: canonical, siteName: "TPKELE", type: "website", locale: ru ? "ru_RU" : "en_US", images },
+    twitter: { card: "summary_large_image", title, description, images },
+  };
+}
+
+const englishCategories = [
   {
     id: "product-selection",
     title: "Product Selection",
@@ -95,7 +79,7 @@ const faqCategories = [
       },
       {
         q: "Do you provide technical support for OEM projects?",
-        a: "Yes, comprehensive OEM technical support includes: Product selection consulting, Application engineering review, Test report interpretation, Certification guidance (CE, UL, IEC), Installation documentation, and Post-sales technical assistance. Dedicated engineers assigned to major OEM accounts.",
+        a: "Send your order code, label artwork and any project documentation requirements. We can check which drawings, test reports and supporting documents are available for your specific OEM configuration.",
       },
     ],
   },
@@ -107,19 +91,19 @@ const faqCategories = [
     faqs: [
       {
         q: "What certifications do your products have?",
-        a: "Our products are certified to major international standards: IEC 60947-2 (MCBs), IEC 61643-11 (SPDs), IEC 60947-6-1 (ATS), UL 489 (MCBs), UL 1449 (SPDs). Specific certifications vary by product—check product datasheets or use our Market Access Advisor to verify requirements for your target market.",
+        a: "TPKELE products do not carry UL certification. For other certificates and test reports, send the exact model number, configuration and destination country. Check that the document covers the model in your quotation.",
       },
       {
         q: "Can you provide test reports for customs clearance?",
-        a: "Yes, we provide: (1) Type test reports from accredited labs (TÜV, CNAS, ITS), (2) Certificate of conformity, (3) Factory inspection certificates, (4) Material declarations (RoHS, REACH), (5) Product datasheets with technical specifications. Documents available in English and can be notarized if required.",
+        a: "Send the list of documents requested by your importer or customs broker, including the language and format. We can confirm which documents are available for each order code.",
       },
       {
         q: "Do your products meet European CE requirements?",
-        a: "Yes, applicable products carry CE marking and comply with: Low Voltage Directive (LVD 2014/35/EU), EMC Directive (2014/30/EU), RoHS Directive (2011/65/EU). We provide Declaration of Conformity (DoC) and technical files for regulatory inspections. Use our Market Access Advisor for EU-specific requirements.",
+        a: "Send the model number and destination country to check whether the specific configuration carries CE marking and whether an EU Declaration of Conformity is available. Match the model number on the declaration to the one quoted.",
       },
       {
         q: "How do I verify if your product meets my country's standards?",
-        a: "Use our Market Access Advisor tool: (1) Select your product type, (2) Choose your target country/region, (3) Get country-specific requirements and applicable standards, (4) View which of our products meet those requirements. For complex projects, request a compliance review from our technical team.",
+        a: "Ask your importer or project owner for the relevant standards, editions and documentation requirements. Send them with the order code for review. A reference to a standard in our Market Access Advisor or Standards Database does not establish product certification.",
       },
     ],
   },
@@ -181,12 +165,14 @@ export default async function FAQPage({ params }: PageProps) {
   const { locale } = await params;
   setRequestLocale(locale);
 
-  // Generate FAQ Schema (JSON-LD) for all FAQs
+  const ru = locale === "ru";
+  const faqCategories = ru ? russianCategories : englishCategories;
   const allFaqs = faqCategories.flatMap((category) => category.faqs);
 
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
+    inLanguage: locale,
     mainEntity: allFaqs.map((faq) => ({
       "@type": "Question",
       name: faq.q,
@@ -202,11 +188,10 @@ export default async function FAQPage({ params }: PageProps) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <div className="faq-page">
       <section className="faq-hero">
-        <h1>FAQ Knowledge Base</h1>
-        <p>
-          Answers to frequently asked questions about products, customization, certification, ordering and technical
-          support.
-        </p>
+        <h1>{ru ? "Частые вопросы покупателей" : "FAQ Knowledge Base"}</h1>
+        <p>{ru
+          ? "Как подобрать оборудование, проверить документы и согласовать условия поставки."
+          : "Answers to frequently asked questions about products, customization, certification, ordering and technical support."}</p>
       </section>
 
       <section className="faq-content">
@@ -225,12 +210,12 @@ export default async function FAQPage({ params }: PageProps) {
                 {category.faqs.map((faq, idx) => (
                   <details key={idx} className="faq-item">
                     <summary className="faq-question">
-                      <span className="q-icon">Q</span>
+                      <span className="q-icon" aria-hidden="true">{ru ? "В" : "Q"}</span>
                       <span className="q-text">{faq.q}</span>
-                      <span className="expand-icon">+</span>
+                      <span className="expand-icon" aria-hidden="true">+</span>
                     </summary>
                     <div className="faq-answer">
-                      <span className="a-icon">A</span>
+                      <span className="a-icon" aria-hidden="true">{ru ? "О" : "A"}</span>
                       <p>{faq.a}</p>
                     </div>
                   </details>
@@ -242,53 +227,94 @@ export default async function FAQPage({ params }: PageProps) {
       </section>
 
       <section className="faq-related">
-        <h2>Related Technical Resources</h2>
-        <p>
-          Choosing between RCCB and RCBO is only the first step. For market-specific selection criteria, continue with the
-          regional guide below.
-        </p>
-        <div className="faq-related-grid">
-          <Link href="/blog/rcbo-australia-new-zealand-selection-guide" className="faq-related-card">
-            <span className="faq-related-kicker">AUSTRALIA &amp; NEW ZEALAND</span>
-            <strong>RCBO Australia &amp; New Zealand buying guide</strong>
-            <span className="faq-related-text">
-              30mA sensitivity, Type A vs Type AC, 6kA breaking capacity, 1P+N design and AS/NZS 61009.1 compliance checks.
-            </span>
-          </Link>
-          <Link href="/guides/rccb-rcbo-selection-guide" className="faq-related-card">
-            <span className="faq-related-kicker">TECHNICAL SELECTION</span>
-            <strong>RCCB and RCBO Selection Guide</strong>
-            <span className="faq-related-text">
-              When to select RCCB or RCBO and how to match residual current protection to the circuit.
-            </span>
-          </Link>
-        </div>
+        {ru ? (
+          <>
+            <h2>Подготовка запроса цены</h2>
+            <p>Для сравнения предложений проверьте, что входит в комплект и какие работы включены в цену.</p>
+            <div className="faq-related-grid">
+              <Link href="/ru/products/distribution-boxes" className="faq-related-card">
+                <span className="faq-related-kicker">Распределительные щиты</span>
+                <strong>Щит в сборе или пустой корпус</strong>
+                <span className="faq-related-text">Выберите тип щита и уточните, какие данные и чертежи нужны для расчёта.</span>
+              </Link>
+              <Link href="/ru/solar-dc-protection#quote-comparison" className="faq-related-card">
+                <span className="faq-related-kicker">Солнечные электростанции</span>
+                <strong>Таблица сравнения предложений</strong>
+                <span className="faq-related-text">Сопоставьте артикулы, комплектацию, цены и сроки двух поставщиков.</span>
+              </Link>
+            </div>
+          </>
+        ) : (
+          <>
+            <h2>Related Technical Resources</h2>
+            <p>
+              Choosing between RCCB and RCBO is only the first step. For market-specific selection criteria, continue with the
+              regional guide below.
+            </p>
+            <div className="faq-related-grid">
+              <Link href="/blog/rcbo-australia-new-zealand-selection-guide" className="faq-related-card">
+                <span className="faq-related-kicker">AUSTRALIA &amp; NEW ZEALAND</span>
+                <strong>RCBO Australia &amp; New Zealand buying guide</strong>
+                <span className="faq-related-text">
+                  30mA sensitivity, Type A vs Type AC, 6kA breaking capacity, 1P+N design and AS/NZS 61009.1 compliance checks.
+                </span>
+              </Link>
+              <Link href="/guides/rccb-rcbo-selection-guide" className="faq-related-card">
+                <span className="faq-related-kicker">TECHNICAL SELECTION</span>
+                <strong>RCCB and RCBO Selection Guide</strong>
+                <span className="faq-related-text">
+                  When to select RCCB or RCBO and how to match residual current protection to the circuit.
+                </span>
+              </Link>
+            </div>
+          </>
+        )}
       </section>
 
       <section className="faq-cta">
         <div className="cta-box">
-          <h2>Still Have Questions?</h2>
-          <p>
-            Can't find the answer you're looking for? Our technical and sales teams are here to help with your specific
-            questions.
-          </p>
+          <h2>{ru ? "Остались вопросы?" : "Still Have Questions?"}</h2>
+          <p>{ru
+            ? "Напишите, какая модель вас интересует и куда планируется поставка."
+            : "Can't find the answer you're looking for? Our technical and sales teams are here to help with your specific questions."}</p>
           <div className="cta-actions">
             <InquiryModal
-              triggerLabel="Contact Us"
+              triggerLabel={ru ? "Задать вопрос" : "Contact Us"}
               triggerClassName="cta-btn primary"
               intent="support"
             />
-            <Link href="/resources/technical-guides" className="cta-btn secondary">
-              Browse Technical Guides
+            <Link href={localizedPath("/resources/technical-guides", locale)} className="cta-btn secondary">
+              {ru ? "Руководства по подбору" : "Browse Technical Guides"}
             </Link>
           </div>
         </div>
       </section>
 
       <NextStep
-        title="Explore Technical Resources"
-        description="Dive deeper into product selection and compliance requirements"
-        actions={[
+        title={ru ? "Материалы для закупки" : "Explore Technical Resources"}
+        description={ru ? "Сверьте параметры оборудования и подготовьте спецификацию для запроса цены." : "Dive deeper into product selection and compliance requirements"}
+        actions={ru ? [
+          {
+            title: "Руководства по подбору",
+            href: "/ru/resources/technical-guides",
+            description: "Сравните параметры автоматов, УЗИП, АВР и счётчиков.",
+          },
+          {
+            title: "Примеры решений",
+            href: "/ru/resources/application-solutions",
+            description: "Посмотрите примеры комплектации для солнечных станций и промышленных объектов.",
+          },
+          {
+            title: "Справочник стандартов",
+            href: "/ru/resources/standards-database",
+            description: "Найдите стандарты IEC и UL по типу оборудования и области применения.",
+          },
+          {
+            title: "Запросить цену",
+            href: "/ru/resources/buyer-support#upload",
+            description: "Приложите схему, фото маркировки или спецификацию с количеством по каждой позиции.",
+          },
+        ] : [
           {
             title: "Technical Guides",
             href: "/resources/technical-guides",

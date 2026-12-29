@@ -122,7 +122,9 @@ describe('Sitemap Tests', () => {
     expect(urls).toContain('https://www.tpkele.com/ru/projects');
     expect(urls).toContain('https://www.tpkele.com/ru/products/category/rcbo');
     expect(urls).not.toContain('https://www.tpkele.com/ru/projects/zimbabwe-sirdc-solar-project');
-    expect(urls.some(url => url.startsWith('https://www.tpkele.com/ru/resources'))).toBe(false);
+    expect(urls.filter(url => url.startsWith('https://www.tpkele.com/ru/resources'))).toEqual([
+      'https://www.tpkele.com/ru/resources/faq',
+    ]);
     for (const { slug } of getAllGuides()) {
       expect(urls).toContain(`https://www.tpkele.com/guides/${slug}`);
       expect(urls).not.toContain(`https://www.tpkele.com/ru/guides/${slug}`);

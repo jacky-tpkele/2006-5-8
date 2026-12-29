@@ -13,17 +13,42 @@ type SingleKey = "tradeTerm" | "paymentPreference" | "shippingMethod";
 type MultiKey = "customization" | "documents";
 
 const NAV_ITEMS = [
-  ["overview", "How This Buyer Guide Works"],
-  ["customization", "Customization & Packaging"],
-  ["documents", "Export Documents"],
-  ["trade", "Trade Terms"],
-  ["payment", "Payment Preferences"],
-  ["shipping", "Shipping Methods"],
-  ["leadtime", "Production & Lead Time"],
-  ["upload", "Upload Files"],
-  ["request", "Review & Send Request"],
-  ["faq", "Buyer FAQ"],
+  ["overview", "How This Buyer Guide Works", "Как оформить запрос"],
+  ["customization", "Customization & Packaging", "Упаковка и маркировка (EN)"],
+  ["documents", "Export Documents", "Документы (EN)"],
+  ["trade", "Trade Terms", "Условия поставки (EN)"],
+  ["payment", "Payment Preferences", "Оплата (EN)"],
+  ["shipping", "Shipping Methods", "Доставка (EN)"],
+  ["leadtime", "Production & Lead Time", "Сроки (EN)"],
+  ["upload", "Upload Files", "Прикрепить файлы"],
+  ["request", "Review & Send Request", "Проверить и отправить"],
+  ["faq", "Buyer FAQ", "Частые вопросы"],
 ] as const;
+
+// API option values stay unchanged. Translate only the buyer's summary.
+const summaryRu: Record<string, string> = {
+  "Custom paper box packaging": "Фирменная картонная коробка",
+  "Custom plastic packaging": "Пластиковая упаковка",
+  "Logo, label and product marking customization": "Логотип, этикетка и маркировка",
+  "Packing size, carton and pallet information": "Размеры упаковки, коробов и палет",
+  "Customized datasheet, manual or catalog": "Паспорт, инструкция или каталог под своей маркой",
+  "Sample approval before mass production": "Согласование образца до начала производства",
+  "PI - Proforma Invoice": "Счёт-проформа (PI)",
+  "CI - Commercial Invoice": "Коммерческий инвойс (CI)",
+  "Packing List": "Упаковочный лист",
+  "B/L, AWB or transport document": "Транспортный документ (B/L, AWB)",
+  "Datasheet, test report or certification file": "Паспорт, протокол испытаний или сертификат",
+  "Certificate of Origin": "Сертификат происхождения",
+  "Not Sure - Please recommend": "Нужна рекомендация",
+  "DDP - Subject to feasibility": "DDP при наличии возможности",
+  "T/T Bank Transfer": "Банковский перевод (T/T)",
+  "L/C - Subject to order review": "Аккредитив (L/C) по согласованию",
+  "Other payment arrangement - Please discuss": "Обсудить другой способ оплаты",
+  "Express Courier": "Курьерская доставка",
+  "Air Freight": "Авиаперевозка",
+  "Sea Freight LCL": "Морская перевозка сборного груза (LCL)",
+  "Sea Freight FCL": "Морская перевозка целым контейнером (FCL)",
+};
 
 const Icon = ({ name }: { name: string }) => {
   const common = {
@@ -118,6 +143,7 @@ export default function BuyerTradeSupport({ uploadLabels }: { uploadLabels?: Rec
   const [reference, setReference] = useState("");
   const [submitMessage, setSubmitMessage] = useState("");
 
+  const summary = (value: string) => ru ? summaryRu[value] ?? value : value;
   const count = useMemo(() => selectionCount(requirements), [requirements]);
 
   useEffect(() => {
@@ -248,7 +274,9 @@ export default function BuyerTradeSupport({ uploadLabels }: { uploadLabels?: Rec
       setSubmitState("success");
     } catch (err) {
       setSubmitState("error");
-      setSubmitMessage(err instanceof Error ? err.message : "Submission failed.");
+      setSubmitMessage(ru
+        ? "Отправка не подтверждена. Проверьте обязательные поля и вложения или отправьте запрос на " + site.email + "."
+        : err instanceof Error ? err.message : "Submission failed.");
     } finally {
       finish?.(confirmed);
     }
@@ -263,45 +291,44 @@ export default function BuyerTradeSupport({ uploadLabels }: { uploadLabels?: Rec
     <div className="bts-page">
       <div className="bts-breadcrumb">
         <div className="bts-container">
-          <Link href="/">Home</Link> / <Link href="/resources">Resources</Link> / <b>Buyer Trade Support</b>
+          <Link href="/">{ru ? "Главная" : "Home"}</Link> / <Link href="/resources">{ru ? "Ресурсы" : "Resources"}</Link> / <b>{ru ? "Помощь покупателям" : "Buyer Trade Support"}</b>
         </div>
       </div>
 
       <section className="bts-hero">
         <div className="bts-container">
-          <div className="bts-eyebrow">Buyer Resource Center</div>
-          <h1>Plan Your Order Before You Send the Inquiry</h1>
+          <div className="bts-eyebrow">{ru ? "Для закупщиков и дистрибьюторов" : "Buyer Resource Center"}</div>
+          <h1>{ru ? "Запрос цены и условий поставки" : "Plan Your Order Before You Send the Inquiry"}</h1>
           <p className="bts-hero-copy">
-            Choose packaging, export documents and shipping preferences for your order. If you already have a
-            drawing or parts list, you can attach it and go straight to the inquiry form.
+            {ru ? "Приложите схему или перечень изделий и укажите количество и страну поставки. Файлы и дополнительные параметры заказа необязательны." : "Choose packaging, export documents and shipping preferences for your order. If you already have a drawing or parts list, you can attach it and go straight to the inquiry form."}
           </p>
           <div className="bts-hero-actions">
             <a className="bts-btn bts-btn-primary" href="#customization">
-              Choose Order Options
+              {ru ? "Параметры заказа (EN)" : "Choose Order Options"}
             </a>
             <a className="bts-btn bts-btn-secondary" href="#upload">
               {ru ? "Прикрепить схему или список" : "Attach a Diagram or Parts List"}
             </a>
             <a className="bts-btn bts-btn-secondary" href="#request">
-              Review My Request
+              {ru ? "Проверить запрос" : "Review My Request"}
             </a>
           </div>
           <div className="bts-hero-trust">
             <div className="bts-trust-item">
               <strong>OEM / ODM</strong>
-              <span>Logo, label, paper box, plastic packaging and private-label support.</span>
+              <span>{ru ? "Логотип, этикетки и упаковка под вашей маркой." : "Logo, label, paper box, plastic packaging and private-label support."}</span>
             </div>
             <div className="bts-trust-item">
-              <strong>Export Support</strong>
-              <span>Commercial, origin, transport and technical documents as applicable.</span>
+              <strong>{ru ? "Документы" : "Export Support"}</strong>
+              <span>{ru ? "Уточните, какие документы нужны для вашего заказа." : "Commercial, origin, transport and technical documents as applicable."}</span>
             </div>
             <div className="bts-trust-item">
-              <strong>Buyer Uploads</strong>
-              <span>BOM, Excel, PDF, logo and packaging-reference files.</span>
+              <strong>{ru ? "Вложения" : "Buyer Uploads"}</strong>
+              <span>{ru ? "Спецификация, чертёж, логотип или образец упаковки." : "BOM, Excel, PDF, logo and packaging-reference files."}</span>
             </div>
             <div className="bts-trust-item">
-              <strong>Structured Inquiry</strong>
-              <span>Your selections are carried into one shorter final request.</span>
+              <strong>{ru ? "Один запрос" : "Structured Inquiry"}</strong>
+              <span>{ru ? "Выбранные параметры отобразятся в форме запроса." : "Your selections are carried into one shorter final request."}</span>
             </div>
           </div>
         </div>
@@ -310,15 +337,15 @@ export default function BuyerTradeSupport({ uploadLabels }: { uploadLabels?: Rec
       <div className="bts-mobile-nav">
         <div className="bts-container">
           <select
-            aria-label="Page navigation"
+            aria-label={ru ? "Разделы страницы" : "Page navigation"}
             value={`#${active}`}
             onChange={(e) => {
               location.hash = e.target.value;
             }}
           >
-            {NAV_ITEMS.map(([id, label], i) => (
+            {NAV_ITEMS.map(([id, label, labelRu], i) => (
               <option key={id} value={`#${id}`}>
-                {String(i + 1).padStart(2, "0")} {label}
+                {String(i + 1).padStart(2, "0")} {ru ? labelRu : label}
               </option>
             ))}
           </select>
@@ -328,32 +355,31 @@ export default function BuyerTradeSupport({ uploadLabels }: { uploadLabels?: Rec
       <div className="bts-container bts-layout">
         <main className="bts-main">
           <section id="overview">
-            <div className="bts-kicker">01 / Buyer Guide</div>
-            <h2>Understand → Configure → Upload → Send</h2>
+            <div className="bts-kicker">{ru ? "01 / Инструкция" : "01 / Buyer Guide"}</div>
+            <h2>{ru ? "Как оформить запрос" : "Understand \u2192 Configure \u2192 Upload \u2192 Send"}</h2>
             <p className="bts-lead">
-              Select the options you know. You can skip the remaining sections and add questions in the notes
-              before sending the request.
+              {ru ? "Разделы 02–07 с дополнительными параметрами заказа приведены на английском языке. Их можно пропустить и описать свои пожелания по-русски в разделе 09." : "Select the options you know. You can skip the remaining sections and add questions in the notes before sending the request."}
             </p>
             <div className="bts-guide-flow">
               <div className="bts-guide-card">
-                <div className="bts-guide-num">STEP 01</div>
-                <h3>Understand</h3>
-                <p>Read short explanations for packaging, documents, Incoterms and shipping.</p>
+                <div className="bts-guide-num">{ru ? "ШАГ 01" : "STEP 01"}</div>
+                <h3>{ru ? "Подготовьте данные" : "Understand"}</h3>
+                <p>{ru ? "Уточните модели, количество и место поставки." : "Read short explanations for packaging, documents, Incoterms and shipping."}</p>
               </div>
               <div className="bts-guide-card">
-                <div className="bts-guide-num">STEP 02</div>
-                <h3>Configure</h3>
-                <p>Choose requirements and reveal only the extra details relevant to that choice.</p>
+                <div className="bts-guide-num">{ru ? "ШАГ 02" : "STEP 02"}</div>
+                <h3>{ru ? "Выберите параметры" : "Configure"}</h3>
+                <p>{ru ? "При необходимости укажите требования к упаковке и документам." : "Choose requirements and reveal only the extra details relevant to that choice."}</p>
               </div>
               <div className="bts-guide-card">
-                <div className="bts-guide-num">STEP 03</div>
-                <h3>Upload</h3>
-                <p>Add a BOM, Excel/PDF list, logo or packaging reference when useful.</p>
+                <div className="bts-guide-num">{ru ? "ШАГ 03" : "STEP 03"}</div>
+                <h3>{ru ? "Приложите файлы" : "Upload"}</h3>
+                <p>{ru ? "В разделе 08 можно приложить до трёх файлов." : "Add a BOM, Excel/PDF list, logo or packaging reference when useful."}</p>
               </div>
               <div className="bts-guide-card">
-                <div className="bts-guide-num">STEP 04</div>
-                <h3>Send</h3>
-                <p>Review one structured brief and submit it directly to TPKELE sales.</p>
+                <div className="bts-guide-num">{ru ? "ШАГ 04" : "STEP 04"}</div>
+                <h3>{ru ? "Отправьте запрос" : "Send"}</h3>
+                <p>{ru ? "В разделе 09 проверьте данные для связи и отправьте запрос в TPKELE." : "Review one structured brief and submit it directly to TPKELE sales."}</p>
               </div>
             </div>
           </section>
@@ -1058,7 +1084,7 @@ export default function BuyerTradeSupport({ uploadLabels }: { uploadLabels?: Rec
                     <div className="bts-file-row" key={`${i}-${f.name}`}>
                       <div>
                         <strong>{f.name}</strong>
-                        <span>{(f.size / 1024).toFixed(0)} KB</span>
+                        <span>{(f.size / 1024).toFixed(0)} {ru ? "КБ" : "KB"}</span>
                       </div>
                       <button type="button" onClick={() => removeFile(i)} aria-label={`${ru ? "Удалить" : "Remove"} ${f.name}`}>
                         {ru ? "Удалить" : "Remove"}
@@ -1106,7 +1132,7 @@ export default function BuyerTradeSupport({ uploadLabels }: { uploadLabels?: Rec
                   </div>
                   <div className="bts-field">
                     <label htmlFor="bts-product">{ru ? "Изделие или модель" : "Product / Model"} *</label>
-                    <input id="bts-product" name="product" required placeholder="DC MCB / SPD / ATS"
+                    <input id="bts-product" name="product" required placeholder={ru ? "Например, щит АВР или УЗИП" : "DC MCB / SPD / ATS"}
                       value={draft.product} onChange={(e) => setDraft({ ...draft, product: e.target.value, productEdited: true })} />
                   </div>
                   <div className="bts-field">
@@ -1148,24 +1174,24 @@ export default function BuyerTradeSupport({ uploadLabels }: { uploadLabels?: Rec
                     <div className="bts-review-item">
                       <b>{ru ? "Оформление и упаковка" : "Customization & Packaging"}</b>
                       <span>
-                        {requirements.customization.length ? requirements.customization.join(", ") : "—"}
+                        {requirements.customization.length ? requirements.customization.map(summary).join(", ") : "—"}
                       </span>
                     </div>
                     <div className="bts-review-item">
                       <b>{ru ? "Документы" : "Documents"}</b>
-                      <span>{requirements.documents.length ? requirements.documents.join(", ") : "—"}</span>
+                      <span>{requirements.documents.length ? requirements.documents.map(summary).join(", ") : "—"}</span>
                     </div>
                     <div className="bts-review-item">
                       <b>{ru ? "Условия поставки" : "Trade Term"}</b>
-                      <span>{requirements.tradeTerm || "—"}</span>
+                      <span>{summary(requirements.tradeTerm) || "—"}</span>
                     </div>
                     <div className="bts-review-item">
                       <b>{ru ? "Оплата" : "Payment"}</b>
-                      <span>{requirements.paymentPreference || "—"}</span>
+                      <span>{summary(requirements.paymentPreference) || "—"}</span>
                     </div>
                     <div className="bts-review-item">
                       <b>{ru ? "Доставка" : "Shipping"}</b>
-                      <span>{requirements.shippingMethod || "—"}</span>
+                      <span>{summary(requirements.shippingMethod) || "—"}</span>
                     </div>
                     <div className="bts-review-item">
                       <b>{ru ? "Пункт назначения" : "Destination"}</b>
@@ -1208,70 +1234,65 @@ export default function BuyerTradeSupport({ uploadLabels }: { uploadLabels?: Rec
                 )}
                 {submitState === "error" && (
                   <div className="bts-error" role="alert">
-                    {submitMessage || "Could not send the request. Please try again."}
+                    {submitMessage || (ru ? "Не удалось отправить запрос. Повторите попытку." : "Could not send the request. Please try again.")}
                   </div>
                 )}
               </div>
             </form>
             <div className="bts-after-submit">
               <div className="bts-after-card">
-                <strong>1. Requirement Review</strong>
-                <span>We review product, quantity, destination and selected trade needs.</span>
+                <strong>{ru ? "1. Проверка заявки" : "1. Requirement Review"}</strong>
+                <span>{ru ? "Уточним изделие, количество и место поставки." : "We review product, quantity, destination and selected trade needs."}</span>
               </div>
               <div className="bts-after-card">
-                <strong>2. Commercial Reply</strong>
-                <span>We confirm quotation basis, trade terms and missing information.</span>
+                <strong>{ru ? "2. Расчёт стоимости" : "2. Commercial Reply"}</strong>
+                <span>{ru ? "Согласуем состав предложения и условия поставки." : "We confirm quotation basis, trade terms and missing information."}</span>
               </div>
               <div className="bts-after-card">
-                <strong>3. Customization Check</strong>
-                <span>OEM, packaging, labels and document feasibility are reviewed.</span>
+                <strong>{ru ? "3. Упаковка и маркировка" : "3. Customization Check"}</strong>
+                <span>{ru ? "Проверим требования к оформлению и документам." : "OEM, packaging, labels and document feasibility are reviewed."}</span>
               </div>
               <div className="bts-after-card">
-                <strong>4. Order Plan</strong>
-                <span>You receive the next steps for PI, lead time, shipment and document preparation.</span>
+                <strong>{ru ? "4. План заказа" : "4. Order Plan"}</strong>
+                <span>{ru ? "Обсудим сроки производства, отгрузку и подготовку документов." : "You receive the next steps for PI, lead time, shipment and document preparation."}</span>
               </div>
             </div>
           </section>
 
           <section id="faq" className="bts-faq">
-            <div className="bts-kicker">10 / FAQ</div>
-            <h2>Buyer FAQ</h2>
+            <div className="bts-kicker">{ru ? "10 / Вопросы и ответы" : "10 / FAQ"}</div>
+            <h2>{ru ? "Частые вопросы покупателей" : "Buyer FAQ"}</h2>
             <p className="bts-lead">
-              Find answers about packaging, shipping terms, export documents and file attachments.
+              {ru ? "Упаковка, условия поставки, документы и вложения." : "Find answers about packaging, shipping terms, export documents and file attachments."}
             </p>
             <details>
-              <summary>Can I request custom packaging before I have final artwork?</summary>
+              <summary>{ru ? "Можно ли запросить фирменную упаковку без готового макета?" : "Can I request custom packaging before I have final artwork?"}</summary>
               <p>
-                Yes. Select the packaging type first and describe your intended style. Final artwork, MOQ and
-                feasibility are confirmed before mass production.
+                {ru ? "Да. Выберите тип упаковки и опишите пожелания. Макет, минимальную партию и возможность изготовления согласуем до серийного производства." : "Yes. Select the packaging type first and describe your intended style. Final artwork, MOQ and feasibility are confirmed before mass production."}
               </p>
             </details>
             <details>
-              <summary>Can I request packing dimensions before placing the order?</summary>
+              <summary>{ru ? "Можно ли узнать размеры упаковки до заказа?" : "Can I request packing dimensions before placing the order?"}</summary>
               <p>
-                Yes. This is useful for freight estimates, warehouse planning and container analysis. Final values
-                follow the confirmed product and packaging combination.
+                {ru ? "Да, для предварительного расчёта доставки и места на складе. Точные размеры зависят от модели и согласованной упаковки." : "Yes. This is useful for freight estimates, warehouse planning and container analysis. Final values follow the confirmed product and packaging combination."}
               </p>
             </details>
             <details>
-              <summary>What if I do not know which Incoterm to choose?</summary>
+              <summary>{ru ? "Что делать, если я не знаю, какие условия поставки выбрать?" : "What if I do not know which Incoterm to choose?"}</summary>
               <p>
-                Use the Help Me Choose tool or select Not Sure. The recommendation is only a starting point; the final
-                Incoterm® basis is confirmed in the quotation.
+                {ru ? "Укажите пункт назначения в разделе 09 и попросите предложить вариант в комментарии. Окончательные условия согласуем в коммерческом предложении." : "Use the Help Me Choose tool or select Not Sure. The recommendation is only a starting point; the final Incoterm\u00ae basis is confirmed in the quotation."}
               </p>
             </details>
             <details>
-              <summary>Can I select PI, CI, Packing List and Certificate of Origin together?</summary>
+              <summary>{ru ? "Можно ли одновременно запросить PI, CI, упаковочный лист и сертификат происхождения?" : "Can I select PI, CI, Packing List and Certificate of Origin together?"}</summary>
               <p>
-                Yes. Select all documents you expect to need. TPKELE can clarify which are relevant at each order and
-                shipment stage.
+                {ru ? "Да. Укажите нужные документы. TPKELE уточнит, какие из них доступны и на каком этапе заказа или отгрузки." : "Yes. Select all documents you expect to need. TPKELE can clarify which are relevant at each order and shipment stage."}
               </p>
             </details>
             <details>
-              <summary>What files can I upload?</summary>
+              <summary>{ru ? "Какие файлы можно прикрепить?" : "What files can I upload?"}</summary>
               <p>
-                Attach up to 3 files of 1 MB each, 3 MB total. Use PDF, XLSX, XLS, CSV, PNG, JPG/JPEG or WebP.
-                For a CAD drawing, export a PDF or image first.
+                {ru ? "До трёх файлов размером не более 1 МБ каждый, всего до 3 МБ. Поддерживаются PDF, XLSX, XLS, CSV, PNG, JPG, JPEG и WebP. Чертёж из САПР сначала сохраните как PDF или изображение." : "Attach up to 3 files of 1 MB each, 3 MB total. Use PDF, XLSX, XLS, CSV, PNG, JPG/JPEG or WebP. For a CAD drawing, export a PDF or image first."}
               </p>
             </details>
           </section>
@@ -1279,31 +1300,31 @@ export default function BuyerTradeSupport({ uploadLabels }: { uploadLabels?: Rec
 
         <aside className="bts-side">
           <div className="bts-navbox">
-            <h3>PAGE NAVIGATION</h3>
+            <h3>{ru ? "Разделы страницы" : "PAGE NAVIGATION"}</h3>
             <ul className="bts-page-nav">
-              {NAV_ITEMS.map(([id, label], i) => (
+              {NAV_ITEMS.map(([id, label, labelRu], i) => (
                 <li className={active === id ? "active" : ""} key={id}>
                   <a href={`#${id}`}>
                     <span className="bts-num">{String(i + 1).padStart(2, "0")}</span>
-                    <span>{label}</span>
+                    <span>{ru ? labelRu : label}</span>
                   </a>
                 </li>
               ))}
             </ul>
           </div>
           <div className="bts-request-widget">
-            <h4>Your Request</h4>
-            <p>Your choices are saved while you read this page.</p>
+            <h4>{ru ? "Ваш запрос" : "Your Request"}</h4>
+            <p>{ru ? "При переходе между разделами этой страницы выбранные параметры сохраняются." : "Your choices are saved while you read this page."}</p>
             <div className="bts-widget-line">
-              <span>Selected items</span>
+              <span>{ru ? "Выбрано опций" : "Selected items"}</span>
               <b>{count}</b>
             </div>
             <div className="bts-widget-line">
-              <span>Files</span>
+              <span>{ru ? "Файлы" : "Files"}</span>
               <b>{files.length}</b>
             </div>
             <a className="bts-btn bts-btn-primary" href="#request">
-              Review Request
+              {ru ? "Проверить запрос" : "Review Request"}
             </a>
           </div>
         </aside>

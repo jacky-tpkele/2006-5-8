@@ -42,7 +42,8 @@ export function NextStep({
   description = "Check requirements and prepare your request.",
   actions,
 }: NextStepProps) {
-  const resources = actions.some(a => a.href === quote.href) ? actions : [...actions, quote];
+  const resources = actions.some(a => a.href === quote.href || a.href === `/ru${quote.href}`)
+    ? actions : [...actions, quote];
   return (
     <section className="next-step-section" id="guide-resources" aria-labelledby="resource-heading">
       <div className="next-step-header">

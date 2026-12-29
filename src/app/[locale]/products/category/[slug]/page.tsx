@@ -16,6 +16,8 @@ import {
 } from "@/data/site";
 import { getCategoryContent, getProducts, getSubCategories } from "@/lib/i18n";
 import { alternateLanguages, localizedPath } from "@/lib/locale-path";
+import { categoryLabel as localizedCategory } from "@/lib/category-label";
+import { catalogUploadHref } from "@/lib/catalog-upload";
 import { VoltageProtectorComparison, voltageOverview, voltageQuestions } from "./VoltageProtectorComparison";
 import { purchaseExample, spdExample } from "./purchase";
 import styles from "./VoltageProtectorComparison.module.css";
@@ -78,9 +80,13 @@ export default async function CategoryPage({ params, searchParams }: CategoryPag
   const heroTitle = overview?.hero ?? content.hero;
   const intro = overview?.intro ?? content.intro;
   const faq = voltage ? voltageQuestions(ru) : content.faq;
-  const categoryLabel = voltage && ru ? "Реле напряжения" : category;
-  const homeLabel = voltage && ru ? "Главная" : "Home";
-  const productsLabel = voltage && ru ? "Продукция" : "Products";
+  const categoryLabel = localizedCategory(category, ru);
+  const homeLabel = ru ? "Главная" : "Home";
+  const productsLabel = ru ? "Продукция" : "Products";
+  const ats = category === "ATS";
+  const quote = ru && ats
+    ? "Прошу указать модель АВР, цену партии и срок поставки.\nОсновной и резервный источники, напряжение каждого: \nТок нагрузки и число полюсов: \nКоличество: \nСтрана и город поставки: "
+    : overview?.quote;
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -111,7 +117,8 @@ export default async function CategoryPage({ params, searchParams }: CategoryPag
   const productGrid = (
     <CategoryProductGrid
       category={category}
-      productHeading={voltage && ru ? "Все модели реле напряжения" : undefined}
+      productHeading={voltage && ru ? "Все модели реле напряжения" : ats && ru ? "Модели АВР по сериям" : undefined}
+      categoryTitle={categoryLabel}
       products={items}
       seriesOptions={hasSubs ? [] : (menuGroup?.children ?? [])}
       initialSeries={series ?? ""}
@@ -130,7 +137,7 @@ export default async function CategoryPage({ params, searchParams }: CategoryPag
     <main>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      <nav className="slim-breadcrumb" aria-label={voltage && ru ? "Навигационная цепочка" : "Breadcrumb"}>
+      <nav className="slim-breadcrumb" aria-label={ru ? "Навигационная цепочка" : "Breadcrumb"}>
         <Link href="/">{homeLabel}</Link>
         <span aria-hidden="true">/</span>
         <Link href="/products">{productsLabel}</Link>
@@ -156,7 +163,7 @@ export default async function CategoryPage({ params, searchParams }: CategoryPag
                 ))}
               </ul>
               {content.applications && content.applications.length > 0 && (
-                <div className="app-pill-row" aria-label="Typical applications">
+                <div className="app-pill-row" aria-label={ru ? "Применение" : "Typical applications"}>
                   {content.applications.slice(0, 5).map((a) => (
                     <span className="app-pill" key={a}>{a}</span>
                   ))}
@@ -173,7 +180,7 @@ export default async function CategoryPage({ params, searchParams }: CategoryPag
               triggerClassName="btn primary"
               product={category}
               intent="quote"
-              initialMessage={overview?.quote}
+              initialMessage={quote}
             />
             <InquiryModal
               triggerLabel={t("requestCatalog")}
@@ -183,6 +190,11 @@ export default async function CategoryPage({ params, searchParams }: CategoryPag
               title={t("requestCatalog")}
             />
           </div>
+          {ru && (ats || voltage) && (
+            <p><Link href={catalogUploadHref(`${slug}-manufacturer`)} className={styles.link}>
+              Приложить схему или список моделей →
+            </Link></p>
+          )}
           {example && <p><Link href={example.href} className={styles.link}>{example.action} →</Link></p>}
         </div>
         {example ? (
@@ -208,7 +220,7 @@ export default async function CategoryPage({ params, searchParams }: CategoryPag
       {faq.length > 0 && (
         <section className={voltage ? `section category-faq ${styles.faq}` : "section category-faq"}>
           <span className="section-mark" aria-hidden="true" />
-          <h2 className="category-faq-title">{voltage && ru ? "Частые вопросы" : "Frequently Asked Questions"}</h2>
+          <h2 className="category-faq-title">{ru ? "Частые вопросы" : "Frequently Asked Questions"}</h2>
           <div className="faq-list">
             {faq.map((item) => (
               <details key={item.q} className="faq-item">
@@ -222,13 +234,13 @@ export default async function CategoryPage({ params, searchParams }: CategoryPag
 
       <section className="section related-categories">
         <span className="section-mark" aria-hidden="true" />
-        <h2 className="related-title">{voltage && ru ? "Другие категории" : "Other Categories"}</h2>
+        <h2 className="related-title">{ru ? "Другие категории" : "Other Categories"}</h2>
         <div className="related-grid">
           {productMenu
             .filter((g) => g.label !== category)
             .map((g) => (
               <Link key={g.label} className="related-card" href={g.href}>
-                <span className="related-label">{g.label}</span>
+                <span className="related-label">{ru && g.label === "Combiner Box" ? "Распределительные щиты" : localizedCategory(g.label, ru)}</span>
                 <span className="related-arrow">→</span>
               </Link>
             ))}

@@ -257,8 +257,11 @@ for (const locale of ["en", "ru"]) {
   // Category pages use the request's series filter. Check them via HTTP after startup.
   for (const slug of ["wifi-smart-mcb-1p", "wifi-smart-mcb-2p", "wifi-earthleakage-mcb"]) {
     const model = appPage(locale, "/products/" + slug);
-    assert(model.includes("/guides/wifi-circuit-breaker-buying-guide") && model.includes("0–9999 kWh"),
-      "Missing model-specific metering data or guide " + slug);
+    const energy = locale === "ru" ? "0–9999 кВт·ч" : "0–9999 kWh";
+    const voltage = locale === "ru" ? "220 В / 110 В" : "220 V / 110 V";
+    const content = JSDOM.fragment(rendered(model)).querySelector("main")?.textContent ?? "";
+    assert(model.includes("/guides/wifi-circuit-breaker-buying-guide") && content.includes(energy) && content.includes(voltage),
+      "Missing model-specific voltage, metering data or guide " + locale + "/" + slug);
   }
   assert(paths.includes(guide), "Missing canonical combiner box guide");
   // The /ru navigation shell and legacy redirects still work while the

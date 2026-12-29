@@ -94,6 +94,20 @@ const MFR_MENU_KEYS: Record<string, string> = {
 };
 
 // resources 菜单 href → messages.resourcesMenu 的 key
+const resourceGroupsRu: Record<string, [string, string]> = {
+  Engineering: ["Проектирование", "Подбор оборудования"],
+  Compliance: ["Соответствие", "Стандарты и рынки"],
+  "Buying & Support": ["Закупки", "Помощь покупателям"],
+};
+const resourceNotesRu: Record<string, string> = {
+  "/resources/technical-guides": "Выбор моделей и параметров",
+  "/resources/application-solutions": "Примеры проектных решений",
+  "/resources/market-access-advisor": "Требования по странам и сертификация",
+  "/resources/standards-database": "Справочник стандартов IEC и UL",
+  "/resources/buyer-support": "OEM, документы и условия поставки",
+  "/resources/faq": "Вопросы о продукции и заказах",
+};
+
 const RESOURCES_MENU_KEYS: Record<string, string> = {
   "/resources/technical-guides": "technical-guides",
   "/resources/market-access-advisor": "market-access-advisor",
@@ -142,8 +156,11 @@ export function Header() {
   const navLabel = (href: string, fallback: string) =>
     labelFrom((k) => t(k as never), NAV_LABEL_KEYS, href, fallback);
 
-  const productLabel = (href: string, fallback: string) =>
-    labelFrom((k) => tProductNav(`links.${k}` as never), PRODUCT_LINK_KEYS, href, fallback);
+  const productLabel = (href: string, fallback: string) => {
+    if (locale === "ru" && href === "/products/category/voltage-protector") return tProductNav("categories.voltageProtector");
+    if (locale === "ru" && href === "/products/category/energy-meter") return tProductNav("categories.energyMeter");
+    return labelFrom((k) => tProductNav(`links.${k}` as never), PRODUCT_LINK_KEYS, href, fallback);
+  };
 
   const mfrLabel = (href: string, fallback: string) =>
     labelFrom((k) => tMfr(k as never), MFR_MENU_KEYS, href, fallback);
@@ -360,10 +377,13 @@ export function Header() {
                     {resourcesMenu.map((group) => (
                       <div className={`mega-col mega-col-${group.label.toLowerCase()}`} key={group.label}>
                         <div className="mega-col-head">
-                          <span className="mega-col-title" style={{ color: '#0b9b3f' }}>{group.label}</span>
+                          <span className="mega-col-title" style={{ color: '#0b9b3f' }}>
+                            {locale === "ru" ? resourceGroupsRu[group.label][0] : group.label}
+                          </span>
                         </div>
                         <span className="mega-col-sub">
-                          {group.label === "Engineering" ? "Select & Design" :
+                          {locale === "ru" ? resourceGroupsRu[group.label][1] :
+                           group.label === "Engineering" ? "Select & Design" :
                            group.label === "Compliance" ? "Standards & Markets" :
                            "Procurement & Help"}
                         </span>
@@ -373,7 +393,7 @@ export function Header() {
                               <Link prefetch={false} href={child.href} onClick={followLink}>
                                 <div>
                                   <span className="mega-item-label">{resourcesLabel(child.href, child.label)}</span>
-                                  <span className="mega-item-desc">{child.desc}</span>
+                                  <span className="mega-item-desc">{locale === "ru" ? resourceNotesRu[child.href] ?? child.desc : child.desc}</span>
                                 </div>
                                 <span className="mega-arrow">→</span>
                               </Link>

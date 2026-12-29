@@ -18,6 +18,8 @@ import {
   site,
 } from "@/data/site";
 import { getCategoryContent, getProduct, getProducts, getSubCategory } from "@/lib/i18n";
+import { categoryLabel } from "@/lib/category-label";
+import { russianSpec } from "./spec-labels.ru";
 import { modelSearchCopy, selectionReading } from "@/data/product-discovery";
 import { modelDetails, transferDetails } from "@/data/model-details";
 import { alternateLanguages, localizedPath } from "@/lib/locale-path";
@@ -135,8 +137,10 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
   const { keyFeatures, technicalSpecs } = modelDetails(product);
   const related = getRelatedProducts(product, 8, getProducts(locale));
   const reading = selectionReading(product, locale);
-  const relatedScopeLabel = subCat ? subCat.label : product.parentCategory;
   const ru = locale === "ru";
+  const specText = (text: string) => ru ? russianSpec(text) : text;
+  const familyLabel = categoryLabel(product.parentCategory, ru);
+  const relatedScopeLabel = subCat?.label ?? familyLabel;
   const smart = product.subCategorySlug === "smart-circuit-breaker" ? smartBreakerDetails(slug, ru) : undefined;
   const transfer = transferDetails(product, ru);
   const isPvm3 = product.slug === "dc-mccb";
@@ -152,6 +156,12 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
     "Please quote the order code, unit price and lead time. Include the datasheet and dimension drawing for the offered version.",
   ];
   const catContent = smart ?? transfer ?? getCategoryContent(product.parentCategory, locale);
+  const quote = isPvm3 ? pvm3Quote.join("\n") : transfer?.quote ?? (ru ? [
+    "Прошу указать цену за единицу, минимальную партию и срок поставки.",
+    "Исполнение и параметры по проекту: ",
+    "Количество: ",
+    "Страна и город поставки: ",
+  ].join("\n") : undefined);
   const inquiryTarget = { tabIndex: -1, style: { scrollMarginTop: 110 } };
 
   // This is a quote-only specification page. There is no published price or stock feed.
@@ -167,7 +177,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
   const breadcrumbs = [
     { name: t("home"), path: "/" },
     { name: t("products"), path: "/products" },
-    { name: product.parentCategory, path: categoryPath },
+    { name: familyLabel, path: categoryPath },
     ...(subCat ? [{ name: subCat.label, path: collectionPath }] : []),
     { name: product.name, path: productPath },
   ];
@@ -201,12 +211,12 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
       {faqJsonLd && (
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
       )}
-      <nav className="slim-breadcrumb" aria-label="Breadcrumb">
+      <nav className="slim-breadcrumb" aria-label={ru ? "Навигация по каталогу" : "Breadcrumb"}>
         <Link href="/">{t('home')}</Link>
         <span aria-hidden="true">/</span>
         <Link href="/products">{t('products')}</Link>
         <span aria-hidden="true">/</span>
-        <Link href={categoryPath}>{product.parentCategory}</Link>
+        <Link href={categoryPath}>{familyLabel}</Link>
         {subCat && (
           <>
             <span aria-hidden="true">/</span>
@@ -220,7 +230,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
       <section className="section product-detail-hero">
         <ProductGallery key={slug} images={gallery} product={product.name} ru={ru} />
         <div className="product-detail-info">
-          <p className="eyebrow">{product.category}{subCat ? ` / ${subCat.label}` : ""}</p>
+          <p className="eyebrow">{familyLabel}{subCat ? ` / ${subCat.label}` : ""}</p>
           <h1>{product.name}</h1>
           <p className="product-detail-description">{product.description}</p>
           <div className="product-detail-features">
@@ -237,7 +247,8 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
               triggerClassName="btn primary"
               product={product.name}
               intent="quote"
-              initialMessage={isPvm3 ? pvm3Quote.join("\n") : transfer?.quote}
+              title={ru ? t("requestQuotation") : undefined}
+              initialMessage={quote}
             />
             <InquiryModal
               triggerLabel={t('askTechnical')}
@@ -288,7 +299,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
               <table className="product-spec-table spec-table-grouped">
                 <thead>
                   <tr>
-                    <th scope="col" className="spec-col-no">No.</th>
+                    <th scope="col" className="spec-col-no">{ru ? "№" : "No."}</th>
                     <th scope="col" className="spec-col-cat">{t('parameterCategory')}</th>
                     <th scope="col" className="spec-col-key">{t('keySpecifications')}</th>
                   </tr>
@@ -364,13 +375,13 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
         <>
           {product.specMatrices.map((matrix) => (
             <section className="section product-spec-section" key={matrix.title}>
-              <h2 className="product-spec-title">{matrix.title}</h2>
+              <h2 className="product-spec-title">{specText(matrix.title)}</h2>
               <div className="product-spec-table-wrap">
                 <table className="product-spec-table spec-table-matrix">
                   <thead>
                     <tr>
                       {matrix.headers.map((head) => (
-                        <th scope="col" key={head}>{head}</th>
+                          <th scope="col" key={head}>{specText(head)}</th>
                       ))}
                     </tr>
                   </thead>
@@ -379,7 +390,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                       <tr key={ri}>
                         {row.map((cell, ci) => (
                           <td key={ci} className={ci === 0 ? "spec-matrix-rowhead" : "spec-matrix-cell"}>
-                            {cell}
+                            {specText(cell)}
                           </td>
                         ))}
                       </tr>
@@ -387,7 +398,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                   </tbody>
                 </table>
               </div>
-              {matrix.note && <p className="spec-matrix-note">{matrix.note}</p>}
+              {matrix.note && <p className="spec-matrix-note">{specText(matrix.note)}</p>}
             </section>
           ))}
         </>
@@ -399,8 +410,8 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
               <tbody>
                 {technicalSpecs.map((row) => (
                   <tr key={row.label}>
-                    <th scope="row">{row.label}</th>
-                    <td>{row.value}</td>
+                    <th scope="row">{specText(row.label)}</th>
+                    <td>{specText(row.value)}</td>
                   </tr>
                 ))}
               </tbody>
@@ -412,12 +423,12 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
       {product.diagrams && product.diagrams.length > 0 && (
         <section className="section product-diagram-section">
           <span className="section-mark" aria-hidden="true" />
-          <h2 className="product-spec-title">Technical Diagrams</h2>
+          <h2 className="product-spec-title">{ru ? "Технические схемы" : "Technical Diagrams"}</h2>
           <div className="product-diagram-grid">
             {product.diagrams.map((d) => (
               <figure className="product-diagram-card" key={d.src}>
-                <Image src={d.src} alt={d.alt} width={700} height={700} sizes="(max-width: 768px) 100vw, 50vw" style={{ width: "100%", height: "auto" }} />
-                {d.caption && <figcaption>{d.caption}</figcaption>}
+                <Image src={d.src} alt={specText(d.alt)} width={700} height={700} sizes="(max-width: 768px) 100vw, 50vw" style={{ width: "100%", height: "auto" }} />
+                {d.caption && <figcaption>{specText(d.caption)}</figcaption>}
               </figure>
             ))}
           </div>
@@ -491,7 +502,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
       {catContent?.faq?.length > 0 && (
         <section className="section product-faq-section">
           <span className="section-mark" aria-hidden="true" />
-          <h2 className="sub-section-title">{smart && ru ? "Частые вопросы" : "Frequently Asked Questions"}</h2>
+          <h2 className="sub-section-title">{ru ? "Частые вопросы" : "Frequently Asked Questions"}</h2>
           <div className="faq-list">
             {catContent.faq.map((item) => (
               <details key={item.q} className="faq-item">
@@ -513,7 +524,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
       {related.length > 0 && (
         <section className="section product-related-section">
           <div className="product-related-head">
-            <h2 className="product-related-title">{locale === "ru" ? "Другие модели" : "More in"} {relatedScopeLabel}</h2>
+            <h2 className="product-related-title">{ru ? "Другие модели ·" : "More in"} {relatedScopeLabel}</h2>
             <Link
               className="text-link"
               href={collectionPath}

@@ -25,6 +25,7 @@ type SubItem = {
 
 type Props = {
   category: ProductCategory;
+  categoryTitle?: string;
   productHeading?: string;
   products: Product[];
   seriesOptions: SeriesOption[];
@@ -51,6 +52,7 @@ export function CategoryProductGrid(props: Props) {
 
 function CategoryProductGridInner({
   category,
+  categoryTitle = category,
   productHeading,
   products,
   seriesOptions,
@@ -119,7 +121,7 @@ function CategoryProductGridInner({
         <div className="category-grid-head">
           <div>
             <span className="section-mark" aria-hidden="true" />
-            <h2 className="category-grid-title">{t("seriesHeading", { category })}</h2>
+            <h2 className="category-grid-title">{t("seriesHeading", { category: categoryTitle })}</h2>
           </div>
           <p className="muted">
             {t("seriesCount", { count: subs.length })}
@@ -151,7 +153,7 @@ function CategoryProductGridInner({
       <div className="category-grid-head">
         <div>
           <span className="section-mark" aria-hidden="true" />
-          <h2 className="category-grid-title">{productHeading ?? t("productsHeading", { category })}</h2>
+          <h2 className="category-grid-title">{productHeading ?? t("productsHeading", { category: categoryTitle })}</h2>
         </div>
         <p className="muted">
           {t("productsAvailable", { count: category === "ATS" ? visible.length : products.length })}
@@ -165,7 +167,7 @@ function CategoryProductGridInner({
             className={`series-chip ${series === "" ? "active" : ""}`}
             onClick={() => updateSeriesUrl("")}
           >
-            {t("allFilter", { category })}
+            {t("allFilter", { category: categoryTitle })}
           </button>
           {seriesOptions.map((opt) => {
             const value = decodeURIComponent(opt.href.split("series=")[1] || "");

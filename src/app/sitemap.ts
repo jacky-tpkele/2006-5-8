@@ -134,8 +134,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const specs: RouteSpec[] = [
     ...staticPaths.map((path) => ({
       path,
-      // The translated navigation on these pages still wraps an English original.
-      locales: path === "/resources" || path.startsWith("/resources/") || path === "/projects/zimbabwe-sirdc-solar-project"
+      // The FAQ has its own Russian content and self-canonical URL.
+      locales: path === "/resources" || (path.startsWith("/resources/") && path !== "/resources/faq") || path === "/projects/zimbabwe-sirdc-solar-project"
         ? [routing.defaultLocale] : undefined,
       changeFrequency: "weekly" as const,
       priority:
