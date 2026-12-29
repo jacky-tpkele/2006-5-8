@@ -115,7 +115,7 @@ export function VoltageProtectorComparison({ items, ru }: { items: Product[]; ru
               <InquiryModal
                 product={model.name}
                 intent="quote"
-                title={quoteTitle}
+                title={ru ? "Запрос цены" : "Request a quote"}
                 triggerLabel={ru ? "Узнать цену" : "Get a quote"}
                 triggerAriaLabel={quoteTitle}
                 triggerClassName={styles.quote}

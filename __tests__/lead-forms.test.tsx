@@ -9,11 +9,14 @@ import { getProduct } from "@/lib/i18n";
 import { oemRequest } from "@/data/model-oem";
 import { ModelDocuments } from "@/components/ModelDocuments";
 import { InquiryModal } from "@/components/InquiryModal";
+import { VoltageProtectorComparison } from "@/app/[locale]/products/category/[slug]/VoltageProtectorComparison";
 import { ContactPanel } from "@/components/box-configurator/ContactPanel";
 import { copy } from "@/components/box-configurator/copy";
 import { newLine } from "@/components/box-configurator/model";
 
 jest.mock("../src/components/box-configurator/configurator.module.css", () => ({}));
+jest.mock("../src/app/[locale]/products/category/[slug]/VoltageProtectorComparison.module.css", () => ({}));
+jest.mock("@/components/CatalogueImage", () => ({ CatalogueImage: () => null }));
 jest.mock("@/i18n/navigation", () => ({ Link: "a" }));
 let mockLocale = "en";
 jest.mock("next-intl", () => ({
@@ -121,6 +124,27 @@ it.each(["Россия", "Казахстан", "Узбекистан"])("keeps t
   expect(JSON.parse(String(submitRequest.mock.calls[0][1]?.body))).toMatchObject({ product: preset, message: note });
   expect(field.value).toBe(note);
   expect(JSON.stringify(track.mock.calls)).not.toContain(country);
+});
+
+it.each(["en", "ru"])("retains a specific %s quote trigger without pinning its model to the editable dialog", lang => {
+  mockLocale = lang;
+  const model = getProduct("pn2-va2", lang)!;
+  const next = getProduct("ats-st-2p", lang)!.name;
+  act(() => root.render(<VoltageProtectorComparison items={[model]} ru={lang === "ru"} />));
+  const trigger = node.querySelector("button")!;
+  expect(trigger.getAttribute("aria-label")).toContain("PN2-VA2");
+  act(() => trigger.click());
+  const dialog = document.querySelector('[role="dialog"]')!;
+  const select = dialog.querySelector("select")!;
+  expect(select.value).toBe(model.name);
+  act(() => {
+    select.value = next;
+    select.dispatchEvent(new Event("change", { bubbles: true }));
+  });
+  expect(dialog.querySelector("h2")!.textContent).not.toContain("PN2-VA2");
+  expect(dialog.getAttribute("aria-label")).toBe(dialog.querySelector("h2")!.textContent);
+  expect(new FormData(dialog.querySelector("form")!).get("subject")).toContain(next);
+  expect(submitRequest).not.toHaveBeenCalled();
 });
 
 it("uses a Russian category name for quotation subjects and WhatsApp", () => {
