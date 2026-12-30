@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title: pageTitle(content.seoTitle),
     description: content.seoDescription,
-    keywords: content.seoKeywords,
+    keywords: locale === "ru" ? [content.seoTitle, content.hero] : content.seoKeywords,
     alternates: {
       canonical,
       languages: alternateLanguages("/products/combiner-box"),
@@ -54,9 +54,9 @@ export default async function CombinerBoxCategoryPage({ params }: PageProps) {
     breadcrumb: {
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: site.url },
-        { "@type": "ListItem", position: 2, name: "Products", item: `${site.url}/products` },
-        { "@type": "ListItem", position: 3, name: category, item: `${site.url}/products/combiner-box` },
+        { "@type": "ListItem", position: 1, name: locale === "ru" ? "Главная" : "Home", item: site.url },
+        { "@type": "ListItem", position: 2, name: locale === "ru" ? "Продукция" : "Products", item: `${site.url}/products` },
+        { "@type": "ListItem", position: 3, name: locale === "ru" ? categoryLabel : category, item: `${site.url}/products/combiner-box` },
       ],
     },
   };
@@ -65,7 +65,7 @@ export default async function CombinerBoxCategoryPage({ params }: PageProps) {
     <main>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      <nav className="slim-breadcrumb" aria-label="Breadcrumb">
+      <nav className="slim-breadcrumb" aria-label={locale === "ru" ? "Навигация по разделам" : "Breadcrumb"}>
         <Link href="/">{t("home")}</Link>
         <span aria-hidden="true">/</span>
         <Link href="/products">{t("products")}</Link>
@@ -86,7 +86,7 @@ export default async function CombinerBoxCategoryPage({ params }: PageProps) {
             ))}
           </ul>
           {content.applications && content.applications.length > 0 && (
-            <div className="app-pill-row" aria-label="Typical applications">
+            <div className="app-pill-row" aria-label={locale === "ru" ? "Области применения" : "Typical applications"}>
               {content.applications.slice(0, 5).map((a) => (
                 <span className="app-pill" key={a}>{a}</span>
               ))}

@@ -1,6 +1,10 @@
-import { faq } from "./data";
+import { useLocale } from "next-intl";
+import { faq as enRows } from "./data";
+import { faq as ruRows } from "./data.ru";
 
 export function FAQSection() {
+  const ru = useLocale() === "ru";
+  const faq = ru ? ruRows : enRows;
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -21,8 +25,8 @@ export function FAQSection() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <div className="section-heading centered">
-        <p className="eyebrow">Buyer FAQ</p>
-        <h2>AC MCB — Common Questions</h2>
+        <p className="eyebrow">{ru ? "Вопросы покупателей" : "Buyer FAQ"}</p>
+        <h2>{ru ? "Частые вопросы о модульных автоматах переменного тока" : "AC MCB — Common Questions"}</h2>
       </div>
       <div className="faq-list">
         {faq.map((item) => (

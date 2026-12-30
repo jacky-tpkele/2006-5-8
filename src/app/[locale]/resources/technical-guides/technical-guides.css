@@ -280,3 +280,14 @@
   color: #0b9b3f;
   margin-top: 2px;
 }
+
+.technical-guides-page[lang="ru"] {
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+.technical-guides-page[lang="ru"] .guides-regional-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+}
+.technical-guides-page[lang="ru"] .guide-badge {
+  max-width: 100%;
+}

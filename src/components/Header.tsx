@@ -169,7 +169,7 @@ export function Header() {
     labelFrom((k) => tResources(k as never), RESOURCES_MENU_KEYS, href, fallback);
 
   const selectedGroup = productMenu.find((group) => group.label === selectedCategory) ?? productMenu[0];
-  const localizedProducts = getProducts(locale);
+  const localizedProducts = useMemo(() => getProducts(locale), [locale]);
   const categoryPanels = productMenu.map((group) => {
     const categoryProducts = localizedProducts.filter((product) => product.parentCategory === group.label);
     const featuredProducts = (FEATURED_PRODUCT_SLUGS[group.label] ?? [])
@@ -179,12 +179,20 @@ export function Header() {
   });
 
   const matches = useMemo(() => {
-    const normalized = query.trim().toLowerCase();
-    return products.filter((product) => {
-      if (!normalized) return true;
-      return `${product.name} ${product.category} ${product.series} ${product.application} ${product.summary}`.toLowerCase().includes(normalized);
+    const normalize = (value: string) => value.toLowerCase().replace(/ё/g, "е");
+    const normalized = normalize(query.trim());
+    if (!normalized) return localizedProducts;
+    const searchable = (item: (typeof products)[number]) =>
+      [item.name, item.category, item.series, item.application, item.summary].join(" ");
+    // Search both languages but always display names and applications in the current one.
+    const originals = new Map(products.map(item => [item.slug, item]));
+    return localizedProducts.filter(product => {
+      const source = originals.get(product.slug);
+      const original = source && locale === "ru" ? searchable(source) : "";
+      const category = locale === "ru" ? tProductNav(`categories.${PRODUCT_CATEGORY_KEYS[product.parentCategory]}` as never) : "";
+      return normalize([searchable(product), product.slug, category, original].join(" ")).includes(normalized);
     });
-  }, [query]);
+  }, [localizedProducts, locale, query, tProductNav]);
 
   return (
     <>

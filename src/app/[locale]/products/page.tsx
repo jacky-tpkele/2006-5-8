@@ -1,3 +1,4 @@
+import { categoryLabel } from "@/lib/category-label";
 import type { Metadata } from "next";
 import { pageTitle } from "@/lib/search-metadata";
 import { alternateLanguages, localizedPath } from "@/lib/locale-path";
@@ -32,7 +33,7 @@ export default async function ProductsPage({ params }: PageProps) {
 
   return (
     <main>
-      <PageTitle title={t("title")} crumb={t("title")} />
+      <PageTitle locale={locale} title={t("title")} crumb={t("title")} />
 
       <section className="section category-index">
         <div className="section-heading centered">
@@ -45,6 +46,7 @@ export default async function ProductsPage({ params }: PageProps) {
 
         <div className="category-index-grid">
           {productMenu.map((group) => {
+            const label = categoryLabel(group.label, locale === "ru");
             const slug = categorySlugMap[group.label];
             const items = products.filter((p) => p.parentCategory === group.label);
             const cover = categoryCoverProduct(items);
@@ -53,10 +55,10 @@ export default async function ProductsPage({ params }: PageProps) {
             return (
               <Link key={group.label} className="category-index-card" href={`/products/category/${slug}`}>
                 <div className="category-index-image">
-                  {cover && <CatalogueImage view={catalogueViews(cover.slug, cover.image)[0]} alt={group.label} />}
+                  {cover && <CatalogueImage view={catalogueViews(cover.slug, cover.image)[0]} alt={label} />}
                 </div>
                 <div className="category-index-body">
-                  <h3>{group.label}</h3>
+                  <h3>{label}</h3>
                   <p>{intro}</p>
                   <span className="category-index-cta">
                     {items.length === 1 ? t("viewProductsSingular", { count: items.length }) : t("viewProductsPlural", { count: items.length })}

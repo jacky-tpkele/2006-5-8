@@ -123,7 +123,7 @@ export async function Footer() {
         <p className="copyright">{t("copyright")}</p>
       </footer>
       <BackToTop />
-      <ChatWidget />
+      <ChatWidget ru={ru} />
     </>
   );
 }

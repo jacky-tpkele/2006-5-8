@@ -27,7 +27,7 @@ export default async function PrivacyPolicy({ params }: PageProps) {
     <main className={styles.page}>
       <div className={styles.container}>
         <h1>{t("pageTitle")}</h1>
-        <p className={styles.updated}>{t("lastUpdated", { date: "June 4, 2026" })}</p>
+        <p className={styles.updated}>{t("lastUpdated", { date: locale === "ru" ? "4 июня 2026 г." : "June 4, 2026" })}</p>
 
         <section>
           <h2>{t("intro.title")}</h2>

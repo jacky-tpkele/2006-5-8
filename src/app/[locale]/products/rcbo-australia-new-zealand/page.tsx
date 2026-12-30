@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title,
     description,
-    keywords: [
+    keywords: locale === "ru" ? ["дифавтоматы для Австралии и Новой Зеландии", "тип A", "дифавтомат 1P+N", "AS/NZS 61009.1"] : [
       "RCBO Australia",
       "RCBO New Zealand",
       "AS/NZS 61009.1 RCBO",

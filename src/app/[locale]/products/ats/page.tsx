@@ -7,11 +7,10 @@ import { InquiryModal } from "@/components/InquiryModal";
 import { site } from "@/data/site";
 import { getCategoryContent, getProducts } from "@/lib/i18n";
 import { ApplicationLinks } from "@/components/distribution-boxes/ApplicationLinks";
-import { alternateLanguages } from "@/lib/locale-path";
+import { alternateLanguages, localizedPath } from "@/lib/locale-path";
 
 type PageProps = { params: Promise<{ locale: string }> };
 
-const canonical = `${site.url}/products/ats`;
 const families = ["ATS-ST", "ATS-W2R", "STQ1", "STQ2"];
 
 function directory(locale: string) {
@@ -30,6 +29,7 @@ function directory(locale: string) {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { locale } = await params;
+  const canonical = site.url + localizedPath("/products/ats", locale);
   const { title, description } = directory(locale);
 
   return {
@@ -50,6 +50,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function AtsCategoryPage({ params }: PageProps) {
   const { locale } = await params;
+  const canonical = site.url + localizedPath("/products/ats", locale);
   const t = await getTranslations("common");
   const category = "ATS";
   const { faq } = getCategoryContent(category, locale);

@@ -10,9 +10,10 @@ type OnThisPageProps = {
    * 可传入更大的值，避免标题被站点 Header 和 sticky 导航遮住。
    */
   offset?: number;
+  ru?: boolean;
 };
 
-export default function OnThisPage({ items, offset = 100 }: OnThisPageProps) {
+export default function OnThisPage({ items, offset = 100, ru = false }: OnThisPageProps) {
   const [activeId, setActiveId] = useState(items[0]?.id || '');
 
   useEffect(() => {
@@ -60,7 +61,7 @@ export default function OnThisPage({ items, offset = 100 }: OnThisPageProps) {
 
   return (
     <div className="tpk-guide__toc">
-      <h3>ON THIS PAGE</h3>
+      <h3>{ru ? 'СОДЕРЖАНИЕ' : 'ON THIS PAGE'}</h3>
       <div className="tpk-guide__tocRail">
         {/* 隐藏滑动条，只保留圆点 */}
         {/* <div className="tpk-guide__tocSlider" style={{ transform: `translateY(${activeIndex * 38}px)` }} /> */}

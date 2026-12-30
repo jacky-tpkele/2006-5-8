@@ -127,7 +127,7 @@ export function VoltageProtectorComparison({ items, ru }: { items: Product[]; ru
       </ul>
       <div className={styles.resources}>
         <Link className={styles.link} href="/guides/voltage-protector-selection-guide">
-          {ru ? "Руководство по выбору реле (англ.) →" : "Voltage protector selection guide →"}
+          {ru ? "Руководство по выбору реле →" : "Voltage protector selection guide →"}
         </Link>
         <Link className={styles.link} href="/voltage-protector-manufacturer">
           {ru ? "Оптовые поставки и производство под вашим брендом →" : "Wholesale orders and private label manufacturing →"}

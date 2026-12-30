@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title: pageTitle(content.seoTitle),
     description: content.seoDescription,
-    keywords: content.seoKeywords,
+    keywords: locale === "ru" ? [content.seoTitle, content.hero] : content.seoKeywords,
     alternates: {
       canonical,
       languages: alternateLanguages("/products/mcb"),
@@ -54,8 +54,8 @@ export default async function McbCategoryPage({ params }: PageProps) {
     breadcrumb: {
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: site.url },
-        { "@type": "ListItem", position: 2, name: "Products", item: `${site.url}/products` },
+        { "@type": "ListItem", position: 1, name: locale === "ru" ? "Главная" : "Home", item: site.url },
+        { "@type": "ListItem", position: 2, name: locale === "ru" ? "Продукция" : "Products", item: `${site.url}/products` },
         { "@type": "ListItem", position: 3, name: category, item: `${site.url}/products/mcb` },
       ],
     },
@@ -65,10 +65,10 @@ export default async function McbCategoryPage({ params }: PageProps) {
     <main>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      <nav className="slim-breadcrumb" aria-label="Breadcrumb">
-        <Link href="/">Home</Link>
+      <nav className="slim-breadcrumb" aria-label={locale === "ru" ? "Навигация по разделам" : "Breadcrumb"}>
+        <Link href="/">{locale === "ru" ? "Главная" : "Home"}</Link>
         <span aria-hidden="true">/</span>
-        <Link href="/products">Products</Link>
+        <Link href="/products">{locale === "ru" ? "Продукция" : "Products"}</Link>
         <span aria-hidden="true">/</span>
         <span className="current">{category}</span>
       </nav>
@@ -84,7 +84,7 @@ export default async function McbCategoryPage({ params }: PageProps) {
             ))}
           </ul>
           {content.applications && content.applications.length > 0 && (
-            <div className="app-pill-row" aria-label="Typical applications">
+            <div className="app-pill-row" aria-label={locale === "ru" ? "Области применения" : "Typical applications"}>
               {content.applications.slice(0, 5).map((a) => (
                 <span className="app-pill" key={a}>{a}</span>
               ))}
@@ -100,13 +100,13 @@ export default async function McbCategoryPage({ params }: PageProps) {
 
       {subs.length > 0 && (
         <section className="section">
-          <h2 className="sub-section-title">{category} Product Lines</h2>
+          <h2 className="sub-section-title">{locale === "ru" ? "Серии автоматов MCB" : category + " Product Lines"}</h2>
           <div className="sub-category-grid">
             {subs.map((sub) => (
               <Link key={sub.slug} href={`/products/${sub.slug}`} className="sub-category-card">
                 <h3>{sub.label}</h3>
                 <p>{sub.intro}</p>
-                <span className="text-link">View {sub.label} →</span>
+                <span className="text-link">{locale === "ru" ? "Смотреть" : "View"} {sub.label} →</span>
               </Link>
             ))}
           </div>
@@ -123,7 +123,7 @@ export default async function McbCategoryPage({ params }: PageProps) {
       {content.faq && content.faq.length > 0 && (
         <section className="section product-faq-section">
           <span className="section-mark" aria-hidden="true" />
-          <h2 className="sub-section-title">Frequently Asked Questions</h2>
+          <h2 className="sub-section-title">{locale === "ru" ? "Частые вопросы" : "Frequently Asked Questions"}</h2>
           <div className="faq-list">
             {content.faq.map((item) => (
               <details key={item.q} className="faq-item">

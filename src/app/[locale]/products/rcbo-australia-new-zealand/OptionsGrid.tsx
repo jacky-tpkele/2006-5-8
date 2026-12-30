@@ -57,13 +57,13 @@ export function OptionsGrid({ locale }: { locale: string }) {
                 />
               ) : (
                 <Link className="btn ghost dark" href="/blog/rcbo-australia-new-zealand-selection-guide#type-a">
-                  {ru ? "Сравнить типы A и AC (англ.)" : "Compare Type A and Type AC"}
+                  {ru ? "Сравнить типы A и AC" : "Compare Type A and Type AC"}
                 </Link>
               )}
               {o.type === "A" && (
                 <p style={{ margin: "16px 0 0" }}>
-                  <a className="text-link" href={advisorHref("au")}>
-                    {ru ? "Документы для Австралии (EN)" : "Check Australian RCBO documents"} →
+                  <a className="text-link" href={(ru ? "/ru" : "") + advisorHref("au")}>
+                    {ru ? "Документы для Австралии" : "Check Australian RCBO documents"} →
                   </a>
                 </p>
               )}

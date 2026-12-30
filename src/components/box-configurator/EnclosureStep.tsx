@@ -5,7 +5,7 @@ import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import { configSeries, seriesByCode, type Material } from "@/data/box-configurator";
 import type { Copy } from "./copy";
-import type { Line } from "./model";
+import { dimensionLabel, type Line } from "./model";
 import s from "./configurator.module.css";
 
 type Props = { line: Line; set: (patch: Partial<Line>) => void; t: Copy; lang: "en" | "ru"; part: "material" | "size" | "all" };
@@ -94,7 +94,7 @@ function SeriesAndSize({ line, set, t, lang }: Omit<Props, "part">) {
           <div className={s.modalContent} onClick={(e) => e.stopPropagation()}>
             <div className={s.modalHeader}>
               <h3>{modalSeries.name[lang]}</h3>
-              <button type="button" className={s.modalClose} onClick={() => setSizeModal(null)} aria-label="Close">×</button>
+              <button type="button" className={s.modalClose} onClick={() => setSizeModal(null)} aria-label={lang === "ru" ? "Закрыть" : "Close"}>×</button>
             </div>
             <div className={s.modalBody}>
               <p className={s.modalLabel}>{t.pickSize}</p>
@@ -104,7 +104,7 @@ function SeriesAndSize({ line, set, t, lang }: Omit<Props, "part">) {
                     <strong>{z.ways}</strong>
                     <span>{t.ways}</span>
                     <small>{z.model}</small>
-                    {z.dims ? <em>{z.dims}</em> : null}
+                    {z.dims ? <em>{dimensionLabel(z.dims, lang)}</em> : null}
                   </button>
                 ))}
               </div>

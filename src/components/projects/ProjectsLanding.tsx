@@ -1,12 +1,13 @@
 import Image from 'next/image';
 import { Link } from '@/i18n/navigation';
-import { mongoliaProject, zimbabweProject } from '@/lib/projects';
+import { mongoliaProject, getZimbabweProject } from '@/lib/projects';
 import { ProjectInquiryActions } from './ProjectInquiryActions';
 import { projectSources } from './project-inquiry';
 import styles from './projects.module.css';
 
 export default function ProjectsLanding({ locale }: { locale: string }) {
   const ru = locale === 'ru';
+  const zimbabweProject = getZimbabweProject(locale);
   const supportItems = ru ? [
     ['Применение', 'Укажите страну поставки и назначение системы, например солнечная станция, накопитель или резервное питание.'],
     ['Оборудование', 'Укажите модель и количество инверторов, напряжение системы и число фаз, если они известны.'],
@@ -53,7 +54,7 @@ export default function ProjectsLanding({ locale }: { locale: string }) {
             <div className={styles.featuredContent}>
               <div className={styles.badgeRow}><span>{ru ? 'Монголия · Улан-Батор' : 'Mongolia · Ulaanbaatar'}</span><span>{ru ? 'Ноябрь 2026' : 'Nov 2026'}</span></div>
               <h3>{ru ? 'Распределительные щиты для солнечной системы с накопителем в Монголии' : mongoliaProject.displayTitle}</h3>
-              <p>{ru ? 'Щиты AC и DC для систем 30 и 20 кВт собраны по однолинейной схеме заказчика.' : 'For the 30 kW and 20 kW systems, TPKELE built the distribution boxes. The customer supplied the inverters, batteries and PV modules.'}</p>
+              <p>{ru ? 'TPKELE собрала щиты переменного и постоянного тока для систем на 30 и 20 кВт по однолинейной схеме заказчика. Инверторы, батареи и фотомодули предоставил заказчик.' : 'For the 30 kW and 20 kW systems, TPKELE built the distribution boxes. The customer supplied the inverters, batteries and PV modules.'}</p>
               <div className={styles.tagRow}>{(ru ? ['Накопители', 'Щиты DC', 'Щиты AC', 'Щиты на заказ'] : mongoliaProject.tags).map((tag) => <span key={tag}>{tag}</span>)}</div>
               <strong className={styles.textLink}>{ru ? 'Смотреть проект' : 'View project'} →</strong>
             </div>
@@ -70,11 +71,11 @@ export default function ProjectsLanding({ locale }: { locale: string }) {
               </dl>
             </div>
             <div className={styles.featuredContent}>
-              <div className={styles.badgeRow}><span>{ru ? 'Зимбабве' : 'Zimbabwe'}</span><span>SIRDC 19/2026</span></div>
-              <h3>{ru ? 'Требования к закупке оборудования для солнечной системы' : 'Zimbabwe Solar PV and Battery Storage Procurement Brief'}</h3>
+              <div className={styles.badgeRow}><span>{zimbabweProject.country}</span><span>SIRDC 19/2026</span></div>
+              <h3>{zimbabweProject.displayTitle}</h3>
               <p>{ru ? 'Разбор перечня оборудования и вопросов к заказчику до подбора конкретных моделей.' : 'Review the buyer’s list and the details to confirm before selecting individual models.'}</p>
-              <div className={styles.tagRow}>{(ru ? ['Солнечная энергетика', 'Накопители', 'Защита AC и DC', 'АВР'] : zimbabweProject.tags).map((tag) => <span key={tag}>{tag}</span>)}</div>
-              <strong className={styles.textLink}>{ru ? 'Смотреть требования (на английском)' : 'Review procurement requirements'} →</strong>
+              <div className={styles.tagRow}>{zimbabweProject.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
+              <strong className={styles.textLink}>{ru ? 'Смотреть требования' : 'Review procurement requirements'} →</strong>
             </div>
           </Link>
         </div>

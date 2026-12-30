@@ -54,7 +54,7 @@ export function ProductsGrid() {
               : "Model or pole count and DIN rail width: \nDestination country and supply voltage: \nSample quantity: \nPlease confirm the order code, app name and gateway requirements. Please share a screenshot of the readings for this model, including kWh if available."}
           />
           <Link className="text-link" href="/guides/wifi-circuit-breaker-buying-guide#sample-request">
-            {ru ? "Проверка образца (EN)" : "Sample checklist"} →
+            {ru ? "Проверка образца" : "Sample checklist"} →
           </Link>
           <Link className="text-link" href="/products/category/mcb/smart-circuit-breaker#manufacturer-questions">
             {ru ? "Вопросы производителю" : "Manufacturer questions"} →

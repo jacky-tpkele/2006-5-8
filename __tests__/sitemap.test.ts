@@ -29,7 +29,7 @@ describe('Sitemap Tests', () => {
       expect(urls).not.toContain(`${origin}/blog/selection-guides`);
       expect(urls).not.toContain(`${origin}/blog/faqs`);
     }
-    expect(urls).not.toContain('https://www.tpkele.com/ru/products/ats');
+    expect(urls).toContain('https://www.tpkele.com/ru/products/ats');
   });
 
   it('should export sitemap function', async () => {
@@ -95,14 +95,16 @@ describe('Sitemap Tests', () => {
     expect(urls.some(url => /\/blog\/(mcb-selection-guide|pv-combiner-box-guide)$/.test(url))).toBe(false);
   });
 
-  it('includes every standard at its final English canonical URL without invented Russian alternatives', async () => {
+  it('includes every standard with reciprocal Russian and English alternatives', async () => {
     const { default: sitemap } = await import('../src/app/sitemap');
     const { standards } = await import('../src/data/standards');
     const entries = await sitemap();
     for (const standard of standards) {
       const entry = entries.find(item => item.url === `https://www.tpkele.com/resources/standards-database/${standard.slug}`);
       expect(entry).toBeDefined();
-      expect(entry?.alternates).toBeUndefined();
+      const ru = 'https://www.tpkele.com/ru/resources/standards-database/' + standard.slug;
+      expect(entry?.alternates?.languages?.ru).toBe(ru);
+      expect(entries.find(item => item.url === ru)?.alternates?.languages?.en).toBe(entry?.url);
     }
     expect(entries.some(entry => entry.url.includes('/electric-standards-database'))).toBe(false);
   });
@@ -114,21 +116,20 @@ describe('Sitemap Tests', () => {
     const urls = entries.map(entry => entry.url);
     expect(new Set(urls).size).toBe(urls.length);
     const verified = getAllGuides().filter(guide => guide.updated || guide.published);
-    expect(entries.filter(entry => entry.lastModified)).toHaveLength(verified.length);
+    expect(entries.filter(entry => entry.lastModified)).toHaveLength(verified.length * 2);
     for (const guide of verified) {
       const entry = entries.find(item => item.url === 'https://www.tpkele.com/guides/' + guide.slug);
       expect(entry?.lastModified).toEqual(new Date((guide.updated ?? guide.published)!));
     }
     expect(urls).toContain('https://www.tpkele.com/ru/projects');
     expect(urls).toContain('https://www.tpkele.com/ru/products/category/rcbo');
-    expect(urls).not.toContain('https://www.tpkele.com/ru/projects/zimbabwe-sirdc-solar-project');
-    expect(urls.filter(url => url.startsWith('https://www.tpkele.com/ru/resources'))).toEqual([
-      'https://www.tpkele.com/ru/resources/buyer-support',
-      'https://www.tpkele.com/ru/resources/faq',
-    ]);
+    expect(urls).toContain('https://www.tpkele.com/ru/projects/zimbabwe-sirdc-solar-project');
+    for (const url of urls.filter(url => url.startsWith('https://www.tpkele.com/resources'))) {
+      expect(urls).toContain(url.replace('/resources', '/ru/resources'));
+    }
     for (const { slug } of getAllGuides()) {
       expect(urls).toContain(`https://www.tpkele.com/guides/${slug}`);
-      expect(urls).not.toContain(`https://www.tpkele.com/ru/guides/${slug}`);
+      expect(urls).toContain(`https://www.tpkele.com/ru/guides/${slug}`);
     }
     expect(urls).toContain('https://www.tpkele.com/products/ats');
     expect(urls).not.toContain('https://www.tpkele.com/rcbo-manufacturer');

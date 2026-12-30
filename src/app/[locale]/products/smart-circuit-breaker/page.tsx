@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       canonical: localizedPath("/products/smart-circuit-breaker", locale),
       languages: alternateLanguages("/products/smart-circuit-breaker"),
     },
-    keywords: [
+    keywords: locale === "ru" ? ["автоматы Wi-Fi", "управление через приложение", "модульные автоматы Tuya", "учёт электроэнергии"] : [
       "Smart circuit breaker manufacturer",
       "WiFi circuit breaker",
       "IoT MCB",
@@ -52,16 +52,17 @@ export default async function SmartMcbPage({ params }: PageProps) {
     inLanguage: locale,
   };
 
+  const ru = locale === "ru";
   const companyIntros = [
-    "TPKELE combines traditional circuit breaker manufacturing expertise with IoT innovation. Our Smart Wi-Fi MCB series brings remote control and real-time monitoring to low-voltage distribution.",
-    "For a private-label order, ask us to match the Tuya Smart app screens, terminal drawing and packaging proof to the sample you approve.",
+    ru ? "В серии автоматов Wi-Fi компания TPKELE сочетает опыт производства автоматических выключателей с технологиями интернета вещей. Это позволяет дистанционно управлять низковольтными цепями и отслеживать их параметры в реальном времени." : "TPKELE combines traditional circuit breaker manufacturing expertise with IoT innovation. Our Smart Wi-Fi MCB series brings remote control and real-time monitoring to low-voltage distribution.",
+    ru ? "Для заказа под своей маркой попросите нас сверить экраны приложения Tuya Smart, схему клемм и макет упаковки с утверждённым образцом." : "For a private-label order, ask us to match the Tuya Smart app screens, terminal drawing and packaging proof to the sample you approve.",
   ];
 
   const companyHighlights = [
-    "Tuya Smart app control and kWh monitoring",
-    "Real-time electrical parameter monitoring via app",
-    "Timer schedules and app controls",
-    "Ask for documentation for your model and destination",
+    ru ? "Управление через Tuya Smart и учёт энергии в кВт·ч" : "Tuya Smart app control and kWh monitoring",
+    ru ? "Контроль параметров сети в приложении в реальном времени" : "Real-time electrical parameter monitoring via app",
+    ru ? "Расписание таймера и управление из приложения" : "Timer schedules and app controls",
+    ru ? "Запросите документы для вашей модели и страны поставки" : "Ask for documentation for your model and destination",
   ];
 
   return (
@@ -70,9 +71,9 @@ export default async function SmartMcbPage({ params }: PageProps) {
       <HeroSection />
       <ProductsGrid />
       <FeaturesGrid />
-      <ApplicationsSection />
+      <ApplicationsSection ru={ru} />
       <CompanySection
-        title="Your Smart Protection Partner"
+        title={ru ? "Умные устройства защиты TPKELE" : "Your Smart Protection Partner"}
         intros={companyIntros}
         highlights={companyHighlights}
         ctaProduct="Smart Wi-Fi MCB"
@@ -80,10 +81,10 @@ export default async function SmartMcbPage({ params }: PageProps) {
       <BeyondSection locale={locale} />
       <section className="section cta-section">
         <div>
-          <p className="eyebrow">Ready to upgrade to smart protection?</p>
-          <h2>Request a Quote for Smart Wi-Fi MCB</h2>
+          <p className="eyebrow">{ru ? "Планируете установить умные автоматы?" : "Ready to upgrade to smart protection?"}</p>
+          <h2>{ru ? "Узнайте цену автоматов с Wi-Fi" : "Request a Quote for Smart Wi-Fi MCB"}</h2>
         </div>
-        <InquiryModal triggerLabel="Get Quote" triggerClassName="btn primary" intent="quote" product="Smart Wi-Fi MCB" />
+        <InquiryModal triggerLabel={ru ? "Запросить цену" : "Get Quote"} triggerClassName="btn primary" intent="quote" product="Smart Wi-Fi MCB" />
       </section>
       <ConfiguratorCta locale={locale} item="smart-mcb" />
     </main>

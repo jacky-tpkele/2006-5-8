@@ -7,7 +7,7 @@ export function buyerAction(slug: string, section: string, block: RichBlock, loc
   if (slug === "rcbo-australia-new-zealand-selection-guide" && section === "buy" && block.kind === "purchaseSteps") {
     return {
       ...block,
-      items: block.items.map(item => item.step === "STEP 4" && item.href === "/contact" ? {
+      items: block.items.map(item => (item.step === "STEP 4" || item.step === "ШАГ 4") && item.href === "/contact" ? {
         step: ru ? "ШАГ 4" : item.step,
         title: ru ? "Цены на образцы и партию" : "Sample and bulk pricing",
         sub: ru ? "Укажите количество по каждому номиналу" : "List quantities by RCBO rating",

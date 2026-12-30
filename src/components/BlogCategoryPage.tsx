@@ -16,9 +16,15 @@ export async function blogCategoryMetadata(props: BlogListingProps, category: Bl
   const { locale, alternates, pageSuffix, matchCount } = await blogListing(props, category);
   const t = await getTranslations({ locale, namespace: "blog" });
   const label = getBlogCategoryLabel(category, (key) => t(key));
+  const title = `${label}${pageSuffix} - ${locale === "ru" ? "Блог TPKELE" : "TPKELE Blog"}`;
+  const description = getBlogCategoryDescription(category, (key) => t(key));
   return {
-    title: { absolute: `${label}${pageSuffix} - TPKELE Blog` },
-    description: getBlogCategoryDescription(category, (key) => t(key)),
+    title: { absolute: title },
+    description,
+    ...(locale === "ru" ? {
+      openGraph: { title, description, url: alternates.canonical, locale: "ru_RU" },
+      twitter: { title, description },
+    } : {}),
     alternates,
     ...(matchCount === 0 ? { robots: { index: false, follow: true } } : {}),
   };
@@ -40,7 +46,7 @@ export async function BlogCategoryPage(props: BlogListingProps & { category: Blo
         parents={[{ label: t("breadcrumbBlog"), href: "/blog" }]}
       />
       <section className="section">
-        <nav aria-label="Blog categories" className="category-strip" style={{ marginBottom: 24 }}>
+        <nav aria-label={locale === "ru" ? "Рубрики блога" : "Blog categories"} className="category-strip" style={{ marginBottom: 24 }}>
           <Link href="/blog" className="category-chip">
             {t("allFilter")} <span style={{ opacity: 0.6, marginLeft: 4 }}>({counts.all || 0})</span>
           </Link>
@@ -62,7 +68,7 @@ export async function BlogCategoryPage(props: BlogListingProps & { category: Blo
             <p>{getBlogCategoryDescription(category, tr)}</p>
           </div>
           <div className="bh-intro-count">
-            {matchCount}
+            {locale === "ru" ? null : matchCount}
             <small>{t("articlesCount", { count: matchCount })}</small>
           </div>
         </div>

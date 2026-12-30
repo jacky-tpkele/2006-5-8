@@ -28,7 +28,7 @@ export function RelatedArticles({ ru }: { ru: boolean }) {
   return (
     <section className="section muted">
       <div className="section-heading centered">
-        <p className="eyebrow">{ru ? "Материалы на английском языке" : "Related reading"}</p>
+        <p className="eyebrow">{ru ? "Материалы по теме" : "Related reading"}</p>
         <h2>{ru ? "Руководства и статьи о DC MCB" : "DC MCB guides and articles"}</h2>
       </div>
       <div className="features-grid">

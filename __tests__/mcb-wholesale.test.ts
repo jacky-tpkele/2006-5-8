@@ -1,5 +1,6 @@
 import { expect, it, jest } from "@jest/globals";
 import { mcbManufacturer as data } from "@/app/[locale]/_manufacturer/data-mcb";
+import translations from "@/app/[locale]/_manufacturer/content.ru.json";
 import { purchaseReferences } from "@/app/[locale]/_manufacturer/purchase-reference";
 import { buildManufacturerJsonLd, manufacturerMetadata } from "@/app/[locale]/_manufacturer/schema";
 import { findProduct, site } from "@/data/site";
@@ -14,9 +15,12 @@ it.each(["en", "ru"] as const)("MCB purchasing page preserves order paths and se
   expect(meta.description).toContain(locale === "ru" ? "минимальную партию" : "minimums per model");
   const [page, faq] = buildManufacturerJsonLd(data, locale)["@graph"];
   expect(page).toMatchObject({ url, name: meta.title, description: meta.description });
+  const expected = locale === "ru" ? translations["mcb-manufacturer"].faq : data.faq;
+  expect(expected).toHaveLength(data.faq.length);
+  expect(expected.every(({ q, a }) => /[А-Яа-я]/.test(q) && /[А-Яа-я]/.test(a))).toBe(locale === "ru");
   expect(faq).toMatchObject({
     "@type": "FAQPage",
-    mainEntity: expect.arrayContaining(data.faq.map(({ q, a }) => expect.objectContaining({
+    mainEntity: expect.arrayContaining(expected.map(({ q, a }) => expect.objectContaining({
       name: q, acceptedAnswer: { "@type": "Answer", text: a },
     }))),
   });

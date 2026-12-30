@@ -1,6 +1,8 @@
-import { faq } from "./data";
+import { faq as enRows } from "./data";
+import { faq as ruRows } from "./data.ru";
 
-export function FAQSection() {
+export function FAQSection({ ru = false }: { ru?: boolean }) {
+  const faq = ru ? ruRows : enRows;
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -21,8 +23,8 @@ export function FAQSection() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <div className="section-heading centered">
-        <p className="eyebrow">Buyer FAQ</p>
-        <h2>DC SPD — Common Questions</h2>
+        <p className="eyebrow">{ru ? "Вопросы покупателей" : "Buyer FAQ"}</p>
+        <h2>{ru ? "Частые вопросы об УЗИП постоянного тока" : "DC SPD — Common Questions"}</h2>
       </div>
       <div className="faq-list">
         {faq.map((item) => (

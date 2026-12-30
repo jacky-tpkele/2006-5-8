@@ -102,7 +102,7 @@ export function ConfiguratorPage({ locale }: { locale: string }) {
     <main className={s.page}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      <nav className="slim-breadcrumb" aria-label="Breadcrumb">
+      <nav className="slim-breadcrumb" aria-label={lang === "ru" ? "Навигация по разделам" : "Breadcrumb"}>
         <Link href="/">{nav.home}</Link>
         <span aria-hidden="true">/</span>
         <Link href="/products">{nav.products}</Link>

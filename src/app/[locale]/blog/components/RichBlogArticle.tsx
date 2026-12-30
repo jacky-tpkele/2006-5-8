@@ -1,11 +1,12 @@
+import { findProduct } from "@/data/site";
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import { Fragment } from "react";
 import { InquiryModal } from "@/components/InquiryModal";
 import { ConfiguratorCta, anyCtaItemForProduct } from "@/components/box-configurator/ConfiguratorLink";
 import OnThisPage from "@/components/technical-guide/OnThisPage";
-import { findProduct } from "@/data/site";
-import { blogInquiryProduct, resolveBlogJourney } from "@/lib/blog-links";
+import { getProduct } from "@/lib/i18n";
+import { blogInquiryProduct, blogProductLabel, localizedBlogHtml, resolveBlogJourney, russianBlogInline } from "@/lib/blog-links";
 import { GuideProductLinks } from "@/components/GuideProductLinks";
 import { buyerGuide } from "@/data/buyer-guides";
 import {
@@ -37,20 +38,32 @@ type RichBlogArticleProps = {
   locale: string;
 };
 
-function renderBlock(block: RichBlock, index: number) {
+function inline(text: string, locale: string) {
+  const html = locale === "ru" && russianBlogInline(text);
+  return html ? <span dangerouslySetInnerHTML={{ __html: html }} /> : text;
+}
+
+function renderBlock(block: RichBlock, index: number, locale: string) {
+  // Let the locale-aware Link component handle CMS buttons that store a full site URL.
+  const destination = (href: string) => locale === "ru"
+    ? href.replace(/^https:\/\/(?:www\.)?tpkele\.com(?=\/(?:products|guides|resources|blog|contact)(?:[/?#]|$))/, "")
+    : href;
+  const markup = (html = "") => ({
+    __html: locale === "ru" && !html.includes("<") ? russianBlogInline(html) ?? html : localizedBlogHtml(html, locale),
+  });
   switch (block.kind) {
     case "p":
-      return <p key={index} dangerouslySetInnerHTML={{ __html: block.html }} />;
+      return <p key={index} dangerouslySetInnerHTML={markup(block.html)} />;
 
     case "h3":
-      return <h3 key={index}>{(block as any).text}</h3>;
+      return <h3 key={index}>{inline(block.text, locale)}</h3>;
 
     case "list":
       const ListTag = (block as any).ordered ? "ol" : "ul";
       return (
         <ListTag key={index}>
           {(block as any).items.map((item: string, i: number) => (
-            <li key={i} dangerouslySetInnerHTML={{ __html: item }} />
+            <li key={i} dangerouslySetInnerHTML={markup(item)} />
           ))}
         </ListTag>
       );
@@ -65,8 +78,8 @@ function renderBlock(block: RichBlock, index: number) {
       const calloutClass = `blog-rich__callout blog-rich__callout--${calloutBlock.tone || "info"}`;
       return (
         <div className={calloutClass} key={index}>
-          {calloutBlock.title && <strong>{calloutBlock.title}</strong>}
-          <div dangerouslySetInnerHTML={{ __html: calloutBlock.html }} />
+          {calloutBlock.title && <strong>{inline(calloutBlock.title, locale)}</strong>}
+          <div dangerouslySetInnerHTML={markup(calloutBlock.html)} />
         </div>
       );
 
@@ -75,9 +88,9 @@ function renderBlock(block: RichBlock, index: number) {
         <div className="blog-rich__grid2" key={index}>
           {block.items.map((item) => (
             <div className="blog-rich__tile" key={item.title}>
-              <strong dangerouslySetInnerHTML={{ __html: item.title }} />
+              <strong dangerouslySetInnerHTML={markup(item.title)} />
               {item.lines.map((line, i) => (
-                <span key={i} dangerouslySetInnerHTML={{ __html: line }} />
+                <span key={i} dangerouslySetInnerHTML={markup(line)} />
               ))}
             </div>
           ))}
@@ -103,7 +116,7 @@ function renderBlock(block: RichBlock, index: number) {
             blurDataURL="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiNmNWY1ZjUiLz48L3N2Zz4="
             style={{ width: '100%', height: 'auto' }}
           />
-          {block.caption && !/^img-\d+$/i.test(block.caption.trim()) && <figcaption>{block.caption}</figcaption>}
+          {block.caption && !/^img-\d+$/i.test(block.caption.trim()) && <figcaption>{inline(block.caption, locale)}</figcaption>}
         </figure>
       );
 
@@ -112,8 +125,8 @@ function renderBlock(block: RichBlock, index: number) {
         <div className="blog-rich__grid2" key={index}>
           {block.items.map((item) => (
             <div className="blog-rich__tile" key={item.label}>
-              <strong dangerouslySetInnerHTML={{ __html: item.label }} />
-              <span dangerouslySetInnerHTML={{ __html: item.text }} />
+              <strong dangerouslySetInnerHTML={markup(item.label)} />
+              <span dangerouslySetInnerHTML={markup(item.text)} />
             </div>
           ))}
         </div>
@@ -127,7 +140,7 @@ function renderBlock(block: RichBlock, index: number) {
               <tr>
                 {block.head.map((cell) => (
                   <th scope="col" key={cell}>
-                    {cell}
+                    {inline(cell, locale)}
                   </th>
                 ))}
               </tr>
@@ -136,7 +149,7 @@ function renderBlock(block: RichBlock, index: number) {
               {block.rows.map((row, rowIndex) => (
                 <tr key={rowIndex}>
                   {row.map((cell, cellIndex) => (
-                    <td key={cellIndex}>{cell}</td>
+                    <td key={cellIndex}>{inline(cell, locale)}</td>
                   ))}
                 </tr>
               ))}
@@ -151,9 +164,9 @@ function renderBlock(block: RichBlock, index: number) {
         <div className="blog-rich__contextAction" key={index}>
           <div>
             <strong>{block.title}</strong>
-            <p>{block.text}</p>
+            <p>{inline(block.text, locale)}</p>
           </div>
-          <Link href={block.href}>{block.label}</Link>
+          <Link href={destination(block.href)}>{block.label}</Link>
         </div>
       );
 
@@ -163,11 +176,11 @@ function renderBlock(block: RichBlock, index: number) {
           {block.items
             .filter((item) => item.href)
             .map((item) => (
-              <Link href={item.href} key={item.href}>
+              <Link href={destination(item.href)} key={item.href}>
                 <span className="num">{item.index}</span>
                 <div>
-                  <strong>{item.title}</strong>
-                  <small>{item.sub}</small>
+                  <strong>{inline(item.title, locale)}</strong>
+                  <small>{inline(item.sub, locale)}</small>
                 </div>
               </Link>
             ))}
@@ -181,9 +194,9 @@ function renderBlock(block: RichBlock, index: number) {
           <div>
             <p className="blog-rich__eyebrow">{block.eyebrow}</p>
             <h3>{block.title}</h3>
-            <p>{block.text}</p>
+            <p>{inline(block.text, locale)}</p>
           </div>
-          <Link className="blog-rich__button" href={block.href}>
+          <Link className="blog-rich__button" href={destination(block.href)}>
             {block.label}
           </Link>
         </div>
@@ -194,8 +207,8 @@ function renderBlock(block: RichBlock, index: number) {
         <div className="blog-rich__grid3" key={index}>
           {block.items.map((item) => (
             <div className="blog-rich__tile" key={item.title}>
-              <strong>{item.title}</strong>
-              <span>{item.text}</span>
+              <strong>{inline(item.title, locale)}</strong>
+              <span>{inline(item.text, locale)}</span>
             </div>
           ))}
         </div>
@@ -209,9 +222,9 @@ function renderBlock(block: RichBlock, index: number) {
             {block.items
               .filter((item) => item.href)
               .map((item) => (
-                <Link href={item.href} key={item.href}>
-                  <strong>{item.title}</strong>
-                  <span>{item.text}</span>
+                <Link href={destination(item.href)} key={item.href}>
+                  <strong>{inline(item.title, locale)}</strong>
+                  <span>{inline(item.text, locale)}</span>
                 </Link>
               ))}
           </div>
@@ -224,10 +237,10 @@ function renderBlock(block: RichBlock, index: number) {
           {block.items
             .filter((item) => item.href)
             .map((item) => (
-              <Link href={item.href} key={item.href}>
+              <Link href={destination(item.href)} key={item.href}>
                 <span>{item.step}</span>
-                <strong>{item.title}</strong>
-                <small>{item.sub}</small>
+                <strong>{inline(item.title, locale)}</strong>
+                <small>{inline(item.sub, locale)}</small>
               </Link>
             ))}
         </div>
@@ -252,14 +265,16 @@ export default function RichBlogArticle({
   categoryHref,
   locale,
 }: RichBlogArticleProps) {
+  const ru = locale === "ru";
   const toc = getRichArticleToc(article);
   const journey = resolveBlogJourney(article.journey, article.sections);
   const quickLinks = article.quickNavigator?.cards?.filter((card) => card.href) ?? [];
 
   const related = article.relatedProducts
-    .map((slug) => findProduct(slug))
-    .filter((product): product is NonNullable<ReturnType<typeof findProduct>> => Boolean(product));
-  const inquiryProduct = buyerGuide(article.slug)?.product ?? blogInquiryProduct(related);
+    .map((slug) => locale === "ru" ? getProduct(slug, locale) : findProduct(slug))
+    .filter((product): product is NonNullable<ReturnType<typeof getProduct>> => Boolean(product));
+  const product = buyerGuide(article.slug)?.product ?? blogInquiryProduct(related);
+  const inquiryProduct = product && blogProductLabel(product, locale);
 
   const formattedDate = new Intl.DateTimeFormat(locale, {
     month: "long",
@@ -269,7 +284,7 @@ export default function RichBlogArticle({
 
   return (
     <main className="blog-rich">
-      <nav className="blog-rich__crumbs" aria-label="Breadcrumb">
+      <nav className="blog-rich__crumbs" aria-label={ru ? "Навигационная цепочка" : "Breadcrumb"}>
         <Link href="/">{labels.home}</Link>
         <span aria-hidden="true">/</span>
         <Link href="/blog">{labels.blog}</Link>
@@ -289,13 +304,13 @@ export default function RichBlogArticle({
         <div className="blog-rich__meta">
           <time dateTime={article.date}>{formattedDate}</time>
           <span>
-            {article.readingTime} min read
+            {article.readingTime} {ru ? "мин на чтение" : "min read"}
           </span>
         </div>
         <p className="blog-rich__lead">{article.lead}</p>
         {article.complianceNote ? (
           <div className="blog-rich__notice">
-            <strong>Compliance note:</strong> {article.complianceNote}
+            <strong>{ru ? "Соответствие требованиям." : "Compliance note:"}</strong> {inline(article.complianceNote, locale)}
           </div>
         ) : null}
       </header>
@@ -334,9 +349,9 @@ export default function RichBlogArticle({
         <article className="blog-rich__content">
           {article.sections.map((section) => (
             <section id={section.id} key={section.id}>
-              <h2>{section.heading}</h2>
+              <h2>{inline(section.heading, locale)}</h2>
               {section.blocks.map((block, blockIndex) =>
-                renderBlock(buyerAction(article.slug, section.id, block, locale), blockIndex))}
+                renderBlock(buyerAction(article.slug, section.id, block, locale), blockIndex, locale))}
             </section>
           ))}
 
@@ -359,7 +374,7 @@ export default function RichBlogArticle({
           {/* Official References 区块：只在有内容时显示 */}
           {article.references && article.references.length > 0 && (
             <section className="blog-rich__references">
-              <h2>Official References</h2>
+              <h2>{ru ? "Официальные источники" : "Official References"}</h2>
               <ul>
                 {article.references.map((ref) => (
                   <li key={ref.url}>
@@ -373,19 +388,23 @@ export default function RichBlogArticle({
           )}
 
           <div className="blog-rich__backTop">
-            <a href="#top">↑ Back to top</a>
+            <a href="#top">↑ {ru ? "К началу статьи" : "Back to top"}</a>
           </div>
 
           {/* Technical Disclaimer：固定显示通用免责声明 */}
           <footer className="blog-rich__footer">
             <p>
-              <strong>Technical disclaimer:</strong> This guide provides general technical principles for product selection and application. Final specifications must be determined by a qualified electrical engineer based on actual site conditions, local electrical codes, load characteristics, and installation environment. TPKELE is not liable for damages resulting from improper product selection, installation, or use. Always verify compliance with applicable standards (IEC, UL, AS/NZS, etc.) and consult local authorities before installation.
+              {ru ? (
+                <><strong>Важное замечание.</strong> В статье изложены общие принципы выбора и применения оборудования. Окончательные характеристики определяет квалифицированный инженер-электрик с учётом условий на объекте, местных электротехнических норм, особенностей нагрузки и условий монтажа. TPKELE не несёт ответственности за ущерб, вызванный неправильным выбором, установкой или эксплуатацией оборудования. Перед монтажом проверьте соответствие применимым стандартам (IEC, UL, AS/NZS и др.) и проконсультируйтесь с местными надзорными органами.</>
+              ) : (
+                <><strong>Technical disclaimer:</strong> This guide provides general technical principles for product selection and application. Final specifications must be determined by a qualified electrical engineer based on actual site conditions, local electrical codes, load characteristics, and installation environment. TPKELE is not liable for damages resulting from improper product selection, installation, or use. Always verify compliance with applicable standards (IEC, UL, AS/NZS, etc.) and consult local authorities before installation.</>
+              )}
             </p>
           </footer>
         </article>
 
         <aside className="blog-rich__toc" aria-label={labels.onThisPage}>
-          <OnThisPage items={toc} offset={140} />
+          <OnThisPage items={toc} offset={140} ru={ru} />
         </aside>
       </div>
 
@@ -393,13 +412,13 @@ export default function RichBlogArticle({
         <p className="blog-rich__actionTitle">{labels.nextBuyerStep}</p>
         <div className="blog-rich__actionLinks">
           {related.length === 1 ? (
-            <Link href={`/products/${related[0].slug}`}>View {related[0].shortName}</Link>
+            <Link href={`/products/${related[0].slug}`}>{ru ? related[0].name : `View ${related[0].shortName}`}</Link>
           ) : (
-            <Link href="/products">Browse Products</Link>
+            <Link href="/products">{ru ? "Каталог продукции" : "Browse Products"}</Link>
           )}
-          <Link href="/resources/market-access-advisor">Check Market Access</Link>
-          <Link href="/resources/buyer-support">Prepare Documents</Link>
-          <Link href="/contact">Ask TPKELE</Link>
+          <Link href="/resources/market-access-advisor">{ru ? "Проверить требования рынка" : "Check Market Access"}</Link>
+          <Link href="/resources/buyer-support">{ru ? "Подготовить документы" : "Prepare Documents"}</Link>
+          <Link href="/contact">{ru ? "Задать вопрос TPKELE" : "Ask TPKELE"}</Link>
         </div>
       </aside>
 

@@ -2,7 +2,7 @@
 
 import { componentById } from "@/data/box-configurator";
 import type { Copy } from "./copy";
-import { chosenSize, lineTitle, usedModules, type Line } from "./model";
+import { chosenSize, dimensionLabel, lineTitle, usedModules, type Line } from "./model";
 import { DeviceShape } from "./DeviceShape";
 import s from "./configurator.module.css";
 
@@ -42,7 +42,7 @@ export function QuoteList({ lines, lang, t, onEdit, onRemove, onRequest, showReq
                 <small>
                   {l.material === "abs" ? "ABS" : "Metal"}
                   {c && l.flow !== "empty" ? ` · ${c.size.model}` : ""}
-                  {l.flow !== "empty" ? ` · ${usedModules(l)} ${t.modules}` : c?.size.dims ? ` · ${c.size.dims}` : ""}
+                  {l.flow !== "empty" ? ` · ${usedModules(l)} ${t.modules}` : c?.size.dims ? ` · ${dimensionLabel(c.size.dims, lang)}` : ""}
                 </small>
                 {l.items.length ? (
                   <ul className={s.quoteParts}>

@@ -1,3 +1,4 @@
+import { localizeManufacturer } from "./localize";
 import type { Metadata } from "next";
 import { alternateLanguages, localizedPath } from "@/lib/locale-path";
 import { pageTitle } from "@/lib/search-metadata";
@@ -28,7 +29,8 @@ export function manufacturerMetadata(data: ManufacturerData, locale: string): Me
   };
 }
 
-export function buildManufacturerJsonLd(data: ManufacturerData, locale = "en") {
+export function buildManufacturerJsonLd(source: ManufacturerData, locale = "en") {
+  const data = localizeManufacturer(source, locale);
   const { title, description, url: pageUrl } = searchCopy(data, locale);
   const absolute = (href: string) =>
     href.startsWith("http") ? href : site.url + localizedPath(href, locale);

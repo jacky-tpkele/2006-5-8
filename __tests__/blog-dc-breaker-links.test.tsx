@@ -28,7 +28,7 @@ it.each(["en", "ru"])("offers the comparison, both model paths and battery check
   expect(hrefs.sort()).toEqual([
     guide + "#dc-mcb-vs-mccb", "/products/dc-mccb", "/products/dc-mcb", guide + "#battery-breaker-rfq",
   ].sort());
-  expect(html).toContain(locale === "en" ? "Compare DC MCB vs MCCB" : "Сравнить DC MCB и MCCB (EN)");
+  expect(html).toContain(locale === "en" ? "Compare DC MCB vs MCCB" : "Сравнить DC MCB и MCCB");
   expect(html).toContain(locale === "en" ? "PVM3 DC MCCB" : "DC MCCB серии PVM3");
   expect(findProduct("dc-mccb")?.series).toBe("PVM3");
   expect(getGuideBySlug("dc-mcb-selection-guide")?.sections.map(s => s.id)).toEqual(

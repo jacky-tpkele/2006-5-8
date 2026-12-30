@@ -3,6 +3,7 @@
 import * as React from "react";
 import { Link } from "@/i18n/navigation";
 import type { ComponentDef } from "@/data/box-configurator";
+import { optionLabel } from "./model";
 import type { Copy } from "./copy";
 import { Stepper } from "./Stepper";
 import { DeviceShape } from "./DeviceShape";
@@ -63,7 +64,7 @@ export function ComponentConfigModal({ def, initialSpecs, initialQty, lang, t, i
               ) : null}
             </div>
           </div>
-          <button type="button" className={s.modalClose} onClick={onCancel} aria-label="Close">
+          <button type="button" className={s.modalClose} onClick={onCancel} aria-label={lang === "ru" ? "Закрыть" : "Close"}>
             ×
           </button>
         </div>
@@ -85,7 +86,7 @@ export function ComponentConfigModal({ def, initialSpecs, initialQty, lang, t, i
                       onClick={() => setSpecs({ ...specs, [g.key]: o.v })}
                     >
                       <span className={s.optV}>
-                        {o.v}
+                        {optionLabel(o.v, lang)}
                         {o.tier ? <Tier n={o.tier} /> : null}
                       </span>
                       {o.note ? <span className={s.optNote}>{o.note[lang]}</span> : null}

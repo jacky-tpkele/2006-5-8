@@ -1,12 +1,14 @@
 import { Link } from "@/i18n/navigation";
-import { applications } from "./data";
+import { applications as enRows } from "./data";
+import { applications as ruRows } from "./data.ru";
 
-export function ApplicationsSection() {
+export function ApplicationsSection({ ru = false }: { ru?: boolean }) {
+  const applications = ru ? ruRows : enRows;
   return (
     <section className="section">
       <div className="section-heading centered">
-        <p className="eyebrow">Applications</p>
-        <h2>Where AC SPDs Are Used</h2>
+        <p className="eyebrow">{ru ? "Применение" : "Applications"}</p>
+        <h2>{ru ? "Где применяют УЗИП переменного тока" : "Where AC SPDs Are Used"}</h2>
       </div>
       <div className="features-grid">
         {applications.map((app) => (

@@ -48,7 +48,7 @@ export function QuoteComparison({ ru }: { ru: boolean }) {
           </p>
           <div className={styles.next}>
             <Link className={styles.link} href="/guides/pv-combiner-box-guide#combiner-box-rfq">
-              {ru ? "Запрос на щит (EN)" : "Combiner box checklist"} →
+              {ru ? "Запрос на щит" : "Combiner box checklist"} →
             </Link>
             <a className={styles.link} href="#solar-inquiry">
               {ru ? "Запросить расчёт" : "Request a quote"} →

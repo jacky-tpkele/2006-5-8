@@ -1,6 +1,7 @@
+import { articles as ruArticles } from "./data.ru";
 import { Link } from "@/i18n/navigation";
 
-const articles = [
+const enArticles = [
   {
     href: "/guides/dc-spd-selection-guide",
     title: "DC SPD Selection Guide for PV Surge Protection",
@@ -21,19 +22,20 @@ const articles = [
   },
 ];
 
-export function RelatedArticles() {
+export function RelatedArticles({ ru = false }: { ru?: boolean }) {
+  const articles = ru ? enArticles.map((article, i) => ({ ...article, ...ruArticles[i] })) : enArticles;
   return (
     <section className="section muted">
       <div className="section-heading centered">
-        <p className="eyebrow">Related Reading</p>
-        <h2>DC SPD Guides & Articles</h2>
+        <p className="eyebrow">{ru ? "Читайте также" : "Related Reading"}</p>
+        <h2>{ru ? "Руководства и статьи об УЗИП постоянного тока" : "DC SPD Guides & Articles"}</h2>
       </div>
       <div className="features-grid">
         {articles.map((a) => (
           <Link href={a.href} className="feature-card" key={a.href} style={{ textDecoration: "none" }}>
             <h3>{a.title}</h3>
             <p>{a.description}</p>
-            <span className="text-link">Read article →</span>
+            <span className="text-link">{ru ? "Читать статью →" : "Read article →"}</span>
           </Link>
         ))}
       </div>

@@ -123,11 +123,11 @@ export const guideInquiries: Readonly<Record<string, Checklist | undefined>> = {
   },
 };
 
-export function guideMessage(list: Checklist, selected: readonly string[]) {
+export function guideMessage(list: Checklist, selected: readonly string[], ru = false) {
   const requests = list.documents.filter((line) => selected.includes(line));
   return [
-    list.introduction ?? "Please quote the following project and confirm the exact model.",
-    ...["Destination country", ...list.details].map((field) => field + ": "),
-    ...(requests.length ? ["", "Please also confirm availability of:", ...requests.map((line) => "- " + line)] : []),
+    list.introduction ?? (ru ? "Просим рассчитать стоимость по проекту и подтвердить точную модель." : "Please quote the following project and confirm the exact model."),
+    ...[ru ? "Страна поставки" : "Destination country", ...list.details].map((field) => field + ": "),
+    ...(requests.length ? ["", ru ? "Также просим предоставить следующие сведения" : "Please also confirm availability of:", ...requests.map((line) => "- " + line)] : []),
   ].join("\n");
 }

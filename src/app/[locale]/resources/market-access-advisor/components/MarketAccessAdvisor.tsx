@@ -4,12 +4,23 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { InquiryModal } from "@/components/InquiryModal";
 import { advisorMarkup } from "./template";
+import messages from "./messages.ru.json";
 import { advisorStyles } from "./styles";
 import { initMarketAccessAdvisor, type AdvisorDraft } from "./initAdvisor";
 
 const markup = { __html: advisorMarkup };
 
-export default function MarketAccessAdvisor() {
+// Translate the static shell before rendering. Keep original option values for saved links.
+const labels: Record<string, string> = messages;
+const ruMarkup = {
+  __html: advisorMarkup
+    .replace(/<option>([^<]+)</g, '<option value="$1">$1<')
+    .replace(/>(\s*)([^<>]*?\S)(\s*)</g, (_, before, text, after) =>
+      ">" + before + (labels[text] ?? text) + after + "<")
+    .replace(/placeholder="([^"]+)"/g, (_, text) => 'placeholder="' + (labels[text] ?? text) + '"'),
+};
+
+export default function MarketAccessAdvisor({ ru = false }: { ru?: boolean }) {
   const rootRef = useRef<HTMLDivElement>(null);
 
   const [draft, setDraft] = useState<AdvisorDraft>();
@@ -22,7 +33,7 @@ export default function MarketAccessAdvisor() {
     return () => {
       if (typeof cleanup === "function") cleanup();
     };
-  }, []);
+  }, [ru]);
 
   return (
     <>
@@ -50,6 +61,16 @@ export default function MarketAccessAdvisor() {
   margin: 0;
   color: #111 !important;
 }
+.market-access-advisor:lang(ru) { overflow-wrap: anywhere; }
+.market-access-advisor:lang(ru) .hero h1,
+.market-access-advisor:lang(ru) .badge,
+.market-access-advisor:lang(ru) .product-button-main strong,
+.market-access-advisor:lang(ru) .country-button .left span {
+  white-space: normal !important;
+}
+.market-access-advisor:lang(ru) .parameter-field { min-width: 0; }
+.market-access-advisor:lang(ru) .parameter-field select { width: 100%; }
+.market-access-advisor:lang(ru) .parameter-grid { grid-template-columns: minmax(0,1fr); }
 @media (max-width: 1100px) {
   .market-access-advisor .hero h1 {
     white-space: normal !important;
@@ -58,20 +79,22 @@ export default function MarketAccessAdvisor() {
         }}
       />
       <div
+        key={ru ? "ru" : "en"}
+        lang={ru ? "ru" : "en"}
         id="advisor"
         ref={rootRef}
         className="market-access-advisor"
         data-tpkele-market-access-advisor="checklist"
-        dangerouslySetInnerHTML={markup}
+        dangerouslySetInnerHTML={ru ? ruMarkup : markup}
       />
       {slot && draft && createPortal(
         <InquiryModal
           triggerClassName="action secondary"
-          triggerLabel="Ask a TPKELE Engineer"
+          triggerLabel={ru ? "Спросить инженера TPKELE" : "Ask a TPKELE Engineer"}
           intent="technical"
-          title="Request a market and model check"
+          title={ru ? "Запрос проверки модели и требований рынка" : "Request a market and model check"}
           product={draft.product}
-          initialSubject="Market access document request"
+          initialSubject={ru ? "Запрос документов для выхода на рынок" : "Market access document request"}
           initialMessage={draft.message}
         />, slot,
       )}

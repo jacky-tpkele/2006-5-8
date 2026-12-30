@@ -170,6 +170,13 @@ for (const path of paths) {
   // Live CMS posts can be generated on demand and have no local HTML at build time.
   if (!routes[route]) continue;
   const html = read("server/app" + route + ".html");
+  if (route.startsWith("/ru/") || route === "/ru") {
+    const sw = rendered(html);
+    assert(sw.includes('rel="canonical" href="https://www.tpkele.com' + route + '"'), "Russian canonical: " + path);
+    assert(sw.includes('hrefLang="ru" href="https://www.tpkele.com' + route + '"') ||
+      sw.includes('hreflang="ru" href="https://www.tpkele.com' + route + '"'), "Missing Russian alternate: " + path);
+    assert.doesNotMatch(sw, /Читать на английском|Материалы на английском языке|Technical Insights &amp; Buyer Guides|\(англ\.\)/, "Stale language label: " + path);
+  }
   const title = html.match(/<title>([^<]+)<\/title>/)?.[1];
   assert(title && (title.match(/\bTPKELE\b/gi) ?? []).length <= 1, "Missing or duplicated title: " + path);
   assert.equal((html.match(/<h1\b/g) ?? []).length, 1, "Expected one main heading on " + path);
@@ -264,24 +271,27 @@ for (const locale of ["en", "ru"]) {
       "Missing model-specific voltage, metering data or guide " + locale + "/" + slug);
   }
   assert(paths.includes(guide), "Missing canonical combiner box guide");
-  // The /ru navigation shell and legacy redirects still work while the
-  // article itself is in English. Only the canonical article is advertised.
+  // Both guide editions must be discoverable and canonical in their own language.
+
   for (const path of guidePaths) {
     // Count actual rendered elements, excluding data serialized by React.
     const article = rendered(appPage(locale, path));
     const address = prefix + path;
-    assert(article.includes('rel="canonical" href="https://www.tpkele.com' + path + '"'), "Guide canonical: " + prefix + path);
+    assert(article.includes('rel="canonical" href="https://www.tpkele.com' + address + '"'), "Guide canonical: " + prefix + path);
     assert.equal((article.match(/<h1\b/g) ?? []).length, 1, "Missing guide title: " + prefix + path);
-    assert(!paths.includes("/ru" + path), "Duplicate English guide: " + path);
+    assert(paths.includes(address), "Missing localized guide: " + address);
+    if (locale === "ru") {
+      assert.match(JSDOM.fragment(article).querySelector("h1")?.textContent ?? "", /[А-Яа-я]/, "English title on " + address);
+    }
     assert.equal((article.match(/\sid="model-details"/g) ?? []).length, 1, "Missing or duplicate model details: " + address);
     assert.equal((article.match(/<a\b[^>]*\sclass="next-step-card"[^>]*>/g) ?? []).length, 4,
       "Expected four next-step cards: " + address);
-    assert.match(article, /<a\b[^>]*\shref="\/resources\/buyer-support#upload"/, "Missing file upload link: " + address);
+    assert(article.includes('href="' + prefix + '/resources/buyer-support#upload"'), "Missing file upload link: " + address);
     assert.doesNotMatch(article.replace(/%2f/gi, "/"), /\/images\/(?:guides\/|blog\/smart-distribution-monitoring-concept\.webp)/i,
       "Retired guide image: " + address);
     if (checklistGuides.has(path)) {
       assert.equal((article.match(/<fieldset\b/g) ?? []).length, 1, "Missing or duplicate buyer checklist: " + address);
-      assert(article.includes("Review quote request"), "Missing review action: " + address);
+      assert(article.includes(locale === "ru" ? "Проверить запрос" : "Review quote request"), "Missing review action: " + address);
     }
   }
   for (const family of ["dc-spd", "ac-spd", "smart-circuit-breaker"]) {

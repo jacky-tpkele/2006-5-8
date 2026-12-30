@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title: pageTitle(content.seoTitle),
     description: content.seoDescription,
-    keywords: content.seoKeywords,
+    keywords: locale === "ru" ? [content.seoTitle, content.hero] : content.seoKeywords,
     alternates: {
       canonical,
       languages: alternateLanguages("/products/category/rcbo"),
@@ -62,7 +62,7 @@ export default async function RcboCategoryPage({ params }: PageProps) {
     <main>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      <nav className="slim-breadcrumb" aria-label="Breadcrumb">
+      <nav className="slim-breadcrumb" aria-label={locale === "ru" ? "Навигация по разделам" : "Breadcrumb"}>
         <Link href="/">{t("home")}</Link>
         <span aria-hidden="true">/</span>
         <Link href="/products">{t("products")}</Link>
@@ -81,7 +81,7 @@ export default async function RcboCategoryPage({ params }: PageProps) {
             ))}
           </ul>
           {content.applications && content.applications.length > 0 && (
-            <div className="app-pill-row" aria-label="Typical applications">
+            <div className="app-pill-row" aria-label={locale === "ru" ? "Области применения" : "Typical applications"}>
               {content.applications.slice(0, 5).map((a) => (
                 <span className="app-pill" key={a}>{a}</span>
               ))}
@@ -109,7 +109,7 @@ export default async function RcboCategoryPage({ params }: PageProps) {
           <div className="faq-list">
             <div className="button-row">
               <Link className="text-link" href="/blog/rcbo-australia-new-zealand-selection-guide#type-a">
-                {ru ? "Сравнение дифавтоматов типов A и AC (англ.) →" : "Type A vs Type AC RCBO comparison →"}
+                {ru ? "Сравнение дифавтоматов типов A и AC →" : "Type A vs Type AC RCBO comparison →"}
               </Link>
               <Link className="text-link" href="/products/1pn-rcbo">
                 {ru ? "Характеристики дифавтомата 1P+N, 18 мм →" : "1P+N 18mm RCBO specifications →"}

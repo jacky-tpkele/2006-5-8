@@ -45,7 +45,7 @@ export async function generateMetadata({ params }: CategoryPageProps): Promise<M
   return {
     title: pageTitle(title),
     description,
-    keywords: content.seoKeywords,
+    keywords: locale === "ru" ? [content.seoTitle, content.hero] : content.seoKeywords,
     alternates: {
       canonical,
       languages: alternateLanguages(`/products/category/${slug}`),
@@ -114,13 +114,22 @@ export default async function CategoryPage({ params, searchParams }: CategoryPag
     },
   };
 
+  const seriesLabels: Record<string, string> = {
+    "PV Combiner Box": "Щит объединения стрингов",
+    "DC Distribution Box": "Щит постоянного тока",
+    "AC Distribution Box": "Щит переменного тока",
+    "ATS Panel": "Щит АВР",
+    "Enclosures": "Корпуса",
+  };
   const productGrid = (
     <CategoryProductGrid
       category={category}
       productHeading={voltage && ru ? "Все модели реле напряжения" : ats && ru ? "Модели АВР по сериям" : undefined}
       categoryTitle={categoryLabel}
       products={items}
-      seriesOptions={hasSubs ? [] : (menuGroup?.children ?? [])}
+      seriesOptions={hasSubs ? [] : (menuGroup?.children ?? []).map(option => ({
+        ...option, label: ru ? seriesLabels[option.label] ?? option.label : option.label,
+      }))}
       initialSeries={series ?? ""}
       hasSubs={hasSubs}
       subs={subs.map((s) => ({
@@ -212,7 +221,7 @@ export default async function CategoryPage({ params, searchParams }: CategoryPag
         </>
       ) : (
         <>
-          <CategorySeoContent slug={slug} />
+          <CategorySeoContent slug={slug} ru={ru} />
           {productGrid}
         </>
       )}

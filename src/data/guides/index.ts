@@ -48,6 +48,18 @@ import rccbRcboGuide from "./rccb-rcbo-selection-guide";
 import solarPvProtectionSystemGuide from "./solar-pv-protection-system-guide";
 import wifiGuide from "./wifi-circuit-breaker-buying-guide";
 
+import dcMcbGuideRu from "./ru/dc-mcb-selection-guide";
+import acMcbGuideRu from "./ru/ac-mcb-selection-guide";
+import dcSpdGuideRu from "./ru/dc-spd-selection-guide";
+import atsGuideRu from "./ru/ats-selection-guide";
+import voltageProtectorGuideRu from "./ru/voltage-protector-selection-guide";
+import dinRailEnergyMeterGuideRu from "./ru/din-rail-energy-meter-guide";
+import pvCombinerBoxGuideRu from "./ru/pv-combiner-box-guide";
+import dcIsolatorGuideRu from "./ru/dc-isolator-selection-guide";
+import rccbRcboGuideRu from "./ru/rccb-rcbo-selection-guide";
+import solarPvProtectionSystemGuideRu from "./ru/solar-pv-protection-system-guide";
+import wifiGuideRu from "./ru/wifi-circuit-breaker-buying-guide";
+
 const guides: Guide[] = [
   dcMcbGuide,
   dcSpdGuide,
@@ -62,14 +74,28 @@ const guides: Guide[] = [
   solarPvProtectionSystemGuide,
 ];
 
+const guidesRu: Guide[] = [
+  dcMcbGuideRu,
+  dcSpdGuideRu,
+  atsGuideRu,
+  acMcbGuideRu,
+  voltageProtectorGuideRu,
+  wifiGuideRu,
+  dinRailEnergyMeterGuideRu,
+  pvCombinerBoxGuideRu,
+  dcIsolatorGuideRu,
+  rccbRcboGuideRu,
+  solarPvProtectionSystemGuideRu,
+];
+
 export function getAllGuideSlugs(): string[] {
   return guides.map((g) => g.slug);
 }
 
-export function getGuideBySlug(slug: string): Guide | undefined {
-  return guides.find((g) => g.slug === slug);
+export function getGuideBySlug(slug: string, locale = "en"): Guide | undefined {
+  return getAllGuides(locale).find((g) => g.slug === slug);
 }
 
-export function getAllGuides(): Guide[] {
-  return guides;
+export function getAllGuides(locale = "en"): Guide[] {
+  return locale === "ru" ? guidesRu : guides;
 }

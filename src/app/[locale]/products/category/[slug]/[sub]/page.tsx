@@ -44,7 +44,7 @@ export async function generateMetadata({ params }: SubPageProps): Promise<Metada
   return {
     title: pageTitle(title),
     description,
-    keywords: subCat.seoKeywords,
+    keywords: locale === "ru" ? [subCat.label, title] : subCat.seoKeywords,
     alternates: {
       canonical,
       languages: alternateLanguages(`/products/category/${slug}/${sub}`),
@@ -83,8 +83,8 @@ export default async function SubCategoryPage({ params }: SubPageProps) {
     breadcrumb: {
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: pageUrl("/") },
-        { "@type": "ListItem", position: 2, name: "Products", item: pageUrl("/products") },
+        { "@type": "ListItem", position: 1, name: locale === "ru" ? "Главная" : "Home", item: pageUrl("/") },
+        { "@type": "ListItem", position: 2, name: locale === "ru" ? "Продукция" : "Products", item: pageUrl("/products") },
         { "@type": "ListItem", position: 3, name: category, item: pageUrl(`/products/category/${slug}`) },
         { "@type": "ListItem", position: 4, name: subCat.label, item: url },
       ],
@@ -107,10 +107,10 @@ export default async function SubCategoryPage({ params }: SubPageProps) {
     <main>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      <nav className="slim-breadcrumb" aria-label="Breadcrumb">
-        <Link href="/">Home</Link>
+      <nav className="slim-breadcrumb" aria-label={locale === "ru" ? "Навигация по разделам" : "Breadcrumb"}>
+        <Link href="/">{locale === "ru" ? "Главная" : "Home"}</Link>
         <span aria-hidden="true">/</span>
-        <Link href="/products">Products</Link>
+        <Link href="/products">{locale === "ru" ? "Продукция" : "Products"}</Link>
         <span aria-hidden="true">/</span>
         <Link href={`/products/category/${slug}`}>{category}</Link>
         <span aria-hidden="true">/</span>
@@ -138,7 +138,9 @@ export default async function SubCategoryPage({ params }: SubPageProps) {
           <div className="detail-visual">
             <div style={{ height: "clamp(244px, 29vw, 370px)" }}>
               <CatalogueImage view={example ? { src: example.src, label: "model" } : catalogueViews(items[0].slug, cover)[0]}
-                alt={example?.alt ?? items[0].name} priority size="main" />
+                alt={locale === "ru" && example
+                  ? (sub === "ac-spd" ? "УЗИП AC с четырьмя модулями L1, L2, L3 и N" : "Два зелёных модуля УЗИП DC с маркировкой DC+ и DC−")
+                  : example?.alt ?? items[0].name} priority size="main" />
             </div>
           </div>
         )}
@@ -148,7 +150,7 @@ export default async function SubCategoryPage({ params }: SubPageProps) {
         <div className="category-grid-head">
           <div>
             <span className="section-mark" aria-hidden="true" />
-            <h2 className="category-grid-title">{sub === "smart-circuit-breaker" && locale === "ru" ? "Модели автоматов Wi-Fi" : `${subCat.label} Products`}</h2>
+            <h2 className="category-grid-title">{locale === "ru" ? (sub === "smart-circuit-breaker" ? "Модели автоматов Wi-Fi" : "Модели " + subCat.label) : `${subCat.label} Products`}</h2>
           </div>
           <p className="muted">
             {items.length === 1 ? t("productAvailable", { count: items.length }) : t("productsAvailable", { count: items.length })}
@@ -194,7 +196,7 @@ export default async function SubCategoryPage({ params }: SubPageProps) {
                     {locale === "ru" ? "Сверить образец и первую партию" : "OEM sample comparison sheet"} →
                   </Link>
                   <Link href="/guides/wifi-circuit-breaker-buying-guide#sample-request" className="text-link">
-                    {locale === "ru" ? "Что запросить для образца (на английском)" : "Wi-Fi sample and export checklist"} →
+                    {locale === "ru" ? "Что запросить для образца" : "Wi-Fi sample and export checklist"} →
                   </Link>
                 </>
             )}
@@ -208,7 +210,7 @@ export default async function SubCategoryPage({ params }: SubPageProps) {
             <p className="persona-note">
               {spdReading.description}{" "}
               <Link href={spdReading.href} className="text-link">
-                {spdReading.title}{locale === "ru" ? " (англ.)" : ""} →
+                {spdReading.title} →
               </Link>
             </p>
           )}
@@ -222,9 +224,9 @@ export default async function SubCategoryPage({ params }: SubPageProps) {
             <table className="product-spec-table spec-table-grouped">
               <thead>
                 <tr>
-                  <th scope="col" className="spec-col-no">No.</th>
-                  <th scope="col" className="spec-col-cat">Parameter Category</th>
-                  <th scope="col" className="spec-col-key">Key Specifications</th>
+                  <th scope="col" className="spec-col-no">{locale === "ru" ? "№" : "No."}</th>
+                  <th scope="col" className="spec-col-cat">{locale === "ru" ? "Группа параметров" : "Parameter Category"}</th>
+                  <th scope="col" className="spec-col-key">{locale === "ru" ? "Основные характеристики" : "Key Specifications"}</th>
                 </tr>
               </thead>
               <tbody>
@@ -298,7 +300,7 @@ export default async function SubCategoryPage({ params }: SubPageProps) {
       {otherSubs.length > 0 && (
         <section className="section related-categories">
           <span className="section-mark" aria-hidden="true" />
-          <h2 className="related-title">Other {category} Series</h2>
+          <h2 className="related-title">{locale === "ru" ? "Другие серии " + category : "Other " + category + " Series"}</h2>
           <div className="related-grid">
             {otherSubs.map((s) => (
               <Link key={s.slug} className="related-card" href={productSeriesPath(slug, s.slug)}>

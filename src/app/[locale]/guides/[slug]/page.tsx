@@ -3,7 +3,8 @@ import { setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import GuideTemplate from "./components/GuideTemplate";
 import { getGuideBySlug, getAllGuideSlugs } from "@/data/guides";
-import { guideImage, guideVisuals } from "@/data/guides/images";
+import { alternateLanguages, localizedPath } from "@/lib/locale-path";
+import { guideImage, getGuideVisual } from "@/data/guides/images";
 
 type PageProps = {
   params: Promise<{ locale: string; slug: string }>;
@@ -15,23 +16,25 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
-  const { slug } = await params;
-  const guide = getGuideBySlug(slug);
+  const { locale, slug } = await params;
+  const ru = locale === "ru";
+  const guide = getGuideBySlug(slug, locale);
 
   if (!guide) {
     return {
-      title: "Guide Not Found | TPKELE",
+      title: ru ? "Руководство не найдено | TPKELE" : "Guide Not Found | TPKELE",
     };
   }
 
   const title = `${guide.title} | TPKELE`;
-  const description = guide.description || `Complete technical guide for ${guide.title}`;
-  const canonicalUrl = `https://www.tpkele.com/guides/${slug}`;
+  const description = guide.description || (ru ? guide.title : `Complete technical guide for ${guide.title}`);
+  const path = `/guides/${slug}`;
+  const canonicalUrl = "https://www.tpkele.com" + localizedPath(path, locale);
 
   return {
     title: { absolute: title },
     description,
-    keywords: [
+    keywords: ru ? [guide.product, guide.application, "техническое руководство", "выбор оборудования", "TPKELE", "электрическая защита", "стандарты IEC"] : [
       guide.product,
       guide.application,
       "technical guide",
@@ -49,7 +52,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       images: [
         {
           url: `https://www.tpkele.com${guideImage(slug, "hero")}`,
-          alt: guideVisuals[slug].cover.alt,
+          alt: getGuideVisual(slug, ru).cover.alt,
         },
       ],
     },
@@ -59,8 +62,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       description,
       images: [`https://www.tpkele.com${guideImage(slug, "hero")}`],
     },
-    // These guides currently share one English article in both site shells.
-    alternates: { canonical: canonicalUrl },
+    alternates: { canonical: canonicalUrl, languages: alternateLanguages(path) },
   };
 }
 
@@ -68,7 +70,7 @@ export default async function GuidePage({ params }: PageProps) {
   const { locale, slug } = await params;
   setRequestLocale(locale);
 
-  const guide = getGuideBySlug(slug);
+  const guide = getGuideBySlug(slug, locale);
 
   if (!guide) {
     notFound();
@@ -79,12 +81,13 @@ export default async function GuidePage({ params }: PageProps) {
     "@context": "https://schema.org",
     "@type": "TechArticle",
     headline: guide.title,
+    inLanguage: locale,
     description: guide.description,
     image: `https://www.tpkele.com${guideImage(slug, "hero")}`,
     author: {
       "@type": "Organization",
-      name: "TPKELE Technical Team",
-      url: "https://www.tpkele.com/about",
+      name: locale === "ru" ? "Инженеры TPKELE" : "TPKELE Technical Team",
+      url: "https://www.tpkele.com" + localizedPath("/about", locale),
     },
     publisher: {
       "@type": "Organization",
@@ -98,7 +101,7 @@ export default async function GuidePage({ params }: PageProps) {
     dateModified: guide.updated ?? guide.published,
     mainEntityOfPage: {
       "@type": "WebPage",
-      "@id": `https://www.tpkele.com/guides/${slug}`,
+      "@id": "https://www.tpkele.com" + localizedPath(`/guides/${slug}`, locale),
     },
   };
 
@@ -108,7 +111,7 @@ export default async function GuidePage({ params }: PageProps) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <GuideTemplate guide={guide} />
+      <GuideTemplate guide={guide} ru={locale === "ru"} />
     </>
   );
 }

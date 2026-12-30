@@ -1,3 +1,5 @@
+import { getTranslations } from "next-intl/server";
+import { localizedBlogPost } from "@/lib/blog-locale";
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import { getLatestBlogCards, getBlogCategoryLabel, getBlogCategoryColor } from "@/lib/blog";
@@ -7,8 +9,10 @@ type LatestArticlesSectionProps = {
   t: (key: string) => string;
 };
 
-export async function LatestArticlesSection({ locale, t }: LatestArticlesSectionProps) {
-  const latestPosts = await getLatestBlogCards();
+export async function LatestArticlesSection({ locale }: LatestArticlesSectionProps) {
+  const ru = locale === "ru";
+  const blog = await getTranslations({ locale, namespace: "blog" });
+  const latestPosts = (await getLatestBlogCards()).map(post => localizedBlogPost(post, locale));
 
   if (latestPosts.length === 0) {
     return null;
@@ -17,9 +21,9 @@ export async function LatestArticlesSection({ locale, t }: LatestArticlesSection
   return (
     <section className="section" style={{ background: "var(--wash)" }}>
       <div className="section-heading centered">
-        <h2>Technical Insights & Buyer Guides</h2>
+        <h2>{ru ? "Технические статьи и руководства для закупщиков" : "Technical Insights & Buyer Guides"}</h2>
         <p style={{ maxWidth: 680, margin: "0 auto" }}>
-          Expert knowledge on circuit protection and solar DC solutions — selection guides, product comparisons, and application notes
+          {ru ? "Как выбрать и сравнить устройства защиты для электрических цепей и солнечных электростанций. Примеры применения оборудования." : "Expert knowledge on circuit protection and solar DC solutions — selection guides, product comparisons, and application notes"}
         </p>
       </div>
 
@@ -60,14 +64,14 @@ export async function LatestArticlesSection({ locale, t }: LatestArticlesSection
                       verticalAlign: "middle",
                     }}
                   >
-                    {getBlogCategoryLabel(post.articleType, () => "")}
+                    {getBlogCategoryLabel(post.articleType, blog)}
                   </span>
                 )}
                 <h2>
                   <Link href={`/blog/${post.slug}`}>{post.title}</Link>
                 </h2>
                 <Link className="text-link" href={`/blog/${post.slug}`}>
-                  Read Article →
+                  {ru ? "Читать статью →" : "Read Article →"}
                 </Link>
               </div>
             </article>
@@ -77,7 +81,7 @@ export async function LatestArticlesSection({ locale, t }: LatestArticlesSection
 
       <div style={{ textAlign: "center", marginTop: 40 }}>
         <Link href="/blog" className="button-secondary">
-          Explore All Articles
+          {ru ? "Все статьи" : "Explore All Articles"}
         </Link>
       </div>
     </section>

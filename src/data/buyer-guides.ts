@@ -6,7 +6,7 @@ export const buyerGuides = {
     comparison: {
       heading: ["DC circuit breaker selection", "Подбор автоматов постоянного тока"],
       links: [
-        ["/guides/dc-mcb-selection-guide#dc-mcb-vs-mccb", "Compare DC MCB vs MCCB", "Сравнить DC MCB и MCCB (EN)"],
+        ["/guides/dc-mcb-selection-guide#dc-mcb-vs-mccb", "Compare DC MCB vs MCCB", "Сравнить DC MCB и MCCB"],
         ["/products/dc-mccb", "PVM3 DC MCCB", "DC MCCB серии PVM3"],
       ],
     },

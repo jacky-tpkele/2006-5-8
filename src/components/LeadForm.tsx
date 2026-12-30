@@ -2,12 +2,52 @@
 
 import { FormEvent, useMemo, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { categorySlugMap, site, type ProductCategory } from "@/data/site";
+import { categorySlugMap, products, site, type ProductCategory } from "@/data/site";
 import { categoryLabel } from "@/lib/category-label";
 import { getProducts } from "@/lib/i18n";
 import { oemRequest } from "@/data/model-oem";
 import { useLeadSubmission } from "./useLeadSubmission";
 import { inquiryIntent } from "@/lib/inquiry-analytics";
+
+// Display labels only. The original selected value continues to identify the product on submission.
+const ruPresetLabels: Record<string, string> = {
+  "Smart Wi-Fi MCB": "Умный автомат с Wi-Fi",
+  "PV Combiner Box": "Соединительная коробка для солнечных панелей",
+  "gPV Fuse & Fuse Holder": "Предохранитель gPV и держатель",
+  "DC Isolator Switch": "Выключатель-разъединитель постоянного тока",
+  "PV Connector": "Разъём для солнечных панелей",
+  "Distribution Box": "Распределительный щит",
+  "Contactor": "Контактор",
+  "Relay": "Реле",
+  "Terminal Block": "Клеммная колодка",
+  "Busbar / Distribution Block": "Шина / распределительный блок",
+  "Battery Disconnect": "Разъединитель аккумулятора",
+  "Battery Fuse": "Предохранитель аккумулятора",
+  "PV Cable": "Кабель для солнечных панелей",
+  "Cable Lug": "Кабельный наконечник",
+  "RCBO Australia NZ": "Дифавтоматы для Австралии и Новой Зеландии",
+  "1P+N 18mm Type A RCBO": "Дифавтомат 1P+N типа A, 18 мм",
+  "Solar DC & LV Protection": "Защита солнечных и низковольтных цепей",
+  "Solar DC Protection": "Защита цепей постоянного тока солнечных установок",
+  "PV Protection System": "Система защиты солнечной установки",
+  "Distribution Boxes": "Распределительные щиты",
+  "Distribution Box Configurator": "Конфигуратор распределительного щита",
+  "AC Distribution Box": "Щит переменного тока",
+  "DC Distribution Box": "Щит постоянного тока",
+  "ATS Panel": "Щит АВР",
+  "Enclosures": "Корпуса щитов",
+  "OEM/ODM Project": "Проект OEM/ODM",
+  "Wi-Fi circuit breaker": "Автомат с Wi-Fi",
+  "AC MCB ratings": "Номиналы автоматов переменного тока",
+  "Voltage protectors": "Реле напряжения",
+  "Type A RCBO": "Дифавтомат типа A"
+};
+
+function russianProductLabel(value: string, choices: ReturnType<typeof getProducts>) {
+  if (Object.hasOwn(ruPresetLabels, value)) return ruPresetLabels[value];
+  const source = products.find(item => item.name === value);
+  return source ? choices.find(item => item.slug === source.slug)?.name ?? value : value;
+}
 
 type LeadFormProps = {
   initialProduct?: string;
@@ -29,6 +69,7 @@ export function LeadForm({ initialProduct, initialIntent, initialSubject, initia
   const preset = ru && Object.hasOwn(categorySlugMap, supplied)
     ? categoryLabel(supplied as ProductCategory, true) : supplied;
   const [product, setProduct] = useState(preset);
+  const displayProduct = ru ? russianProductLabel(product, choices) : product;
   const [customSubject, setCustomSubject] = useState<string | null>(null);
   const [editedMessage, setEditedMessage] = useState<string | null>(null);
   const intent = typeof initialIntent === "string" ? initialIntent : "";
@@ -46,8 +87,8 @@ export function LeadForm({ initialProduct, initialIntent, initialSubject, initia
   })();
   const subjectLabel = initialSubject ?? intentLabel;
   const defaultSubject = subjectLabel
-    ? [subjectLabel, product].filter(Boolean).join(" — ")
-    : product ? t("quotationFor", { product }) : t("productInquiry");
+    ? [subjectLabel, displayProduct].filter(Boolean).join(" — ")
+    : product ? t("quotationFor", { product: displayProduct }) : t("productInquiry");
   const subject = customSubject ?? defaultSubject;
   // Model-specific notes must not accompany a different product. Keep any
   // text the buyer has already typed, including an intentionally empty field.
@@ -71,11 +112,11 @@ export function LeadForm({ initialProduct, initialIntent, initialSubject, initia
 
   const whatsappLink = useMemo(() => {
     const text = ru
-      ? `Здравствуйте, TPKELE! Меня интересует ${product || "ваша продукция"}. Тема: ${subject || t("productInquiry")}`
+      ? `Здравствуйте, TPKELE! Меня интересует ${displayProduct || "ваша продукция"}. Тема: ${subject || t("productInquiry")}`
       : `Hello TPKELE, I am interested in ${product || "your products"}. Subject: ${subject || "Product inquiry"}`;
     const message = reference ? `${text} (ID ${reference})` : text;
     return `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(message)}`;
-  }, [product, subject, reference, ru, t]);
+  }, [product, displayProduct, subject, reference, ru, t]);
   const fallbackMail = `mailto:${site.email}${reference ? "?subject=" + encodeURIComponent("TPKELE ID " + reference) : ""}`;
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -119,7 +160,7 @@ export function LeadForm({ initialProduct, initialIntent, initialSubject, initia
         <select name="product" value={product} disabled={sending} onChange={(event) => setProduct(event.target.value)}>
           <option value="">{t("productPlaceholder")}</option>
           {preset && preset !== t("oemOption") && !choices.some((item) => item.name === preset) && (
-            <option value={preset}>{preset}</option>
+            <option value={preset}>{ru ? russianProductLabel(preset, choices) : preset}</option>
           )}
           {choices.map((item) => (
             <option value={item.name} key={item.slug}>

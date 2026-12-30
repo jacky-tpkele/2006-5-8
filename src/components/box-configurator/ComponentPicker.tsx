@@ -82,7 +82,7 @@ export function ComponentPicker({ line, set, t, lang }: Props) {
                   <DeviceShape kind={def.kind} size="sm" />
                   <span className={s.itemMain}>
                     <strong>{def.name[lang]}</strong>
-                    <small>{specText(i)}</small>
+                    <small>{specText(i, lang)}</small>
                   </span>
                   <Stepper
                     value={i.qty}

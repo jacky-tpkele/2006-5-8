@@ -129,10 +129,10 @@ export function BoxHubPage({ locale }: { locale: string }) {
         </ul>
         <div className={styles.pillRow}>
           <Link className={styles.pill} href="/guides/solar-pv-protection-system-guide#distribution-box-rfq">
-            {ru ? "Данные для расчёта щита (EN)" : "Custom distribution box RFQ checklist"} →
+            {ru ? "Данные для расчёта щита" : "Custom distribution box RFQ checklist"} →
           </Link>
           <Link className={styles.pill} href="/guides/pv-combiner-box-guide#combiner-box-rfq">
-            {ru ? "Пример запроса на щит для солнечных панелей (EN)" : "PV combiner box quote example"} →
+            {ru ? "Пример запроса на щит для солнечных панелей" : "PV combiner box quote example"} →
           </Link>
         </div>
       </section>

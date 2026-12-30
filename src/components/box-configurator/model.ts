@@ -94,8 +94,40 @@ export function boxFit(line: Line) {
   return { used, capacity: rec?.size.ways ?? null, rec };
 }
 
-export function specText(item: Item) {
-  return Object.values(item.specs).join(" · ");
+// These strings are also stored in saved configurations and used to calculate module widths.
+// Localize them for display, keeping the original values for calculations and the sales request.
+const ruOptions: Record<string, string> = {
+  "100A frame": "Типоразмер 100 А",
+  "225A frame": "Типоразмер 225 А",
+  "400A frame": "Типоразмер 400 А",
+  "630A frame": "Типоразмер 630 А",
+  "Type AC": "Тип AC",
+  "Type A": "Тип A",
+  "Type 1": "Тип 1",
+  "Type 1+2": "Тип 1+2",
+  "Type 2": "Тип 2",
+  "1-phase 1-module": "1 фаза, 1 модуль",
+  "1-phase 2-module": "1 фаза, 2 модуля",
+  "3-phase 4-wire": "3 фазы, 4 провода",
+  "1.5(6)A via CT": "1,5(6) А через ТТ",
+  "None": "Нет",
+  "Pulse output": "Импульсный выход",
+  "Single-phase (PN2 series)": "Однофазное (серия PN2)",
+  "Three-phase": "Трёхфазное",
+  "1P 18mm": "1P, 18 мм",
+  "With earth leakage": "С контролем тока утечки",
+};
+
+export function optionLabel(value: string, lang: BoxLocale) {
+  return lang === "ru" && Object.hasOwn(ruOptions, value) ? ruOptions[value] : value;
+}
+
+export function dimensionLabel(value: string, lang: BoxLocale) {
+  return lang === "ru" ? value.replace(/mm$/, "мм") : value;
+}
+
+export function specText(item: Item, lang: BoxLocale = "en") {
+  return Object.values(item.specs).map(value => optionLabel(value, lang)).join(" · ");
 }
 
 const flowName = { empty: "Empty enclosure", ac: "Custom AC distribution box", dc: "Custom DC distribution box" };
@@ -104,7 +136,7 @@ export function lineTitle(line: Line, lang: BoxLocale) {
   const c = chosenSize(line);
   if (line.flow === "empty") {
     if (line.material === "metal") return `${lang === "ru" ? "Металлический корпус" : "Metal enclosure"} ${line.metalWays ? `${line.metalWays}` : ""}`.trim();
-    return c ? `${c.series.name[lang]} · ${c.size.model}` : flowName.empty;
+    return c ? `${c.series.name[lang]} · ${c.size.model}` : lang === "ru" ? "Пустой корпус" : flowName.empty;
   }
   return lang === "ru" ? (line.flow === "ac" ? "Щит AC на заказ" : "Щит DC на заказ") : flowName[line.flow].replace("distribution ", "");
 }

@@ -45,7 +45,7 @@ export function ContactPanel({ lines, help, t, source, onSent }: Props) {
     }
   }
 
-  const waMessage = "Hello TPKELE, I need a distribution box quotation." + (reference ? ` (ID ${reference})` : "");
+  const waMessage = t.whatsappDraft + (reference ? ` (ID ${reference})` : "");
   const wa = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(waMessage)}`;
   const fallbackMail = `mailto:${site.email}${reference ? "?subject=" + encodeURIComponent("TPKELE ID " + reference) : ""}`;
 

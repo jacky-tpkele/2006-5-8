@@ -14,7 +14,7 @@ export function SpecsSection({ ru }: { ru: boolean }) {
     { label: ru ? "Напряжение изоляции (Ui)" : "Rated Insulation Voltage (Ui)", value: "500V" },
     { label: ru ? "Импульсное напряжение (Uimp)" : "Rated Impulse Withstand Voltage (Uimp)", value: "4kV" },
     { label: ru ? "Сечение проводника" : "Terminal Capacity", value: "1–10 mm²" },
-    { label: ru ? "Рабочая температура" : "Operating Temperature", value: "-30°C to +70°C" },
+    { label: ru ? "Рабочая температура" : "Operating Temperature", value: ru ? "от −30 °C до +70 °C" : "-30°C to +70°C" },
     { label: ru ? "Размеры (Ш × В × Г)" : "Dimensions (W × H × D)", value: "18 × 82 × 71.6 mm" },
     { label: ru ? "Масса" : "Weight", value: "118 g" },
     { label: ru ? "Крепление" : "Mounting", value: ru ? "DIN-рейка 35 мм" : "35mm DIN Rail" },

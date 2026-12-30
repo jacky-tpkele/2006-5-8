@@ -1,3 +1,4 @@
+import { localizedBlogPost } from "@/lib/blog-locale";
 import { cache } from "react";
 import { notFound } from "next/navigation";
 import {
@@ -52,7 +53,9 @@ export async function blogListing({ params, searchParams }: BlogListingProps, ca
   const alternates = { canonical: localizedPath(path, locale), languages: alternateLanguages(path) };
   const pageSuffix = currentPage > 1 ? ` · ${locale === "ru" ? "Страница" : "Page"} ${currentPage}` : "";
   return {
-    locale, posts, counts, categories, activeLine, featured, listPosts, currentPage, totalPages,
+    locale, posts, counts, categories, activeLine, currentPage, totalPages,
+    featured: featured.map((post) => localizedBlogPost(post, locale)),
+    listPosts: listPosts.map((post) => localizedBlogPost(post, locale)),
     matchCount: matches.length, basePath, alternates, pageSuffix,
   };
 }

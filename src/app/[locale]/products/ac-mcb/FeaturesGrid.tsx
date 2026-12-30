@@ -1,10 +1,14 @@
-import { features } from "./data";
+import { useLocale } from "next-intl";
+import { features as enRows } from "./data";
+import { features as ruRows } from "./data.ru";
 
 export function FeaturesGrid() {
+  const ru = useLocale() === "ru";
+  const features = ru ? ruRows : enRows;
   return (
     <section className="section muted">
       <div className="section-heading centered">
-        <h2>Engineered for Reliability</h2>
+        <h2>{ru ? "Надёжность конструкции" : "Engineered for Reliability"}</h2>
       </div>
       <div className="cb-feat-grid">
         {features.map((f, i) => (

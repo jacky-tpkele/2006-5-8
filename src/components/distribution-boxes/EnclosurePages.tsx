@@ -18,7 +18,7 @@ function Breadcrumb({ lang, current }: { lang: "en" | "ru"; current?: string }) 
   const t = ui[lang];
   const hub = enclosureHub[lang].label;
   return (
-    <nav className="slim-breadcrumb" aria-label="Breadcrumb">
+    <nav className="slim-breadcrumb" aria-label={lang === "ru" ? "Навигация по разделам" : "Breadcrumb"}>
       <Link href="/">{t.home}</Link>
       <span aria-hidden="true">/</span>
       <Link href="/products">{t.products}</Link>

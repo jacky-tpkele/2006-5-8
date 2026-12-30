@@ -101,7 +101,7 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
   return {
     title,
     description,
-    keywords: product.seoKeywords,
+    keywords: locale === "ru" ? [product.name, title] : product.seoKeywords,
     alternates: {
       canonical,
       languages: alternateLanguages(`/products/${product.slug}`),
@@ -446,7 +446,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
               <Link key={item.href} href={item.href} className="product-reading-card">
                 <strong>{item.title}</strong>
                 <p>{item.description}</p>
-                <span className="text-link">{locale === "ru" ? "Читать на английском" : "Read the guide"} →</span>
+                <span className="text-link">{locale === "ru" ? "Читать руководство" : "Read the guide"} →</span>
               </Link>
             ))}
           </div>
@@ -485,8 +485,8 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                 {ru ? "Сравнение предложений для США" : "Compare US supplier quotes"} →
               </Link></li>
               <li><a className="text-link" href="#model-datasheet">{ru ? "Паспорт и схема подключения" : "Datasheet and wiring diagram"}</a></li>
-              <li><a className="text-link" href="/guides/wifi-circuit-breaker-buying-guide#metering-checks" hrefLang="en">
-                {ru ? "Как проверить учёт энергии в кВт·ч (на английском)" : "What to check for kWh metering"}
+              <li><a className="text-link" href={ru ? "/ru/guides/wifi-circuit-breaker-buying-guide#metering-checks" : "/guides/wifi-circuit-breaker-buying-guide#metering-checks"}>
+                {ru ? "Как проверить учёт энергии в кВт·ч" : "What to check for kWh metering"}
               </a></li>
             </ul>
           ) : (

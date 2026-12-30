@@ -1,3 +1,4 @@
+import { categoryLabel } from "@/lib/category-label";
 import type { Metadata } from "next";
 import { pageTitle } from "@/lib/search-metadata";
 import { ConfiguratorCta } from "@/components/box-configurator/ConfiguratorLink";
@@ -25,7 +26,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title: pageTitle(content.seoTitle),
     description: content.seoDescription,
-    keywords: content.seoKeywords,
+    keywords: locale === "ru" ? [content.seoTitle, content.hero] : content.seoKeywords,
     alternates: {
       canonical,
       languages: alternateLanguages("/products/voltage-protector"),
@@ -44,6 +45,22 @@ export default async function VoltageProtectorCategoryPage({ params }: PageProps
   const t = await getTranslations("common");
   const category = "Voltage Protector";
   const ru = locale === "ru";
+  const documents = ru ? [
+    { code: "CE", label: "Маркировка CE", description: "Директивы ЕС по низковольтному оборудованию и ЭМС" },
+    { code: "RoHS", label: "Соответствие RoHS", description: "Ограничение содержания опасных веществ" },
+    { code: "IEC", label: "Стандарты IEC", description: "60898 / 60947 / 61643 / 62052" },
+    { code: "ISO", label: "ISO 9001", description: "Система менеджмента качества" },
+    { code: "TUV", label: "Испытания TÜV", description: "Проверка независимой лабораторией" },
+    { code: "CB", label: "Схема CB", description: "Международное признание протоколов испытаний" },
+  ] as const : certifications;
+  const capabilities = ru ? [
+    "Нанесение логотипа на корпус и упаковку",
+    "Варианты цвета корпуса для разных серий",
+    "Каталоги и паспорта под вашей маркой",
+    "Чертежи, однолинейные схемы и маркировка по требованиям проекта",
+    "Контейнерные поставки с экспортной документацией",
+    "Подготовка образцов за 5–10 рабочих дней",
+  ] : oemCapabilities;
   const url = site.url + localizedPath("/products/voltage-protector", locale);
   const content = getCategoryContent(category, locale);
   const items = getProducts(locale).filter((p) => p.parentCategory === category);
@@ -85,7 +102,7 @@ export default async function VoltageProtectorCategoryPage({ params }: PageProps
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
       )}
 
-      <nav className="slim-breadcrumb" aria-label="Breadcrumb">
+      <nav className="slim-breadcrumb" aria-label={locale === "ru" ? "Навигация по разделам" : "Breadcrumb"}>
         <Link href="/">{ru ? "Главная" : "Home"}</Link>
         <span aria-hidden="true">/</span>
         <Link href="/products">{ru ? "Продукция" : "Products"}</Link>
@@ -95,7 +112,7 @@ export default async function VoltageProtectorCategoryPage({ params }: PageProps
 
       <section className="section category-hero">
         <div>
-          <p className="eyebrow">{category}</p>
+          <p className="eyebrow">{categoryLabel(category, locale === "ru")}</p>
           <h1>{content.hero}</h1>
           <p className="detail-copy">{content.intro}</p>
           <ul className="spec-list">
@@ -104,7 +121,7 @@ export default async function VoltageProtectorCategoryPage({ params }: PageProps
             ))}
           </ul>
           {content.applications && content.applications.length > 0 && (
-            <div className="app-pill-row" aria-label="Typical applications">
+            <div className="app-pill-row" aria-label={locale === "ru" ? "Области применения" : "Typical applications"}>
               {content.applications.slice(0, 5).map((a) => (
                 <span className="app-pill" key={a}>{a}</span>
               ))}
@@ -123,6 +140,7 @@ export default async function VoltageProtectorCategoryPage({ params }: PageProps
       </section>
 
       <CategoryProductGrid
+          categoryTitle={categoryLabel(category, locale === "ru")}
         category={category}
         products={items}
         seriesOptions={[]}
@@ -132,7 +150,7 @@ export default async function VoltageProtectorCategoryPage({ params }: PageProps
       {content.applications && content.applications.length > 0 && (
         <section className="section product-application-section">
           <span className="section-mark" aria-hidden="true" />
-          <h2 className="sub-section-title">Typical Applications</h2>
+          <h2 className="sub-section-title">{ru ? "Типовые области применения" : "Typical Applications"}</h2>
           <div className="app-pill-row">
             {content.applications.map((a) => (
               <span className="app-pill" key={a}>{a}</span>
@@ -162,12 +180,12 @@ export default async function VoltageProtectorCategoryPage({ params }: PageProps
       <section className="section">
         <div className="trust-band-head">
           <div>
-            <p className="eyebrow" style={{ marginBottom: 6 }}>Certifications &amp; Standards</p>
+            <p className="eyebrow" style={{ marginBottom: 6 }}>{ru ? "Сертификация и стандарты" : "Certifications & Standards"}</p>
             <h2 className="sub-section-title">{ru ? "Уточните документы для выбранной модели и рынка" : "Confirm the documents for your model and market"}</h2>
           </div>
         </div>
         <div className="cert-row">
-          {certifications.map((cert) => (
+          {documents.map((cert) => (
             <div className="cert-chip" key={cert.code}>
               <CertIcon code={cert.code} className="cert-chip-icon" />
               <strong>{cert.label}</strong>
@@ -180,7 +198,7 @@ export default async function VoltageProtectorCategoryPage({ params }: PageProps
       <section className="section muted">
         <div className="oem-band">
           <div>
-            <p className="eyebrow">OEM / ODM Available</p>
+            <p className="eyebrow">{ru ? "Изготовление под заказ (OEM и ODM)" : "OEM / ODM Available"}</p>
             <h2 className="sub-section-title">{ru ? "Реле напряжения под вашим брендом" : "Private label voltage protectors"}</h2>
             <p style={{ color: "var(--muted)", marginTop: 10 }}>
               {ru
@@ -200,7 +218,7 @@ export default async function VoltageProtectorCategoryPage({ params }: PageProps
             </div>
           </div>
           <ul>
-            {oemCapabilities.map((cap) => (
+            {capabilities.map((cap) => (
               <li key={cap}>{cap}</li>
             ))}
           </ul>
@@ -210,7 +228,7 @@ export default async function VoltageProtectorCategoryPage({ params }: PageProps
       {content.faq && content.faq.length > 0 && (
         <section className="section product-faq-section">
           <span className="section-mark" aria-hidden="true" />
-          <h2 className="sub-section-title">Frequently Asked Questions</h2>
+          <h2 className="sub-section-title">{locale === "ru" ? "Частые вопросы" : "Frequently Asked Questions"}</h2>
           <div className="faq-list">
             {content.faq.map((item) => (
               <details key={item.q} className="faq-item">

@@ -1,4 +1,5 @@
 import { Link } from "@/i18n/navigation";
+import { blogProductLabel } from "@/lib/blog-links";
 import { buyerGuide, inquiryGuides, standardProductPages } from "@/data/buyer-guides";
 import { InquiryModal } from "./InquiryModal";
 import styles from "./GuideProductLinks.module.css";
@@ -8,6 +9,7 @@ export function GuideProductLinks({ slug, locale }: { slug: string; locale: stri
   if (!guide) return null;
   const { product } = guide;
   const ru = locale === "ru";
+  const productLabel = blogProductLabel(product, locale);
   const comparison = "comparison" in guide ? guide.comparison : undefined;
   const [href, label, labelRu] = inquiryGuides[product];
   return (
@@ -23,7 +25,7 @@ export function GuideProductLinks({ slug, locale }: { slug: string; locale: stri
         </div>
       ) : (
         <div>
-          <strong>{ru ? `Подбираете ${product}?` : `${product} selection and pricing`}</strong>
+          <strong>{ru ? `${productLabel} · подбор и цены` : `${product} selection and pricing`}</strong>
           <p>{ru
             ? "Укажите напряжение, ток и назначение. Если модель известна, добавьте её обозначение."
             : "Share the voltage, current and application. Include a model number if you have one."}</p>
@@ -31,14 +33,14 @@ export function GuideProductLinks({ slug, locale }: { slug: string; locale: stri
       )}
       <div className={styles.links}>
         <Link href={standardProductPages[product]}>
-          {ru ? `Сравнить ${product}` : `Compare ${product} models`} →
+          {ru ? "Сравнить модели" : `Compare ${product} models`} →
         </Link>
-        <Link href={href}>{ru ? labelRu + " (EN)" : label} →</Link>
-        <InquiryModal product={product} intent="datasheet" triggerClassName="btn primary"
+        <Link href={href}>{ru ? labelRu : label} →</Link>
+        <InquiryModal product={productLabel} intent="datasheet" triggerClassName="btn primary"
           triggerLabel={comparison
-            ? (ru ? `Техпаспорт ${product}` : `Request a ${product} datasheet`)
+            ? (ru ? `Запросить техпаспорт · ${productLabel}` : `Request a ${product} datasheet`)
             : (ru ? "Запросить техпаспорт" : "Request a datasheet")}
-          title={ru ? `Техпаспорт ${product}` : `Request ${product} datasheet`} />
+          title={ru ? `Запросить техпаспорт · ${productLabel}` : `Request ${product} datasheet`} />
       </div>
     </aside>
   );

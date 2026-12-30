@@ -39,7 +39,7 @@ export default async function AcSpdPage({ params }: PageProps) {
         <SpdOrder slug="ac-spd" locale={locale} />
         {cover && (
           <div className="detail-visual">
-            <Image src={cover} alt={`${subCat.label} product family`} width={360} height={390} priority />
+            <Image src={cover} alt={locale === "ru" ? "Серия " + seriesLabel("ac-spd", locale) : `${subCat.label} product family`} width={360} height={390} priority />
           </div>
         )}
       </section>
@@ -101,10 +101,10 @@ export default async function AcSpdPage({ params }: PageProps) {
         </section>
       )}
       <ApplicationLinks context="ac" locale={locale} item="ac-spd" />
-      <ApplicationsSection />
-      <SelectionGuide />
-      <FAQSection />
-      <RelatedArticles />
+      <ApplicationsSection ru={locale === "ru"} />
+      <SelectionGuide ru={locale === "ru"} />
+      <FAQSection ru={locale === "ru"} />
+      <RelatedArticles ru={locale === "ru"} />
     </main>
   );
 }

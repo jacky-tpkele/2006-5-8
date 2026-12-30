@@ -1182,6 +1182,12 @@ const buyerAdvice={"Distributor":"Prioritise certificate / mark availability, la
 exports.initMarketAccessAdvisor = function initMarketAccessAdvisor(root, onDraft = () => {}) {
   if (!root || root.dataset.tpkeleAdvisorInitialized === "1") return;
   root.dataset.tpkeleAdvisorInitialized = "1";
+  // Only display labels are localized. Stable keys keep existing presets and shared URLs working.
+  const ru = root.lang === "ru";
+  const labels = ru ? require("./messages.ru.json") : {};
+  const t = value => ru && Object.prototype.hasOwnProperty.call(labels, value) ? labels[value] : value;
+  const regions = ru ? new Intl.DisplayNames(["ru"], { type: "region" }) : null;
+  const countryName = name => regions ? regions.of(isoMap[name].toUpperCase()) : name;
   const controller = new AbortController();
   const { signal } = controller;
   const listen = (node, type, handler) => node.addEventListener(type, handler, { signal });
@@ -1195,30 +1201,30 @@ const parameterValues={};
 function flagPath(country){return `/market-access/flags/${isoMap[country]||"eu"}.svg`}
 function productCategory(id){for(const [cat,ids] of Object.entries(productCategories))if(ids.includes(id))return cat;return "Other"}
 function currentApp(){return root.querySelector("#apps button.active")?.dataset.val||"Solar PV"}
-function renderProductList(filter=""){const f=filter.trim().toLowerCase();productList.innerHTML="";Object.entries(productCategories).forEach(([cat,ids])=>{const hits=ids.filter(id=>{const p=products[id];return p&&(`${p.name} ${p.full} ${cat}`).toLowerCase().includes(f)});if(!hits.length)return;const h=document.createElement("div");h.className="product-group-title";h.textContent=cat;productList.appendChild(h);hits.forEach(id=>{const p=products[id],b=document.createElement("button");b.type="button";b.className="product-option"+(id===selectedProduct?" active":"");b.innerHTML=`<img class="product-icon" src="/market-access/icons/product.svg" alt=""><span class="product-copy"><strong>${p.name}</strong><small>${p.full}</small></span><span class="${coreProductIds.has(id)?"core-badge":"expand-badge"}">${coreProductIds.has(id)?"CORE":"EXPAND"}</span>`;listen(b, "click",()=>{selectedProduct=id;productMenu.classList.remove("open");updateProductButton();renderParameters();update()});productList.appendChild(b)})})}
-function updateProductButton(){const p=products[selectedProduct];$("selectedProductName").textContent=p.name;$("selectedProductCategory").textContent=productCategory(selectedProduct)}
+function renderProductList(filter=""){const f=filter.trim().toLowerCase();productList.innerHTML="";Object.entries(productCategories).forEach(([cat,ids])=>{const hits=ids.filter(id=>{const p=products[id];return p&&(`${p.name} ${p.full} ${cat} ${t(p.name)} ${t(p.full)} ${t(cat)}`).toLowerCase().includes(f)});if(!hits.length)return;const h=document.createElement("div");h.className="product-group-title";h.textContent=t(cat);productList.appendChild(h);hits.forEach(id=>{const p=products[id],b=document.createElement("button");b.type="button";b.className="product-option"+(id===selectedProduct?" active":"");b.innerHTML=`<img class="product-icon" src="/market-access/icons/product.svg" alt=""><span class="product-copy"><strong>${t(p.name)}</strong><small>${t(p.full)}</small></span><span class="${coreProductIds.has(id)?"core-badge":"expand-badge"}">${coreProductIds.has(id)?t("CORE"):t("EXPAND")}</span>`;listen(b, "click",()=>{selectedProduct=id;productMenu.classList.remove("open");updateProductButton();renderParameters();update()});productList.appendChild(b)})})}
+function updateProductButton(){const p=products[selectedProduct];$("selectedProductName").textContent=t(p.name);$("selectedProductCategory").textContent=t(productCategory(selectedProduct))}
 listen(productButton, "click",()=>{productMenu.classList.toggle("open");countryMenu.classList.remove("open");if(productMenu.classList.contains("open")){productSearch.value="";renderProductList();productSearch.focus()}});listen(productSearch, "input",e=>renderProductList(e.target.value));
-function renderCountryList(filter=""){const f=filter.trim().toLowerCase();countryList.innerHTML="";Object.entries(groups).forEach(([region,items])=>{const hits=items.filter(c=>c.toLowerCase().includes(f));if(!hits.length)return;const h=document.createElement("div");h.className="region-title";h.textContent=region;countryList.appendChild(h);hits.forEach(country=>{const b=document.createElement("button");b.type="button";b.className="country-option"+(country===selectedCountry?" active":"");b.innerHTML=`<img class="flagimg" src="${flagPath(country)}" alt=""><span>${country}</span><span class="code">${(isoMap[country]||"").toUpperCase()}</span>`;listen(b, "click",()=>{countryChosen=true;selectedCountry=country;countryMenu.classList.remove("open");updateCountryButton();update()});countryList.appendChild(b)})})}
-function updateCountryButton(){$("selectedFlag").src=flagPath(selectedCountry);$("selectedCountryName").textContent=selectedCountry}
+function renderCountryList(filter=""){const f=filter.trim().toLowerCase();countryList.innerHTML="";Object.entries(groups).forEach(([region,items])=>{const hits=items.filter(c=>c.toLowerCase().includes(f)||countryName(c).toLowerCase().replace(/ё/g,"е").includes(f.replace(/ё/g,"е")));if(!hits.length)return;const h=document.createElement("div");h.className="region-title";h.textContent=t(region);countryList.appendChild(h);hits.forEach(country=>{const b=document.createElement("button");b.type="button";b.className="country-option"+(country===selectedCountry?" active":"");b.innerHTML=`<img class="flagimg" src="${flagPath(country)}" alt=""><span>${countryName(country)}</span><span class="code">${(isoMap[country]||"").toUpperCase()}</span>`;listen(b, "click",()=>{countryChosen=true;selectedCountry=country;countryMenu.classList.remove("open");updateCountryButton();update()});countryList.appendChild(b)})})}
+function updateCountryButton(){$("selectedFlag").src=flagPath(selectedCountry);$("selectedCountryName").textContent=countryName(selectedCountry)}
 listen(countryButton, "click",()=>{countryMenu.classList.toggle("open");productMenu.classList.remove("open");if(countryMenu.classList.contains("open")){countrySearch.value="";renderCountryList();countrySearch.focus()}});listen(countrySearch, "input",e=>renderCountryList(e.target.value));listen(document, "click",e=>{if(!$("countrySelect").contains(e.target))countryMenu.classList.remove("open");if(!$("productSelect").contains(e.target))productMenu.classList.remove("open")});
-function renderParameters(){const grid=$("parameterGrid"),defs=parameterDefs[selectedProduct]||[];grid.innerHTML="";if(!defs.length){grid.innerHTML='<div class="parameter-empty">No optional parameters configured.</div>';return}defs.forEach(def=>{const wrap=document.createElement("label");wrap.className="parameter-field";const lab=document.createElement("span");lab.textContent=def.label;wrap.appendChild(lab);let ctl;if(def.type==="select"){ctl=document.createElement("select");const blank=document.createElement("option");blank.value="";blank.textContent="Select...";ctl.appendChild(blank);(def.options||[]).forEach(opt=>{const o=document.createElement("option");o.value=opt;o.textContent=opt;ctl.appendChild(o)})}else{ctl=document.createElement("input");ctl.placeholder=def.placeholder||"Enter value"}ctl.dataset.paramKey=def.key;ctl.value=(parameterValues[selectedProduct]||{})[def.key]||"";listen(ctl, "input",()=>{parameterValues[selectedProduct]=parameterValues[selectedProduct]||{};parameterValues[selectedProduct][def.key]=ctl.value;updateProjectContext()});listen(ctl, "change",()=>{parameterValues[selectedProduct]=parameterValues[selectedProduct]||{};parameterValues[selectedProduct][def.key]=ctl.value;updateProjectContext()});wrap.appendChild(ctl);grid.appendChild(wrap)})}
-function badge(t,c){return `<span class="badge ${c}">${t}</span>`}function renderList(id,rows){const el=$(id);el.innerHTML="";rows.forEach(r=>{const li=document.createElement("li");li.innerHTML=`<span>${r[0]}</span>${badge(r[1],r[2])}`;el.appendChild(li)})}
+function renderParameters(){const grid=$("parameterGrid"),defs=parameterDefs[selectedProduct]||[];grid.innerHTML="";if(!defs.length){grid.innerHTML='<div class="parameter-empty">'+t("No optional parameters configured.")+'</div>';return}defs.forEach(def=>{const wrap=document.createElement("label");wrap.className="parameter-field";const lab=document.createElement("span");lab.textContent=t(def.label);wrap.appendChild(lab);let ctl;if(def.type==="select"){ctl=document.createElement("select");const blank=document.createElement("option");blank.value="";blank.textContent=t("Select...");ctl.appendChild(blank);(def.options||[]).forEach(opt=>{const o=document.createElement("option");o.value=opt;o.textContent=t(opt);ctl.appendChild(o)})}else{ctl=document.createElement("input");ctl.placeholder=t(def.placeholder||"Enter value")}ctl.dataset.paramKey=def.key;ctl.value=(parameterValues[selectedProduct]||{})[def.key]||"";listen(ctl, "input",()=>{parameterValues[selectedProduct]=parameterValues[selectedProduct]||{};parameterValues[selectedProduct][def.key]=ctl.value;updateProjectContext()});listen(ctl, "change",()=>{parameterValues[selectedProduct]=parameterValues[selectedProduct]||{};parameterValues[selectedProduct][def.key]=ctl.value;updateProjectContext()});wrap.appendChild(ctl);grid.appendChild(wrap)})}
+function badge(t,c){return `<span class="badge ${c}">${t}</span>`}function renderList(id,rows){const el=$(id);el.innerHTML="";rows.forEach(r=>{const li=document.createElement("li");li.innerHTML=`<span>${t(r[0])}</span>${badge(t(r[1]),r[2])}`;el.appendChild(li)})}
 
   function updateProjectContext() {
     const values = parameterValues[selectedProduct] || {};
     const params = parameterDefs[selectedProduct]
       .filter(({ key }) => values[key])
-      .map(({ key, label }) => label + ": " + values[key]);
-    $("projectContext").textContent = params.join(" · ") || "Add optional product details to include them in your inquiry.";
+      .map(({ key, label, type }) => t(label) + ": " + (type === "select" ? t(values[key]) : values[key]));
+    $("projectContext").textContent = params.join(" · ") || t("Add optional product details to include them in your inquiry.");
     onDraft({
       product: products[selectedProduct].name,
       message: [
-        products[selectedProduct].request || "Please confirm which documents are available for the selected product.",
-        "Destination: " + selectedCountry,
-        "Application: " + currentApp(),
-        "Buyer: " + buyerEl.value,
+        t(products[selectedProduct].request || "Please confirm which documents are available for the selected product."),
+        t("Destination") + ": " + countryName(selectedCountry),
+        t("Application") + ": " + t(currentApp()),
+        t("Buyer") + ": " + t(buyerEl.value),
         ...params,
-        "Model and project requirements: ",
+        t("Model and project requirements") + ": ",
       ].join("\n"),
     });
   }
@@ -1233,46 +1239,46 @@ function badge(t,c){return `<span class="badge ${c}">${t}</span>`}function rende
 
   function update() {
     const p = products[selectedProduct];
-    const country = selectedCountry;
-    const source = markets[country];
+    const country = countryName(selectedCountry);
+    const source = markets[selectedCountry];
     const app = currentApp();
     const buyer = buyerEl.value;
-    $("chipFlag").src = $("sumMarketFlag").src = flagPath(country);
-    $("marketChip").textContent = country + " · " + app;
-    $("title").textContent = p.name + " for " + country;
-    $("subtitle").textContent = "Prepare a document request for your " + p.full + ".";
-    $("sumProduct").textContent = p.name;
+    $("chipFlag").src = $("sumMarketFlag").src = flagPath(selectedCountry);
+    $("marketChip").textContent = country + " · " + t(app);
+    $("title").textContent = t(p.name) + (ru ? " · " : " for ") + country;
+    $("subtitle").textContent = ru ? "Подготовьте запрос документов на изделие «" + t(p.full) + "»." : "Prepare a document request for your " + p.full + ".";
+    $("sumProduct").textContent = t(p.name);
     $("sumMarketName").textContent = country;
-    $("sumApp").textContent = app;
-    $("sumBuyer").textContent = buyer;
-    $("stdTitle").textContent = p.std;
-    $("stdDesc").textContent = p.stdDesc;
+    $("sumApp").textContent = t(app);
+    $("sumBuyer").textContent = t(buyer);
+    $("stdTitle").textContent = t(p.std);
+    $("stdDesc").textContent = t(p.stdDesc);
     $("marketLayer").textContent = country;
-    $("marketLayerDesc").textContent = source?.note || "Ask your importer or local authority to check the product category, intended use and current rules for this destination.";
-    $("certTitle").textContent = "Check the exact order code";
-    $("certDesc").textContent = "Ask which documents cover the selected model, manufacturer and ratings. Verify the scope and dates with the issuer.";
-    $("certTag").textContent = "Confirmation needed";
-    $("stateText").textContent = source ? "Reference available" : "Market check needed";
-    $("conclusion").textContent = "Verify before ordering";
+    $("marketLayerDesc").textContent = t(source?.note) || t("Ask your importer or local authority to check the product category, intended use and current rules for this destination.");
+    $("certTitle").textContent = t("Check the exact order code");
+    $("certDesc").textContent = t("Ask which documents cover the selected model, manufacturer and ratings. Verify the scope and dates with the issuer.");
+    $("certTag").textContent = t("Confirmation needed");
+    $("stateText").textContent = source ? t("Reference available") : t("Market check needed");
+    $("conclusion").textContent = t("Verify before ordering");
     $("conclusionText").textContent = source
-      ? "Confirm current requirements with the importer. This checklist does not establish product approval or an exemption."
-      : "No local assessment is available here. Confirm the applicable requirements with the destination authority.";
-    $("sourceTitle").textContent = source ? "Official reference" : "Local reference needed";
-    $("sourceAuthority").textContent = source?.authority || "Confirm with the importer";
+      ? t("Confirm current requirements with the importer. This checklist does not establish product approval or an exemption.")
+      : t("No local assessment is available here. Confirm the applicable requirements with the destination authority.");
+    $("sourceTitle").textContent = source ? t("Official reference") : t("Local reference needed");
+    $("sourceAuthority").textContent = t(source?.authority) || t("Confirm with the importer");
     $("evidenceText").textContent = source
-      ? "Check the latest publication and the scope for your specific application before relying on this reference."
-      : "Request the current local source and confirm which models it covers.";
+      ? t("Check the latest publication and the scope for your specific application before relying on this reference.")
+      : t("Request the current local source and confirm which models it covers.");
     const link = $("sourceLink");
     link.hidden = !source;
     link.style.display = source ? "inline-flex" : "none";
     if (source) {
       link.href = source.href;
-      link.textContent = "Open official reference ↗";
+      link.textContent = t("Open official reference ↗");
     } else {
       link.removeAttribute("href");
       link.textContent = "";
     }
-    $("buyerAdvice").textContent = buyerAdvice[buyer] || "";
+    $("buyerAdvice").textContent = t(buyerAdvice[buyer]) || "";
     renderList("docList", selectedProduct === "smart-circuit-breaker" ? [
       ["Model code and nameplate photo", "Request", "req"],
       ["Protection functions and test evidence", "Check scope", "may"],
@@ -1285,17 +1291,19 @@ function badge(t,c){return `<span class="badge ${c}">${t}</span>`}function rende
     renderList("appList", appMap[app] || []);
     $("related").replaceChildren(...p.related.map(name => {
       const el = document.createElement("span");
-      el.textContent = name;
+      el.textContent = t(name);
       return el;
     }));
     if (p.href) {
       const models = document.createElement("a");
       models.className = "official-link";
       models.href = (location.pathname.startsWith("/ru/") ? "/ru" : "") + p.href;
-      models.textContent = "Compare Wi-Fi circuit breaker models →";
+      models.textContent = t("Compare Wi-Fi circuit breaker models →");
       $("related").prepend(models);
     }
-    $("ctaText").textContent = "Review a draft for " + p.name + " in " + country + ". Edit the details before sending.";
+    $("ctaText").textContent = ru
+      ? "Проверьте запрос («" + t(p.name) + "», " + country + ") и уточните сведения перед отправкой."
+      : "Review a draft for " + p.name + " in " + country + ". Edit the details before sending.";
     updateProjectContext();
     syncUrl();
   }
@@ -1304,9 +1312,9 @@ listen(buyerEl, "change",update);root.querySelectorAll("#apps button").forEach(b
 const presets={"eu-mcb":{p:"ac-mcb",m:"European Union",a:"Residential",b:"Distributor"},"ca-meter":{p:"energy-meter",m:"Canada",a:"Commercial",b:"Distributor"},"in-mcb":{p:"ac-mcb",m:"India",a:"Industrial",b:"Panel Builder"},"sa-dcmcb":{p:"dc-mcb",m:"Saudi Arabia",a:"Solar PV",b:"Distributor"}};root.querySelectorAll("[data-preset]").forEach(btn=>listen(btn, "click",()=>{const x=presets[btn.dataset.preset];selectedProduct=x.p;countryChosen=true;selectedCountry=x.m;buyerEl.value=x.b;root.querySelectorAll("#apps button").forEach(a=>a.classList.toggle("active",a.dataset.val===x.a));updateProductButton();updateCountryButton();renderParameters();update()}));
 
   listen($("copy"), "click", async () => {
-    let message = "Selection link copied. Optional fields stay private.";
+    let message = t("Selection link copied. Optional fields stay private.");
     try { await navigator.clipboard.writeText(location.href); }
-    catch { message = "Copy the link from your address bar."; }
+    catch { message = t("Copy the link from your address bar."); }
     if (signal.aborted) return;
     const toast = $("toast");
     toast.textContent = message;

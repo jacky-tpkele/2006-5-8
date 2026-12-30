@@ -114,7 +114,7 @@ export default async function SolarDcProtectionPage({ params }: PageProps) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
 
-      <PageTitle title={t("pageTitle")} crumb={t("crumb")} />
+      <PageTitle locale={locale} title={t("pageTitle")} crumb={t("crumb")} />
 
       <section className="section compact">
         <div className="track-heading">

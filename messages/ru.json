@@ -306,7 +306,7 @@
   },
   "form": {
     "name": "Имя",
-    "email": "Email",
+    "email": "Электронная почта",
     "company": "Компания",
     "phone": "Телефон",
     "message": "Сообщение",
@@ -315,7 +315,7 @@
     "submit": "Отправить",
     "sending": "Отправка...",
     "success": "Спасибо. Ваш запрос получен.",
-    "error": "Не удалось отправить сообщение. Попробуйте WhatsApp или email.",
+    "error": "Не удалось отправить сообщение. Напишите нам в WhatsApp или по электронной почте.",
     "modalTitle": "Отправить запрос",
     "close": "Закрыть",
     "namePlaceholder": "Иван Иванов",
@@ -428,7 +428,7 @@
     "ctaButton": "Запросить расчёт по защите DC"
   },
   "productsPage": {
-    "seoTitle": "Продукция — Solar DC, MCB, SPD, ATS, Combiner Box, счётчики",
+    "seoTitle": "Каталог продукции — автоматы, УЗИП, АВР, щиты для солнечных электростанций и счётчики",
     "seoDescription": "Ассортимент TPKELE: DC MCB, AC MCB, DC SPD, AC SPD, солнечные сборные боксы, ATS, защита от перенапряжений и DIN-рейка счётчики. Сертифицировано CE/IEC/RoHS, OEM-готово.",
     "title": "Продукция",
     "eyebrow": "Защита солнечных систем DC · Защита цепей · Защита от перенапряжений · Распределение питания",
@@ -575,8 +575,8 @@
     "accept": "Принять все"
   },
   "categoryGrid": {
-    "seriesHeading": "Серии {category}",
-    "productsHeading": "Продукция {category}",
+    "seriesHeading": "Серии · {category}",
+    "productsHeading": "Модели · {category}",
     "seriesCount": "{count, plural, one {# серия} few {# серии} many {# серий} other {# серий}}",
     "productCount": "{count, plural, one {# продукт} few {# продукта} many {# продуктов} other {# продуктов}}",
     "productsAvailable": "{count, plural, one {Доступен # продукт} few {Доступно # продукта} many {Доступно # продуктов} other {Доступно # продуктов}}",
@@ -735,7 +735,7 @@
       },
       "comparisons": {
         "label": "Сравнения",
-        "description": "Сравнения параллельно (MCB vs MCCB, AC vs DC SPD и т.д.) для принятия обоснованных решений о закупке."
+        "description": "Сравнение модульных и корпусных автоматов, а также УЗИП для переменного и постоянного тока перед закупкой"
       },
       "application-scenarios": {
         "label": "Применение",
@@ -771,7 +771,7 @@
     "note": "Примечание",
     "requestQuote": "Запросить цену",
     "sendSpecs": "Отправить спецификации",
-    "ctaEyebrow": "Поставка {category} · Расчёт за 72 часа",
+    "ctaEyebrow": "{category} · Расчёт за 72 часа",
     "ctaTitle": "Отправьте спецификации проекта — получите цену на {product} в любой конфигурации."
   },
   "beyond": {

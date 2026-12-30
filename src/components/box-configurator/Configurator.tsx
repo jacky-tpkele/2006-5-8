@@ -11,7 +11,7 @@ import { EnclosureStep } from "./EnclosureStep";
 import { QuantityStep } from "./QuantityStep";
 import { RailPreview } from "./RailPreview";
 import { QuoteList } from "./QuoteList";
-import { chosenSize, newLine, track, uid, type Line } from "./model";
+import { chosenSize, dimensionLabel, newLine, track, uid, type Line } from "./model";
 import s from "./configurator.module.css";
 
 type Stage = "paths" | "build" | "contact" | "done";
@@ -285,7 +285,7 @@ function BoxCard({ line, lang, t }: { line: Line; lang: "en" | "ru"; t: (typeof 
         <div><dt>{t.material}</dt><dd>{line.material === "abs" ? t.abs.title : t.metal.title}</dd></div>
         <div><dt>{t.series}</dt><dd>{series && series.code !== "METAL" ? `${series.name[lang]} · ${series.ip}` : "—"}</dd></div>
         <div><dt>{t.size}</dt><dd>{c ? `${c.size.model} · ${c.size.ways} ${t.ways}` : line.metalWays ? `${line.metalWays} ${t.ways}` : "—"}</dd></div>
-        {c?.size.dims ? <div><dt>W×H×D</dt><dd>{c.size.dims}</dd></div> : null}
+        {c?.size.dims ? <div><dt>{lang === "ru" ? "Ш×В×Г" : "W×H×D"}</dt><dd>{dimensionLabel(c.size.dims, lang)}</dd></div> : null}
         <div><dt>{t.qty}</dt><dd>{line.qty.toLocaleString()} {t.sets}</dd></div>
       </dl>
     </div>

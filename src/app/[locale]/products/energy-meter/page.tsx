@@ -1,3 +1,4 @@
+import { categoryLabel } from "@/lib/category-label";
 import type { Metadata } from "next";
 import { pageTitle } from "@/lib/search-metadata";
 import { ConfiguratorCta } from "@/components/box-configurator/ConfiguratorLink";
@@ -22,7 +23,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title: pageTitle(content.seoTitle),
     description: content.seoDescription,
-    keywords: content.seoKeywords,
+    keywords: locale === "ru" ? [content.seoTitle, content.hero] : content.seoKeywords,
     alternates: {
       canonical,
       languages: alternateLanguages("/products/energy-meter"),
@@ -52,9 +53,9 @@ export default async function EnergyMeterCategoryPage({ params }: PageProps) {
     breadcrumb: {
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: site.url },
-        { "@type": "ListItem", position: 2, name: "Products", item: `${site.url}/products` },
-        { "@type": "ListItem", position: 3, name: category, item: `${site.url}/products/energy-meter` },
+        { "@type": "ListItem", position: 1, name: locale === "ru" ? "Главная" : "Home", item: site.url },
+        { "@type": "ListItem", position: 2, name: locale === "ru" ? "Продукция" : "Products", item: `${site.url}/products` },
+        { "@type": "ListItem", position: 3, name: categoryLabel(category, locale === "ru"), item: `${site.url}/products/energy-meter` },
       ],
     },
   };
@@ -63,17 +64,17 @@ export default async function EnergyMeterCategoryPage({ params }: PageProps) {
     <main>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      <nav className="slim-breadcrumb" aria-label="Breadcrumb">
-        <Link href="/">Home</Link>
+      <nav className="slim-breadcrumb" aria-label={locale === "ru" ? "Навигация по разделам" : "Breadcrumb"}>
+        <Link href="/">{locale === "ru" ? "Главная" : "Home"}</Link>
         <span aria-hidden="true">/</span>
-        <Link href="/products">Products</Link>
+        <Link href="/products">{locale === "ru" ? "Продукция" : "Products"}</Link>
         <span aria-hidden="true">/</span>
-        <span className="current">{category}</span>
+        <span className="current">{categoryLabel(category, locale === "ru")}</span>
       </nav>
 
       <section className="section category-hero">
         <div>
-          <p className="eyebrow">{category}</p>
+          <p className="eyebrow">{categoryLabel(category, locale === "ru")}</p>
           <h1>{content.hero}</h1>
           <p className="detail-copy">{content.intro}</p>
           <ul className="spec-list">
@@ -82,7 +83,7 @@ export default async function EnergyMeterCategoryPage({ params }: PageProps) {
             ))}
           </ul>
           {content.applications && content.applications.length > 0 && (
-            <div className="app-pill-row" aria-label="Typical applications">
+            <div className="app-pill-row" aria-label={locale === "ru" ? "Области применения" : "Typical applications"}>
               {content.applications.slice(0, 5).map((a) => (
                 <span className="app-pill" key={a}>{a}</span>
               ))}
@@ -97,6 +98,7 @@ export default async function EnergyMeterCategoryPage({ params }: PageProps) {
       </section>
 
       <CategoryProductGrid
+          categoryTitle={categoryLabel(category, locale === "ru")}
         category={category}
         products={items}
         seriesOptions={[]}
@@ -106,7 +108,7 @@ export default async function EnergyMeterCategoryPage({ params }: PageProps) {
       {content.faq && content.faq.length > 0 && (
         <section className="section product-faq-section">
           <span className="section-mark" aria-hidden="true" />
-          <h2 className="sub-section-title">Frequently Asked Questions</h2>
+          <h2 className="sub-section-title">{locale === "ru" ? "Частые вопросы" : "Frequently Asked Questions"}</h2>
           <div className="faq-list">
             {content.faq.map((item) => (
               <details key={item.q} className="faq-item">

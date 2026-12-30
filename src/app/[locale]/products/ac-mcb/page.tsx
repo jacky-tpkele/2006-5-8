@@ -34,7 +34,16 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
         ])
       ),
     },
-    keywords: [
+    openGraph: {
+      title: t("acMcb.seoTitle"),
+      description: seriesDescription(locale, t("acMcb.seoDescription")),
+      url: localizedPath("/products/ac-mcb", locale),
+      type: "website",
+    },
+    keywords: locale === "ru" ? [
+      "автоматы переменного тока", "производитель модульных автоматов", "автоматы на DIN-рейку",
+      "автоматические выключатели 1P 2P 3P 4P", "автоматы IEC 60898", "низковольтные автоматы",
+    ] : [
       "AC MCB",
       "AC miniature circuit breaker",
       "ac mcb market",
@@ -51,7 +60,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 function seriesDescription(locale: string, fallback: string) {
   return locale === "en"
     ? "Compare AC MCB ratings, pole counts and trip curves. Send your panel BOQ for itemised supplier prices, model codes, lead times and matching datasheets."
-    : fallback;
+    : locale === "ru"
+      ? "Сравните номиналы, число полюсов и характеристики автоматов переменного тока. Пришлите ведомость щита, чтобы получить цены по позициям, артикулы, сроки и паспорта."
+      : fallback;
 }
 
 export default async function CircuitBreakersPage({ params }: PageProps) {
@@ -61,7 +72,7 @@ export default async function CircuitBreakersPage({ params }: PageProps) {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    name: "AC Miniature Circuit Breaker",
+    name: locale === "ru" ? "Модульный автоматический выключатель переменного тока" : "AC Miniature Circuit Breaker",
     description: seriesDescription(locale, t("acMcb.seoDescription")),
     url: `${site.url}${localizedPath("/products/ac-mcb", locale)}`,
   };

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { blogListing, type BlogListingProps } from "@/lib/blog-listing";
+import { blogProductLabel } from "@/lib/blog-links";
 import { pageTitle } from "@/lib/search-metadata";
 import { Link } from "@/i18n/navigation";
 import { PageTitle } from "@/components/PageTitle";
@@ -18,9 +19,15 @@ export async function generateMetadata(props: BlogListingProps): Promise<Metadat
   const { locale, activeLine, alternates, pageSuffix, matchCount } = await blogListing(props);
   const t = await getTranslations({ locale, namespace: "blog" });
 
+  const title = (activeLine ? t("filteredBy", { line: blogProductLabel(activeLine.label, locale) }) : t("seoTitle")) + pageSuffix;
+  const description = t("seoDescription");
   return {
-    title: pageTitle((activeLine ? t("filteredBy", { line: activeLine.label }) : t("seoTitle")) + pageSuffix),
-    description: t("seoDescription"),
+    title: pageTitle(title),
+    description,
+    ...(locale === "ru" ? {
+      openGraph: { title, description, url: alternates.canonical, locale: "ru_RU" },
+      twitter: { title, description },
+    } : {}),
     alternates,
     ...(matchCount === 0 ? { robots: { index: false, follow: true } } : {}),
   };
@@ -83,13 +90,13 @@ export default async function BlogPage(props: BlogListingProps) {
               href={`/blog?line=${l.key}`}
               className={activeLine?.key === l.key ? "category-chip active" : "category-chip"}
             >
-              {l.label} <span style={{ opacity: 0.6, marginLeft: 4 }}>({lineCounts[l.key]})</span>
+              {blogProductLabel(l.label, locale)} <span style={{ opacity: 0.6, marginLeft: 4 }}>({lineCounts[l.key]})</span>
             </Link>
           ))}
         </nav>
 
         <div className="bh-section-head">
-          <h2>{isFiltered ? t("filteredBy", { line: activeLine!.label }) : t("latestHeading")}</h2>
+          <h2>{isFiltered ? t("filteredBy", { line: blogProductLabel(activeLine!.label, locale) }) : t("latestHeading")}</h2>
           {isFiltered ? (
             <Link className="text-link" href="/blog">
               {t("clearFilter")}

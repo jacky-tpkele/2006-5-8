@@ -152,3 +152,16 @@
 .tpk-guide__relatedCard strong{font-size:18px;line-height:1.35;color:#0d2d58}
 .tpk-guide__relatedCard p{margin:0;font-size:14px;line-height:1.6;color:#526458}
 .tpk-guide__relatedCta{font-size:13px;font-weight:700;color:#138a4a;margin-top:2px}
+
+/* Keep long Russian equipment names inside the article and both sidebars. */
+.tpk-guide[lang="ru"] {
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+.tpk-guide[lang="ru"] .tpk-guide__button {
+  white-space: normal;
+  text-align: center;
+}
+.tpk-guide[lang="ru"] .tpk-guide__hero h1 {
+  font-size: clamp(24px, 4.15cqi, 38px);
+}

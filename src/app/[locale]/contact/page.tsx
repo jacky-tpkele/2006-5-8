@@ -15,6 +15,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title: t("seoTitle"),
     description: t("seoDescription"),
+    openGraph: {
+      title: t("seoTitle"),
+      description: t("seoDescription"),
+      url: localizedPath("/contact", locale),
+      type: "website",
+    },
     alternates: {
       canonical: localizedPath("/contact", locale),
       languages: alternateLanguages("/contact"),
@@ -30,11 +36,12 @@ type ContactPageProps = {
 export default async function ContactPage({ params, searchParams }: ContactPageProps) {
   const { locale } = await params;
   const { product, intent } = await searchParams;
+  const footer = await getTranslations({ locale, namespace: "footer" });
   const t = await getTranslations({ locale, namespace: "contact" });
 
   return (
     <main>
-      <PageTitle title={t("pageTitle")} crumb={t("crumb")} />
+      <PageTitle locale={locale} title={t("pageTitle")} crumb={t("crumb")} />
       <section className="section contact-layout">
         <div className="contact-info">
           <p className="eyebrow">{t("eyebrow")}</p>
@@ -45,7 +52,7 @@ export default async function ContactPage({ params, searchParams }: ContactPageP
               <span className="line-icon">⌖</span>
               <p>
                 <strong>{t("address")}</strong>
-                {site.address}
+                {locale === "ru" ? footer("location") : site.address}
               </p>
             </div>
             <div>

@@ -101,7 +101,7 @@ export function MarketBrief({ market, ru }: { market: Exclude<BuyerMarket, "au">
           <InquiryModal intent={market === "us" ? "technical" : "quote"} triggerClassName="small-btn primary"
             triggerLabel={action} title={action} product={label}
             initialSubject={ru || market === "us" ? action : destination + " · " + label} initialMessage={draft} />
-          <a href={advisorHref(market)}>{ru ? "Сверить документы (EN)" : "Check market documents"} →</a>
+          <a href={(ru ? "/ru" : "") + advisorHref(market)}>{ru ? "Сверить документы" : "Check market documents"} →</a>
         </div>
       </div>
     </section>

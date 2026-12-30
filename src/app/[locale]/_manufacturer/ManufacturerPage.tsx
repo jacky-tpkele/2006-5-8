@@ -1,3 +1,4 @@
+import { localizeManufacturer } from "./localize";
 import { Link } from "@/i18n/navigation";
 import { catalogUploadHref } from "@/lib/catalog-upload";
 import { getTranslations } from "next-intl/server";
@@ -9,12 +10,14 @@ import { checksRu } from "./checks-ru";
 import { purchaseReferences } from "./purchase-reference";
 import "./manufacturer.css";
 
-export async function ManufacturerPage({ data, locale }: { data: ManufacturerData; locale: string }) {
+export async function ManufacturerPage({ data: source, locale }: { data: ManufacturerData; locale: string }) {
+  const data = localizeManufacturer(source, locale);
   const t = await getTranslations({ locale, namespace: "manufacturer" });
   const ru = locale === "ru";
   const reference = purchaseReferences[data.slug];
   const checklist = ru ? checksRu[data.slug].map(([title, text]) => ({ title, text })) : data.checklist;
-  const imageLabel = ru && data.slug === "combiner-box-manufacturer" ? "Пустые корпуса · MS / MF" : reference.label;
+  const imageLabel = ru && data.slug === "combiner-box-manufacturer" ? "Пустые корпуса · MS / MF" :
+    ru && data.slug === "energy-meter-manufacturer" ? "Серия DDS · кВт·ч" : reference.label;
   const quoteTemplate = data.quoteTemplate?.[ru ? "ru" : "en"] ?? (ru
     ? "Модель и применение: \nНужные характеристики: \nОбразцы и объём партии: \nСтрана поставки: "
     : "Model and application: \nRequired specifications: \nSamples and order quantity: \nDestination country: ");
@@ -36,13 +39,13 @@ export async function ManufacturerPage({ data, locale }: { data: ManufacturerDat
                 triggerClassName="btn primary"
                 intent="quote"
                 initialMessage={quoteTemplate}
-                product={data.productLabel}
+                product={source.productLabel}
               />
               <InquiryModal
                 triggerLabel={t("sendSpecs")}
                 triggerClassName="btn ghost dark"
                 intent="specs"
-                product={data.productLabel}
+                product={source.productLabel}
               />
             </div>
             <nav className="mfr-jumps" aria-label={ru ? "Разделы страницы" : "On this page"}>
@@ -66,7 +69,7 @@ export async function ManufacturerPage({ data, locale }: { data: ManufacturerDat
           <h2>{ru ? "Что проверить перед запросом цены" : data.checklistTitle}</h2>
           {[reference.guide, reference.secondGuide].map(link => link && (
             <Link key={link[0]} href={link[0]}>
-              {ru ? link[2] : link[1]}{ru && link[0].startsWith("/guides/") ? " (англ.)" : ""} →
+              {ru ? link[2] : link[1]} →
             </Link>
           ))}
         </div>
@@ -243,7 +246,7 @@ export async function ManufacturerPage({ data, locale }: { data: ManufacturerDat
             triggerLabel={documentTitle}
             triggerClassName="btn primary"
             intent="datasheet"
-            product={data.productLabel}
+            product={source.productLabel}
             title={documentTitle}
             initialSubject={documentTitle}
             initialMessage={ru
@@ -356,7 +359,7 @@ export async function ManufacturerPage({ data, locale }: { data: ManufacturerDat
           triggerClassName="btn primary"
           intent="quote"
           initialMessage={quoteTemplate}
-          product={data.productLabel}
+          product={source.productLabel}
         />
       </section>
 

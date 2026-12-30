@@ -12,9 +12,9 @@ type PageTitleProps = {
   parents?: Crumb[];
 };
 
-export function PageTitle({ title, crumb, homeLabel = "Home", locale, parents = [] }: PageTitleProps) {
+export function PageTitle({ title, crumb, homeLabel, locale, parents = [] }: PageTitleProps) {
   const trail: Array<{ label: string; href?: string }> = [
-    { label: homeLabel, href: "/" },
+    { label: homeLabel ?? (locale === "ru" ? "Главная" : "Home"), href: "/" },
     ...parents,
     { label: crumb },
   ];
@@ -38,7 +38,7 @@ export function PageTitle({ title, crumb, homeLabel = "Home", locale, parents = 
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
-      <nav className="page-title-crumbs" aria-label="Breadcrumb">
+      <nav className="page-title-crumbs" aria-label={locale === "ru" ? "Навигация по разделам" : "Breadcrumb"}>
         {trail.map((item, index) => {
           const isLast = index === trail.length - 1;
           return (

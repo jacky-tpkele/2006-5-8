@@ -28,7 +28,6 @@ type RouteSpec = {
   changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"];
   priority: number;
   lastModified?: Date;
-  locales?: readonly string[];
 };
 
 /**
@@ -38,7 +37,6 @@ type RouteSpec = {
  */
 function expandLocales(specs: RouteSpec[]): MetadataRoute.Sitemap {
   return specs.flatMap((spec) => {
-    const locales = spec.locales ?? routing.locales;
     const languages = Object.fromEntries(
       Object.entries(alternateLanguages(spec.path)).map(([locale, path]) => [
         locale,
@@ -46,12 +44,12 @@ function expandLocales(specs: RouteSpec[]): MetadataRoute.Sitemap {
       ])
     );
 
-    return locales.map((locale) => ({
+    return routing.locales.map((locale) => ({
       url: `${site.url}${localizedPath(spec.path, locale)}`,
       ...(spec.lastModified ? { lastModified: spec.lastModified } : {}),
       changeFrequency: spec.changeFrequency,
       priority: spec.priority,
-      ...(spec.locales ? {} : { alternates: { languages } }),
+      alternates: { languages },
     }));
   });
 }
@@ -131,13 +129,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/products/enclosure-pz30",
   ];
 
-  const translatedResources = new Set(["/resources/faq", "/resources/buyer-support"]);
   const specs: RouteSpec[] = [
     ...staticPaths.map((path) => ({
       path,
-      // Only translated resource pages with their own canonical URL belong in both locales.
-      locales: path === "/resources" || (path.startsWith("/resources/") && !translatedResources.has(path)) || path === "/projects/zimbabwe-sirdc-solar-project"
-        ? [routing.defaultLocale] : undefined,
       changeFrequency: "weekly" as const,
       priority:
         path === "/" ? 1 :
@@ -151,8 +145,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...getAllGuides().map(({ slug, updated, published }) => ({
       path: `/guides/${slug}`,
       lastModified: updated ? new Date(updated) : published ? new Date(published) : undefined,
-      // Keep the /ru shell reachable, but list only the English original until translated.
-      locales: [routing.defaultLocale],
       changeFrequency: "monthly" as const,
       priority: 0.9, // High priority - core SEO content
     })),
@@ -175,16 +167,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.85,
     })),
 
-    // These English records have English canonicals; do not invent translated alternatives.
     ...standards.map((standard) => ({
       path: `/resources/standards-database/${standard.slug}`,
-      locales: [routing.defaultLocale],
       changeFrequency: "monthly" as const,
       priority: 0.7,
     })),
     {
       path: "/products/ats",
-      locales: [routing.defaultLocale],
       changeFrequency: "weekly",
       priority: 0.85,
     },

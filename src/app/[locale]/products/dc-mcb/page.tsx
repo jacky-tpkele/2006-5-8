@@ -41,7 +41,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
         ])
       ),
     },
-    keywords: [
+    keywords: locale === "ru" ? ["автоматы постоянного тока", "DC MCB 1P–4P", "защита солнечных электростанций"] : [
       "DC MCB",
       "DC circuit breaker",
       "DC miniature circuit breaker supplier",

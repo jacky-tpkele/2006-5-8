@@ -11,7 +11,7 @@ import { CookieConsent } from "@/components/CookieConsent";
 import { site } from "@/data/site";
 import { organizationSchema, websiteSchema } from "@/lib/search-metadata";
 
-export const metadata: Metadata = {
+const defaults: Metadata = {
   metadataBase: new URL(site.url),
   title: {
     default: "TPKELE | Solar & Low Voltage Electrical Protection Manufacturer",
@@ -59,6 +59,22 @@ export const metadata: Metadata = {
     images: ["/assets/products/gallery/dc-spd-2p-1.webp"],
   },
 };
+
+export async function generateMetadata({ params }: Pick<LocaleLayoutProps, "params">): Promise<Metadata> {
+  const { locale } = await params;
+  if (locale !== "ru") return defaults;
+  const title = "TPKELE | Оборудование для защиты сетей и солнечных электростанций";
+  const description = "TPKELE производит автоматы и УЗИП для сетей постоянного и переменного тока, щиты для солнечных электростанций, АВР, реле напряжения и счётчики электроэнергии.";
+  return {
+    ...defaults,
+    title: { default: title, template: "%s | TPKELE" },
+    description,
+    keywords: ["автоматические выключатели", "УЗИП", "АВР", "защита солнечных электростанций", "реле напряжения", "счётчики электроэнергии"],
+    alternates: { canonical: "/ru" },
+    openGraph: { ...defaults.openGraph, title, description, locale: "ru_RU", url: site.url + "/ru" },
+    twitter: { ...defaults.twitter, title, description },
+  };
+}
 
 export const viewport: Viewport = {
   width: "device-width",

@@ -5,7 +5,7 @@ import { useLocale } from "next-intl";
 export function HeroSection() {
   const ru = useLocale() === "ru";
   return (
-    <SeriesHero slug="wifi-smart-mcb-2p" alt="DIN rail Wi-Fi smart switch with a green on/off button">
+    <SeriesHero slug="wifi-smart-mcb-2p" alt={ru ? "Автомат Wi-Fi на DIN-рейку с зелёной кнопкой включения и отключения" : "DIN rail Wi-Fi smart switch with a green on/off button"}>
       <h1>{ru ? "Производитель автоматов Wi-Fi" : "Wi-Fi Circuit Breaker Manufacturer"}</h1>
       <p className="cb-hero-subtitle">
         {ru

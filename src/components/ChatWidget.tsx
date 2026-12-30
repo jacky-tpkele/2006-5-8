@@ -35,7 +35,7 @@ function loadVisitor(): { id: string; storage: Storage | null } {
   }
 }
 
-export function ChatWidget() {
+export function ChatWidget({ ru = false }: { ru?: boolean }) {
   const t = useTranslations("chat");
   const [open, setOpen] = useState(false);
   const [name, setName] = useState("");
@@ -269,7 +269,7 @@ export function ChatWidget() {
                   <div key={m.id} className={`chat-msg ${m.sender}`}>
                     <div className="chat-msg-body">{m.body}</div>
                     <div className="chat-msg-time">
-                      {new Date(m.created_at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
+                      {new Date(m.created_at).toLocaleTimeString(ru ? "ru-RU" : [], { hour: "2-digit", minute: "2-digit" })}
                     </div>
                   </div>
                 ))}

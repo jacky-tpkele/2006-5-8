@@ -167,7 +167,7 @@ export default async function HomePage({ params }: PageProps) {
 
       </section>
 
-      <section className="procurement-flow" aria-label="B2B Procurement Flow">
+      <section className="procurement-flow" aria-label={ru ? "Этапы закупки для компаний" : "B2B Procurement Flow"}>
         <div className="procurement-flow-inner">
           <div className="procurement-flow-head">
             <p className="eyebrow procurement-eyebrow">{t("procurement.eyebrow")}</p>
@@ -207,7 +207,7 @@ export default async function HomePage({ params }: PageProps) {
         </div>
       </section>
 
-      <section className="product-tracks" aria-label="Product Lines">
+      <section className="product-tracks" aria-label={ru ? "Серии продукции" : "Product Lines"}>
         <div className="product-tracks-inner">
           <div className="product-tracks-head">
             <p className="eyebrow product-tracks-eyebrow">{t("products.eyebrow")}</p>
@@ -272,7 +272,7 @@ export default async function HomePage({ params }: PageProps) {
           <h2>{ru ? "Укажите страну назначения в запросе" : "Tell us the destination for your order"}</h2>
         </div>
         <div className="market-grid">
-          {exportMarkets.map((m) => (
+          {(ru ? marketsRu : exportMarkets).map((m) => (
             <div className="market-card" key={m.region}>
               <strong>{m.region}</strong>
               <span>{m.countries}</span>
@@ -324,3 +324,12 @@ export default async function HomePage({ params }: PageProps) {
     </main>
   );
 }
+
+const marketsRu = [
+  { region: "Европа", countries: "Германия, Испания, Италия, Нидерланды, Польша, Великобритания" },
+  { region: "Ближний Восток", countries: "ОАЭ, Саудовская Аравия, Иордания, Египет, Турция" },
+  { region: "Юго-Восточная Азия", countries: "Вьетнам, Филиппины, Таиланд, Индонезия, Малайзия" },
+  { region: "Латинская Америка", countries: "Бразилия, Чили, Колумбия, Перу, Мексика" },
+  { region: "Африка", countries: "ЮАР, Нигерия, Кения, Марокко" },
+  { region: "Океания", countries: "Австралия, Новая Зеландия" },
+];

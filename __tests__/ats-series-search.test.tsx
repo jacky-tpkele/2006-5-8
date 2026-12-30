@@ -18,10 +18,10 @@ jest.mock("@/components/InquiryModal", () => ({ InquiryModal: () => null }));
 jest.mock("@/components/distribution-boxes/ApplicationLinks", () => ({ ApplicationLinks: () => null }));
 
 const families = ["ATS-ST", "ATS-W2R", "STQ1", "STQ2"];
-const canonical = site.url + "/products/ats";
 
 it.each(["en", "ru"])("ATS directory gives direct model links and distinct search copy (%s)", async locale => {
   const props = { params: Promise.resolve({ locale }) };
+  const canonical = site.url + (locale === "ru" ? "/ru" : "") + "/products/ats";
   const meta = await generateMetadata(props);
   const html = renderToStaticMarkup(await AtsDirectory(props));
   const category = getCategoryContent("ATS", locale);

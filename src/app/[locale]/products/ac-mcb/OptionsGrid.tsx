@@ -4,10 +4,12 @@ import { findProduct } from "@/data/site";
 import { InquiryModal } from "@/components/InquiryModal";
 import { Link } from "@/i18n/navigation";
 import { useLocale } from "next-intl";
-import { options } from "./data";
+import { options as enRows } from "./data";
+import { options as ruRows } from "./data.ru";
 
 export function OptionsGrid() {
   const ru = useLocale() === "ru";
+  const options = ru ? ruRows : enRows;
   const quote = ru ? "Запросить цены по списку" : "Request a line-by-line quote";
   const details = ru
     ? "Страна и напряжение сети: \nПолюса / ток (А) / характеристика / отключающая способность (кА) / количество: \nУкажите для каждой позиции код заказа, цену и отличия от запроса. Приложите технический паспорт предлагаемой модели."
@@ -15,8 +17,8 @@ export function OptionsGrid() {
   return (
     <section className="section">
       <div className="section-heading centered">
-        <p className="eyebrow">Available Options</p>
-        <h2>AC MCB Pole Configurations</h2>
+        <p className="eyebrow">{ru ? "Варианты исполнения" : "Available Options"}</p>
+        <h2>{ru ? "Число полюсов автоматов переменного тока" : "AC MCB Pole Configurations"}</h2>
         <p style={{ maxWidth: 720, margin: "12px auto", color: "var(--muted)" }}>
           {ru
             ? "Выберите число полюсов ниже или вставьте несколько позиций в один запрос. Для каждой укажите ток, характеристику срабатывания, отключающую способность и количество."
@@ -27,7 +29,7 @@ export function OptionsGrid() {
             product="AC MCB" intent="quote" initialMessage={details}
             initialSubject={ru ? "Цены по позициям" : "Line-by-line quotation"} />
           <Link className="text-link" href="/guides/ac-mcb-selection-guide#c-curve-quote">
-            {ru ? "Пример заявки для кривой C (EN)" : "C-curve quote request example"} →
+            {ru ? "Пример заявки для характеристики C" : "C-curve quote request example"} →
           </Link>
         </div>
       </div>
