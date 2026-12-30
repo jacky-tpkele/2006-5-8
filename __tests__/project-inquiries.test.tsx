@@ -53,6 +53,80 @@ function choose(...files: File[]) {
   act(() => { picker.dispatchEvent(new Event("change", { bubbles: true })); });
 }
 
+function selectValue(select: HTMLSelectElement, value: string) {
+  act(() => {
+    select.value = value;
+    select.dispatchEvent(new Event("change", { bubbles: true }));
+  });
+  expect(select.value).toBe(value);
+}
+
+it.each(["en", "ru"])("preserves order codes in the %s buyer form, including conditional options", async locale => {
+  mockLocale = locale;
+  const form = openForm("/resources/buyer-support#upload-ats-panel");
+  const buttons = node.querySelectorAll<HTMLButtonElement>("#customization .bts-select-btn, #documents .bts-select-btn");
+  expect(buttons.length).toBe(12);
+  act(() => buttons.forEach(button => button.click()));
+  const options = Array.from(node.querySelectorAll<HTMLSelectElement>(".bts-conditional select"));
+  const codes = ["Full-color printing", "Blister-style pack", "Retail display", "Preferential tariff / FTA review"];
+  expect(options).toHaveLength(codes.length);
+  options.forEach((select, i) => selectValue(select, codes[i]));
+  for (const id of ["trade", "payment", "shipping"]) {
+    for (const button of Array.from(node.querySelectorAll<HTMLButtonElement>("#" + id + " .bts-select-btn"))) {
+      act(() => button.click());
+      if (locale === "ru") {
+        expect(button.textContent).toBe("Выбрано");
+        expect(node.querySelector(".bts-review")!.textContent).not.toMatch(/[a-z]{3,}/);
+      }
+    }
+  }
+  if (locale === "ru") {
+    const text = Array.from(node.querySelectorAll("#customization, #documents, #trade, #payment, #shipping, #leadtime"))
+      .map(section => section.textContent).join(" ");
+    expect(text).not.toMatch(/[a-z]{3,}|\(EN\)/);
+    expect(options.map(select => select.selectedOptions[0].textContent)).toEqual([
+      "Полноцветная печать", "Блистерная упаковка", "Выкладка в магазине", "Льготы по пошлине",
+    ]);
+    expect(node.textContent).not.toMatch(/на английском языке|\(EN\)/);
+  }
+  for (const name of ["company", "contactName", "country", "contact", "qty"]) {
+    form.querySelector<HTMLInputElement>('[name="' + name + '"]')!.value = "Example";
+  }
+  expect(request).not.toHaveBeenCalled();
+  request.mockResolvedValueOnce({ ok: true, json: async () => ({ ok: true, reference: "LOCAL" }) } as Response);
+  await act(async () => { form.requestSubmit(); });
+  expect(request).toHaveBeenCalledTimes(1);
+  const body = request.mock.calls[0][1]!.body as FormData;
+  const requirements = JSON.parse(String(body.get("requirements")));
+  expect(requirements).toMatchObject({
+    paperBox: { printType: codes[0] }, plasticPack: { style: codes[1], purpose: codes[2] }, origin: { purpose: codes[3] },
+    tradeTerm: "DDP - Subject to feasibility", paymentPreference: "Other payment arrangement - Please discuss",
+    shippingMethod: "Sea Freight FCL",
+  });
+  expect(requirements.customization).toContain("Custom paper box packaging");
+  expect(requirements.documents).toContain("Certificate of Origin");
+  expect(form.querySelector('[role="status"]')!.textContent).toContain(locale === "ru" ? "Запрос получен" : "Request received");
+});
+
+it.each([
+  ["no", "unknown", "no", "Нужна рекомендация"],
+  ["yes", "sea", "no", "FCA"],
+  ["yes", "air", "no", "FCA"],
+  ["no", "sea", "yes", "CIF"],
+  ["no", "air", "yes", "DAP"],
+])("shows the Russian recommendation for %s / %s / %s", (forwarder, mode, freight, expected) => {
+  mockLocale = "ru";
+  openForm("/resources/buyer-support");
+  act(() => node.querySelector<HTMLButtonElement>("#trade [aria-expanded]")!.click());
+  const fields = node.querySelectorAll<HTMLSelectElement>(".bts-helper select");
+  [forwarder, mode, freight].forEach((value, i) => selectValue(fields[i], value));
+  act(() => node.querySelector<HTMLButtonElement>(".bts-helper button")!.click());
+  expect(node.querySelector(".bts-helper-result")!.textContent).toContain(expected);
+  expect(node.querySelector(".bts-helper")!.textContent).not.toMatch(/[a-z]{3,}/);
+  expect(node.querySelector(".bts-review")!.textContent).toContain(expected);
+  expect(request).not.toHaveBeenCalled();
+});
+
 it.each(["en", "ru"])("links each %s catalog entry to a native upload anchor without extra query URLs", (locale) => {
   mockLocale = locale;
   openForm("/resources/buyer-support#upload");

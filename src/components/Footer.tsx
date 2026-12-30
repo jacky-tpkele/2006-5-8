@@ -40,7 +40,10 @@ const companyLinkEntries: Array<{ key: string; href: string }> = [
 export async function Footer() {
   const t = await getTranslations("footer");
   const ru = (await getLocale()) === "ru";
-  const recentPosts = blogPosts.slice(0, 4);
+  const recentPosts = blogPosts.slice(0, 4).map(({ slug, title }) => ({
+    slug,
+    title: ru && t.has(`articleLinks.${slug}`) ? t(`articleLinks.${slug}`) : title,
+  }));
 
   return (
     <>
@@ -54,7 +57,7 @@ export async function Footer() {
               : "Solar DC and low-voltage equipment from Wenzhou, China. Ask which documents are available for your model and destination."}</p>
             <p className="footer-contact-line">
               <strong>{t("address")}</strong>
-              <span>{site.address}</span>
+              <span>{ru ? t("location") : site.address}</span>
             </p>
             <p className="footer-contact-line">
               <strong>{t("phone")}</strong>

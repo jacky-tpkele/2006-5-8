@@ -123,6 +123,7 @@ describe('Sitemap Tests', () => {
     expect(urls).toContain('https://www.tpkele.com/ru/products/category/rcbo');
     expect(urls).not.toContain('https://www.tpkele.com/ru/projects/zimbabwe-sirdc-solar-project');
     expect(urls.filter(url => url.startsWith('https://www.tpkele.com/ru/resources'))).toEqual([
+      'https://www.tpkele.com/ru/resources/buyer-support',
       'https://www.tpkele.com/ru/resources/faq',
     ]);
     for (const { slug } of getAllGuides()) {

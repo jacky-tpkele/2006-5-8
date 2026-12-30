@@ -131,11 +131,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/products/enclosure-pz30",
   ];
 
+  const translatedResources = new Set(["/resources/faq", "/resources/buyer-support"]);
   const specs: RouteSpec[] = [
     ...staticPaths.map((path) => ({
       path,
-      // The FAQ has its own Russian content and self-canonical URL.
-      locales: path === "/resources" || (path.startsWith("/resources/") && path !== "/resources/faq") || path === "/projects/zimbabwe-sirdc-solar-project"
+      // Only translated resource pages with their own canonical URL belong in both locales.
+      locales: path === "/resources" || (path.startsWith("/resources/") && !translatedResources.has(path)) || path === "/projects/zimbabwe-sirdc-solar-project"
         ? [routing.defaultLocale] : undefined,
       changeFrequency: "weekly" as const,
       priority:
