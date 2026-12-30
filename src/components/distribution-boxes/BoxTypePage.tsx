@@ -147,6 +147,16 @@ export function BoxTypePage({ box, locale }: { box: BoxType; locale: string }) {
         <ul className={styles.checklist}>
           {c.checklist.map((item) => <li key={item}>{item}</li>)}
         </ul>
+        {lang === "ru" && box.slug === "ac-distribution-box" && (
+          <p className="persona-note">
+            Для разных схем сделайте отдельные позиции. По каждой запросите цену щита в сборе
+            с внутренней разводкой и перечень аппаратов. Стоимость перевозки до пункта приёмки
+            попросите указать отдельно.{" "}
+            <Link className="text-link" href="/tools/electrical-rfq?item=ac-panel" style={{ display: "flex", alignItems: "center", minHeight: 44 }}>
+              Запрос КП на щит AC →
+            </Link>
+          </p>
+        )}
       </section>
 
       {box.caseHref && (

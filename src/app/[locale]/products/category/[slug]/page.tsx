@@ -9,6 +9,7 @@ import { CategoryProductGrid } from "@/components/CategoryProductGrid";
 import { CategorySeoContent } from "@/components/CategorySeoContent";
 import { InquiryModal } from "@/components/InquiryModal";
 import {
+  type ProductCategory,
   categoryBySlug,
   categorySlugMap,
   productMenu,
@@ -19,6 +20,7 @@ import { alternateLanguages, localizedPath } from "@/lib/locale-path";
 import { categoryLabel as localizedCategory } from "@/lib/category-label";
 import { catalogUploadHref } from "@/lib/catalog-upload";
 import { VoltageProtectorComparison, voltageOverview, voltageQuestions } from "./VoltageProtectorComparison";
+import { mcbCatalogRu, mcbQuoteRu } from "./mcb-catalog-ru";
 import { purchaseExample, spdExample } from "./purchase";
 import styles from "./VoltageProtectorComparison.module.css";
 
@@ -26,6 +28,12 @@ type CategoryPageProps = {
   params: Promise<{ slug: string; locale: string }>;
   searchParams: Promise<{ series?: string }>;
 };
+
+function directoryContent(category: ProductCategory, locale: string) {
+  const content = getCategoryContent(category, locale);
+  if (locale === "ru" && category === "MCB") return { ...content, ...mcbCatalogRu };
+  return content;
+}
 
 export function generateStaticParams() {
   return Object.values(categorySlugMap).map((slug) => ({ slug }));
@@ -35,7 +43,7 @@ export async function generateMetadata({ params }: CategoryPageProps): Promise<M
   const { slug, locale } = await params;
   const category = categoryBySlug[slug];
   if (!category) return {};
-  const content = getCategoryContent(category, locale);
+  const content = directoryContent(category, locale);
   const canonical = localizedPath(`/products/category/${slug}`, locale);
   const overview = slug === "voltage-protector" ? voltageOverview[locale === "ru" ? "ru" : "en"] : null;
   const example = purchaseExample(slug, locale === "ru");
@@ -66,7 +74,7 @@ export default async function CategoryPage({ params, searchParams }: CategoryPag
   const category = categoryBySlug[slug];
   if (!category) notFound();
 
-  const content = getCategoryContent(category, locale);
+  const content = directoryContent(category, locale);
   const menuGroup = productMenu.find((g) => g.label === category);
   const items = getProducts(locale).filter((p) => p.parentCategory === category);
   const subs = getSubCategories(locale).filter((s) => s.parent === category);
@@ -84,9 +92,10 @@ export default async function CategoryPage({ params, searchParams }: CategoryPag
   const homeLabel = ru ? "Главная" : "Home";
   const productsLabel = ru ? "Продукция" : "Products";
   const ats = category === "ATS";
+  const russianMcb = ru && category === "MCB";
   const quote = ru && ats
     ? "Прошу указать модель АВР, цену партии и срок поставки.\nОсновной и резервный источники, напряжение каждого: \nТок нагрузки и число полюсов: \nКоличество: \nСтрана и город поставки: "
-    : overview?.quote;
+    : russianMcb ? mcbQuoteRu : overview?.quote;
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -199,6 +208,12 @@ export default async function CategoryPage({ params, searchParams }: CategoryPag
               title={t("requestCatalog")}
             />
           </div>
+          {russianMcb && (
+            <div className="button-row">
+              <Link href="/mcb-manufacturer" className={styles.link}>Оптовые партии и OEM →</Link>
+              <Link href="/tools/electrical-rfq?item=mcb" className={styles.link}>Составить список для расчёта →</Link>
+            </div>
+          )}
           {ru && (ats || voltage) && (
             <p><Link href={catalogUploadHref(`${slug}-manufacturer`)} className={styles.link}>
               Приложить схему или список моделей →

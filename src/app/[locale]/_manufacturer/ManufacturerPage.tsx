@@ -3,6 +3,7 @@ import { Link } from "@/i18n/navigation";
 import { catalogUploadHref } from "@/lib/catalog-upload";
 import { getTranslations } from "next-intl/server";
 import { InquiryModal } from "@/components/InquiryModal";
+import { McbQuoteExampleRu } from "./McbQuoteExampleRu";
 import { MarketBrief } from "@/components/MarketBrief";
 import GuidePhoto from "@/components/technical-guide/GuidePhoto";
 import type { ManufacturerData } from "./types";
@@ -62,6 +63,8 @@ export async function ManufacturerPage({ data: source, locale }: { data: Manufac
           </figure>
         </div>
       </section>
+
+      {ru && data.slug === "mcb-manufacturer" && <McbQuoteExampleRu />}
 
       <section className="section mfr-checks" id="buyer-checks">
         <div className="mfr-check-intro">

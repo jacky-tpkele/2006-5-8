@@ -83,6 +83,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/projects/mongolia-ulaanbaatar-battery-storage",
     "/solar-dc-protection",
     "/tools/wifi-breaker-oem-checklist",
+    "/tools/electrical-rfq",
     "/blog",
     ...blogCategoryPaths,
     "/contact",

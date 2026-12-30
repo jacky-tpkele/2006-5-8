@@ -70,6 +70,12 @@ export default async function SubCategoryPage({ params }: SubPageProps) {
   const cover = example?.src ?? items[0]?.image;
   const catalog = modelCatalog(sub, locale);
   const isSpd = sub === "ac-spd" || sub === "dc-spd";
+  // Keep the original product names as form identifiers while clarifying series vs model.
+  const cardTitle = ({ slug, name }: (typeof items)[number]) => {
+    if (locale === "ru" && slug === "dc-spd") return "Серия УЗИП постоянного тока";
+    if (locale === "ru" && slug === "dc-spd-2p") return "Двухполюсный УЗИП DC 2P";
+    return name;
+  };
   const spdReading = spdPurchaseReading(sub, locale);
   const pageUrl = (path: string) => site.url + localizedPath(path, locale);
   const url = pageUrl(`/products/category/${slug}/${sub}`);
@@ -96,7 +102,7 @@ export default async function SubCategoryPage({ params }: SubPageProps) {
         "@type": "ListItem",
         position: index + 1,
         url: pageUrl(`/products/${p.slug}`),
-        name: p.name,
+        name: cardTitle(p),
       })),
     },
   };
@@ -124,10 +130,11 @@ export default async function SubCategoryPage({ params }: SubPageProps) {
           <p className="detail-copy">{catalog?.description ?? subCat.intro}</p>
           <div className="button-row">
             <InquiryModal
-              triggerLabel={t("requestQuote")}
+              triggerLabel={catalog?.quote ?? t("requestQuote")}
               triggerClassName="btn primary"
               product={subCat.label}
               intent="quote"
+              initialMessage={catalog?.quoteTemplate}
             />
             <Link className="btn ghost dark" href={catalog ? `/products/${sub}` : `/products/category/${slug}`}>
               {catalog?.link ?? `← ${category}`}
@@ -157,22 +164,33 @@ export default async function SubCategoryPage({ params }: SubPageProps) {
           </p>
         </div>
 
+        {locale === "ru" && sub === "dc-spd" && (
+          <p className="persona-note">
+            Если закупаете УЗИП и запасные картриджи, укажите их отдельными строками.
+            Для устройств в сборе считайте комплекты с основанием, для запчастей — отдельные модули.{" "}
+            <Link className="text-link" href="/tools/electrical-rfq?item=dc-spd" style={{ display: "flex", alignItems: "center", minHeight: 44 }}>
+              Запрос КП на УЗИП DC →
+            </Link>
+          </p>
+        )}
+
         <div className="product-grid product-grid-4">
           {items.map((product) => (
             <article className="product-card" key={product.slug}>
               <div className="product-card-image">
-                <CatalogueImage view={catalogueViews(product.slug, product.image)[0]} alt={product.name} />
+                <CatalogueImage view={catalogueViews(product.slug, product.image)[0]} alt={cardTitle(product)} />
               </div>
               <div className="product-card-body">
-                <h3>{product.name}</h3>
+                <h3>{cardTitle(product)}</h3>
                 <div className="product-card-actions">
-                  <Link className="small-btn outline" href={`/products/${product.slug}`} aria-label={`${t("viewDetails")} · ${product.name}`}>
+                  <Link className="small-btn outline" href={`/products/${product.slug}`} aria-label={`${t("viewDetails")} · ${cardTitle(product)}`}>
                     {t("viewDetails")}
                   </Link>
                   <InquiryModal
                     triggerLabel={t("inquireNow")}
                     triggerClassName="small-btn primary"
                     product={product.name}
+                    initialMessage={catalog?.quoteTemplate}
                     intent="quote"
                   />
                 </div>

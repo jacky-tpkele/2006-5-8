@@ -1,0 +1,98 @@
+.page {
+  max-width: var(--max);
+  width: calc(100% - 48px);
+  margin: auto;
+  padding: 24px 0 88px;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.page nav, .caption, .actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.page nav { color: #495e58; font-size: 14px; }
+.page nav a:hover, .textLink:hover, .review aside a:hover { text-decoration: underline; }
+.heading { padding: 36px 0 28px; }
+.kicker, .caption { font-size: 13px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+.kicker { color: var(--green-dark); margin: 0 0 10px; }
+.page h1, .page h2, .page h3 { line-height: 1.16; letter-spacing: -.025em; margin: 0; font-weight: 800; }
+.page h1 { font-size: clamp(30px, 4vw, 50px); max-width: 1000px; }
+.page h2 { font-size: clamp(23px, 2.4vw, 29px); }
+.page h3 { font-size: 20px; }
+.intro { max-width: 865px; font-size: 17px; line-height: 1.6; color: #405650; margin: 14px 0; }
+.textLink { display: inline-block; }
+.textLink, .review aside a { color: var(--green-dark); font-weight: 700; font-size: 15px; }
+.builder, .fields, .cards, .review { display: grid; gap: 20px; }
+.builder, .fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.builder, .examples, .cards article { scroll-margin-top: 110px; }
+.builder, .review aside, .cards article { border-radius: 15px; border: 1px solid #d2e1db; }
+.builder { gap: 0; box-shadow: 0 8px 24px rgba(20, 54, 45, .05); }
+.editor, .preview { padding: clamp(22px, 3vw, 36px); }
+.field { display: grid; min-width: 0; gap: 7px; font-size: 15px; font-weight: 700; margin-top: 19px; }
+.field small, .help { font-size: 14px; font-weight: 400; color: #48605a; line-height: 1.52; }
+.field select, .field input, .field textarea {
+  display: block;
+  min-width: 0;
+  width: 100%;
+  min-height: 46px;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--ink);
+  padding: 10px;
+  border-radius: 7px;
+  background-color: white;
+  border: 1px solid #b7cdc3;
+}
+.field textarea { resize: vertical; }
+.editor .textLink { margin-top: 14px; }
+.page :focus-visible { outline: 3px solid #19734e; outline-offset: 3px; }
+.preview { background: #eff8f3; border-radius: 0 15px 15px 0; }
+.caption { justify-content: space-between; color: #276245; padding-bottom: 14px; border-bottom: 1px solid #ccdeda; margin-bottom: 18px; }
+.caption span:first-child { font-size: 18px; letter-spacing: -.01em; font-weight: 900; color: var(--green-dark); }
+.letter { white-space: pre-line; font-size: 16px; line-height: 1.5; margin: 16px 0 22px; }
+.actions button, .quote {
+  border: 1px solid #a4c7b4;
+  background: white;
+  color: #075c2e;
+  font-size: 15px;
+  font-weight: 700;
+  min-height: 44px;
+  padding: 12px 17px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+.actions button:hover { border-color: #086738; }
+.status { color: var(--green-dark); display: block; font-size: 14px; margin-top: 10px; }
+.quote { margin-top: 5px; color: white; background: #077638; border: none; text-align: center; width: 100%; }
+.quote:hover { background: #045e2c; }
+.help { margin: 14px 0 6px; }
+.examples, .review { margin-top: 56px; }
+.cards { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 24px; }
+.cards article { padding: 24px; display: flex; flex-direction: column; gap: 15px; }
+.cards p, .review p { margin: 0; color: #465953; font-size: 16px; line-height: 1.6; }
+.cards blockquote { border-left: 3px solid #189751; margin: 0 0 6px; padding-left: 14px; font-size: 15px; line-height: 1.55; }
+.cards a { margin-top: auto; }
+.review { grid-template-columns: 1.5fr 1fr; align-items: start; gap: 40px; }
+.review h2 { margin-bottom: 20px; }
+.review details { padding: 17px 0; border-top: 1px solid #d2e1db; }
+.review summary { cursor: pointer; font-weight: 700; font-size: 18px; }
+.review p { margin-top: 10px; }
+.review aside { padding: 24px; background: var(--wash); }
+.review aside a { display: block; margin-top: 14px; }
+@media (max-width: 940px) {
+  .builder, .cards { grid-template-columns: minmax(0, 1fr); }
+  .preview { border-radius: 0 0 15px 15px; }
+}
+@media (max-width: 680px) {
+  .page { width: calc(100% - 32px); padding-top: 16px; }
+  .fields, .review { grid-template-columns: minmax(0, 1fr); }
+  .fields { gap: 0; }
+  .editor, .preview, .cards article { padding: 18px; }
+  .heading { padding: 26px 0; }
+  .heading h1 { font-size: clamp(21px, 6.9vw, 30px); text-wrap: balance; }
+  .actions button { flex: 1 1 auto; padding: 10px; }
+  .examples, .review { margin-top: 36px; }
+}

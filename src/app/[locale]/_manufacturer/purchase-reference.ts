@@ -34,10 +34,10 @@ function catalogue(slug: string) {
 export const purchaseReferences: Record<string, Reference> = {
   "mcb-manufacturer": {
     ...catalogue("ac-mcb-selection-guide"),
-    titleRu: "Автоматы AC и DC оптом и под вашей маркой",
+    titleRu: "Автоматические выключатели оптом от производителя",
     question: [
       "Send TPKELE your AC and DC breaker list. Request a unit price and minimum quantity per model, with separate prices for samples and private label packaging.",
-      "Пришлите список автоматов AC и DC. Запросите цену и минимальную партию по каждой модели, отдельно уточните стоимость образцов и фирменной упаковки.",
+      "Запросите оптовую цену и минимальную партию по каждой модели AC и DC MCB. Сравните стоимость образцов, серийного заказа и выпуска под вашей маркой (OEM).",
     ],
     buyerQuestions: buyerQuestions(
       {

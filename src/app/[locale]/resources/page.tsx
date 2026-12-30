@@ -155,6 +155,12 @@ export default async function ResourcesPage({ params }: PageProps) {
             </p>
             <ul className="card-links">
               <li>
+                <Link href="/tools/electrical-rfq">
+                  {ru ? "Запрос КП и бланк для поставщика" : "RFQ template and supplier worksheet"}
+                  <span className="arrow">→</span>
+                </Link>
+              </li>
+              <li>
                 <Link href="/resources/buyer-support">
                   {ru ? "Перейти к поддержке закупок" : "Access Trade Support"}
                   <span className="arrow">→</span>

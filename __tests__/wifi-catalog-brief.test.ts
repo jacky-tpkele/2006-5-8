@@ -1,7 +1,7 @@
 import { expect, it, jest } from "@jest/globals";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import Catalog from "@/app/[locale]/products/category/[slug]/[sub]/page";
+import Catalog, { generateMetadata } from "@/app/[locale]/products/category/[slug]/[sub]/page";
 
 Object.assign(globalThis, { React });
 jest.mock("@/i18n/navigation", () => ({ Link: "a" }));
@@ -41,5 +41,23 @@ it.each(["en", "ru"])("keeps both SPD replacement requests and their upload link
     expect(section).toContain('href="/resources/buyer-support#upload"');
     expect(html).not.toContain('id="manufacturer-questions"');
     expect(html).not.toContain('href="/tools/wifi-breaker-oem-checklist"');
+  }
+});
+
+it("distinguishes a complete DC SPD quotation from a cartridge compatibility request in Russian", async () => {
+  const params = Promise.resolve({ locale: "ru", slug: "spd", sub: "dc-spd" });
+  const meta = await generateMetadata({ params });
+  expect(meta.alternates?.canonical).toBe("/ru/products/category/spd/dc-spd");
+  expect(meta.description).toContain("УЗИП DC 2P в сборе с основанием");
+  const html = await renderCatalog("ru", "spd", "dc-spd");
+  const [body, replacement] = html.split('id="replacement"');
+  expect(body).toContain('href="/tools/electrical-rfq?item=dc-spd"');
+  expect(body).toContain("Количество комплектов");
+  expect(body).toContain("Двухполюсный УЗИП DC 2P");
+  expect(replacement).toContain("Количество картриджей");
+  expect(replacement).toContain("без основания");
+  expect(replacement).not.toContain("Количество комплектов");
+  for (const [locale, slug] of [["ru", "ac-spd"], ["en", "dc-spd"]]) {
+    expect(await renderCatalog(locale, "spd", slug)).not.toContain("electrical-rfq?item=dc-spd");
   }
 });

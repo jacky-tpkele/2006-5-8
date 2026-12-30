@@ -6,7 +6,7 @@ export const mcbManufacturer: ManufacturerData = {
   productLabel: "MCB",
   quoteTemplate: {
     en: "Destination and delivery terms: \nOne line per item — AC or DC, voltage, poles, current, trip curve, breaking capacity, standard, quantity: \nSample quantities: \nLogo and packaging needs: \nPlease quote each order code and minimum quantity. Separate sample, batch and OEM costs and confirm which items can share a shipment.",
-    ru: "Страна и условия поставки: \nПо каждой позиции — AC или DC, напряжение, число полюсов, ток, характеристика, отключающая способность, стандарт, количество: \nКоличество образцов: \nЛоготип и упаковка: \nУкажите цену и минимальную партию по каждому артикулу. Отдельно укажите стоимость образцов, партии и оформления OEM. Какие позиции можно отгрузить вместе?",
+    ru: "Страна, город и условия поставки: \nПо каждой позиции — AC или DC, напряжение, число полюсов, ток, характеристика, отключающая способность, стандарт, количество: \nКоличество образцов: \nЛоготип и упаковка: \nУкажите цену и минимальную партию по каждому артикулу. Отдельно укажите стоимость образцов, партии и оформления OEM. Какие позиции можно отгрузить вместе?",
   },
   heroTitle: "AC and DC MCB Manufacturer for Distributor Orders",
   heroSubtitle: "Send the model list for a stock order, a sample request or a private label quotation.",

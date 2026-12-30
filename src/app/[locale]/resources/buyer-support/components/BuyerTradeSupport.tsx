@@ -319,6 +319,9 @@ export default function BuyerTradeSupport({ uploadLabels }: { uploadLabels?: Rec
             <a className="bts-btn bts-btn-secondary" href="#upload">
               {ru ? "Прикрепить схему или список" : "Attach a Diagram or Parts List"}
             </a>
+            <Link className="bts-btn bts-btn-secondary" href="/tools/electrical-rfq">
+              {ru ? "Бланк запроса КП" : "RFQ worksheet"}
+            </Link>
             <a className="bts-btn bts-btn-secondary" href="#request">
               {ru ? "Проверить запрос" : "Review My Request"}
             </a>

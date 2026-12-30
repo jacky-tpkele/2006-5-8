@@ -48,12 +48,21 @@ it.each([
     expect(crumbs.at(-1).item).toBe(site.url + meta.alternates?.canonical);
     const quotes = [...node.querySelectorAll("button")].filter(b => b.textContent === "Запросить расчёт щита");
     expect(quotes).toHaveLength(route === hub ? 1 : 2);
+    if (route === ac) {
+      expect(node.querySelector('a[href="/tools/electrical-rfq?item=ac-panel"]')).not.toBeNull();
+      expect(node.querySelector("h1")?.textContent).toContain("Щит для инвертора в сборе");
+      expect(meta.description).toContain("стоимость корпуса, аппаратов и сборки");
+    }
     for (const button of quotes) {
       act(() => button.click());
       const form = new FormData(document.querySelector<HTMLFormElement>('[role="dialog"] form')!);
       expect(form.get("product")).toBe(product);
       expect(form.get("subject")).toContain(product);
       expect(form.get("message")).toContain(prompt);
+      if (route === ac) {
+        expect(form.get("message")).toContain("в сборе с внутренней разводкой");
+        expect(form.get("message")).toContain("Страна и город поставки");
+      }
       act(() => document.querySelector<HTMLButtonElement>(".inquiry-modal-close")!.click());
     }
     const href = node.querySelector('a[href*="#upload-"]')!.getAttribute("href");
