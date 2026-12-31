@@ -74,7 +74,11 @@
 .cards article { padding: 24px; display: flex; flex-direction: column; gap: 15px; }
 .cards p, .review p { margin: 0; color: #465953; font-size: 16px; line-height: 1.6; }
 .cards blockquote { border-left: 3px solid #189751; margin: 0 0 6px; padding-left: 14px; font-size: 15px; line-height: 1.55; }
-.cards a { margin-top: auto; }
+.cards > article > a { margin-top: auto; }
+.cards details { border-top: 1px solid #d2e1db; }
+.cards summary { padding: 13px 0 10px; min-height: 44px; cursor: pointer; font-weight: 700; line-height: 1.4; }
+.cards summary::marker { color: var(--green-dark); }
+.cards details a { padding: 11px 0; min-height: 44px; }
 .review { grid-template-columns: 1.5fr 1fr; align-items: start; gap: 40px; }
 .review h2 { margin-bottom: 20px; }
 .review details { padding: 17px 0; border-top: 1px solid #d2e1db; }

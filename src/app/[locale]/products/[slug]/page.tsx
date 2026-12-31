@@ -21,6 +21,7 @@ import { getCategoryContent, getProduct, getProducts, getSubCategory } from "@/l
 import { categoryLabel } from "@/lib/category-label";
 import { russianSpec } from "./spec-labels.ru";
 import { modelSearchCopy, selectionReading } from "@/data/product-discovery";
+import { russianModelBrief } from "@/data/ru-model-brief";
 import { modelDetails, transferDetails } from "@/data/model-details";
 import { alternateLanguages, localizedPath } from "@/lib/locale-path";
 import { ApplicationLinks, appContextForProduct } from "@/components/distribution-boxes/ApplicationLinks";
@@ -143,6 +144,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
   const relatedScopeLabel = subCat?.label ?? familyLabel;
   const smart = product.subCategorySlug === "smart-circuit-breaker" ? smartBreakerDetails(slug, ru) : undefined;
   const transfer = transferDetails(product, ru);
+  const modelBrief = ru ? russianModelBrief(slug) : undefined;
   const isPvm3 = product.slug === "dc-mccb";
   const pvm3Quote = ru ? [
     "Код модели PVM3 или типоразмер: ",
@@ -155,8 +157,8 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
     "Quantity and destination country: ",
     "Please quote the order code, unit price and lead time. Include the datasheet and dimension drawing for the offered version.",
   ];
-  const catContent = smart ?? transfer ?? getCategoryContent(product.parentCategory, locale);
-  const quote = isPvm3 ? pvm3Quote.join("\n") : transfer?.quote ?? (ru ? [
+  const catContent = smart ?? transfer ?? modelBrief ?? getCategoryContent(product.parentCategory, locale);
+  const quote = isPvm3 ? pvm3Quote.join("\n") : transfer?.quote ?? modelBrief?.quote ?? (ru ? [
     "Прошу указать цену за единицу, минимальную партию и срок поставки.",
     "Исполнение и параметры по проекту: ",
     "Количество: ",
@@ -265,12 +267,17 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
               triggerClassName="btn primary"
               product={product.name}
               intent="datasheet"
-              initialMessage={smart?.datasheetRequest ?? (ru
+              initialMessage={smart?.datasheetRequest ?? modelBrief?.datasheetRequest ?? (ru
                 ? `Прошу выслать паспорт и габаритный чертёж для ${product.name}.\nИсполнение: \nСтрана поставки: `
                 : `Please send the datasheet and dimension drawing for ${product.name}.\nVariant: \nDestination: `)}
               title={t('getDatasheet')}
             />
           </div>
+          {modelBrief && (
+            <p><Link className="text-link" href={modelBrief.rfq.href} style={{ display: "inline-flex", alignItems: "center", minHeight: 44 }}>
+              {modelBrief.rfq.label} →
+            </Link></p>
+          )}
           {isPvm3 && (
             <p><Link className="text-link" href="/solar-dc-protection#quote-comparison">
               {ru ? "Скачать таблицу для сравнения предложений на DC MCCB" : "Compare DC MCCB quotes in a downloadable worksheet"} →

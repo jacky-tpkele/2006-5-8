@@ -214,6 +214,12 @@ export default async function CategoryPage({ params, searchParams }: CategoryPag
               <Link href="/tools/electrical-rfq?item=mcb" className={styles.link}>Составить список для расчёта →</Link>
             </div>
           )}
+          {ru && category === "Energy Meter" && (
+            <div className="button-row">
+              <Link href="/products/dds-series-energy-meter" className={styles.link}>Сравнить DDS662, DDS667 и DDS668 →</Link>
+              <Link href="/tools/electrical-rfq?item=meter" className={styles.link}>Составить список для расчёта →</Link>
+            </div>
+          )}
           {ru && (ats || voltage) && (
             <p><Link href={catalogUploadHref(`${slug}-manufacturer`)} className={styles.link}>
               Приложить схему или список моделей →
@@ -228,6 +234,31 @@ export default async function CategoryPage({ params, searchParams }: CategoryPag
           </div>
         ) : <CategoryCover product={categoryCoverProduct(items)} />}
       </section>
+
+      {ru && ats && !series && (
+        <section className={`section ${styles.comparison}`} aria-labelledby="ats-order">
+          <div className={styles.heading}>
+            <h2 id="ats-order">Какой АВР указать в заявке на закупку?</h2>
+          </div>
+          <ul className={styles.rows}>
+            {[
+              ["ATS-ST-2P", "Два полюса, контроль напряжения", "Укажите требования к защите от повышения и понижения напряжения. Запросите параметры защиты по паспорту."],
+              ["ATS-W2R-2P", "Два полюса, серия W2R", "Для замены укажите маркировку установленного аппарата. Сверьте схему подключения и размеры с предложенным исполнением."],
+              ["STQ1-3P", "Три полюса, электропривод", "Уточните питание привода по проекту и запросите перечень принадлежностей, включённых в цену комплекта."],
+            ].map(([model, heading, note]) => (
+              <li className={styles.row} key={model}>
+                <Link className={styles.model} href={`/products/${model.toLowerCase()}`}>{model} →</Link>
+                <div><h3>{heading}</h3><p>{note}</p></div>
+                <Link className={styles.quote} href={`/tools/electrical-rfq?item=${model.toLowerCase()}`} aria-label={`Запросить цену на ${model}`}>Запрос цены</Link>
+              </li>
+            ))}
+          </ul>
+          <div className={styles.resources}>
+            <Link className={styles.link} href="/products/ats-panel">Нужен щит АВР в сборе? →</Link>
+            <Link className={styles.link} href="/tools/electrical-rfq?item=ats">Запрос без указания модели →</Link>
+          </div>
+        </section>
+      )}
 
       {voltage ? (
         <>

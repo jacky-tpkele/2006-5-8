@@ -38,12 +38,54 @@ export function productLines(ru: boolean) {
         : "Give the switch code, control circuit ratings and mounting dimensions. Confirm the scope of supply.",
     },
     {
+      id: "ats-st-2p", product: "ATS", href: "/products/ats-st-2p",
+      name: ru ? "АВР ATS-ST-2P" : "ATS-ST-2P switch",
+      hint: ru ? "Для заказа отдельного переключателя 2P укажите напряжение каждого ввода, ток по проекту и требования к контролю напряжения."
+        : "For a standalone two-pole switch, give both source voltages, the specified current and voltage monitoring requirements.",
+      terms: ru ? "Подтвердите исполнение ATS-ST-2P, функции защиты по напряжению и артикул. Приложите паспорт и укажите цену переключателя без щита."
+        : "Confirm the ATS-ST-2P variant, voltage protection functions and order code. Include its data sheet and switch-only price.",
+    },
+    {
+      id: "ats-w2r-2p", product: "ATS", href: "/products/ats-w2r-2p",
+      name: ru ? "АВР ATS-W2R-2P" : "ATS-W2R-2P switch",
+      hint: ru ? "Укажите оба источника питания, их напряжение и частоту, ток и маркировку имеющегося аппарата, если нужна замена."
+        : "Specify both sources, their voltages and frequencies, the current and any existing unit's full markings for a replacement.",
+      terms: ru ? "Для ATS-W2R-2P укажите артикул и параметры управления. Приложите схему подключения и габаритный чертёж именно этого исполнения. Рассчитайте образец отдельно."
+        : "For ATS-W2R-2P, give the order code and control ratings. Include the matching wiring diagram and dimensions. Price a sample separately.",
+    },
+    {
+      id: "stq1-3p", product: "ATS", href: "/products/stq1-3p",
+      name: ru ? "АВР STQ1-3P" : "STQ1-3P switch",
+      hint: ru ? "Для трёхполюсного АВР уточните ток, напряжения обоих вводов и питание привода по проекту. Для готового шкафа выберите щит АВР в сборе."
+        : "Give the current, both source voltages and drive supply specified for the three-pole unit. For a full cabinet choose the assembled panel option.",
+      terms: ru ? "Подтвердите полную маркировку STQ1-3P и состав комплекта с приводом. Приложите паспорт и монтажные размеры. Укажите массу и габариты упаковки."
+        : "Confirm the complete STQ1-3P designation and what is supplied with the drive. Include the data sheet, mounting dimensions, packed weight and size.",
+    },
+    {
       id: "ats-panel", product: "ATS Panel", href: "/products/ats-panel",
       name: ru ? "Щит АВР в сборе" : "Assembled transfer panel",
       hint: ru ? "Укажите вводы, нагрузку, габариты шкафа и условия установки по проекту. Если есть схема, укажите её номер и редакцию."
         : "List sources, load, cabinet dimensions and installation conditions from the design. Include the drawing reference and revision if available.",
       terms: ru ? "Укажите состав щита, стоимость сборки и проверки, перечень схем и сроки согласования чертежей."
         : "List the panel components, assembly and test costs, drawings supplied and drawing approval timeline.",
+    },
+    {
+      id: "meter", product: "Energy Meter", href: "/products/dds-series-energy-meter",
+      label: ru ? "Счётчики DDS" : "DDS energy meters",
+      name: ru ? "Счётчики DDS662, DDS667 и DDS668" : "DDS662, DDS667 and DDS668 meters",
+      hint: ru ? "По каждой модели укажите количество, напряжение и частоту сети. Если модель ещё не выбрана, перечислите нужные показания на дисплее."
+        : "List the quantity, supply voltage and frequency for each model. If undecided, list the readings you need on the display.",
+      terms: ru ? "По каждой выбранной модели укажите цену и минимальную партию. Приложите паспорт и схему подключения. Можно ли объединить разные модели в один заказ?"
+        : "Quote the price and minimum order for each selected model. Include its data sheet and wiring diagram. Can different models be ordered together?",
+    },
+    {
+      id: "pv-box", product: "Combiner Box", href: "/products/combiner-box",
+      label: ru ? "Щит объединения строк PV" : "PV combiner box",
+      name: ru ? "Щит объединения строк солнечных панелей" : "PV string combiner box",
+      hint: ru ? "Выберите вариант — пустой корпус, комплект деталей или щит в сборе. Для корпуса укажите габариты и вводы. Для комплектации добавьте число строк и выходов, приложите спецификацию отдельно."
+        : "Specify an empty enclosure, loose parts or a wired assembly. List enclosure dimensions and cable entries. For equipment, add string and output counts and provide the parts list separately.",
+      terms: ru ? "Укажите состав поставки. Разделите стоимость корпуса, аппаратов и сборки. Для щита в сборе уточните, входят ли в цену схема и протокол проверки."
+        : "Itemise the enclosure, devices and assembly. For a wired unit, confirm whether the drawing and inspection record are included.",
     },
     {
       id: "relay", product: "Voltage Protector", href: "/products/category/voltage-protector",

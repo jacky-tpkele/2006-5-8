@@ -5,11 +5,13 @@ import { Link } from "@/i18n/navigation";
 import { InquiryModal } from "@/components/InquiryModal";
 import { buildRequest, quoteSheet, destinations, examples, preset, productLines, type Destination, type Item } from "./brief";
 import styles from "./rfq.module.css";
+import { additionalExamples } from "./additionalExamples";
 
 type Details = { quantity: string; spec: string };
 
 export default function Builder({ ru }: { ru: boolean }) {
   const lines = productLines(ru);
+  const additional = additionalExamples(ru);
   const [item, setItem] = useState<Item>("mcb");
   const [country, setCountry] = useState<Destination>("other");
   const [places, setPlaces] = useState<Partial<Record<Destination, string>>>({});
@@ -31,6 +33,12 @@ export default function Builder({ ru }: { ru: boolean }) {
     setDrafts(prev => ({ ...prev, [item]: { ...details, ...part } }));
     setFeedback("");
   };
+  function choose(destination: Destination, product: Item) {
+    setCountry(destination);
+    setItem(product);
+    setFeedback("");
+    document.getElementById("rfq-place")?.focus({ preventScroll: true });
+  }
   const fileName = "TPKELE-RFQ-" + item + "-" + country + (ru ? "-ru.csv" : "-en.csv");
   function download() {
     const file = new Blob([quoteSheet({ ...details, place, item, country }, ru)], { type: "text/csv;charset=utf-8" });
@@ -111,20 +119,29 @@ export default function Builder({ ru }: { ru: boolean }) {
       <section className={styles.examples} id="examples" aria-labelledby="sample-title">
         <h2 id="sample-title">{ru ? "Образцы запросов по странам" : "Sample requests by destination"}</h2>
         <p className={styles.intro}>{ru
-          ? "Это примеры для закупщика. Возможность поставки, условия и документы зависят от модели и места назначения. Согласуйте их до заказа."
-          : "These are purchasing examples. Confirm availability, terms and documentation for the model and destination before ordering."}</p>
+          ? "Ссылки выбирают только страну и товар. Город и количество из примера не переносятся. До заказа согласуйте возможность поставки, условия и документы."
+          : "Links select only the destination and item. Sample cities and quantities stay out of your draft. Confirm availability, terms and documentation before ordering."}</p>
         <div className={styles.cards}>
-          {examples(ru).map(example => (
-            <article id={"example-" + example.country} key={example.country}>
-              <h3>{example.title}</h3>
-              <p>{example.note}</p>
-              <blockquote>{example.spec}</blockquote>
-              <a className={styles.textLink} href="#request" onClick={() => {
-                setCountry(example.country); setItem(example.item); setFeedback("");
-                document.getElementById("rfq-place")?.focus({ preventScroll: true });
-              }}>{ru ? "Выбрать страну и товар" : "Select market and item"} ↑</a>
-            </article>
-          ))}
+          {examples(ru).map(example => {
+            const extra = additional[example.country];
+            return (
+              <article id={"example-" + example.country} key={example.country}>
+                <h3>{example.title}</h3>
+                <p>{example.note}</p>
+                <blockquote>{example.spec}</blockquote>
+                <a className={styles.textLink} href="#request" onClick={() => choose(example.country, example.item)}>
+                  {ru ? "Выбрать страну и товар" : "Select market and item"} ↑
+                </a>
+                <details>
+                  <summary>{extra.title}</summary>
+                  <blockquote>{extra.spec}</blockquote>
+                  <a className={styles.textLink} href="#request" onClick={() => choose(example.country, extra.item)}>
+                    {extra.action} ↑
+                  </a>
+                </details>
+              </article>
+            );
+          })}
         </div>
       </section>
     </>

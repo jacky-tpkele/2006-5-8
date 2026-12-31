@@ -1,4 +1,5 @@
 import type { Product } from "./site";
+import { russianModelBrief } from "./ru-model-brief";
 import { transferModels } from "./transfer-models";
 
 export const acRatingArticle = "/blog/ac-miniature-circuit-breaker-mcb-technical-guide-to-ratings-curves-selection-202";
@@ -94,6 +95,8 @@ export function selectionReading(product: Product, locale: string): Reading[] {
 }
 
 export function modelSearchCopy(product: Product, locale: string) {
+  const brief = locale === "ru" ? russianModelBrief(product.slug) : undefined;
+  if (brief) return brief.meta;
   if (product.slug === "dc-mccb") {
     return locale === "ru" ? {
       title: "DC MCCB PVM3 для СЭС | Модели от 250H до 800H",

@@ -132,6 +132,10 @@ describe('Sitemap Tests', () => {
       expect(urls).toContain(`https://www.tpkele.com/ru/guides/${slug}`);
     }
     expect(urls).toContain('https://www.tpkele.com/products/ats');
+    for (const prefix of ["", "/ru"]) {
+      expect(urls).toContain(`https://www.tpkele.com${prefix}/products/combiner-box`);
+      expect(urls).toContain(`https://www.tpkele.com${prefix}/products/category/combiner-box`);
+    }
     expect(urls).not.toContain('https://www.tpkele.com/rcbo-manufacturer');
     expect(urls).not.toContain('https://www.tpkele.com/ru/rcbo-manufacturer');
     for (const entry of entries) {

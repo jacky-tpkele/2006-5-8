@@ -28,8 +28,9 @@ it("only accepts known deep-link values and never imports arbitrary text or quan
   });
 });
 
-it.each([true, false])("prepares all six product lines for the three examples without ordering the example amounts (ru=%s)", ru => {
-  expect(productLines(ru)).toHaveLength(6);
+it.each([true, false])("prepares all product lines for the three markets without ordering the example amounts (ru=%s)", ru => {
+  expect(new Set(productLines(ru).map(line => line.id)).size).toBe(11);
+  expect(productLines(ru)).toHaveLength(11);
   for (const example of examples(ru)) {
     for (const line of productLines(ru)) {
       const start = preset(new URLSearchParams({ item: line.id, market: example.country }));

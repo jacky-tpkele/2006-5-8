@@ -114,6 +114,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/products/dc-mcb",
     "/products/voltage-protector",
     "/products/energy-meter",
+    "/products/combiner-box",
     "/products/smart-circuit-breaker",
 
     // Distribution box category
